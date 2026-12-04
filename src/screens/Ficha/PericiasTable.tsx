@@ -413,7 +413,7 @@ export const PericiasTable: React.FC = React.memo(() => {
                           tooltipBody="Esta perícia sofre penalidade de carga (–5 no teste) se você estiver sobrecarregado."
                           tintClass={!isPericiaBloqueada ? KIT_TREINO[dadosPericia.treino] : undefined}
                           bloqueada={isPericiaBloqueada}
-                          sizeClass="h-3.5 2xl:h-4.5"
+                          sizeClass="h-3 2xl:h-3.5"
                         />
                       )}
                     </div>

@@ -623,16 +623,21 @@ const AtributosFicha = React.memo(function AtributosFicha() {
               {regras['nex_experiencia'] ? (
                 <div className="flex items-center justify-center w-full h-full">
                   <input
-                    type="number"
+                    type="text"
+                    inputMode="numeric"
+                    maxLength={2}
                     onKeyDown={bloquearLetras}
+                    onFocus={(e) => e.target.select()}
                     value={nex}
                     onChange={(e) => {
-                      const val = Math.max(0, Math.min(99, Number(e.target.value)));
+                      const digits = e.target.value.replace(/\D/g, '');
+                      const val = digits === '' ? 0 : Math.max(0, Math.min(99, Number(digits)));
                       setNex(Math.max(0, val - (regrasAutomaticasAtivas.has(83) ? 5 : 0)));
                     }}
-                    className="w-6 bg-transparent text-right text-xs font-black !text-zinc-950 outline-none"
+                    style={{ width: `${Math.max(1, String(nex).length)}ch` }}
+                    className="bg-transparent p-0 text-center text-xs font-black leading-none !text-zinc-950 outline-none"
                   />
-                  <span className="text-[11px] font-black !text-zinc-950">%</span>
+                  <span className="text-xs font-black leading-none !text-zinc-950">%</span>
                 </div>
               ) : (
                 <CustomSelect

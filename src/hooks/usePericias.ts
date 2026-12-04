@@ -294,7 +294,7 @@ export function usePericias(
 
       const { data, error: err } = await supabase
         .from('Perícias')
-        .select('Codigo_Pericia, Nome_Pericia, Atributo_Pericia, Kit, Carga, Desc_Pericia');
+        .select('Codigo_Pericia, Nome_Pericia, Atributo_Pericia, Kit, Carga, Somente_Treinada, Desc_Pericia');
 
       if (cancelled) return;
 
@@ -309,7 +309,7 @@ export function usePericias(
         const objetoPericias: PericiasMap = {};
         const mapaNomes: Record<number, string> = {};
 
-        data.forEach((p: { Codigo_Pericia: number; Nome_Pericia: string; Atributo_Pericia: string; Kit: boolean | string; Carga?: boolean | string; Desc_Pericia: string }) => {
+        data.forEach((p: { Codigo_Pericia: number; Nome_Pericia: string; Atributo_Pericia: string; Kit: boolean | string; Carga?: boolean | string; Somente_Treinada?: boolean | string; Desc_Pericia: string }) => {
           objetoPericias[p.Nome_Pericia] = {
             id: p.Codigo_Pericia,
             atributo: (p.Atributo_Pericia as AtributoKey) || 'FOR',
@@ -317,6 +317,7 @@ export function usePericias(
             outros: 0,
             kit: p.Kit === true || p.Kit === 'TRUE' || p.Kit === 'true' || p.Kit === '1',
             carga: p.Carga === true || p.Carga === 'TRUE' || p.Carga === 'true' || p.Carga === '1',
+            somenteTreinada: p.Somente_Treinada === true || p.Somente_Treinada === 'TRUE' || p.Somente_Treinada === 'true' || p.Somente_Treinada === '1',
             descricao: p.Desc_Pericia
           };
           mapaNomes[p.Codigo_Pericia] = p.Nome_Pericia;
@@ -333,6 +334,7 @@ export function usePericias(
                 id: merged[nome].id,
                 kit: merged[nome].kit,
                 carga: merged[nome].carga,
+                somenteTreinada: merged[nome].somenteTreinada,
                 descricao: merged[nome].descricao,
               };
             } else {

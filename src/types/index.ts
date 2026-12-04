@@ -28,6 +28,7 @@ export interface Pericia {
   isLivre?: boolean;
   kit?: boolean;
   carga?: boolean;
+  somenteTreinada?: boolean;
   descricao?: string;
 }
 

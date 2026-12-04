@@ -33,17 +33,33 @@ export const AutoBadge: React.FC<AutoBadgeProps> = ({ value, compact = false, cl
     <span
       style={{
         background:
-          'linear-gradient(118deg, rgba(34, 197, 94, 0.48) 49.2%, rgba(63, 63, 70, 0.38) 50.8%)',
+          'linear-gradient(118deg, rgba(74, 222, 128, 0.5) 49.5%, rgba(113, 113, 122, 0.45) 50.5%)',
       }}
-      className={`semi-badge cursor-help shrink-0 inline-flex items-center rounded-full border border-zinc-600/60 bg-zinc-950 font-mono font-semibold uppercase tracking-[0.12em] leading-none text-zinc-200 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] transition-colors hover:border-green-500/50 ${sizeClass} ${className}`}
+      className={`semi-badge cursor-help shrink-0 inline-flex rounded-full p-[1px] transition-opacity hover:opacity-95 ${className}`}
     >
       <span
         style={{
-          background: 'linear-gradient(118deg, #4ade80 50%, #71717a 50%)',
+          background:
+            'linear-gradient(118deg, rgba(20, 83, 45, 0.22) 49.5%, rgba(24, 24, 27, 0.95) 50.5%)',
         }}
-        className="h-1.5 w-1.5 rounded-full"
-      />
-      Semi
+        className={`inline-flex items-center rounded-full bg-zinc-950/95 font-mono font-semibold uppercase tracking-[0.12em] leading-none ${sizeClass}`}
+      >
+        <span
+          style={{
+            background: 'linear-gradient(118deg, #4ade80 50%, #71717a 50%)',
+          }}
+          className="h-1.5 w-1.5 rounded-full"
+        />
+        <span
+          style={{
+            background: 'linear-gradient(118deg, #4ade80 48%, #a1a1aa 52%)',
+            WebkitBackgroundClip: 'text',
+            WebkitTextFillColor: 'transparent',
+          }}
+        >
+          Semi
+        </span>
+      </span>
     </span>
   );
 };

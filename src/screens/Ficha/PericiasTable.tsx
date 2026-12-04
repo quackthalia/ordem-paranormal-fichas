@@ -27,30 +27,21 @@ const KIT_TREINO: Record<number, string> = {
   15: 'bg-amber-400',
 };
 
-const CHIP_TREINO: Record<number, string> = {
-  0: 'border-zinc-800/90 bg-zinc-950/75',
-  5: 'border-emerald-500/25 bg-emerald-950/20',
-  10: 'border-sky-500/25 bg-sky-950/20',
-  15: 'border-amber-500/25 bg-amber-950/20',
-};
-
 /** Ícone indicador de quantidade de d20 (ex: 2[20]) antes de cada perícia, colorido conforme o grau de treino. */
 function D20HexBadge({
   qtd,
   tintClass,
-  chipClass,
   corTexto,
   bloqueada,
 }: {
   qtd: number;
   tintClass?: string;
-  chipClass?: string;
   corTexto: string;
   bloqueada?: boolean;
 }) {
   return (
     <span
-      className={`inline-flex items-center justify-center gap-1 rounded border px-1.5 py-[2px] font-bold text-xs 2xl:text-sm leading-none select-none ${chipClass || 'border-zinc-800/90 bg-zinc-950/75'} ${corTexto}`}
+      className={`inline-flex items-center gap-0.5 font-bold text-xs 2xl:text-sm leading-none select-none ${corTexto}`}
       title={`${qtd}d20`}
     >
       <span className="tabular-nums">{qtd}</span>
@@ -389,7 +380,7 @@ export const PericiasTable: React.FC = React.memo(() => {
         <table className="w-full border-collapse text-white">
           <thead>
             <tr className="border-b border-zinc-700 text-[11px] 2xl:text-xs uppercase tracking-wider text-zinc-400">
-              <th className="pr-2 2xl:pr-2.5 py-1 2xl:py-1.5 w-11 2xl:w-13" />
+              <th className="pr-3 2xl:pr-4 py-1 2xl:py-1.5 w-11 2xl:w-13" />
               <th className="pl-1.5 2xl:pl-2 pr-1 2xl:pr-2 py-1 2xl:py-1.5 text-left w-full">Perícia</th>
               <th className="px-0.5 2xl:px-1.5 py-1 2xl:py-1.5 text-center whitespace-nowrap">Dados</th>
               <th className="px-0.5 2xl:px-1.5 py-1 2xl:py-1.5 text-center whitespace-nowrap">Bônus</th>
@@ -425,11 +416,10 @@ export const PericiasTable: React.FC = React.memo(() => {
               return (
                 <React.Fragment key={nome}>
                 <tr className={`border-b border-zinc-800/70 transition hover:bg-zinc-800/30 ${isPericiaBloqueada ? 'opacity-60 bg-red-950/10' : ''}`}>
-                  <td className="pr-2 2xl:pr-2.5 py-1 2xl:py-1.5 text-right whitespace-nowrap">
+                  <td className="pr-3 2xl:pr-4 py-1 2xl:py-1.5 text-right whitespace-nowrap">
                     <D20HexBadge
                       qtd={atributosFinais[dadosPericia.atributo] ?? 0}
                       tintClass={!isPericiaBloqueada ? KIT_TREINO[dadosPericia.treino] : undefined}
-                      chipClass={isPericiaBloqueada ? 'border-zinc-800/50 bg-zinc-950/40' : (CHIP_TREINO[dadosPericia.treino] ?? CHIP_TREINO[0])}
                       corTexto={isPericiaBloqueada ? 'text-zinc-600' : (COR_TREINO[dadosPericia.treino] ?? 'text-white')}
                       bloqueada={isPericiaBloqueada}
                     />

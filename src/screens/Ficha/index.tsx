@@ -838,14 +838,14 @@ const DefesaPanel = React.memo(function DefesaPanel() {
   const bonusDefesaRegra4 = qtdRegra4 > 0 ? qtdRegra4 * 2 : (regrasAutomaticasAtivas.has(4) ? 2 : 0);
 
   return (
-    <div className="mt-8 flex flex-wrap items-center justify-between gap-5 rounded-lg border border-zinc-800 bg-zinc-900/60 p-5">
-      <div className="flex items-center gap-4">
-        <div className="flex h-14 w-14 items-center justify-center rounded-lg border-2 border-zinc-200 text-2xl font-bold text-white">
+    <div className="mt-8 flex flex-wrap items-center justify-between gap-2.5 xl:gap-3.5 rounded-lg border border-zinc-800 bg-zinc-900/60 p-3.5 xl:p-4">
+      <div className="flex items-center gap-2.5 xl:gap-3">
+        <div className="flex h-11 w-11 xl:h-12 xl:w-12 shrink-0 items-center justify-center rounded-lg border-2 border-zinc-200 text-xl xl:text-2xl font-bold text-white">
           {defesaTotal}
         </div>
         <div>
-          <div className="text-xs font-bold uppercase tracking-wider text-zinc-400">Defesa</div>
-          <div className="mt-0.5 flex items-center gap-1.5 text-sm text-zinc-300">
+          <div className="text-[11px] font-bold uppercase tracking-wider text-zinc-400">Defesa</div>
+          <div className="mt-0.5 flex items-center gap-1 whitespace-nowrap text-xs xl:text-sm text-zinc-300">
             = 10 + AGI +
             <div className="relative flex flex-col items-center">
               <input
@@ -855,7 +855,7 @@ const DefesaPanel = React.memo(function DefesaPanel() {
                 placeholder="0"
                 title="Defesa de equipamento"
                 onChange={e => setDefEquip(Math.max(0, Number(e.target.value)))}
-                className="w-10 border-b border-zinc-600 bg-transparent text-center font-bold text-white outline-none focus:border-green-600"
+                className="w-8 xl:w-9 border-b border-zinc-600 bg-transparent text-center font-bold text-white outline-none focus:border-green-600"
               />
               <span className="absolute top-full text-[9px] uppercase tracking-wider text-zinc-500 mt-0.5">Equip.</span>
             </div>
@@ -893,7 +893,7 @@ const DefesaPanel = React.memo(function DefesaPanel() {
                   const bonusVamp = defOutrosBonusVampiro || 0;
                   setDefOutros(Math.max(0, valDigitado - defOutrosBonusRegra - bonusRegra21 - bonusRegra25 - bonusTrilha5 - bonusDefesa34 - bonusVamp - totalDefesaProtecoes - (bonusVestimentas?.defesa || 0) - (bonusMaldicoes?.defesa || 0)));
                 }}
-                className="w-10 border-b border-zinc-600 bg-transparent text-center font-bold text-white outline-none focus:border-green-600"
+                className="w-8 xl:w-9 border-b border-zinc-600 bg-transparent text-center font-bold text-white outline-none focus:border-green-600"
               />
               <span className="absolute top-full text-[9px] uppercase tracking-wider text-zinc-500 mt-0.5">Outros</span>
             </div>
@@ -902,25 +902,25 @@ const DefesaPanel = React.memo(function DefesaPanel() {
       </div>
 
       <div className="flex flex-col items-center">
-        <span className="text-xs font-bold uppercase tracking-wider text-zinc-400">Bloqueio</span>
+        <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-400">Bloqueio</span>
         <input
           type="number"
           onKeyDown={bloquearLetras}
           value={bloqueio || ''}
           placeholder="0"
           onChange={e => { bloqueioOverride.current = true; setBloqueio(Math.max(0, Number(e.target.value))); }}
-          className="mt-1 w-12 border-b border-zinc-600 bg-transparent text-center text-lg font-bold text-white outline-none focus:border-green-600"
+          className="mt-1 w-10 xl:w-11 border-b border-zinc-600 bg-transparent text-center text-base xl:text-lg font-bold text-white outline-none focus:border-green-600"
         />
       </div>
       <div className="flex flex-col items-center">
-        <span className="text-xs font-bold uppercase tracking-wider text-zinc-400">Esquiva</span>
+        <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-400">Esquiva</span>
         <input
           type="number"
           onKeyDown={bloquearLetras}
           value={esquiva || ''}
           placeholder="0"
           onChange={e => { esquivaOverride.current = true; setEsquiva(Math.max(0, Number(e.target.value))); }}
-          className="mt-1 w-12 border-b border-zinc-600 bg-transparent text-center text-lg font-bold text-white outline-none focus:border-green-600"
+          className="mt-1 w-10 xl:w-11 border-b border-zinc-600 bg-transparent text-center text-base xl:text-lg font-bold text-white outline-none focus:border-green-600"
         />
       </div>
     </div>

@@ -27,6 +27,58 @@ const KIT_TREINO: Record<number, string> = {
   15: 'bg-amber-400',
 };
 
+/** Ícone indicador de perícia (Kit ou Carga) colorido conforme o grau de treino. */
+function PericiaFlagIcon({
+  src,
+  alt,
+  tooltipTitle,
+  tooltipBody,
+  tintClass,
+  bloqueada,
+  sizeClass = 'h-4.5 2xl:h-6',
+}: {
+  src: string;
+  alt: string;
+  tooltipTitle: string;
+  tooltipBody: string;
+  tintClass?: string;
+  bloqueada?: boolean;
+  sizeClass?: string;
+}) {
+  return (
+    <div className="group relative flex items-center shrink-0">
+      <div className={`relative isolate cursor-help transition ${bloqueada ? 'opacity-35' : 'opacity-75 group-hover:opacity-100'}`}>
+        <img src={src} alt={alt} className={`${sizeClass} w-auto object-contain block`} />
+        {tintClass && (
+          <span
+            aria-hidden="true"
+            className={`pointer-events-none absolute inset-0 mix-blend-multiply ${tintClass}`}
+            style={{
+              maskImage: `url(${src})`,
+              WebkitMaskImage: `url(${src})`,
+              maskSize: 'contain',
+              WebkitMaskSize: 'contain',
+              maskRepeat: 'no-repeat',
+              WebkitMaskRepeat: 'no-repeat',
+              maskPosition: 'center',
+              WebkitMaskPosition: 'center',
+            }}
+          />
+        )}
+      </div>
+      <div className="pointer-events-none absolute left-full top-1/2 z-50 ml-2 w-56 -translate-y-1/2 opacity-0 transition-all duration-200 group-hover:opacity-100">
+        <div className="rounded-md border border-zinc-700 bg-zinc-900/95 p-3 text-xs leading-relaxed text-zinc-400 shadow-2xl backdrop-blur-md">
+          <p className="mb-1 font-bold uppercase tracking-wider text-zinc-200 text-[0.65rem]">
+            {tooltipTitle}
+          </p>
+          <p>{tooltipBody}</p>
+        </div>
+        <div className="absolute top-1/2 -left-1.5 h-3 w-3 -translate-y-1/2 rotate-45 border-b border-l border-zinc-700 bg-zinc-900" />
+      </div>
+    </div>
+  );
+}
+
 
 
 
@@ -343,47 +395,27 @@ export const PericiasTable: React.FC = React.memo(() => {
                       >
                         {nome}
                       </span>
-                      {dadosPericia.kit && (() => {
-                        const kitTintClass = !isPericiaBloqueada ? KIT_TREINO[dadosPericia.treino] : undefined;
-                        return (
-                          <div className="group relative flex items-center shrink-0">
-                            <div className={`relative isolate cursor-help transition ${isPericiaBloqueada ? 'opacity-35' : 'opacity-75 group-hover:opacity-100'}`}>
-                              <img 
-                                src="/kit-icon.png" 
-                                alt="Requer Kit" 
-                                className="h-4.5 2xl:h-6 w-auto object-contain block"
-                              />
-                              {kitTintClass && (
-                                <span
-                                  aria-hidden="true"
-                                  className={`pointer-events-none absolute inset-0 mix-blend-multiply ${kitTintClass}`}
-                                  style={{
-                                    maskImage: 'url(/kit-icon.png)',
-                                    WebkitMaskImage: 'url(/kit-icon.png)',
-                                    maskSize: 'contain',
-                                    WebkitMaskSize: 'contain',
-                                    maskRepeat: 'no-repeat',
-                                    WebkitMaskRepeat: 'no-repeat',
-                                    maskPosition: 'center',
-                                    WebkitMaskPosition: 'center',
-                                  }}
-                                />
-                              )}
-                            </div>
-                            <div className="pointer-events-none absolute left-full top-1/2 z-50 ml-2 w-56 -translate-y-1/2 opacity-0 transition-all duration-200 group-hover:opacity-100">
-                              <div className="rounded-md border border-zinc-700 bg-zinc-900/95 p-3 text-xs leading-relaxed text-zinc-400 shadow-2xl backdrop-blur-md">
-                                <p className="mb-1 font-bold uppercase tracking-wider text-zinc-200 text-[0.65rem]">
-                                  Requer Kit
-                                </p>
-                                <p>
-                                  Algumas perícias ou usos de perícias exigem ferramentas, chamadas “kits de perícias”. Se você não possui o kit apropriado, ainda pode usar a perícia, mas sofre –5 no teste.
-                                </p>
-                              </div>
-                              <div className="absolute top-1/2 -left-1.5 h-3 w-3 -translate-y-1/2 rotate-45 border-b border-l border-zinc-700 bg-zinc-900"></div>
-                            </div>
-                          </div>
-                        );
-                      })()}
+                      {dadosPericia.kit && (
+                        <PericiaFlagIcon
+                          src="/kit-icon.png"
+                          alt="Requer Kit"
+                          tooltipTitle="Requer Kit"
+                          tooltipBody="Algumas perícias ou usos de perícias exigem ferramentas, chamadas “kits de perícias”. Se você não possui o kit apropriado, ainda pode usar a perícia, mas sofre –5 no teste."
+                          tintClass={!isPericiaBloqueada ? KIT_TREINO[dadosPericia.treino] : undefined}
+                          bloqueada={isPericiaBloqueada}
+                        />
+                      )}
+                      {dadosPericia.carga && (
+                        <PericiaFlagIcon
+                          src="/carga-icon.png"
+                          alt="Penalidade de Carga"
+                          tooltipTitle="Penalidade de Carga"
+                          tooltipBody="Esta perícia sofre penalidade de carga (–5 no teste) se você estiver sobrecarregado."
+                          tintClass={!isPericiaBloqueada ? KIT_TREINO[dadosPericia.treino] : undefined}
+                          bloqueada={isPericiaBloqueada}
+                          sizeClass="h-3.5 2xl:h-4.5"
+                        />
+                      )}
                     </div>
                   </td>
 

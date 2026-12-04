@@ -27,6 +27,7 @@ export interface Pericia {
   outros: number;
   isLivre?: boolean;
   kit?: boolean;
+  carga?: boolean;
   descricao?: string;
 }
 

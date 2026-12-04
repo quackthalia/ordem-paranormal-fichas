@@ -572,74 +572,7 @@ const AtributosFicha = React.memo(function AtributosFicha() {
 
   return (
     <div className="mb-6 mt-6 flex flex-col items-center w-full relative">
-      <div className="w-full flex justify-between items-start z-10 px-2 md:px-4 mb-4 relative min-h-[40px]">
-        <div className="flex flex-col items-center gap-1 group">
-          <div className="relative z-50 w-[54px] h-[60px] flex items-center justify-center">
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-zinc-500/80 group-hover:bg-green-500/70 transition-colors"
-              style={{
-                maskImage: 'url(/d20-hex.png)',
-                WebkitMaskImage: 'url(/d20-hex.png)',
-                maskSize: 'contain',
-                WebkitMaskSize: 'contain',
-                maskRepeat: 'no-repeat',
-                WebkitMaskRepeat: 'no-repeat',
-                maskPosition: 'center',
-                WebkitMaskPosition: 'center',
-              }}
-            />
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-[2px] bg-zinc-950/95"
-              style={{
-                maskImage: 'url(/d20-hex.png)',
-                WebkitMaskImage: 'url(/d20-hex.png)',
-                maskSize: 'contain',
-                WebkitMaskSize: 'contain',
-                maskRepeat: 'no-repeat',
-                WebkitMaskRepeat: 'no-repeat',
-                maskPosition: 'center',
-                WebkitMaskPosition: 'center',
-              }}
-            />
-            <div className="relative z-10 flex items-center justify-center w-full h-full">
-              {regras['nex_experiencia'] ? (
-                <div className="flex items-center justify-center w-full h-full">
-                  <input
-                    type="number"
-                    onKeyDown={bloquearLetras}
-                    value={nex}
-                    onChange={(e) => {
-                      const val = Math.max(0, Math.min(99, Number(e.target.value)));
-                      setNex(Math.max(0, val - (regrasAutomaticasAtivas.has(83) ? 5 : 0)));
-                    }}
-                    className="w-7 bg-transparent text-right text-sm font-bold text-white outline-none"
-                  />
-                  <span className="text-xs font-bold text-zinc-400">%</span>
-                </div>
-              ) : (
-                <CustomSelect
-                  value={(NEX_OPTIONS.includes(nex) ? nex : Math.max(5, Math.ceil(nex / 5) * 5)).toString()}
-                  onChange={(val) => {
-                    const numVal = Number(val);
-                    setNex(Math.max(0, numVal - (regrasAutomaticasAtivas.has(83) ? 5 : 0)));
-                  }}
-                  options={NEX_OPTIONS.map(n => ({ value: n.toString(), label: n + '%' }))}
-                  minDropdownWidth={76}
-                  hideIcon={true}
-                  unstyled={true}
-                  wrapperClassName="w-full h-full flex items-center justify-center"
-                  className="w-full h-full text-center text-sm font-bold text-white hover:text-green-400 cursor-pointer"
-                />
-              )}
-            </div>
-          </div>
-          <span className="font-display text-xs uppercase tracking-[0.2em] text-zinc-300 leading-none select-none">
-            NEX
-          </span>
-        </div>
-
+      <div className="w-full flex justify-end items-start z-50 px-2 md:px-4 mb-1 relative min-h-[36px]">
         <div className="flex flex-col items-end gap-1.5 absolute right-2 md:right-4 top-0 z-50">
           <button 
             onClick={() => setOpcoesAbertas(!opcoesAbertas)}
@@ -673,6 +606,50 @@ const AtributosFicha = React.memo(function AtributosFicha() {
 
       <div className="relative w-full max-w-[340px] aspect-square">
         <img src="/images/atributos-bg.png" alt="Atributos" className="w-full h-full object-contain pointer-events-none drop-shadow-[0_0_20px_rgba(255,255,255,0.05)]" />
+
+        <div className="absolute top-[5%] left-[3%] z-40 flex items-center gap-1.5">
+          <span className="font-display text-sm uppercase tracking-[0.12em] text-zinc-100 leading-none select-none">
+            NEX
+          </span>
+          <div className="relative w-[44px] h-[50px] flex items-center justify-center group">
+            <img
+              src="/d20-hex.png"
+              alt="NEX"
+              className="pointer-events-none absolute inset-0 h-full w-full object-contain block transition group-hover:brightness-95"
+            />
+            <div className="relative z-10 flex items-center justify-center w-full h-full">
+              {regras['nex_experiencia'] ? (
+                <div className="flex items-center justify-center w-full h-full">
+                  <input
+                    type="number"
+                    onKeyDown={bloquearLetras}
+                    value={nex}
+                    onChange={(e) => {
+                      const val = Math.max(0, Math.min(99, Number(e.target.value)));
+                      setNex(Math.max(0, val - (regrasAutomaticasAtivas.has(83) ? 5 : 0)));
+                    }}
+                    className="w-6 bg-transparent text-right text-xs font-black !text-zinc-950 outline-none"
+                  />
+                  <span className="text-[11px] font-black !text-zinc-950">%</span>
+                </div>
+              ) : (
+                <CustomSelect
+                  value={(NEX_OPTIONS.includes(nex) ? nex : Math.max(5, Math.ceil(nex / 5) * 5)).toString()}
+                  onChange={(val) => {
+                    const numVal = Number(val);
+                    setNex(Math.max(0, numVal - (regrasAutomaticasAtivas.has(83) ? 5 : 0)));
+                  }}
+                  options={NEX_OPTIONS.map(n => ({ value: n.toString(), label: n + '%' }))}
+                  minDropdownWidth={76}
+                  hideIcon={true}
+                  unstyled={true}
+                  wrapperClassName="w-full h-full flex items-center justify-center"
+                  className="w-full h-full text-center text-xs font-black !text-zinc-950 hover:!text-green-700 cursor-pointer"
+                />
+              )}
+            </div>
+          </div>
+        </div>
         
         {renderAtributo('AGI', 'top-[16%] left-[50%] -translate-x-1/2 -translate-y-1/2')}
         {renderAtributo('INT', 'top-[36%] right-[19%] translate-x-1/2 -translate-y-1/2')}

@@ -63,7 +63,7 @@ function D20HexBadge({
             }}
           />
         )}
-        <span className="pointer-events-none absolute inset-0 flex items-center justify-center text-[8px] 2xl:text-[9px] font-black tracking-tighter !text-zinc-950 leading-none pt-[0.5px]">
+        <span className="pointer-events-none absolute inset-0 flex items-center justify-center text-[8px] 2xl:text-[9px] font-black tracking-tighter !text-zinc-950 leading-none pt-[0.5px] -translate-x-[0.75px]">
           20
         </span>
       </span>

@@ -463,7 +463,7 @@ export const FichaScreen: React.FC = () => {
           
           <div className="flex flex-col md:flex-row w-full justify-between gap-4 xl:gap-6 2xl:gap-8 min-w-0">
             {/* COLUNA ESQUERDA: Atributos + Status + Defesa + Proteções */}
-            <div className="flex flex-1 md:flex-[0.78_0.78_0%] flex-col gap-5 pb-10 min-w-0">
+            <div className="flex flex-1 md:flex-[0.88_0.88_0%] flex-col gap-5 pb-10 min-w-0">
               <AtributosFicha />
               <StatusPanel />
               <DefesaPanel />
@@ -471,7 +471,7 @@ export const FichaScreen: React.FC = () => {
             </div>
 
             {/* COLUNA MEIO: Perícias */}
-            <div className="flex flex-1 md:flex-[1.22_1.22_0%] flex-col pb-10 min-w-0">
+            <div className="flex flex-1 md:flex-[1.12_1.12_0%] flex-col pb-10 min-w-0">
               <PericiasTable />
             </div>
           </div>

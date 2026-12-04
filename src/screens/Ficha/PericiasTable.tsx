@@ -407,7 +407,7 @@ export const PericiasTable: React.FC = React.memo(() => {
                       )}
                       {dadosPericia.carga && (
                         <PericiaFlagIcon
-                          src="/carga-icon.png"
+                          src="/carga-icon.png?v=2"
                           alt="Penalidade de Carga"
                           tooltipTitle="Penalidade de Carga"
                           tooltipBody="Esta perícia sofre penalidade de carga (–5 no teste) se você estiver sobrecarregado."

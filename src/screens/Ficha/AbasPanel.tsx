@@ -3204,15 +3204,15 @@ return (
                                 )}
 
                                 {hab.limiteCirculos && (
-                                  <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-zinc-800/60 pt-2.5 text-xs">
-                                    <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-500">
+                                  <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-zinc-800/60 pt-3 text-xs">
+                                    <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
                                       Rituais por círculo
                                     </span>
-                                    <div className="flex flex-wrap items-center gap-3 font-mono">
+                                    <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 font-mono">
                                       {([['1º', hab.limiteCirculos.c1], ['2º', hab.limiteCirculos.c2], ['3º', hab.limiteCirculos.c3], ['4º', hab.limiteCirculos.c4]] as const).map(([r, q]) => (
-                                        <span key={r} className={q > 0 ? 'text-zinc-300' : 'text-zinc-600'}>
-                                          <span className="text-[10px] text-zinc-500">{r} </span>
-                                          <span className={`font-bold ${q > 0 ? 'text-green-400' : 'text-zinc-600'}`}>{q}</span>
+                                        <span key={r} className="inline-flex items-baseline gap-1.5">
+                                          <span className={`text-[11px] font-semibold ${q > 0 ? 'text-zinc-200' : 'text-zinc-600'}`}>{r}:</span>
+                                          <span className={`text-xs font-bold ${q > 0 ? 'text-green-400' : 'text-zinc-600'}`}>{q}</span>
                                         </span>
                                       ))}
                                     </div>

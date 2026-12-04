@@ -29,6 +29,7 @@ export const StatusPanel: React.FC = React.memo(() => {
     ppTurno,
     bonusDeslocTotal,
     deslocamentoTotalM,
+    sobrecarregado,
     poderesExtras,
     setPoderesExtras,
     necrosarForCount,
@@ -184,7 +185,7 @@ export const StatusPanel: React.FC = React.memo(() => {
 
         {/* DESLOCAMENTO */}
         <div className="flex flex-col items-center gap-1.5">
-          <div className="flex h-9 items-center justify-center rounded border border-zinc-700 bg-zinc-900/60 px-2.5 text-base font-bold text-white">
+          <div title={sobrecarregado ? 'Sobrecarregado: –3m de deslocamento' : undefined} className={`flex h-9 items-center justify-center rounded border px-2.5 text-base font-bold transition-colors ${sobrecarregado ? 'border-red-500/60 bg-red-950/20 text-red-400' : 'border-zinc-700 bg-zinc-900/60 text-white'}`}>
             <input
               type="number"
               value={deslocamentoTotalM}
@@ -199,7 +200,7 @@ export const StatusPanel: React.FC = React.memo(() => {
             <span className="text-sm text-zinc-400">m /</span>
             <input
               type="number"
-              value={deslocQ + Math.floor(bonusDeslocTotal / 1.5)}
+              value={Math.max(0, deslocQ + Math.floor(bonusDeslocTotal / 1.5))}
               onChange={(e) => {
                 const bonusDeslocQ = Math.floor(bonusDeslocTotal / 1.5);
                 const totalQ = Number(e.target.value);
@@ -211,7 +212,7 @@ export const StatusPanel: React.FC = React.memo(() => {
             />
             <span className="text-sm text-zinc-400">q</span>
           </div>
-          <span className="text-xs font-bold uppercase tracking-wider text-zinc-400">Deslocamento</span>
+          <span className={`text-xs font-bold uppercase tracking-wider ${sobrecarregado ? 'text-red-400' : 'text-zinc-400'}`}>Deslocamento</span>
         </div>
       </div>
 

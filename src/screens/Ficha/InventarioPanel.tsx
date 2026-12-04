@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+﻿import React, { useState, useEffect, useMemo } from 'react';
 import { useRPG } from '../../context/RPGContext';
 import type { Patente, LimiteCredito } from '../../hooks/useInventario';
 import { ModalArmas, formatarCritico } from './ModalArmas';
@@ -14,6 +14,7 @@ import { ModalEditarMunicao } from '../../components/ModalEditarMunicao';
 import { ModalEditarItemAmaldicoado } from '../../components/ModalEditarItemAmaldicoado';
 import { CustomSelect } from '../../components/CustomSelect';
 import { Collapse } from '../../components/Collapse';
+import { calcularEspacosFinais } from '../../utils/rpgRules';
 import {
   DndContext,
   closestCenter,
@@ -117,36 +118,6 @@ interface SortableItemGeralProps {
   toggleEquipado: (id: string) => void;
   isOverlay?: boolean;
 }
-
-const calcularEspacosFinais = (espacoBase: number | string, modificacoesIds?: number[], todasModificacoes?: any[], isRegra43Ativa?: boolean) => {
-  let val = Number(String(espacoBase).replace(',', '.').replace(/[^0-9.-]+/g, ''));
-  if (isNaN(val)) val = 0;
-  
-  if (isRegra43Ativa && val === 0.5) {
-     val = 0.25;
-  }
-  
-  if (modificacoesIds && modificacoesIds.length > 0 && todasModificacoes) {
-    let extra = 0;
-    modificacoesIds.forEach(id => {
-       const m = todasModificacoes.find(mod => mod.Codigo_Modif === id);
-       const nome = m?.Nome_Modif.trim().toLowerCase() || '';
-       if (nome === 'discreto' || nome === 'discreta') {
-          extra -= 1;
-       } else if (nome === 'blindada' || nome === 'reforçada') {
-          extra += 1;
-       } else if (nome === 'aprimorada') {
-          if (val < 0) {
-            val = -5;
-          }
-       }
-    });
-    if (val >= 0) {
-      val = Math.max(0, val + extra);
-    }
-  }
-  return val;
-};
 
 function SortableItemGeral({ item, isExpanded, toggleExpandir, removerItem, stringDT, onEditar, toggleEquipado, isOverlay }: SortableItemGeralProps) {
   const { maldicoesHook, modificacoesHook, regrasAutomaticasAtivas, trilhasHook, regras, nivel, nex, temGranadeiro10, maxExplosivosAutorais, temGranadeiro99, itensHook, temVigilante10, temMonstruoso99, monstruosoElemento } = useRPG();
@@ -456,7 +427,7 @@ const getBadgeCloseClasses = (minv: any) => {
 
 
 export const InventarioPanel = React.memo(function InventarioPanel() {
-  const { maldicoesHook, bonusMaldicoes, inventarioHook, atributosFinais, regrasAutomaticasAtivas, armasHook, municoesHook, protecoesHook, itensHook, itensAmaldicoadosHook, toggleVestimentaGeral, status, modificacoesHook, proficienciasTotais, rituaisHook, poderesHook, poderesExtras, regras, nivel, trilhasHook, nex, maxExplosivosAutorais, temVigilante10, temGraduado40 } = useRPG();
+  const { maldicoesHook, bonusMaldicoes, inventarioHook, atributosFinais, regrasAutomaticasAtivas, armasHook, municoesHook, protecoesHook, itensHook, itensAmaldicoadosHook, toggleVestimentaGeral, status, modificacoesHook, proficienciasTotais, rituaisHook, poderesHook, poderesExtras, regras, nivel, trilhasHook, nex, maxExplosivosAutorais, temVigilante10, temGraduado40, cargaAtual, cargaMaxima } = useRPG();
   const effectiveNex = regras["nex_experiencia"] ? nivel * 5 : nex;
   const isAniquilador = trilhasHook.trilhaSelecionada?.Codigo_Trilha === 1;
   const armaFavId = isAniquilador ? poderesExtras["aniquilador_arma_favorita"] : null;
@@ -533,37 +504,7 @@ export const InventarioPanel = React.memo(function InventarioPanel() {
   const getItemAmaldicoadoParaEditar = () => editingItem?.tipo === 'amaldicoado' ? itensAmaldicoadosHook.itensAmaldicoadosInventario.find(i => i.id === editingItem.id) : null;
   const getSoqueiraComoArmaParaEditar = () => null;
 
-  const temInventarioOtimizado = (trilhasHook.trilhaSelecionada?.Codigo_Trilha === 10 && effectiveNex >= 10) || (trilhasHook.versatilidadeSelecionada?.Codigo_Trilha === 10 && effectiveNex >= 50);
   const temRemendao = (trilhasHook.trilhaSelecionada?.Codigo_Trilha === 10 && effectiveNex >= 40);
-  const temMuambeiro10 = (trilhasHook.trilhaSelecionada?.Codigo_Trilha === 21 && (regras['nex_experiencia'] ? nivel >= 2 : effectiveNex >= 10)) || (trilhasHook.versatilidadeSelecionada?.Codigo_Trilha === 21 && (regras['nex_experiencia'] ? nivel >= 10 : effectiveNex >= 50));
-  const cargaMaxima = 5 + (atributosFinais.FOR * 5) + (regrasAutomaticasAtivas.has(23) ? 5 : 0) + (regrasAutomaticasAtivas.has(43) ? atributosFinais.INT : 0) + (temInventarioOtimizado ? (atributosFinais.INT * 5) : 0) + (temMuambeiro10 ? 5 : 0);
-  
-  const cargaAtual = useMemo(() => {
-    let total = 0;
-    armasHook?.armasInventario.forEach(i => {
-      if (i.arma.isDuplaObsessivaCompanion) return;
-      total += calcularEspacosFinais(i.arma['Espaços_Item'], i.modificacoes, modificacoesHook.modificacoes, regrasAutomaticasAtivas.has(43));
-    });
-    municoesHook?.municoesInventario.forEach(i => total += calcularEspacosFinais(i.municao['Espaços_Item'], i.modificacoes, modificacoesHook.modificacoes, regrasAutomaticasAtivas.has(43)));
-    protecoesHook?.protecoesInventario.forEach(i => total += calcularEspacosFinais(i.protecao.Espacos_Protecao, i.modificacoes, modificacoesHook.modificacoes, regrasAutomaticasAtivas.has(43)));
-    itensHook?.itensInventario.forEach(i => {
-      const isMochila = Number(i.item.Codigo_Item) === 35 || (i.item.Nome_Item || '').toLowerCase().includes('mochila militar');
-      if (isMochila) {
-        const temAprimorada = (i.modificacoes || []).some(id => {
-          const m = modificacoesHook.modificacoes.find(mod => mod.Codigo_Modif === id);
-          return m?.Nome_Modif.trim().toLowerCase() === 'aprimorada';
-        });
-        total -= temAprimorada ? 5 : 2;
-      } else {
-        total += calcularEspacosFinais(i.item.Espacos_Itens, i.modificacoes, modificacoesHook.modificacoes, regrasAutomaticasAtivas.has(43));
-      }
-    });
-    itensAmaldicoadosHook?.itensAmaldicoadosInventario.forEach(i => {
-      total += Number(i.item.Espacos_Ama) || 0;
-    });
-    return total;
-  }, [armasHook?.armasInventario, municoesHook?.municoesInventario, protecoesHook?.protecoesInventario, itensHook?.itensInventario, itensAmaldicoadosHook?.itensAmaldicoadosInventario, modificacoesHook.modificacoes, regrasAutomaticasAtivas]);
-  
   const noInventario = useMemo(() => {
     const counts = [0, 0, 0, 0];
     

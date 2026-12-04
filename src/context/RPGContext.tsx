@@ -34,7 +34,7 @@ import { calcularBonusVestimentas, isVestimentaAmaldicoada, type VestimentasBonu
 import { calcularBonusMaldicoes, type MaldicoesBonusGlobais } from '../utils/maldicoesRules';
 import { useModificacoes } from '../hooks/useModificacoes';
 import { useMaldicoes } from '../hooks/useMaldicoes';
-import { capMaximoAtributo, pontosIniciaisPorNivel } from '../utils/rpgRules';
+import { capMaximoAtributo, pontosIniciaisPorNivel, calcularEspacosFinais } from '../utils/rpgRules';
 
 // ============================================================
 // TUDO QUE O CONTEXTO EXPÕE
@@ -258,6 +258,9 @@ interface RPGContextType {
   deslocamentoTotalM: number;
   danoDeMovimento: number;
   bonusDefesaTrilha34: number;
+  cargaAtual: number;
+  cargaMaxima: number;
+  sobrecarregado: boolean;
   defOutrosBonusRegra72: number;
   defOutrosBonusRegra107: number;
   devorarIntCount: number;
@@ -1221,10 +1224,10 @@ export function RPGProvider({ children }: { children: React.ReactNode }) {
   const bonusDeslocRegra103_115 = regrasAutomaticasAtivas.has(115) ? 12 : (regrasAutomaticasAtivas.has(103) ? 6 : 0);
   const bonusDeslocVampiro = (temVampiro65 && vampiroArquetipo === 'Encantador' && poderesExtras['vampiro_opcao_65'] === '1') ? 3 : 0;
   const bonusDeslocGeral = (regrasAutomaticasAtivas.has(12) ? 3 : 0) + (regrasAutomaticasAtivas.has(41) ? 3 : 0) + (regrasAutomaticasAtivas.has(2201) ? 3 : 0) + bonusDeslocRegra103_115 + bonusDeslocVampiro + (bonusVestimentas?.deslocamento || 0) + (bonusMaldicoes?.deslocamento || 0);
-  const bonusDeslocTotal = bonusDeslocGeral + bonusDeslocTrilha34;
-  const deslocamentoTotalM = deslocM + bonusDeslocTotal;
-  const danoDeMovimento = Math.floor(deslocamentoTotalM / 1.5);
-  const bonusDefesaTrilha34 = temAcrobata99 ? danoDeMovimento : (temAcrobata65 ? Math.floor(danoDeMovimento / 2) : 0);
+
+
+
+
 
   const perdaSanidadeAdepto = useMemo(() => {
     if (!temAdepto10) return 0;
@@ -1404,6 +1407,49 @@ const temPossuido = (trilhasHook.trilhaSelecionada?.Codigo_Trilha === 23 && (reg
     
     return obj;
   }, [atributosBaseComBonus, status.pvAtual, status.pvMax, regrasAutomaticasAtivas, escolhaRegra53, devorarIntCount, necrosarForCount, inexistirAgiCount, queimarVigCount]);
+
+  // Capacidade de carga do inventário e penalidade de sobrecarga (-3m de deslocamento)
+  const temInventarioOtimizado = (trilhasHook.trilhaSelecionada?.Codigo_Trilha === 10 && effectiveNex >= 10) || (trilhasHook.versatilidadeSelecionada?.Codigo_Trilha === 10 && effectiveNex >= 50);
+  const temMuambeiro10 = (trilhasHook.trilhaSelecionada?.Codigo_Trilha === 21 && (regras['nex_experiencia'] ? effectiveNivel >= 2 : effectiveNex >= 10)) || (trilhasHook.versatilidadeSelecionada?.Codigo_Trilha === 21 && (regras['nex_experiencia'] ? effectiveNivel >= 10 : effectiveNex >= 50));
+  const cargaMaxima = 5 + (atributosFinais.FOR * 5) + (regrasAutomaticasAtivas.has(23) ? 5 : 0) + (regrasAutomaticasAtivas.has(43) ? atributosFinais.INT : 0) + (temInventarioOtimizado ? (atributosFinais.INT * 5) : 0) + (temMuambeiro10 ? 5 : 0);
+
+  const cargaAtual = useMemo(() => {
+    let total = 0;
+    const isRegra43 = regrasAutomaticasAtivas.has(43);
+    const mods = modificacoesHook.modificacoes;
+    armasHook.armasInventario.forEach(i => {
+      if (i.arma.isDuplaObsessivaCompanion) return;
+      total += calcularEspacosFinais(i.arma['Espaços_Item'], i.modificacoes, mods, isRegra43);
+    });
+    municoesHook.municoesInventario.forEach(i => {
+      total += calcularEspacosFinais(i.municao['Espaços_Item'], i.modificacoes, mods, isRegra43);
+    });
+    protecoesHook.protecoesInventario.forEach(i => {
+      total += calcularEspacosFinais(i.protecao.Espacos_Protecao, i.modificacoes, mods, isRegra43);
+    });
+    itensHook.itensInventario.forEach(i => {
+      const isMochila = Number(i.item.Codigo_Item) === 35 || (i.item.Nome_Item || '').toLowerCase().includes('mochila militar');
+      if (isMochila) {
+        const temAprimorada = (i.modificacoes || []).some(id => {
+          const m = mods.find(mod => mod.Codigo_Modif === id);
+          return m?.Nome_Modif.trim().toLowerCase() === 'aprimorada';
+        });
+        total -= temAprimorada ? 5 : 2;
+      } else {
+        total += calcularEspacosFinais(i.item.Espacos_Itens, i.modificacoes, mods, isRegra43);
+      }
+    });
+    itensAmaldicoadosHook.itensAmaldicoadosInventario.forEach(i => {
+      total += Number(i.item.Espacos_Ama) || 0;
+    });
+    return total;
+  }, [armasHook.armasInventario, municoesHook.municoesInventario, protecoesHook.protecoesInventario, itensHook.itensInventario, itensAmaldicoadosHook.itensAmaldicoadosInventario, modificacoesHook.modificacoes, regrasAutomaticasAtivas]);
+
+  const sobrecarregado = cargaAtual > cargaMaxima;
+  const bonusDeslocTotal = bonusDeslocGeral + bonusDeslocTrilha34 + (sobrecarregado ? -3 : 0);
+  const deslocamentoTotalM = Math.max(0, deslocM + bonusDeslocTotal);
+  const danoDeMovimento = Math.floor(deslocamentoTotalM / 1.5);
+  const bonusDefesaTrilha34 = temAcrobata99 ? danoDeMovimento : (temAcrobata65 ? Math.floor(danoDeMovimento / 2) : 0);
 
   const afinidadeAtiva = useMemo(() => {
     if (!afinidadeEscolhida) return false;
@@ -2852,6 +2898,9 @@ const temPossuido = (trilhasHook.trilhaSelecionada?.Codigo_Trilha === 23 && (reg
     deslocamentoTotalM,
     danoDeMovimento,
     bonusDefesaTrilha34,
+    cargaAtual,
+    cargaMaxima,
+    sobrecarregado,
     escolhaRegra53, setEscolhaRegra53,
     atributosFinais,
     bonusTrilhasAtributos,
@@ -2915,6 +2964,7 @@ const temPossuido = (trilhasHook.trilhaSelecionada?.Codigo_Trilha === 23 && (reg
     devorarIntCount, necrosarForCount, inexistirAgiCount, queimarVigCount,
     maxDevorarInt, maxNecrosarFor, maxInexistirAgi, maxQueimarVig,
     bonusDeslocTrilha34, bonusDeslocTotal, deslocamentoTotalM, danoDeMovimento, bonusDefesaTrilha34,
+    cargaAtual, cargaMaxima, sobrecarregado,
     escolhaRegra53, atributosFinais, bonusTrilhasAtributos, ppMax, ppTurno,
     agenteId, agenteCriadoEm, agenteDataRegistro, fotoPersonagem, agentesSalvos,
     recarregarAgentes, iniciarNovoAgente, finalizarCriacaoAgente, abrirAgenteDoHub,

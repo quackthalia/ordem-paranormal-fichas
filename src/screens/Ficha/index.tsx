@@ -498,6 +498,7 @@ const NIVEL_OPTIONS = Array.from({ length: 20 }, (_, i) => i + 1);
 
 const AtributosFicha = React.memo(function AtributosFicha() {
   const [opcoesAbertas, setOpcoesAbertas] = React.useState(false);
+  const [nexDraft, setNexDraft] = React.useState<string | null>(null);
   const { 
     atributos, setAtributos, bonusAtributos, setBonusAtributos, bloquearLetras, atributosFinais, 
     nex, setNex, regras, regrasAtivasAtributos, setRegrasAtivasAtributos, pontosRestantes, alterarAtributo, nivel, setNivel,
@@ -620,26 +621,39 @@ const AtributosFicha = React.memo(function AtributosFicha() {
               className="pointer-events-none absolute inset-0 h-full w-full object-contain block transition group-hover:brightness-95"
             />
             <div className="relative z-10 flex items-center justify-center w-full h-full">
-              {regras['nex_experiencia'] ? (
-                <div className="flex items-center justify-center w-full h-full">
-                  <input
-                    type="text"
-                    inputMode="numeric"
-                    maxLength={2}
-                    onKeyDown={bloquearLetras}
-                    onFocus={(e) => e.target.select()}
-                    value={nex}
-                    onChange={(e) => {
-                      const digits = e.target.value.replace(/\D/g, '');
-                      const val = digits === '' ? 0 : Math.max(0, Math.min(99, Number(digits)));
-                      setNex(Math.max(0, val - (regrasAutomaticasAtivas.has(83) ? 5 : 0)));
-                    }}
-                    style={{ width: `${Math.max(1, String(nex).length)}ch` }}
-                    className="bg-transparent p-0 text-center text-xs font-black leading-none !text-zinc-950 outline-none"
-                  />
-                  <span className="text-xs font-black leading-none !text-zinc-950">%</span>
-                </div>
-              ) : (
+              {regras['nex_experiencia'] ? (() => {
+                const nexExibido = nexDraft !== null ? nexDraft : String(nex);
+                return (
+                  <label className="flex items-center justify-center w-full h-full cursor-text">
+                    <input
+                      type="text"
+                      inputMode="numeric"
+                      value={nexExibido}
+                      onFocus={(e) => {
+                        setNexDraft(String(nex));
+                        requestAnimationFrame(() => e.target.select());
+                      }}
+                      onChange={(e) => {
+                        const digits = e.target.value.replace(/\D/g, '').slice(0, 2);
+                        setNexDraft(digits);
+                        if (digits !== '') {
+                          const val = Math.max(0, Math.min(99, Number(digits)));
+                          setNex(Math.max(0, val - (regrasAutomaticasAtivas.has(83) ? 5 : 0)));
+                        }
+                      }}
+                      onBlur={() => {
+                        if (nexDraft === '') {
+                          setNex(0);
+                        }
+                        setNexDraft(null);
+                      }}
+                      style={{ width: `${Math.max(1, nexExibido.length)}ch` }}
+                      className="bg-transparent p-0 text-center text-xs font-black leading-none !text-zinc-950 outline-none"
+                    />
+                    <span className="text-xs font-black leading-none !text-zinc-950 select-none">%</span>
+                  </label>
+                );
+              })() : (
                 <CustomSelect
                   value={(NEX_OPTIONS.includes(nex) ? nex : Math.max(5, Math.ceil(nex / 5) * 5)).toString()}
                   onChange={(val) => {

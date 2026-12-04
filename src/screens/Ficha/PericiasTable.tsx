@@ -418,13 +418,13 @@ export const PericiasTable: React.FC = React.memo(() => {
                       )}
                       {dadosPericia.somenteTreinada && (
                         <PericiaFlagIcon
-                          src="/treinada-icon.png"
+                          src="/treinada-icon.png?v=2"
                           alt="Somente Treinada"
                           tooltipTitle="Somente Treinada"
                           tooltipBody="Esta perícia (ou alguns de seus usos) só pode ser utilizada se você for treinado nela."
                           tintClass={!isPericiaBloqueada ? KIT_TREINO[dadosPericia.treino] : undefined}
                           bloqueada={isPericiaBloqueada}
-                          sizeClass="h-4 2xl:h-5"
+                          sizeClass="h-[13px] 2xl:h-4"
                         />
                       )}
                     </div>

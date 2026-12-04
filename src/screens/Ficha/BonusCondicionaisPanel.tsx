@@ -8,7 +8,6 @@ export const BonusCondicionaisPanel: React.FC = () => {
     bonusDadosAtivos, setBonusDadosAtivos,
     poderesHook,
     origensHook,
-    periciasHook,
 
 
 
@@ -16,16 +15,12 @@ export const BonusCondicionaisPanel: React.FC = () => {
     regras,
     nivel,
     nex,
-    poderesExtras,
     temMataLeao10,
-    temMonstruoso10,
     temMonstruoso40,
-    isMonstruosoAtivo10,
     isMonstruosoAtivo40,
     monstruosoElemento,
     atributosFinais,
     queimarVigCount,
-    temExorcista40,
     temIntuitivo10,
   } = useRPG();
 
@@ -150,30 +145,6 @@ export const BonusCondicionaisPanel: React.FC = () => {
         <div className="flex flex-col gap-1.5">
           <label className="text-[10px] uppercase tracking-widest text-zinc-500 font-bold ml-1 mb-1">Sempre Ativos</label>
           <div className="flex flex-col gap-1">
-            {regrasAutomaticasAtivas.has(33) && periciasHook.jaTinhaProfissao33 && (
-              <div className="text-xs text-zinc-300 px-2 py-1.5 rounded border border-zinc-800/50 bg-zinc-950/30 flex gap-1.5 items-start leading-snug">
-                <span className="text-green-500 font-bold mt-[-1px]">•</span>
-                <span>+1d20 em testes de Profissão (Faz-Tudo)</span>
-              </div>
-            )}
-            {temExorcista40 && poderesExtras['exorcista_opcao_40'] === 'dados' && (
-              <div className="text-xs text-zinc-300 px-2 py-1.5 rounded border border-zinc-800/50 bg-zinc-950/30 flex gap-1.5 items-start leading-snug">
-                <span className="text-green-500 font-bold mt-[-1px]">•</span>
-                <span>+1d20 em testes de Religião (Exorcista 40%)</span>
-              </div>
-            )}
-            {regrasAutomaticasAtivas.has(138) && (
-              <div className="text-xs text-zinc-300 px-2 py-1.5 rounded border border-zinc-800/50 bg-zinc-950/30 flex gap-1.5 items-start leading-snug">
-                <span className="text-green-500 font-bold mt-[-1px]">•</span>
-                <span>+2d20 em testes de Intimidação (Pose Estóica)</span>
-              </div>
-            )}
-            {regrasAutomaticasAtivas.has(9) && (
-              <div className="text-xs text-zinc-300 px-2 py-1.5 rounded border border-zinc-800/50 bg-zinc-950/30 flex gap-1.5 items-start leading-snug">
-                <span className="text-red-400 font-bold mt-[-1px]">•</span>
-                <span>-1d20 em testes de Diplomacia (Mutação)</span>
-              </div>
-            )}
             {regrasAutomaticasAtivas.has(134) && (() => {
               const elemFerido = origensHook.origemSelecionada?.Codigo_Regra === 134
                 ? origensHook.origemSelecionada?.elemento_escolhido
@@ -187,60 +158,6 @@ export const BonusCondicionaisPanel: React.FC = () => {
                 </div>
               );
             })()}
-            {temMonstruoso10 && isMonstruosoAtivo10 && monstruosoElemento === 'Sangue' && (
-              <>
-                <div className="text-xs text-zinc-300 px-2 py-1.5 rounded border border-zinc-800/50 bg-zinc-950/30 flex gap-1.5 items-start leading-snug">
-                  <span className="text-red-400 font-bold mt-[-1px]">•</span>
-                  <span>{(temMonstruoso40 && isMonstruosoAtivo40) ? '-2d20' : '-1d20'} em testes de Ciências (Monstruoso)</span>
-                </div>
-                <div className="text-xs text-zinc-300 px-2 py-1.5 rounded border border-zinc-800/50 bg-zinc-950/30 flex gap-1.5 items-start leading-snug">
-                  <span className="text-red-400 font-bold mt-[-1px]">•</span>
-                  <span>{(temMonstruoso40 && isMonstruosoAtivo40) ? '-2d20' : '-1d20'} em testes de Intuição (Monstruoso)</span>
-                </div>
-              </>
-            )}
-            {temMonstruoso10 && isMonstruosoAtivo10 && monstruosoElemento === 'Morte' && (
-              <>
-                <div className="text-xs text-zinc-300 px-2 py-1.5 rounded border border-zinc-800/50 bg-zinc-950/30 flex gap-1.5 items-start leading-snug">
-                  <span className="text-red-400 font-bold mt-[-1px]">•</span>
-                  <span>{(temMonstruoso40 && isMonstruosoAtivo40) ? '-2d20' : '-1d20'} em testes de Diplomacia (Monstruoso)</span>
-                </div>
-                <div className="text-xs text-zinc-300 px-2 py-1.5 rounded border border-zinc-800/50 bg-zinc-950/30 flex gap-1.5 items-start leading-snug">
-                  <span className="text-red-400 font-bold mt-[-1px]">•</span>
-                  <span>{(temMonstruoso40 && isMonstruosoAtivo40) ? '-2d20' : '-1d20'} em testes de Enganação (Monstruoso)</span>
-                </div>
-              </>
-            )}
-            {temMonstruoso10 && isMonstruosoAtivo10 && monstruosoElemento === 'Conhecimento' && (
-              <>
-                <div className="text-xs text-zinc-300 px-2 py-1.5 rounded border border-zinc-800/50 bg-zinc-950/30 flex gap-1.5 items-start leading-snug">
-                  <span className="text-red-400 font-bold mt-[-1px]">•</span>
-                  <span>{(temMonstruoso40 && isMonstruosoAtivo40) ? '-2d20' : '-1d20'} em testes de Atletismo (Monstruoso)</span>
-                </div>
-                <div className="text-xs text-zinc-300 px-2 py-1.5 rounded border border-zinc-800/50 bg-zinc-950/30 flex gap-1.5 items-start leading-snug">
-                  <span className="text-red-400 font-bold mt-[-1px]">•</span>
-                  <span>{(temMonstruoso40 && isMonstruosoAtivo40) ? '-2d20' : '-1d20'} em testes de Acrobacia (Monstruoso)</span>
-                </div>
-              </>
-            )}
-            {temMonstruoso10 && isMonstruosoAtivo10 && monstruosoElemento === 'Energia' && (
-              <>
-                <div className="text-xs text-zinc-300 px-2 py-1.5 rounded border border-zinc-800/50 bg-zinc-950/30 flex gap-1.5 items-start leading-snug">
-                  <span className="text-red-400 font-bold mt-[-1px]">•</span>
-                  <span>{(temMonstruoso40 && isMonstruosoAtivo40) ? '-2d20' : '-1d20'} em testes de Investigação (Monstruoso)</span>
-                </div>
-                <div className="text-xs text-zinc-300 px-2 py-1.5 rounded border border-zinc-800/50 bg-zinc-950/30 flex gap-1.5 items-start leading-snug">
-                  <span className="text-red-400 font-bold mt-[-1px]">•</span>
-                  <span>{(temMonstruoso40 && isMonstruosoAtivo40) ? '-2d20' : '-1d20'} em testes de Percepção (Monstruoso)</span>
-                </div>
-              </>
-            )}
-            {regrasAutomaticasAtivas.has(74) && (
-              <div className="text-xs text-zinc-300 px-2 py-1.5 rounded border border-zinc-800/50 bg-zinc-950/30 flex gap-1.5 items-start leading-snug">
-                <span className="text-green-500 font-bold mt-[-1px]">•</span>
-                <span>+1d20 em testes de Intimidação (Monstruoso 40%)</span>
-              </div>
-            )}
             {regrasAutomaticasAtivas.has(106) && (
               <div className="text-xs text-zinc-300 px-2 py-1.5 rounded border border-zinc-800/50 bg-zinc-950/30 flex gap-1.5 items-start leading-snug">
                 <span className="text-green-500 font-bold mt-[-1px]">•</span>
@@ -266,29 +183,6 @@ export const BonusCondicionaisPanel: React.FC = () => {
                 <span className="text-green-500 font-bold mt-[-1px]">•</span>
                 <span>+1d8 em testes de ataques corpo a corpo (Ser Expurgado - Sangue)</span>
               </div>
-            )}
-            {Object.values(poderesHook.poderesEscolhidos).map((poder, idx) => {
-              if (poder.codigoRegra === 42 && poder.periciaEscolhidaNome) {
-                return (
-                  <div key={`regra42-${idx}`} className="text-xs text-zinc-300 px-2 py-1.5 rounded border border-zinc-800/50 bg-zinc-950/30 flex gap-1.5 items-start leading-snug">
-                    <span className="text-green-500 font-bold mt-[-1px]">•</span>
-                    <span>+1d20 em testes de {poder.periciaEscolhidaNome}</span>
-                  </div>
-                );
-              }
-              return null;
-            })}
-            {regrasAutomaticasAtivas.has(65) && (
-              <>
-                <div className="text-xs text-zinc-300 px-2 py-1.5 rounded border border-zinc-800/50 bg-zinc-950/30 flex gap-1.5 items-start leading-snug">
-                  <span className="text-green-500 font-bold mt-[-1px]">•</span>
-                  <span>+2d20 em testes de Intimidação (Mais Bela Infestação)</span>
-                </div>
-                <div className="text-xs text-zinc-300 px-2 py-1.5 rounded border border-zinc-800/50 bg-zinc-950/30 flex gap-1.5 items-start leading-snug">
-                  <span className="text-red-400 font-bold mt-[-1px]">•</span>
-                  <span>-1d20 em testes de Diplomacia (Mais Bela Infestação)</span>
-                </div>
-              </>
             )}
             
             {bonusDadosAtivos.split('\n').filter(s => s.trim() !== '').map((bonus, idx) => (

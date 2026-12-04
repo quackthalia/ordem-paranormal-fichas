@@ -282,6 +282,7 @@ export const PericiasTable: React.FC = React.memo(() => {
     periciasHook, regrasAtivas, setRegrasAtivas, regrasAutomaticasAtivas, protecoesHook, origensHook,
     trilhasHook, nivel, nex, regras, atributosFinais,
     jaTinhaPericiaTrilha, jaTinhaProfissaoTrilha, poderesExtras,
+    poderesHook, temExorcista40, temMonstruoso10, temMonstruoso40, isMonstruosoAtivo10, isMonstruosoAtivo40, monstruosoElemento,
     bloquearIntimidacaoVampiro
   } = useRPG();
   const { pericias, handleMudarPericia, limites, totais, profissoes, setProfissoes } = periciasHook;
@@ -383,7 +384,7 @@ export const PericiasTable: React.FC = React.memo(() => {
         <table className="w-full border-collapse text-white">
           <thead>
             <tr className="border-b border-zinc-700 text-[11px] 2xl:text-xs uppercase tracking-wider text-zinc-400">
-              <th className="py-1 2xl:py-1.5 w-10 2xl:w-12" />
+              <th className="py-1 2xl:py-1.5 w-11 2xl:w-13" />
               <th className="pl-1 2xl:pl-1.5 pr-1 2xl:pr-2 py-1 2xl:py-1.5 text-left w-full">Perícia</th>
               <th className="px-0.5 2xl:px-1 py-1 2xl:py-1.5 text-center whitespace-nowrap">Dados</th>
               <th className="px-0.5 2xl:px-1 py-1 2xl:py-1.5 text-center whitespace-nowrap">Bônus</th>
@@ -400,18 +401,74 @@ export const PericiasTable: React.FC = React.memo(() => {
                       : (trilhasHook.trilhaSelecionada.nome_pericia || trilhasHook.nomePericia(trilhasHook.trilhaSelecionada.Perícia_Trilha))
                   )
                 : null;
+
+              const deltasDados: Record<string, number> = {};
+              const fontesDadosMap: Record<string, string[]> = {};
+              const addDeltaDados = (periciaNome: string, delta: number, fonte: string) => {
+                if (!delta) return;
+                deltasDados[periciaNome] = (deltasDados[periciaNome] || 0) + delta;
+                if (!fontesDadosMap[periciaNome]) fontesDadosMap[periciaNome] = [];
+                fontesDadosMap[periciaNome].push(`${delta > 0 ? `+${delta}` : delta} ${fonte}`);
+              };
+
+              if (periciaBonusTrilha) {
+                addDeltaDados(periciaBonusTrilha, 1, trilhasHook.trilhaSelecionada?.Nome_Trilha || 'Trilha');
+              }
+              if (trilhasHook.trilhaSelecionada && trilhasHook.trilhaSelecionada.Codigo_Trilha !== 21 && jaTinhaProfissaoTrilha && trilhasHook.trilhaSelecionada.Profissao_Pericia) {
+                addDeltaDados('Profissão', 1, trilhasHook.trilhaSelecionada.Nome_Trilha || 'Trilha');
+              }
+              if (regrasAutomaticasAtivas.has(33) && periciasHook.jaTinhaProfissao33) {
+                addDeltaDados('Profissão', 1, 'Faz-Tudo');
+              }
+              if (temExorcista40 && poderesExtras['exorcista_opcao_40'] === 'dados') {
+                addDeltaDados('Religião', 1, 'Exorcista 40%');
+              }
+              if (regrasAutomaticasAtivas.has(138)) {
+                addDeltaDados('Intimidação', 2, 'Pose Estóica');
+              }
+              Object.values(poderesHook.poderesEscolhidos).forEach(poder => {
+                if (poder.codigoRegra === 42 && poder.periciaEscolhidaNome) {
+                  addDeltaDados(poder.periciaEscolhidaNome, 1, poder.nome || 'Foco em Perícia');
+                }
+              });
+              if (regrasAutomaticasAtivas.has(74)) {
+                addDeltaDados('Intimidação', 1, 'Monstruoso 40%');
+              }
+              if (regrasAutomaticasAtivas.has(9)) {
+                addDeltaDados('Diplomacia', -1, 'Mutação');
+              }
+              if (regrasAutomaticasAtivas.has(65)) {
+                addDeltaDados('Intimidação', 2, 'Mais Bela Infestação');
+                addDeltaDados('Diplomacia', -1, 'Mais Bela Infestação');
+              }
+              if (temMonstruoso10 && isMonstruosoAtivo10) {
+                const penMonst = (temMonstruoso40 && isMonstruosoAtivo40) ? -2 : -1;
+                const mapMonst: Record<string, [string, string]> = {
+                  Sangue: ['Ciências', 'Intuição'],
+                  Morte: ['Diplomacia', 'Enganação'],
+                  Conhecimento: ['Atletismo', 'Acrobacia'],
+                  Energia: ['Investigação', 'Percepção'],
+                };
+                const par = mapMonst[monstruosoElemento];
+                if (par) {
+                  addDeltaDados(par[0], penMonst, 'Monstruoso');
+                  addDeltaDados(par[1], penMonst, 'Monstruoso');
+                }
+              }
+
               return Object.entries(pericias)
                 .sort((a, b) => a[1].id - b[1].id)
                 .map(([nome, dadosPericia]) => {
-              const temBonusProfissaoTrilha =
-                nome === 'Profissão' &&
-                Boolean(trilhasHook.trilhaSelecionada) &&
-                trilhasHook.trilhaSelecionada?.Codigo_Trilha !== 21 &&
-                jaTinhaProfissaoTrilha &&
-                Boolean(trilhasHook.trilhaSelecionada?.Profissao_Pericia);
-              const bonusDadosTrilha = ((periciaBonusTrilha && nome === periciaBonusTrilha) || temBonusProfissaoTrilha) ? 1 : 0;
+              const deltaDados = deltasDados[nome] || 0;
+              const fontesDados = fontesDadosMap[nome] || [];
               const qtdBaseDados = atributosFinais[dadosPericia.atributo] ?? 0;
-              const qtdDadosTotal = qtdBaseDados + bonusDadosTrilha;
+              const basePos = qtdBaseDados <= 0 ? -1 : qtdBaseDados - 1;
+              const finalPos = basePos + deltaDados;
+              const qtdDadosTotal = finalPos >= 0 ? finalPos + 1 : finalPos;
+              const isDadosNegativo = qtdDadosTotal < 0;
+              const tooltipDados = (fontesDados.length > 0 || isDadosNegativo)
+                ? `${isDadosNegativo ? `${Math.abs(qtdDadosTotal) + 1}d20 (menor)` : `${qtdDadosTotal}d20`}${fontesDados.length > 0 ? ` (${qtdBaseDados} ${dadosPericia.atributo}, ${fontesDados.join(', ')})` : ''}`
+                : undefined;
               const bonusRegra8 = (nome === 'Diplomacia' && regrasAutomaticasAtivas.has(8)) ? 2 : 0;
               const bonusRegra13 = (nome === 'Vontade' && regrasAutomaticasAtivas.has(13)) ? 2 : 0;
               const bonusRegra14 = (nome === 'Vontade' && regrasAutomaticasAtivas.has(14)) ? -2 : 0;
@@ -440,10 +497,10 @@ export const PericiasTable: React.FC = React.memo(() => {
                     <div className="flex items-center justify-end gap-1.5 2xl:gap-2 pr-0.5 2xl:pr-1">
                       <D20HexBadge
                         qtd={qtdDadosTotal}
-                        tintClass={!isPericiaBloqueada ? KIT_TREINO[dadosPericia.treino] : undefined}
-                        corTexto={isPericiaBloqueada ? 'text-zinc-600' : (COR_TREINO[dadosPericia.treino] ?? 'text-white')}
+                        tintClass={!isPericiaBloqueada ? (isDadosNegativo ? 'bg-red-400' : KIT_TREINO[dadosPericia.treino]) : undefined}
+                        corTexto={isPericiaBloqueada ? 'text-zinc-600' : (isDadosNegativo ? '!text-red-400' : (COR_TREINO[dadosPericia.treino] ?? 'text-white'))}
                         bloqueada={isPericiaBloqueada}
-                        tooltip={bonusDadosTrilha > 0 ? `${qtdDadosTotal}d20 (${qtdBaseDados} ${dadosPericia.atributo} + ${bonusDadosTrilha} ${trilhasHook.trilhaSelecionada?.Nome_Trilha || 'Trilha'})` : undefined}
+                        tooltip={tooltipDados}
                       />
                       <span
                         aria-hidden="true"
@@ -531,14 +588,6 @@ export const PericiasTable: React.FC = React.memo(() => {
                         ]}
                       />
                       <span>)</span>
-                      {nome === 'Diplomacia' && regrasAutomaticasAtivas.has(9) && (
-                        <span
-                          className="ml-0.5 text-[10px] font-bold text-red-400"
-                          title="Mutação (Experimento): -1d20 em testes de Diplomacia"
-                        >
-                          -1d20
-                        </span>
-                      )}
                     </div>
                   </td>
 

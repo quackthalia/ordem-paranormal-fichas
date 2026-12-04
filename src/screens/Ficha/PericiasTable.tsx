@@ -33,16 +33,18 @@ function D20HexBadge({
   tintClass,
   corTexto,
   bloqueada,
+  tooltip,
 }: {
   qtd: number;
   tintClass?: string;
   corTexto: string;
   bloqueada?: boolean;
+  tooltip?: string;
 }) {
   return (
     <span
       className={`inline-flex items-center gap-0.5 font-bold text-xs 2xl:text-sm leading-none select-none ${corTexto}`}
-      title={`${qtd}d20`}
+      title={tooltip || `${qtd}d20`}
     >
       <span className="tabular-nums">{qtd}</span>
       <span className={`relative isolate inline-flex items-center justify-center h-[16px] w-[14px] 2xl:h-[18px] 2xl:w-[16px] shrink-0 ${bloqueada ? 'opacity-40' : ''}`}>
@@ -279,6 +281,7 @@ export const PericiasTable: React.FC = React.memo(() => {
   const { 
     periciasHook, regrasAtivas, setRegrasAtivas, regrasAutomaticasAtivas, protecoesHook, origensHook,
     trilhasHook, nivel, nex, regras, atributosFinais,
+    jaTinhaPericiaTrilha, jaTinhaProfissaoTrilha, poderesExtras,
     bloquearIntimidacaoVampiro
   } = useRPG();
   const { pericias, handleMudarPericia, limites, totais, profissoes, setProfissoes } = periciasHook;
@@ -389,9 +392,26 @@ export const PericiasTable: React.FC = React.memo(() => {
             </tr>
           </thead>
           <tbody>
-            {Object.entries(pericias)
-              .sort((a, b) => a[1].id - b[1].id)
-              .map(([nome, dadosPericia]) => {
+            {(() => {
+              const periciaBonusTrilha = trilhasHook.trilhaSelecionada && jaTinhaPericiaTrilha
+                ? (
+                    trilhasHook.trilhaSelecionada.Codigo_Trilha === 16 && poderesExtras['agente_secreto_pericia']
+                      ? poderesExtras['agente_secreto_pericia']
+                      : (trilhasHook.trilhaSelecionada.nome_pericia || trilhasHook.nomePericia(trilhasHook.trilhaSelecionada.Perícia_Trilha))
+                  )
+                : null;
+              return Object.entries(pericias)
+                .sort((a, b) => a[1].id - b[1].id)
+                .map(([nome, dadosPericia]) => {
+              const temBonusProfissaoTrilha =
+                nome === 'Profissão' &&
+                Boolean(trilhasHook.trilhaSelecionada) &&
+                trilhasHook.trilhaSelecionada?.Codigo_Trilha !== 21 &&
+                jaTinhaProfissaoTrilha &&
+                Boolean(trilhasHook.trilhaSelecionada?.Profissao_Pericia);
+              const bonusDadosTrilha = ((periciaBonusTrilha && nome === periciaBonusTrilha) || temBonusProfissaoTrilha) ? 1 : 0;
+              const qtdBaseDados = atributosFinais[dadosPericia.atributo] ?? 0;
+              const qtdDadosTotal = qtdBaseDados + bonusDadosTrilha;
               const bonusRegra8 = (nome === 'Diplomacia' && regrasAutomaticasAtivas.has(8)) ? 2 : 0;
               const bonusRegra13 = (nome === 'Vontade' && regrasAutomaticasAtivas.has(13)) ? 2 : 0;
               const bonusRegra14 = (nome === 'Vontade' && regrasAutomaticasAtivas.has(14)) ? -2 : 0;
@@ -419,10 +439,11 @@ export const PericiasTable: React.FC = React.memo(() => {
                   <td className="py-1 2xl:py-1.5 whitespace-nowrap">
                     <div className="flex items-center justify-end gap-1.5 2xl:gap-2 pr-0.5 2xl:pr-1">
                       <D20HexBadge
-                        qtd={atributosFinais[dadosPericia.atributo] ?? 0}
+                        qtd={qtdDadosTotal}
                         tintClass={!isPericiaBloqueada ? KIT_TREINO[dadosPericia.treino] : undefined}
                         corTexto={isPericiaBloqueada ? 'text-zinc-600' : (COR_TREINO[dadosPericia.treino] ?? 'text-white')}
                         bloqueada={isPericiaBloqueada}
+                        tooltip={bonusDadosTrilha > 0 ? `${qtdDadosTotal}d20 (${qtdBaseDados} ${dadosPericia.atributo} + ${bonusDadosTrilha} ${trilhasHook.trilhaSelecionada?.Nome_Trilha || 'Trilha'})` : undefined}
                       />
                       <span
                         aria-hidden="true"
@@ -621,7 +642,8 @@ export const PericiasTable: React.FC = React.memo(() => {
                   )}
                 </React.Fragment>
               );
-            })}
+            });
+            })()}
           </tbody>
         </table>
       </div>

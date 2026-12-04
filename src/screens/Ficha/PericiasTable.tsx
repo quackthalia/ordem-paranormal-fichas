@@ -21,6 +21,12 @@ const BORDA_TREINO: Record<number, string> = {
   15: 'border-amber-400',
 };
 
+const KIT_TREINO: Record<number, string> = {
+  5: 'bg-emerald-400',
+  10: 'bg-sky-400',
+  15: 'bg-amber-400',
+};
+
 
 
 
@@ -337,26 +343,47 @@ export const PericiasTable: React.FC = React.memo(() => {
                       >
                         {nome}
                       </span>
-                      {dadosPericia.kit && (
-                        <div className="group relative flex items-center shrink-0">
-                          <img 
-                            src="/kit-icon.png" 
-                            alt="Requer Kit" 
-                            className="h-4.5 2xl:h-6 w-auto cursor-help opacity-75 transition group-hover:opacity-100 object-contain"
-                          />
-                          <div className="pointer-events-none absolute left-full top-1/2 z-50 ml-2 w-56 -translate-y-1/2 opacity-0 transition-all duration-200 group-hover:opacity-100">
-                            <div className="rounded-md border border-zinc-700 bg-zinc-900/95 p-3 text-xs leading-relaxed text-zinc-400 shadow-2xl backdrop-blur-md">
-                              <p className="mb-1 font-bold uppercase tracking-wider text-zinc-200 text-[0.65rem]">
-                                Requer Kit
-                              </p>
-                              <p>
-                                Algumas perícias ou usos de perícias exigem ferramentas, chamadas “kits de perícias”. Se você não possui o kit apropriado, ainda pode usar a perícia, mas sofre –5 no teste.
-                              </p>
+                      {dadosPericia.kit && (() => {
+                        const kitTintClass = !isPericiaBloqueada ? KIT_TREINO[dadosPericia.treino] : undefined;
+                        return (
+                          <div className="group relative flex items-center shrink-0">
+                            <div className={`relative isolate cursor-help transition ${isPericiaBloqueada ? 'opacity-35' : 'opacity-75 group-hover:opacity-100'}`}>
+                              <img 
+                                src="/kit-icon.png" 
+                                alt="Requer Kit" 
+                                className="h-4.5 2xl:h-6 w-auto object-contain block"
+                              />
+                              {kitTintClass && (
+                                <span
+                                  aria-hidden="true"
+                                  className={`pointer-events-none absolute inset-0 mix-blend-multiply ${kitTintClass}`}
+                                  style={{
+                                    maskImage: 'url(/kit-icon.png)',
+                                    WebkitMaskImage: 'url(/kit-icon.png)',
+                                    maskSize: 'contain',
+                                    WebkitMaskSize: 'contain',
+                                    maskRepeat: 'no-repeat',
+                                    WebkitMaskRepeat: 'no-repeat',
+                                    maskPosition: 'center',
+                                    WebkitMaskPosition: 'center',
+                                  }}
+                                />
+                              )}
                             </div>
-                            <div className="absolute top-1/2 -left-1.5 h-3 w-3 -translate-y-1/2 rotate-45 border-b border-l border-zinc-700 bg-zinc-900"></div>
+                            <div className="pointer-events-none absolute left-full top-1/2 z-50 ml-2 w-56 -translate-y-1/2 opacity-0 transition-all duration-200 group-hover:opacity-100">
+                              <div className="rounded-md border border-zinc-700 bg-zinc-900/95 p-3 text-xs leading-relaxed text-zinc-400 shadow-2xl backdrop-blur-md">
+                                <p className="mb-1 font-bold uppercase tracking-wider text-zinc-200 text-[0.65rem]">
+                                  Requer Kit
+                                </p>
+                                <p>
+                                  Algumas perícias ou usos de perícias exigem ferramentas, chamadas “kits de perícias”. Se você não possui o kit apropriado, ainda pode usar a perícia, mas sofre –5 no teste.
+                                </p>
+                              </div>
+                              <div className="absolute top-1/2 -left-1.5 h-3 w-3 -translate-y-1/2 rotate-45 border-b border-l border-zinc-700 bg-zinc-900"></div>
+                            </div>
                           </div>
-                        </div>
-                      )}
+                        );
+                      })()}
                     </div>
                   </td>
 

@@ -332,7 +332,7 @@ export const PericiasTable: React.FC = React.memo(() => {
       </Collapse>
 
       {/* TABELA */}
-      <div className="w-full flex-1 min-w-0 pl-5 2xl:pl-7">
+      <div className="w-full flex-1 min-w-0 pl-10 2xl:pl-14">
         <table className="w-full border-collapse text-white">
           <thead>
             <tr className="border-b border-zinc-700 text-[11px] 2xl:text-xs uppercase tracking-wider text-zinc-400">

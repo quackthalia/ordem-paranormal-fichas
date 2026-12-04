@@ -33,26 +33,22 @@ export const AutoBadge: React.FC<AutoBadgeProps> = ({ value, compact = false, cl
     <span
       style={{
         background:
-          'linear-gradient(118deg, rgba(74, 222, 128, 0.5) 49.5%, rgba(113, 113, 122, 0.45) 50.5%)',
+          'linear-gradient(118deg, rgba(34, 197, 94, 0.35) 49.5%, rgba(113, 113, 122, 0.35) 50.5%)',
       }}
       className={`semi-badge cursor-help shrink-0 inline-flex rounded-full p-[1px] transition-opacity hover:opacity-95 ${className}`}
     >
       <span
-        style={{
-          background:
-            'linear-gradient(118deg, rgba(20, 83, 45, 0.22) 49.5%, rgba(24, 24, 27, 0.95) 50.5%)',
-        }}
-        className={`inline-flex items-center rounded-full bg-zinc-950/95 font-mono font-semibold uppercase tracking-[0.12em] leading-none ${sizeClass}`}
+        className={`inline-flex items-center rounded-full bg-[#09090b] font-mono font-semibold uppercase tracking-[0.12em] leading-none shadow-[inset_0_1px_0_rgba(74,222,128,0.06)] ${sizeClass}`}
       >
         <span
           style={{
             background: 'linear-gradient(118deg, #4ade80 50%, #71717a 50%)',
           }}
-          className="h-1.5 w-1.5 rounded-full"
+          className="h-1.5 w-1.5 rounded-full shadow-[-1px_0_5px_rgba(74,222,128,0.55)]"
         />
         <span
           style={{
-            background: 'linear-gradient(118deg, #4ade80 48%, #a1a1aa 52%)',
+            background: 'linear-gradient(118deg, rgba(74, 222, 128, 0.95) 48%, rgba(161, 161, 170, 0.9) 52%)',
             WebkitBackgroundClip: 'text',
             WebkitTextFillColor: 'transparent',
           }}

@@ -4,6 +4,7 @@ import { InputOtimizado } from './InputOtimizado';
 import type { Origem } from '../types';
 import { Collapse } from './Collapse';
 import { CustomSelect } from './CustomSelect';
+import { AutoBadge } from './AutoBadge';
 
 function formatarDescricao(texto: string): string {
   if (!texto) return '';
@@ -123,33 +124,7 @@ export const ModalMudarOrigem: React.FC<ModalMudarOrigemProps> = ({ onClose }) =
                 >
                   <div className="flex items-center gap-3">
                     <span className="font-display text-lg uppercase tracking-wide text-zinc-100">{origem.Nome}</span>
-                    {(() => {
-                      const rawAuto = (origem['Automatico?'] || '').toString().toLowerCase().trim();
-                      const isAuto = rawAuto === 'sim' || rawAuto === 'auto';
-                      const isSemi = rawAuto === 'semi';
-                      if (!isAuto && !isSemi) return null;
-                      return (
-                        <span
-                          className={`shrink-0 flex items-center gap-1 px-1.5 py-0.5 rounded text-[0.6rem] font-bold uppercase tracking-wider ${
-                            isAuto
-                              ? 'bg-green-950/60 text-green-400 border border-green-800/50'
-                              : 'semi-badge cursor-help bg-yellow-950/60 text-yellow-400 border border-yellow-800/50'
-                          }`}
-                        >
-                          {isAuto ? (
-                            <>
-                              <svg className="w-2.5 h-2.5" viewBox="0 0 24 24" fill="currentColor"><path d="M13 3L4 14h7l-1 7 9-11h-7l1-7z"/></svg>
-                              Auto
-                            </>
-                          ) : (
-                            <>
-                              <svg className="w-2.5 h-2.5" viewBox="0 0 24 24" fill="currentColor"><path d="M13 3L4 14h7l-1 7 9-11h-7l1-7z" opacity="0.5"/><path d="M19 3v4m0 4v10" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round"/></svg>
-                              Semi
-                            </>
-                          )}
-                        </span>
-                      );
-                    })()}
+                    <AutoBadge value={origem['Automatico?']} />
                   </div>
                   
                   <div className="flex items-center gap-4">

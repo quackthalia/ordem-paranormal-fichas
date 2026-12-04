@@ -8,6 +8,7 @@ import { ModalRituaisExtra } from '../../components/ModalRituaisExtra';
 import { ModalTrilhas } from '../../components/ModalTrilhas';
 import { CustomSelect } from '../../components/CustomSelect';
 import { Collapse } from '../../components/Collapse';
+import { AutoBadge } from '../../components/AutoBadge';
 import { ModalEditarTrilha } from '../../components/ModalEditarTrilha';
 import type { HabilidadeItem, CategoriaHabilidade, VersaoRitual } from '../../types';
 import {
@@ -1671,17 +1672,7 @@ const AbasPanelInner: React.FC = () => {
                                           </span>
                                           <span className="text-zinc-200">{hab.nome}</span>
                                         </span>
-                                        {(isAuto || isSemi) && (
-                                          <span
-                                            className={`shrink-0 flex items-center gap-1 px-1.5 py-0.5 rounded text-[0.55rem] font-bold uppercase tracking-wider ${
-                                              isAuto
-                                                ? 'bg-green-950/60 text-green-400 border border-green-800/50'
-                                                : 'semi-badge cursor-help bg-yellow-950/60 text-yellow-400 border border-yellow-800/50'
-                                            }`}
-                                          >
-                                            {isAuto ? 'Auto' : 'Semi'}
-                                          </span>
-                                        )}
+                                        <AutoBadge value={hab.automatico} compact />
                                       </div>
                                       <span className="text-xs text-zinc-600 shrink-0">
                                         {isSubExpandido ? '▲' : '▼'}
@@ -2194,23 +2185,7 @@ const AbasPanelInner: React.FC = () => {
                                             <span className="font-bold text-zinc-200 text-xs truncate">
                                               {regras['nex_experiencia'] ? `Nível ${calcularNivel(nexLvl)}` : `NEX ${nexLvl}%`} - <span className="text-zinc-300">{vampNomeOpcaoEscolhida ? `${nomeHab} — ${vampNomeOpcaoEscolhida}` : nomeHab}</span>
                                             </span>
-                                            {(() => {
-                                              const rawTrilhaAuto = ((t as any)[`Auto_${nexLvl}`] || '').toString().toLowerCase().trim();
-                                              const isTrilhaAuto = rawTrilhaAuto === 'sim' || rawTrilhaAuto === 'auto';
-                                              const isTrilhaSemi = rawTrilhaAuto === 'semi';
-                                              if (!isTrilhaAuto && !isTrilhaSemi) return null;
-                                              return (
-                                                <span
-                                                  className={`shrink-0 flex items-center gap-1 px-1.5 py-0.5 rounded text-[0.55rem] font-bold uppercase tracking-wider ${
-                                                    isTrilhaAuto
-                                                      ? 'bg-green-950/60 text-green-400 border border-green-800/50'
-                                                      : 'semi-badge cursor-help bg-yellow-950/60 text-yellow-400 border border-yellow-800/50'
-                                                  }`}
-                                                >
-                                                  {isTrilhaAuto ? 'Auto' : 'Semi'}
-                                                </span>
-                                              );
-                                            })()}
+                                            <AutoBadge value={(t as any)[`Auto_${nexLvl}`]} compact />
                                           </div>
                                           <span className="text-xs text-zinc-600 shrink-0">
                                             {isHabExpanded ? '▲' : '▼'}
@@ -2350,23 +2325,7 @@ if (isTrilhaVamp && nexLvl > 10 && opcoesArq.length > 0 && !opcaoEscolhida) {
                   <span className="text-[11px] font-bold uppercase tracking-wider text-green-400">
                     {VAMPIRO_OPCOES_NOMES[nexLvl]?.[arqEscolhido]?.[idx] || `Opção ${numOpcao}`}
                   </span>
-                  {badgeTag && (
-                    <span
-                      className={`shrink-0 flex items-center gap-1 px-1.5 py-0.5 rounded text-[0.6rem] font-bold uppercase tracking-wider ${badgeTag === 'Auto' ? 'bg-green-950/60 text-green-400 border border-green-800/50' : 'semi-badge cursor-help bg-yellow-950/60 text-yellow-400 border border-yellow-800/50'}`}
-                    >
-                      {badgeTag === 'Auto' ? (
-                        <>
-                          <svg className="w-2.5 h-2.5" viewBox="0 0 24 24" fill="currentColor"><path d="M13 3L4 14h7l-1 7 9-11h-7l1-7z"/></svg>
-                          Auto
-                        </>
-                      ) : (
-                        <>
-                          <svg className="w-2.5 h-2.5" viewBox="0 0 24 24" fill="currentColor"><path d="M13 3L4 14h7l-1 7 9-11h-7l1-7z" opacity="0.5"/><path d="M19 3v4m0 4v10" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round"/></svg>
-                          Semi
-                        </>
-                      )}
-                    </span>
-                  )}
+                  <AutoBadge value={badgeTag} />
                 </div>
                 <button
                   type="button"
@@ -2498,27 +2457,7 @@ return (
                                                 <div className="flex items-center justify-between gap-2 mb-2">
                                                   <div className="flex items-center gap-2 min-w-0">
                                                     <span className={`text-sm font-bold transition-colors duration-200 ${isAtivoMonst ? 'text-zinc-100' : 'text-zinc-500 line-through'}`}>{pData.Nome}</span>
-                                                    {(isAuto || isSemi) && (
-                                                      <span
-                                                        className={`shrink-0 flex items-center gap-1 px-1.5 py-0.5 rounded text-[0.6rem] font-bold uppercase tracking-wider ${
-                                                          isAuto
-                                                            ? 'bg-green-950/60 text-green-400 border border-green-800/50'
-                                                            : 'semi-badge cursor-help bg-yellow-950/60 text-yellow-400 border border-yellow-800/50'
-                                                        }`}
-                                                      >
-                                                        {isAuto ? (
-                                                          <>
-                                                            <svg className="w-2.5 h-2.5" viewBox="0 0 24 24" fill="currentColor"><path d="M13 3L4 14h7l-1 7 9-11h-7l1-7z"/></svg>
-                                                            Auto
-                                                          </>
-                                                        ) : (
-                                                          <>
-                                                            <svg className="w-2.5 h-2.5" viewBox="0 0 24 24" fill="currentColor"><path d="M13 3L4 14h7l-1 7 9-11h-7l1-7z" opacity="0.5"/><path d="M19 3v4m0 4v10" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round"/></svg>
-                                                            Semi
-                                                          </>
-                                                        )}
-                                                      </span>
-                                                    )}
+                                                    <AutoBadge value={(pData as any)['Automatico?'] || pData.Automatico} />
                                                   </div>
                                                   <span className={`rounded px-1.5 py-0.5 text-[0.65rem] font-bold uppercase tracking-wider transition-all duration-200 ${badgeClasses}`}>
                                                     {monstruosoElemento}
@@ -3087,25 +3026,7 @@ return (
                                   return (
                                     <div className="mb-3 flex items-center justify-between gap-2 border-b border-zinc-800/50 pb-2">
                                       <div className="flex items-center gap-2">
-                                        <span
-                                          className={`shrink-0 flex items-center gap-1 px-1.5 py-0.5 rounded text-[0.6rem] font-bold uppercase tracking-wider ${
-                                            isHabAuto
-                                              ? 'bg-green-950/60 text-green-400 border border-green-800/50'
-                                              : 'semi-badge cursor-help bg-yellow-950/60 text-yellow-400 border border-yellow-800/50'
-                                          }`}
-                                        >
-                                          {isHabAuto ? (
-                                            <>
-                                              <svg className="w-2.5 h-2.5" viewBox="0 0 24 24" fill="currentColor"><path d="M13 3L4 14h7l-1 7 9-11h-7l1-7z"/></svg>
-                                              Auto
-                                            </>
-                                          ) : (
-                                            <>
-                                              <svg className="w-2.5 h-2.5" viewBox="0 0 24 24" fill="currentColor"><path d="M13 3L4 14h7l-1 7 9-11h-7l1-7z" opacity="0.5"/><path d="M19 3v4m0 4v10" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round"/></svg>
-                                              Semi
-                                            </>
-                                          )}
-                                        </span>
+                                        <AutoBadge value={hab.automatico} />
                                       </div>
                                       <span className="text-[10px] text-zinc-500 italic">
                                         {isHabAuto 

@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { supabase } from '../services/supabase';
 import { Collapse } from './Collapse';
 import { CustomSelect } from './CustomSelect';
+import { AutoBadge } from './AutoBadge';
 import { InputOtimizado } from './InputOtimizado';
 import { useRPG } from '../context/RPGContext';
 import { calcularNivel } from '../utils/rpgRules';
@@ -205,10 +206,6 @@ export const ModalHabilidadeTrilhaExtra: React.FC<ModalHabilidadeTrilhaExtraProp
     const status = checarDisponibilidadeHabilidade(trilha, nivel);
     const isExpanded = expandidos.includes(id);
 
-    const rawAuto = ((trilha as any)[`Auto_${nivel}`] || '').toString().toLowerCase().trim();
-    const isAuto = rawAuto === 'sim' || rawAuto === 'auto';
-    const isSemi = rawAuto === 'semi';
-
     return (
       <div 
         key={id} 
@@ -228,27 +225,7 @@ export const ModalHabilidadeTrilhaExtra: React.FC<ModalHabilidadeTrilhaExtraProp
                 <span className="inline-block rounded bg-green-950/70 border border-green-800/60 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider leading-tight text-green-300">
                   {regras['nex_experiencia'] ? `NV ${calcularNivel(nivel)}` : `${nivel}%`}
                 </span>
-                {(isAuto || isSemi) && (
-                  <span
-                    className={`shrink-0 flex items-center gap-1 px-1.5 py-0.5 rounded text-[0.55rem] font-bold uppercase tracking-wider ${
-                      isAuto
-                        ? 'bg-green-950/60 text-green-400 border border-green-800/50'
-                        : 'semi-badge cursor-help bg-yellow-950/60 text-yellow-400 border border-yellow-800/50'
-                    }`}
-                  >
-                    {isAuto ? (
-                      <>
-                        <svg className="w-2.5 h-2.5" viewBox="0 0 24 24" fill="currentColor"><path d="M13 3L4 14h7l-1 7 9-11h-7l1-7z"/></svg>
-                        Auto
-                      </>
-                    ) : (
-                      <>
-                        <svg className="w-2.5 h-2.5" viewBox="0 0 24 24" fill="currentColor"><path d="M13 3L4 14h7l-1 7 9-11h-7l1-7z" opacity="0.5"/><path d="M19 3v4m0 4v10" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round"/></svg>
-                        Semi
-                      </>
-                    )}
-                  </span>
-                )}
+                <AutoBadge value={(trilha as any)[`Auto_${nivel}`]} compact />
               </div>
               <h4 className="font-bold text-zinc-100 text-sm tracking-wide leading-snug">{nome}</h4>
             </div>

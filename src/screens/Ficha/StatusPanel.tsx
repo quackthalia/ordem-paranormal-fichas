@@ -3,9 +3,6 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useRPG } from '../../context/RPGContext';
 import { NEX_OPTIONS, CORES_ELEMENTOS, obterElementoOpressor } from '../../utils/rpgRules';
 import { ModalAfinidade } from '../../components/ModalAfinidade';
-import { CustomSelect } from '../../components/CustomSelect';
-
-const NIVEL_OPTIONS = Array.from({ length: 20 }, (_, i) => i + 1);
 
 export const StatusPanel: React.FC = React.memo(() => {
   const {
@@ -16,7 +13,6 @@ export const StatusPanel: React.FC = React.memo(() => {
     deslocM, setDeslocM,
     deslocQ, setDeslocQ,
     regras,
-    nivel, setNivel,
     afinidadeEscolhida, setAfinidadeEscolhida,
     afinidadeAtiva,
     poderesHook,
@@ -35,7 +31,6 @@ export const StatusPanel: React.FC = React.memo(() => {
     necrosarForCount,
   } = useRPG();
 
-  const regraNexExperiencia = regras['nex_experiencia'];
   const regraSemSanidade = regras['sem_sanidade'];
 
   const [modoReduzir, setModoReduzir] = useState(false);
@@ -102,24 +97,6 @@ export const StatusPanel: React.FC = React.memo(() => {
     <div>
       {/* LINHA: NEX + PE/TURNO + AFINIDADE + DESLOCAMENTO */}
       <div className="mb-8 flex flex-wrap items-start gap-2 sm:gap-4 justify-between sm:justify-start border-b border-zinc-800 pb-5">
-        {/* NÍVEL (se regra ativa) */}
-        {regraNexExperiencia && (
-          <div className="flex flex-col items-center gap-1.5">
-            <div className="relative z-50 w-full">
-              <CustomSelect
-                value={(NIVEL_OPTIONS.includes(nivel) ? nivel : Math.max(1, nivel)).toString()}
-                onChange={(val) => {
-                  const rawNivel = Math.max(1, Number(val) - (regrasAutomaticasAtivas.has(83) ? 1 : 0));
-                  setNivel(rawNivel);
-                }}
-                options={NIVEL_OPTIONS.map(n => ({ value: n.toString(), label: n.toString() }))}
-                wrapperClassName="w-20"
-              />
-            </div>
-            <span className="text-xs font-bold uppercase tracking-wider text-zinc-400">Nível</span>
-          </div>
-        )}
-
         {/* PE/TURNO */}
         <div className="flex flex-col items-center gap-1.5">
           <div className="flex h-9 min-w-[3.5rem] items-center justify-center rounded border border-zinc-700 bg-zinc-900/60 px-3 text-base font-bold text-white">

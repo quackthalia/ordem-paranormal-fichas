@@ -494,11 +494,13 @@ export const FichaScreen: React.FC = () => {
 // ============================================================
 // COMPONENTE INTERNO: ATRIBUTOS NA FICHA
 // ============================================================
+const NIVEL_OPTIONS = Array.from({ length: 20 }, (_, i) => i + 1);
+
 const AtributosFicha = React.memo(function AtributosFicha() {
   const [opcoesAbertas, setOpcoesAbertas] = React.useState(false);
   const { 
     atributos, setAtributos, bonusAtributos, setBonusAtributos, bloquearLetras, atributosFinais, 
-    nex, setNex, regras, regrasAtivasAtributos, setRegrasAtivasAtributos, pontosRestantes, alterarAtributo, nivel,
+    nex, setNex, regras, regrasAtivasAtributos, setRegrasAtivasAtributos, pontosRestantes, alterarAtributo, nivel, setNivel,
     trilhasHook, bonusTrilhasAtributos, bonusMaldicoes,
     regrasAutomaticasAtivas, poderesExtras, setPoderesExtras,
     devorarIntCount, necrosarForCount, inexistirAgiCount, queimarVigCount,
@@ -650,6 +652,36 @@ const AtributosFicha = React.memo(function AtributosFicha() {
             </div>
           </div>
         </div>
+
+        {regras['nex_experiencia'] && (
+          <div className="absolute top-[4%] -right-[3%] z-40 flex items-center gap-1.5">
+            <div className="relative w-[44px] h-[50px] flex items-center justify-center group">
+              <img
+                src="/d20-hex.png"
+                alt="Nível"
+                className="pointer-events-none absolute inset-0 h-full w-full object-contain block transition group-hover:brightness-95"
+              />
+              <div className="relative z-10 flex items-center justify-center w-full h-full">
+                <CustomSelect
+                  value={(NIVEL_OPTIONS.includes(nivel) ? nivel : Math.max(1, nivel)).toString()}
+                  onChange={(val) => {
+                    const rawNivel = Math.max(1, Number(val) - (regrasAutomaticasAtivas.has(83) ? 1 : 0));
+                    setNivel(rawNivel);
+                  }}
+                  options={NIVEL_OPTIONS.map(n => ({ value: n.toString(), label: n.toString() }))}
+                  minDropdownWidth={68}
+                  hideIcon={true}
+                  unstyled={true}
+                  wrapperClassName="w-full h-full flex items-center justify-center"
+                  className="w-full h-full text-center text-xs font-black !text-zinc-950 hover:!text-green-700 cursor-pointer"
+                />
+              </div>
+            </div>
+            <span className="font-display text-sm uppercase tracking-[0.12em] text-zinc-100 leading-none select-none">
+              NVL
+            </span>
+          </div>
+        )}
         
         {renderAtributo('AGI', 'top-[16%] left-[50%] -translate-x-1/2 -translate-y-1/2')}
         {renderAtributo('INT', 'top-[36%] right-[19%] translate-x-1/2 -translate-y-1/2')}

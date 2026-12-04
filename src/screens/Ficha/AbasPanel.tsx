@@ -3024,10 +3024,8 @@ return (
                                   const isHabSemi = rawHabAuto === 'semi';
                                   if (!isHabAuto && !isHabSemi) return null;
                                   return (
-                                    <div className="mb-3 flex items-center justify-between gap-2 border-b border-zinc-800/50 pb-2">
-                                      <div className="flex items-center gap-2">
-                                        <AutoBadge value={hab.automatico} />
-                                      </div>
+                                    <div className="mb-3 flex flex-wrap items-center gap-2.5 border-b border-zinc-800/50 pb-2">
+                                      <AutoBadge value={hab.automatico} />
                                       <span className="text-[10px] text-zinc-500 italic">
                                         {isHabAuto 
                                           ? 'Os bônus deste poder já estão aplicados na sua ficha.' 

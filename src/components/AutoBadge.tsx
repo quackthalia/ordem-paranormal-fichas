@@ -31,9 +31,9 @@ export const AutoBadge: React.FC<AutoBadgeProps> = ({ value, compact = false, cl
 
   return (
     <span
-      className={`semi-badge cursor-help shrink-0 inline-flex items-center rounded-full border border-amber-500/35 bg-zinc-950/85 font-mono font-semibold uppercase tracking-[0.12em] leading-none text-amber-300/95 shadow-[inset_0_1px_0_rgba(251,191,36,0.06)] transition-colors hover:border-amber-400/60 hover:bg-amber-950/25 ${sizeClass} ${className}`}
+      className={`semi-badge cursor-help shrink-0 inline-flex items-center rounded-full border border-cyan-500/35 bg-zinc-950/85 font-mono font-semibold uppercase tracking-[0.12em] leading-none text-cyan-300/95 shadow-[inset_0_1px_0_rgba(34,211,238,0.06)] transition-colors hover:border-cyan-400/60 hover:bg-cyan-950/25 ${sizeClass} ${className}`}
     >
-      <span className="h-1.5 w-1.5 rounded-full border border-amber-400/90 bg-gradient-to-r from-amber-400 from-50% to-transparent to-50%" />
+      <span className="h-1.5 w-1.5 rounded-full border border-cyan-400/90 bg-gradient-to-r from-cyan-400 from-50% to-transparent to-50%" />
       Semi
     </span>
   );

@@ -958,6 +958,11 @@ const ProtecoesPanel = React.memo(function ProtecoesPanel() {
     resistenciasExtras.push(`Mental ${atributosFinais.INT}`);
   }
 
+  // REGRA 139: Perturbado (Furacão Mental) - Resistência Mental 10
+  if (regrasAutomaticasAtivas.has(139)) {
+    resistenciasExtras.push('Mental 10');
+  }
+
   // TRILHA VAMPÍRICA (Ancião): 40% Opção 2 - Resistência Mental +10
   if (temVampiro40 && vampiroArquetipo === 'Ancião' && poderesExtras['vampiro_opcao_40'] === '2') {
     resistenciasExtras.push('Mental 10');

@@ -79,8 +79,8 @@ export function calcularStatusBase(
 
   const temRegra = (r: number) => regrasAtivas?.has(r) ?? false;
 
-  // Se a origem/poder possui a Regra 1, a sanidade inicial é reduzida pela metade.
-  const redSanidade = temRegra(1) ? 0.5 : 1;
+  // Se a origem/poder possui a Regra 1 ou 139 (Perturbado), a sanidade inicial é reduzida pela metade.
+  const redSanidade = (temRegra(1) || temRegra(139)) ? 0.5 : 1;
 
   // Regras 100..103 (Especialista) e 116..119 (Ocultista): atributo alternativo para calcular PE (em vez de PRE)
   const atrPe = (temRegra(100) || temRegra(116))

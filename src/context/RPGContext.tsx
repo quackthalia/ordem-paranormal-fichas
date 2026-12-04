@@ -450,6 +450,9 @@ export function RPGProvider({ children }: { children: React.ReactNode }) {
       const origAtual = origensHook.origens?.find(o => o.Codigo_Origem === origensHook.origemSelecionada?.Codigo_Origem);
       const codRegraOrig = origAtual?.Codigo_Regra ?? origensHook.origemSelecionada?.Codigo_Regra;
       if (codRegraOrig) set.add(Number(codRegraOrig));
+      if ((origAtual?.Codigo_Origem ?? origensHook.origemSelecionada?.Codigo_Origem) === 61) {
+        set.add(139);
+      }
     }
     Object.entries(poderesHook.poderesEscolhidos).forEach(([key, p]) => {
       const nomeLower = p.nome?.trim().toLowerCase() || '';
@@ -482,6 +485,7 @@ export function RPGProvider({ children }: { children: React.ReactNode }) {
           (p.origemNome && o.Nome?.trim().toLowerCase() === p.origemNome.trim().toLowerCase()) ||
           (o.Nome_Poder && (o.Nome_Poder.trim().toLowerCase() === nomeLower || o.Nome_Poder.trim().toLowerCase() === baseNomePoder))
         );
+        if (origMatch?.Codigo_Origem === 61) set.add(139);
         if (origMatch?.Codigo_Regra) {
           set.add(Number(origMatch.Codigo_Regra));
         }

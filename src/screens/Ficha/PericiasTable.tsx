@@ -480,7 +480,7 @@ export const PericiasTable: React.FC = React.memo(() => {
                           src="/treinada-icon.png?v=2"
                           alt="Somente Treinada"
                           tooltipTitle="Somente Treinada"
-                          tooltipBody="Esta perícia (ou alguns de seus usos) só pode ser utilizada se você for treinado nela."
+                          tooltipBody="Esta perícia só pode ser utilizada se você for treinado nela."
                           tintClass={!isPericiaBloqueada ? KIT_TREINO[dadosPericia.treino] : undefined}
                           bloqueada={isPericiaBloqueada}
                           sizeClass="h-[11px] 2xl:h-[13px]"

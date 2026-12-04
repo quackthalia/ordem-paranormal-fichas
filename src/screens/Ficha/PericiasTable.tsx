@@ -380,8 +380,8 @@ export const PericiasTable: React.FC = React.memo(() => {
         <table className="w-full border-collapse text-white">
           <thead>
             <tr className="border-b border-zinc-700 text-[11px] 2xl:text-xs uppercase tracking-wider text-zinc-400">
-              <th className="pr-3 2xl:pr-4 py-1 2xl:py-1.5 w-11 2xl:w-13" />
-              <th className="pl-1.5 2xl:pl-2 pr-1 2xl:pr-2 py-1 2xl:py-1.5 text-left w-full">Perícia</th>
+              <th className="py-1 2xl:py-1.5 w-12 2xl:w-14" />
+              <th className="pl-1 2xl:pl-1.5 pr-1 2xl:pr-2 py-1 2xl:py-1.5 text-left w-full">Perícia</th>
               <th className="px-0.5 2xl:px-1.5 py-1 2xl:py-1.5 text-center whitespace-nowrap">Dados</th>
               <th className="px-0.5 2xl:px-1.5 py-1 2xl:py-1.5 text-center whitespace-nowrap">Bônus</th>
               <th className="px-0.5 2xl:px-1.5 py-1 2xl:py-1.5 text-center whitespace-nowrap">Treino</th>
@@ -416,15 +416,21 @@ export const PericiasTable: React.FC = React.memo(() => {
               return (
                 <React.Fragment key={nome}>
                 <tr className={`border-b border-zinc-800/70 transition hover:bg-zinc-800/30 ${isPericiaBloqueada ? 'opacity-60 bg-red-950/10' : ''}`}>
-                  <td className="pr-3 2xl:pr-4 py-1 2xl:py-1.5 text-right whitespace-nowrap">
-                    <D20HexBadge
-                      qtd={atributosFinais[dadosPericia.atributo] ?? 0}
-                      tintClass={!isPericiaBloqueada ? KIT_TREINO[dadosPericia.treino] : undefined}
-                      corTexto={isPericiaBloqueada ? 'text-zinc-600' : (COR_TREINO[dadosPericia.treino] ?? 'text-white')}
-                      bloqueada={isPericiaBloqueada}
-                    />
+                  <td className="py-1 2xl:py-1.5 whitespace-nowrap">
+                    <div className="flex items-center justify-end gap-2 2xl:gap-2.5 pr-1 2xl:pr-1.5">
+                      <D20HexBadge
+                        qtd={atributosFinais[dadosPericia.atributo] ?? 0}
+                        tintClass={!isPericiaBloqueada ? KIT_TREINO[dadosPericia.treino] : undefined}
+                        corTexto={isPericiaBloqueada ? 'text-zinc-600' : (COR_TREINO[dadosPericia.treino] ?? 'text-white')}
+                        bloqueada={isPericiaBloqueada}
+                      />
+                      <span
+                        aria-hidden="true"
+                        className="h-[4px] w-[4px] rotate-45 shrink-0 bg-zinc-600/80"
+                      />
+                    </div>
                   </td>
-                  <td className={`pl-1.5 2xl:pl-2 pr-1 2xl:pr-2 py-1 2xl:py-1.5 font-bold text-xs 2xl:text-sm ${corTexto}`}>
+                  <td className={`pl-1 2xl:pl-1.5 pr-1 2xl:pr-2 py-1 2xl:py-1.5 font-bold text-xs 2xl:text-sm ${corTexto}`}>
                     <div className="flex items-center gap-1 min-w-0">
                       {nome === 'Profissão' && dadosPericia.treino >= 5 && (
                         <button

@@ -79,7 +79,7 @@ function PericiaFlagIcon({
   tooltipBody,
   tintClass,
   bloqueada,
-  sizeClass = 'h-4.5 2xl:h-6',
+  sizeClass = 'h-3.5 2xl:h-4.5',
 }: {
   src: string;
   alt: string;
@@ -472,7 +472,7 @@ export const PericiasTable: React.FC = React.memo(() => {
                           tooltipBody="Esta perícia sofre penalidade de carga (–5 no teste) se você estiver sobrecarregado."
                           tintClass={!isPericiaBloqueada ? KIT_TREINO[dadosPericia.treino] : undefined}
                           bloqueada={isPericiaBloqueada}
-                          sizeClass="h-[13px] 2xl:h-4"
+                          sizeClass="h-[11px] 2xl:h-[13px]"
                         />
                       )}
                       {dadosPericia.somenteTreinada && (
@@ -483,7 +483,7 @@ export const PericiasTable: React.FC = React.memo(() => {
                           tooltipBody="Esta perícia (ou alguns de seus usos) só pode ser utilizada se você for treinado nela."
                           tintClass={!isPericiaBloqueada ? KIT_TREINO[dadosPericia.treino] : undefined}
                           bloqueada={isPericiaBloqueada}
-                          sizeClass="h-[13px] 2xl:h-4"
+                          sizeClass="h-[11px] 2xl:h-[13px]"
                         />
                       )}
                     </div>

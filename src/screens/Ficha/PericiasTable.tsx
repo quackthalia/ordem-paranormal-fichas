@@ -380,12 +380,12 @@ export const PericiasTable: React.FC = React.memo(() => {
         <table className="w-full border-collapse text-white">
           <thead>
             <tr className="border-b border-zinc-700 text-[11px] 2xl:text-xs uppercase tracking-wider text-zinc-400">
-              <th className="py-1 2xl:py-1.5 w-12 2xl:w-14" />
+              <th className="py-1 2xl:py-1.5 w-10 2xl:w-12" />
               <th className="pl-1 2xl:pl-1.5 pr-1 2xl:pr-2 py-1 2xl:py-1.5 text-left w-full">Perícia</th>
-              <th className="px-0.5 2xl:px-1.5 py-1 2xl:py-1.5 text-center whitespace-nowrap">Dados</th>
-              <th className="px-0.5 2xl:px-1.5 py-1 2xl:py-1.5 text-center whitespace-nowrap">Bônus</th>
-              <th className="px-0.5 2xl:px-1.5 py-1 2xl:py-1.5 text-center whitespace-nowrap">Treino</th>
-              <th className="px-0.5 2xl:px-1.5 py-1 2xl:py-1.5 text-center whitespace-nowrap">Outros</th>
+              <th className="px-0.5 2xl:px-1 py-1 2xl:py-1.5 text-center whitespace-nowrap">Dados</th>
+              <th className="px-0.5 2xl:px-1 py-1 2xl:py-1.5 text-center whitespace-nowrap">Bônus</th>
+              <th className="px-0.5 2xl:px-1 py-1 2xl:py-1.5 text-center whitespace-nowrap">Treino</th>
+              <th className="px-0.5 2xl:px-1 py-1 2xl:py-1.5 text-center whitespace-nowrap">Outros</th>
             </tr>
           </thead>
           <tbody>
@@ -417,7 +417,7 @@ export const PericiasTable: React.FC = React.memo(() => {
                 <React.Fragment key={nome}>
                 <tr className={`border-b border-zinc-800/70 transition hover:bg-zinc-800/30 ${isPericiaBloqueada ? 'opacity-60 bg-red-950/10' : ''}`}>
                   <td className="py-1 2xl:py-1.5 whitespace-nowrap">
-                    <div className="flex items-center justify-end gap-2 2xl:gap-2.5 pr-1 2xl:pr-1.5">
+                    <div className="flex items-center justify-end gap-1.5 2xl:gap-2 pr-0.5 2xl:pr-1">
                       <D20HexBadge
                         qtd={atributosFinais[dadosPericia.atributo] ?? 0}
                         tintClass={!isPericiaBloqueada ? KIT_TREINO[dadosPericia.treino] : undefined}
@@ -489,7 +489,7 @@ export const PericiasTable: React.FC = React.memo(() => {
                     </div>
                   </td>
 
-                  <td className={`px-0.5 2xl:px-1.5 py-1 2xl:py-1.5 text-center text-xs 2xl:text-sm ${corTexto}`}>
+                  <td className={`px-0.5 2xl:px-1 py-1 2xl:py-1.5 text-center text-xs 2xl:text-sm ${corTexto}`}>
                     <div className="flex items-center justify-center gap-0.5">
                       <span>(</span>
                       <CustomSelect
@@ -497,7 +497,7 @@ export const PericiasTable: React.FC = React.memo(() => {
                         onChange={(val) =>
                           handleMudarPericia(nome, 'atributo', val as AtributoKey)
                         }
-                        wrapperClassName="w-11 2xl:w-14"
+                        wrapperClassName="w-10 2xl:w-12"
                         minDropdownWidth={68}
                         className={`cursor-pointer appearance-none border-none bg-transparent text-center font-bold outline-none !px-0 text-xs 2xl:text-sm ${corTexto}`}
                         hideIcon={true}
@@ -521,18 +521,18 @@ export const PericiasTable: React.FC = React.memo(() => {
                     </div>
                   </td>
 
-                  <td className={`px-0.5 2xl:px-1.5 py-1 2xl:py-1.5 text-center font-bold text-xs 2xl:text-sm whitespace-nowrap ${corTexto}`}>
+                  <td className={`px-0.5 2xl:px-1 py-1 2xl:py-1.5 text-center font-bold text-xs 2xl:text-sm whitespace-nowrap ${corTexto}`}>
                     ( {totalBonus} )
                   </td>
 
-                  <td className="px-0.5 2xl:px-1.5 py-1 2xl:py-1.5 text-center">
+                  <td className="px-0.5 2xl:px-1 py-1 2xl:py-1.5 text-center">
                     <div className="flex justify-center">
                       <CustomSelect
                         value={String(dadosPericia.treino)}
                         onChange={(val) =>
                           handleMudarPericia(nome, 'treino', Number(val))
                         }
-                        wrapperClassName="w-9 2xl:w-12"
+                        wrapperClassName="w-8 2xl:w-10"
                         minDropdownWidth={56}
                         className={`cursor-pointer appearance-none border-b bg-transparent text-center font-bold outline-none !px-0 py-0.5 text-xs 2xl:text-sm ${corTexto} ${corBorda}`}
                         hideIcon={true}
@@ -546,7 +546,7 @@ export const PericiasTable: React.FC = React.memo(() => {
                     </div>
                   </td>
 
-                  <td className="px-0.5 2xl:px-1.5 py-1 2xl:py-1.5 text-center">
+                  <td className="px-0.5 2xl:px-1 py-1 2xl:py-1.5 text-center">
                     <input
                       type="number"
                       onKeyDown={bloquearLetras}
@@ -556,7 +556,7 @@ export const PericiasTable: React.FC = React.memo(() => {
                         const bonusInternosHook = (periciasHook.bonusRegra40?.[nome] || 0) + (periciasHook.bonusVestimentas?.[nome] || 0) + (periciasHook.bonusAtributoDinamico?.[nome] || 0);
                         handleMudarPericia(nome, 'outros', Math.max(0, Number(e.target.value) - bonusRegra8 - bonusRegra13 - bonusRegra14 - bonusRegra25 - bonusRegra136 - bonusTrilha4 - bonusTrilha7 - bonusMonstruoso10 - bonusInternosHook));
                       }}
-                      className={`w-8 2xl:w-10 border-b bg-transparent text-center font-bold outline-none text-xs 2xl:text-sm ${corTexto} ${corBorda}`}
+                      className={`w-7 2xl:w-9 border-b bg-transparent text-center font-bold outline-none text-xs 2xl:text-sm ${corTexto} ${corBorda}`}
                     />
                   </td>
                 </tr>

@@ -4428,7 +4428,8 @@ return (
                                       }
                                       return nomeFinal;
                                     })()}</span>
-                                    <span className="rounded bg-blue-950/30 px-1.5 py-0.5 text-[10px] font-bold text-blue-400 border border-blue-900/50">
+                                    <span className="shrink-0 inline-flex items-center gap-1.5 rounded-full border border-blue-500/35 bg-zinc-950/85 px-2 py-[3px] font-mono text-[9.5px] font-semibold uppercase tracking-[0.1em] leading-none text-blue-400/95 shadow-[inset_0_1px_0_rgba(96,165,250,0.08)]">
+                                      <span className="h-1.5 w-1.5 rounded-full bg-blue-400 shadow-[0_0_6px_rgba(96,165,250,0.8)]" />
                                       {pe} PE
                                     </span>
                                   </div>

@@ -380,8 +380,8 @@ export const PericiasTable: React.FC = React.memo(() => {
         <table className="w-full border-collapse text-white">
           <thead>
             <tr className="border-b border-zinc-700 text-[11px] 2xl:text-xs uppercase tracking-wider text-zinc-400">
-              <th className="pr-1 2xl:pr-1.5 py-1 2xl:py-1.5 w-9 2xl:w-11" />
-              <th className="px-1 2xl:px-2 py-1 2xl:py-1.5 text-left w-full">Perícia</th>
+              <th className="pr-2.5 2xl:pr-3 py-1 2xl:py-1.5 w-10 2xl:w-12" />
+              <th className="pl-2.5 2xl:pl-3 pr-1 2xl:pr-2 py-1 2xl:py-1.5 text-left w-full">Perícia</th>
               <th className="px-0.5 2xl:px-1.5 py-1 2xl:py-1.5 text-center whitespace-nowrap">Dados</th>
               <th className="px-0.5 2xl:px-1.5 py-1 2xl:py-1.5 text-center whitespace-nowrap">Bônus</th>
               <th className="px-0.5 2xl:px-1.5 py-1 2xl:py-1.5 text-center whitespace-nowrap">Treino</th>
@@ -416,7 +416,7 @@ export const PericiasTable: React.FC = React.memo(() => {
               return (
                 <React.Fragment key={nome}>
                 <tr className={`border-b border-zinc-800/70 transition hover:bg-zinc-800/30 ${isPericiaBloqueada ? 'opacity-60 bg-red-950/10' : ''}`}>
-                  <td className="pr-1 2xl:pr-1.5 py-1 2xl:py-1.5 text-right whitespace-nowrap">
+                  <td className="pr-2.5 2xl:pr-3 py-1 2xl:py-1.5 text-right whitespace-nowrap border-r border-zinc-800/70">
                     <D20HexBadge
                       qtd={atributosFinais[dadosPericia.atributo] ?? 0}
                       tintClass={!isPericiaBloqueada ? KIT_TREINO[dadosPericia.treino] : undefined}
@@ -424,7 +424,7 @@ export const PericiasTable: React.FC = React.memo(() => {
                       bloqueada={isPericiaBloqueada}
                     />
                   </td>
-                  <td className={`px-1 2xl:px-2 py-1 2xl:py-1.5 font-bold text-xs 2xl:text-sm ${corTexto}`}>
+                  <td className={`pl-2.5 2xl:pl-3 pr-1 2xl:pr-2 py-1 2xl:py-1.5 font-bold text-xs 2xl:text-sm ${corTexto}`}>
                     <div className="flex items-center gap-1 min-w-0">
                       {nome === 'Profissão' && dadosPericia.treino >= 5 && (
                         <button

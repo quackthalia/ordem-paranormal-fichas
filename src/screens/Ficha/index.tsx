@@ -607,7 +607,7 @@ const AtributosFicha = React.memo(function AtributosFicha() {
       <div className="relative w-full max-w-[340px] aspect-square">
         <img src="/images/atributos-bg.png" alt="Atributos" className="w-full h-full object-contain pointer-events-none drop-shadow-[0_0_20px_rgba(255,255,255,0.05)]" />
 
-        <div className="absolute top-[5%] left-[3%] z-40 flex items-center gap-1.5">
+        <div className="absolute top-[4%] -left-[3%] z-40 flex items-center gap-1.5">
           <span className="font-display text-sm uppercase tracking-[0.12em] text-zinc-100 leading-none select-none">
             NEX
           </span>

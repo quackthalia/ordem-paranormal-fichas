@@ -46,14 +46,9 @@ export const AutoBadge: React.FC<AutoBadgeProps> = ({ value, compact = false, cl
           }}
           className="h-1.5 w-1.5 rounded-full shadow-[-1px_0_5px_rgba(74,222,128,0.55)]"
         />
-        <span
-          style={{
-            background: 'linear-gradient(118deg, rgba(74, 222, 128, 0.95) 48%, rgba(161, 161, 170, 0.9) 52%)',
-            WebkitBackgroundClip: 'text',
-            WebkitTextFillColor: 'transparent',
-          }}
-        >
-          Semi
+        <span>
+          <span className="text-green-400/95">Se</span>
+          <span className="text-zinc-400">mi</span>
         </span>
       </span>
     </span>

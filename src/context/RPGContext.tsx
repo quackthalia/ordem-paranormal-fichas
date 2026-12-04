@@ -260,7 +260,9 @@ interface RPGContextType {
   bonusDefesaTrilha34: number;
   cargaAtual: number;
   cargaMaxima: number;
+  cargaLimiteAbsoluto: number;
   sobrecarregado: boolean;
+  inventarioBloqueadoPorCarga: boolean;
   defOutrosBonusRegra72: number;
   defOutrosBonusRegra107: number;
   devorarIntCount: number;
@@ -1445,7 +1447,9 @@ const temPossuido = (trilhasHook.trilhaSelecionada?.Codigo_Trilha === 23 && (reg
     return total;
   }, [armasHook.armasInventario, municoesHook.municoesInventario, protecoesHook.protecoesInventario, itensHook.itensInventario, itensAmaldicoadosHook.itensAmaldicoadosInventario, modificacoesHook.modificacoes, regrasAutomaticasAtivas]);
 
+  const cargaLimiteAbsoluto = Math.max(cargaMaxima, cargaMaxima * 2 - 5);
   const sobrecarregado = cargaAtual > cargaMaxima;
+  const inventarioBloqueadoPorCarga = cargaAtual >= cargaLimiteAbsoluto;
   const bonusDeslocTotal = bonusDeslocGeral + bonusDeslocTrilha34 + (sobrecarregado ? -3 : 0);
   const deslocamentoTotalM = Math.max(0, deslocM + bonusDeslocTotal);
   const danoDeMovimento = Math.floor(deslocamentoTotalM / 1.5);
@@ -2900,7 +2904,9 @@ const temPossuido = (trilhasHook.trilhaSelecionada?.Codigo_Trilha === 23 && (reg
     bonusDefesaTrilha34,
     cargaAtual,
     cargaMaxima,
+    cargaLimiteAbsoluto,
     sobrecarregado,
+    inventarioBloqueadoPorCarga,
     escolhaRegra53, setEscolhaRegra53,
     atributosFinais,
     bonusTrilhasAtributos,
@@ -2964,7 +2970,7 @@ const temPossuido = (trilhasHook.trilhaSelecionada?.Codigo_Trilha === 23 && (reg
     devorarIntCount, necrosarForCount, inexistirAgiCount, queimarVigCount,
     maxDevorarInt, maxNecrosarFor, maxInexistirAgi, maxQueimarVig,
     bonusDeslocTrilha34, bonusDeslocTotal, deslocamentoTotalM, danoDeMovimento, bonusDefesaTrilha34,
-    cargaAtual, cargaMaxima, sobrecarregado,
+    cargaAtual, cargaMaxima, cargaLimiteAbsoluto, sobrecarregado, inventarioBloqueadoPorCarga,
     escolhaRegra53, atributosFinais, bonusTrilhasAtributos, ppMax, ppTurno,
     agenteId, agenteCriadoEm, agenteDataRegistro, fotoPersonagem, agentesSalvos,
     recarregarAgentes, iniciarNovoAgente, finalizarCriacaoAgente, abrirAgenteDoHub,

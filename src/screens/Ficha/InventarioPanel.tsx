@@ -427,7 +427,7 @@ const getBadgeCloseClasses = (minv: any) => {
 
 
 export const InventarioPanel = React.memo(function InventarioPanel() {
-  const { maldicoesHook, bonusMaldicoes, inventarioHook, atributosFinais, regrasAutomaticasAtivas, armasHook, municoesHook, protecoesHook, itensHook, itensAmaldicoadosHook, toggleVestimentaGeral, status, modificacoesHook, proficienciasTotais, rituaisHook, poderesHook, poderesExtras, regras, nivel, trilhasHook, nex, maxExplosivosAutorais, temVigilante10, temGraduado40, cargaAtual, cargaMaxima } = useRPG();
+  const { maldicoesHook, bonusMaldicoes, inventarioHook, atributosFinais, regrasAutomaticasAtivas, armasHook, municoesHook, protecoesHook, itensHook, itensAmaldicoadosHook, toggleVestimentaGeral, status, modificacoesHook, proficienciasTotais, rituaisHook, poderesHook, poderesExtras, regras, nivel, trilhasHook, nex, maxExplosivosAutorais, temVigilante10, temGraduado40, cargaAtual, cargaMaxima, cargaLimiteAbsoluto, inventarioBloqueadoPorCarga } = useRPG();
   const effectiveNex = regras["nex_experiencia"] ? nivel * 5 : nex;
   const isAniquilador = trilhasHook.trilhaSelecionada?.Codigo_Trilha === 1;
   const armaFavId = isAniquilador ? poderesExtras["aniquilador_arma_favorita"] : null;
@@ -857,7 +857,10 @@ export const InventarioPanel = React.memo(function InventarioPanel() {
         </div>
         <div className="flex flex-col gap-1 w-24">
           <label className="text-[0.65rem] font-semibold uppercase tracking-widest text-zinc-500">Carga</label>
-          <div className="flex items-center gap-1.5 rounded border border-zinc-700 bg-zinc-900 px-3 py-1.5 justify-center">
+          <div
+            title={`Máximo com sobrecarga: ${cargaLimiteAbsoluto} (acima de ${cargaMaxima}: –3m deslocamento)`}
+            className={`flex items-center gap-1.5 rounded border px-3 py-1.5 justify-center transition-colors ${inventarioBloqueadoPorCarga ? 'border-red-500/70 bg-red-950/30' : 'border-zinc-700 bg-zinc-900'}`}
+          >
             <span className={`text-sm font-bold ${cargaAtual > cargaMaxima ? 'text-red-400' : 'text-zinc-100'}`}>{cargaAtual}</span>
             <span className="text-zinc-600 text-xs">/</span>
             <span className="text-sm font-bold text-zinc-500">{cargaMaxima}</span>
@@ -1051,7 +1054,9 @@ export const InventarioPanel = React.memo(function InventarioPanel() {
                   setCreatingItemCategory(categoriaFiltro);
                 }
               }}
-              className="bg-zinc-800 border border-zinc-700 hover:bg-zinc-700 text-zinc-300 px-3 py-1.5 rounded font-bold text-[11px] uppercase tracking-wider ml-2 transition"
+              disabled={inventarioBloqueadoPorCarga}
+              title={inventarioBloqueadoPorCarga ? `Carga máxima atingida (${cargaAtual}/${cargaLimiteAbsoluto})` : undefined}
+              className={`bg-zinc-800 border border-zinc-700 text-zinc-300 px-3 py-1.5 rounded font-bold text-[11px] uppercase tracking-wider ml-2 transition ${inventarioBloqueadoPorCarga ? 'opacity-40 cursor-not-allowed' : 'hover:bg-zinc-700'}`}
             >
               Criar
             </button>
@@ -1059,7 +1064,9 @@ export const InventarioPanel = React.memo(function InventarioPanel() {
           {categoriaFiltro === 'Geral' && (
             <button
               onClick={() => setModalUnificadoAberto(true)}
-              className="bg-green-700 hover:bg-green-600 text-white px-4 py-1.5 rounded font-bold text-sm ml-2 transition"
+              disabled={inventarioBloqueadoPorCarga}
+              title={inventarioBloqueadoPorCarga ? `Carga máxima atingida (${cargaAtual}/${cargaLimiteAbsoluto})` : undefined}
+              className={`bg-green-700 text-white px-4 py-1.5 rounded font-bold text-sm ml-2 transition ${inventarioBloqueadoPorCarga ? 'opacity-40 cursor-not-allowed' : 'hover:bg-green-600'}`}
             >
               + Adicionar
             </button>
@@ -1067,7 +1074,9 @@ export const InventarioPanel = React.memo(function InventarioPanel() {
           {categoriaFiltro === 'Armas' && (
             <button
               onClick={() => setModalArmasAberto(true)}
-              className="bg-green-700 hover:bg-green-600 text-white px-4 py-1.5 rounded font-bold text-sm transition"
+              disabled={inventarioBloqueadoPorCarga}
+              title={inventarioBloqueadoPorCarga ? `Carga máxima atingida (${cargaAtual}/${cargaLimiteAbsoluto})` : undefined}
+              className={`bg-green-700 text-white px-4 py-1.5 rounded font-bold text-sm transition ${inventarioBloqueadoPorCarga ? 'opacity-40 cursor-not-allowed' : 'hover:bg-green-600'}`}
             >
               + Adicionar
             </button>
@@ -1080,7 +1089,9 @@ export const InventarioPanel = React.memo(function InventarioPanel() {
                 setMunicaoTargetArmaId(undefined);
                 setModalMunicoesAberto(true);
               }}
-              className="bg-green-700 hover:bg-green-600 text-white px-4 py-1.5 rounded font-bold text-sm transition"
+              disabled={inventarioBloqueadoPorCarga}
+              title={inventarioBloqueadoPorCarga ? `Carga máxima atingida (${cargaAtual}/${cargaLimiteAbsoluto})` : undefined}
+              className={`bg-green-700 text-white px-4 py-1.5 rounded font-bold text-sm transition ${inventarioBloqueadoPorCarga ? 'opacity-40 cursor-not-allowed' : 'hover:bg-green-600'}`}
             >
               + Adicionar
             </button>
@@ -1088,7 +1099,9 @@ export const InventarioPanel = React.memo(function InventarioPanel() {
           {categoriaFiltro === 'Proteções' && (
             <button
               onClick={() => setModalProtecoesAberto(true)}
-              className="bg-green-700 hover:bg-green-600 text-white px-4 py-1.5 rounded font-bold text-sm transition"
+              disabled={inventarioBloqueadoPorCarga}
+              title={inventarioBloqueadoPorCarga ? `Carga máxima atingida (${cargaAtual}/${cargaLimiteAbsoluto})` : undefined}
+              className={`bg-green-700 text-white px-4 py-1.5 rounded font-bold text-sm transition ${inventarioBloqueadoPorCarga ? 'opacity-40 cursor-not-allowed' : 'hover:bg-green-600'}`}
             >
               + Adicionar
             </button>
@@ -1099,7 +1112,9 @@ export const InventarioPanel = React.memo(function InventarioPanel() {
                 setAbaItensAberta(categoriaFiltro);
                 setModalItensAberto(true);
               }}
-              className="bg-green-700 hover:bg-green-600 text-white px-4 py-1.5 rounded font-bold text-sm transition"
+              disabled={inventarioBloqueadoPorCarga}
+              title={inventarioBloqueadoPorCarga ? `Carga máxima atingida (${cargaAtual}/${cargaLimiteAbsoluto})` : undefined}
+              className={`bg-green-700 text-white px-4 py-1.5 rounded font-bold text-sm transition ${inventarioBloqueadoPorCarga ? 'opacity-40 cursor-not-allowed' : 'hover:bg-green-600'}`}
             >
               + Adicionar
             </button>
@@ -1107,7 +1122,9 @@ export const InventarioPanel = React.memo(function InventarioPanel() {
           {categoriaFiltro === 'Amaldiçoados' && (
             <button
               onClick={() => setModalItensAmaldicoadosAberto(true)}
-              className="bg-purple-700 hover:bg-purple-600 text-white px-4 py-1.5 rounded font-bold text-sm transition"
+              disabled={inventarioBloqueadoPorCarga}
+              title={inventarioBloqueadoPorCarga ? `Carga máxima atingida (${cargaAtual}/${cargaLimiteAbsoluto})` : undefined}
+              className={`bg-purple-700 text-white px-4 py-1.5 rounded font-bold text-sm transition ${inventarioBloqueadoPorCarga ? 'opacity-40 cursor-not-allowed' : 'hover:bg-purple-600'}`}
             >
               + Adicionar
             </button>

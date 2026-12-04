@@ -455,13 +455,13 @@ export const FichaScreen: React.FC = () => {
       {/* Animação de fundo mantida no código, porém desativada */}
       {/* <MatrixBackground afinidade={afinidade} active={false} /> */}
       <div className="relative z-10 mx-auto flex w-full max-w-[1600px] flex-col p-4 md:p-6">
-        <div className="flex w-full justify-between gap-4 xl:gap-6 2xl:gap-10">
+        <div className="flex flex-col xl:flex-row w-full justify-between gap-4 xl:gap-6 2xl:gap-10">
         
         {/* BLOCO ESQUERDO: Header + (Atributos e Perícias) */}
-        <div className="flex flex-[1.85_1.85_64%] 2xl:flex-[2_2_66%] flex-col gap-6 min-w-0">
+        <div className="flex xl:flex-[1.85_1.85_64%] 2xl:flex-[2_2_66%] flex-col gap-6 min-w-0">
           <CharacterHeader />
           
-          <div className="flex w-full justify-between gap-4 xl:gap-6 2xl:gap-8 min-w-0">
+          <div className="flex flex-col md:flex-row w-full justify-between gap-4 xl:gap-6 2xl:gap-8 min-w-0">
             {/* COLUNA ESQUERDA: Atributos + Status + Defesa + Proteções */}
             <div className="flex flex-1 flex-col gap-5 pb-10 min-w-0">
               <AtributosFicha />
@@ -478,8 +478,8 @@ export const FichaScreen: React.FC = () => {
         </div>
 
         {/* COLUNA DIREITA: Abas (Combate, Habilidades, Rituais...) */}
-        <div className="relative min-w-[280px] flex-[1_1_36%] 2xl:flex-[1_1_34%] self-stretch">
-          <div className="absolute inset-0 pb-10 pt-[22px]">
+        <div className="relative w-full xl:w-auto xl:min-w-[300px] xl:flex-[1_1_36%] 2xl:flex-[1_1_34%] xl:self-stretch">
+          <div className="h-[72vh] min-h-[520px] xl:h-auto xl:min-h-0 xl:absolute xl:inset-0 pb-10 xl:pt-[22px]">
             <AbasPanel />
           </div>
         </div>

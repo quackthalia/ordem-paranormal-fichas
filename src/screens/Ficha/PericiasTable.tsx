@@ -27,6 +27,50 @@ const KIT_TREINO: Record<number, string> = {
   15: 'bg-amber-400',
 };
 
+/** Ícone indicador de quantidade de d20 (ex: 2[20]) antes de cada perícia, colorido conforme o grau de treino. */
+function D20HexBadge({
+  qtd,
+  tintClass,
+  corTexto,
+  bloqueada,
+}: {
+  qtd: number;
+  tintClass?: string;
+  corTexto: string;
+  bloqueada?: boolean;
+}) {
+  return (
+    <span
+      className={`inline-flex items-center gap-0.5 font-bold text-xs 2xl:text-sm leading-none select-none ${corTexto}`}
+      title={`${qtd}d20`}
+    >
+      <span className="tabular-nums">{qtd}</span>
+      <span className={`relative isolate inline-flex items-center justify-center h-[16px] w-[14px] 2xl:h-[18px] 2xl:w-[16px] shrink-0 ${bloqueada ? 'opacity-40' : ''}`}>
+        <img src="/d20-hex.png" alt="d20" className="h-full w-full object-contain block" />
+        {tintClass && (
+          <span
+            aria-hidden="true"
+            className={`pointer-events-none absolute inset-0 mix-blend-multiply ${tintClass}`}
+            style={{
+              maskImage: 'url(/d20-hex.png)',
+              WebkitMaskImage: 'url(/d20-hex.png)',
+              maskSize: 'contain',
+              WebkitMaskSize: 'contain',
+              maskRepeat: 'no-repeat',
+              WebkitMaskRepeat: 'no-repeat',
+              maskPosition: 'center',
+              WebkitMaskPosition: 'center',
+            }}
+          />
+        )}
+        <span className="pointer-events-none absolute inset-0 flex items-center justify-center text-[8px] 2xl:text-[9px] font-black tracking-tighter !text-zinc-950 leading-none pt-[0.5px]">
+          20
+        </span>
+      </span>
+    </span>
+  );
+}
+
 /** Ícone indicador de perícia (Kit ou Carga) colorido conforme o grau de treino. */
 function PericiaFlagIcon({
   src,
@@ -234,7 +278,7 @@ const ProfissaoRow = React.memo(({ prof, idx, editingProfIndex, setEditingProfIn
 export const PericiasTable: React.FC = React.memo(() => {
   const { 
     periciasHook, regrasAtivas, setRegrasAtivas, regrasAutomaticasAtivas, protecoesHook, origensHook,
-    trilhasHook, nivel, nex, regras,
+    trilhasHook, nivel, nex, regras, atributosFinais,
     bloquearIntimidacaoVampiro
   } = useRPG();
   const { pericias, handleMudarPericia, limites, totais, profissoes, setProfissoes } = periciasHook;
@@ -332,10 +376,11 @@ export const PericiasTable: React.FC = React.memo(() => {
       </Collapse>
 
       {/* TABELA */}
-      <div className="w-full flex-1 min-w-0 pl-10 2xl:pl-14">
+      <div className="w-full flex-1 min-w-0">
         <table className="w-full border-collapse text-white">
           <thead>
             <tr className="border-b border-zinc-700 text-[11px] 2xl:text-xs uppercase tracking-wider text-zinc-400">
+              <th className="pr-1 2xl:pr-1.5 py-1 2xl:py-1.5 w-9 2xl:w-11" />
               <th className="px-1 2xl:px-2 py-1 2xl:py-1.5 text-left w-full">Perícia</th>
               <th className="px-0.5 2xl:px-1.5 py-1 2xl:py-1.5 text-center whitespace-nowrap">Dados</th>
               <th className="px-0.5 2xl:px-1.5 py-1 2xl:py-1.5 text-center whitespace-nowrap">Bônus</th>
@@ -371,6 +416,14 @@ export const PericiasTable: React.FC = React.memo(() => {
               return (
                 <React.Fragment key={nome}>
                 <tr className={`border-b border-zinc-800/70 transition hover:bg-zinc-800/30 ${isPericiaBloqueada ? 'opacity-60 bg-red-950/10' : ''}`}>
+                  <td className="pr-1 2xl:pr-1.5 py-1 2xl:py-1.5 text-right whitespace-nowrap">
+                    <D20HexBadge
+                      qtd={atributosFinais[dadosPericia.atributo] ?? 0}
+                      tintClass={!isPericiaBloqueada ? KIT_TREINO[dadosPericia.treino] : undefined}
+                      corTexto={isPericiaBloqueada ? 'text-zinc-600' : (COR_TREINO[dadosPericia.treino] ?? 'text-white')}
+                      bloqueada={isPericiaBloqueada}
+                    />
+                  </td>
                   <td className={`px-1 2xl:px-2 py-1 2xl:py-1.5 font-bold text-xs 2xl:text-sm ${corTexto}`}>
                     <div className="flex items-center gap-1 min-w-0">
                       {nome === 'Profissão' && dadosPericia.treino >= 5 && (
@@ -503,7 +556,7 @@ export const PericiasTable: React.FC = React.memo(() => {
                 </tr>
                                     {nome === 'Profissão' && dadosPericia.treino >= 5 && (
                     <tr key="profissao-sub">
-                      <td colSpan={5} className="p-0 border-0">
+                      <td colSpan={6} className="p-0 border-0">
                         <div 
                           className={`grid transition-all duration-300 ease-in-out ${profissaoExpandida ? 'grid-rows-[1fr] opacity-100 border-b border-zinc-800/70' : 'grid-rows-[0fr] opacity-0'}`}
                           onTransitionEnd={(e) => {

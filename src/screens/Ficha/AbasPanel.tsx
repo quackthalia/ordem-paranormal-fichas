@@ -4428,7 +4428,8 @@ return (
                                       }
                                       return nomeFinal;
                                     })()}</span>
-                                    <span className="shrink-0 inline-flex items-center rounded bg-amber-500/10 px-1.5 py-[2px] font-mono text-[10px] font-semibold tracking-wide leading-none text-amber-400 ring-1 ring-inset ring-amber-500/25">
+                                    <span className="shrink-0 inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold tracking-wide leading-none text-amber-400/90">
+                                      <span className="text-zinc-600">·</span>
                                       {pe} PE
                                     </span>
                                   </div>

@@ -3003,7 +3003,7 @@ return (
                               <div className="flex items-center gap-3 min-w-0 flex-1">
                                 <span className="text-sm font-bold truncate text-zinc-100">{hab.nome}</span>
                                 {hab.extra && (
-                                  <span className="shrink-0 inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold tracking-wide text-amber-400/90">
+                                  <span className={`shrink-0 inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold tracking-wide ${hab.extra.toLowerCase().includes('ritua') ? 'text-green-400/95' : 'text-amber-400/90'}`}>
                                     <span className="text-zinc-600">·</span>
                                     {hab.extra}
                                   </span>
@@ -3204,27 +3204,16 @@ return (
                                 )}
 
                                 {hab.limiteCirculos && (
-                                  <div className="mt-4 rounded-lg border border-zinc-800/80 bg-zinc-950/60 p-3">
-                                    <div className="mb-2 text-[10px] font-bold uppercase tracking-wider text-zinc-500">
-                                      Limite por Círculo
-                                    </div>
-                                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                                      {([['1º Círculo', hab.limiteCirculos.c1], ['2º Círculo', hab.limiteCirculos.c2], ['3º Círculo', hab.limiteCirculos.c3], ['4º Círculo', hab.limiteCirculos.c4]] as const).map(([r, q]) => (
-                                        <div
-                                          key={r}
-                                          className={`flex items-center justify-between rounded border px-2.5 py-1.5 ${
-                                            q > 0
-                                              ? 'border-green-500/25 bg-zinc-900/70'
-                                              : 'border-zinc-800/50 bg-zinc-950/40 opacity-50'
-                                          }`}
-                                        >
-                                          <span className="text-[10px] font-semibold uppercase tracking-wider text-zinc-400">
-                                            {r}
-                                          </span>
-                                          <span className={`font-mono text-xs font-bold ${q > 0 ? 'text-green-400' : 'text-zinc-600'}`}>
-                                            {q}
-                                          </span>
-                                        </div>
+                                  <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-zinc-800/60 pt-2.5 text-xs">
+                                    <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-500">
+                                      Rituais por círculo
+                                    </span>
+                                    <div className="flex flex-wrap items-center gap-3 font-mono">
+                                      {([['1º', hab.limiteCirculos.c1], ['2º', hab.limiteCirculos.c2], ['3º', hab.limiteCirculos.c3], ['4º', hab.limiteCirculos.c4]] as const).map(([r, q]) => (
+                                        <span key={r} className={q > 0 ? 'text-zinc-300' : 'text-zinc-600'}>
+                                          <span className="text-[10px] text-zinc-500">{r} </span>
+                                          <span className={`font-bold ${q > 0 ? 'text-green-400' : 'text-zinc-600'}`}>{q}</span>
+                                        </span>
                                       ))}
                                     </div>
                                   </div>

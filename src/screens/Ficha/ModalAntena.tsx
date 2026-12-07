@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { useRPG } from '../../context/RPGContext';
 import { Collapse } from '../../components/Collapse';
-import { renderizarTextoComDados } from '../../components/TextoComDados';
 
 interface ModalAntenaProps {
   onFechar: () => void;
@@ -91,7 +90,7 @@ export const ModalAntena: React.FC<ModalAntenaProps> = ({ onFechar, onSelect }) 
                       
                       <Collapse isOpen={isExpanded} previewHeight="3em">
                         <p className="text-[11px] text-zinc-400 mb-2 leading-relaxed whitespace-pre-wrap select-none min-h-[3em]">
-                          {renderizarTextoComDados(ritual.descricao)}
+                          {ritual.descricao}
                         </p>
                       </Collapse>
                     </div>
@@ -131,7 +130,7 @@ export const ModalAntena: React.FC<ModalAntenaProps> = ({ onFechar, onSelect }) 
                       
                       <Collapse isOpen={isExpanded} previewHeight="3em">
                         <p className="text-[11px] text-zinc-400 mb-2 leading-relaxed whitespace-pre-wrap select-none min-h-[3em]">
-                          {renderizarTextoComDados(ritual.descricao)}
+                          {ritual.descricao}
                         </p>
                       </Collapse>
                     </div>

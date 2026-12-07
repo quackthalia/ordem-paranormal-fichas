@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import type { Modificacao, Maldição } from '../types';
 import { CustomSelect } from './CustomSelect';
-import { renderizarTextoComDados } from './TextoComDados';
 
 interface AprimoramentosSelectorProps {
   // Modificações
@@ -101,7 +100,7 @@ export function AprimoramentosSelector({
             >
               <div className="flex flex-col gap-1.5 pr-4">
                 <span className="font-bold text-zinc-200 text-sm">{mod.Nome_Modif}</span>
-                <p className="text-xs text-zinc-400 leading-relaxed mt-0.5">{renderizarTextoComDados(mod.Descricao_Modif)}</p>
+                <p className="text-xs text-zinc-400 leading-relaxed mt-0.5">{mod.Descricao_Modif}</p>
               </div>
               <button
                 type="button"
@@ -137,7 +136,7 @@ export function AprimoramentosSelector({
                       {elementoReal}
                     </span>
                   </div>
-                  <p className="text-xs text-zinc-400 leading-relaxed mt-0.5">{renderizarTextoComDados(mod.Descricao_Mald)}</p>
+                  <p className="text-xs text-zinc-400 leading-relaxed mt-0.5">{mod.Descricao_Mald}</p>
                   {mod.Efeito && (
                     <p className="text-[11px] text-green-500/90 italic mt-1 font-semibold">{mod.Efeito}</p>
                   )}
@@ -277,7 +276,7 @@ export function AprimoramentosSelector({
                               <div className="absolute left-0 top-0 bottom-0 w-[3px] bg-green-500 opacity-0 group-hover:opacity-100 transition-opacity"></div>
                             )}
                             <span className="font-bold text-zinc-200 text-sm group-hover:text-green-400 transition-colors">{opcao.Nome_Modif}</span>
-                            <span className="text-xs text-zinc-400 mt-2 leading-relaxed">{renderizarTextoComDados(opcao.Descricao_Modif)}</span>
+                            <span className="text-xs text-zinc-400 mt-2 leading-relaxed">{opcao.Descricao_Modif}</span>
                           </div>
                         ))}
                     </div>
@@ -345,10 +344,10 @@ export function AprimoramentosSelector({
                                   </span>
                                 )}
                               </div>
-                              <span className="text-xs text-zinc-400 mt-3 leading-relaxed block">{renderizarTextoComDados(opcao.Descricao_Mald)}</span>
+                              <span className="text-xs text-zinc-400 mt-3 leading-relaxed block">{opcao.Descricao_Mald}</span>
                               {opcao.Efeito && (
                                 <span className="inline-block mt-3 px-3 py-1.5 rounded bg-green-950/20 border border-green-900/30 text-[11px] text-green-500/90 italic">
-                                  {renderizarTextoComDados(opcao.Efeito)}
+                                  {opcao.Efeito}
                                 </span>
                               )}
                             </div>

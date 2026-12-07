@@ -11,7 +11,6 @@ import { obterCorBadge } from '../../utils/rpgRules';
 import { CharacterHeader } from './CharacterHeader';
 import { BonusCondicionaisPanel } from './BonusCondicionaisPanel';
 import { MatrixBackground } from './MatrixBackground';
-import { renderizarTextoComDados } from '../../components/TextoComDados';
 
 export const FichaScreen: React.FC = () => {
   const {
@@ -853,7 +852,7 @@ const AtributosFicha = React.memo(function AtributosFicha() {
                 </div>
               </div>
               <div className="text-[10px] text-zinc-400 leading-snug">
-                {renderizarTextoComDados(`+${2 + queimarVigCount * 2} Defesa${queimarVigCount > 0 ? ` • +${queimarVigCount}d4 Ataque` : ''}`)} {queimarVigCount > 0 && <span className="text-purple-400 font-semibold">(–{queimarVigCount} VIG)</span>}
+                +{2 + queimarVigCount * 2} Defesa{queimarVigCount > 0 ? ` • +${queimarVigCount}d4 Ataque` : ''} {queimarVigCount > 0 && <span className="text-purple-400 font-semibold">(–{queimarVigCount} VIG)</span>}
               </div>
             </div>
           </div>

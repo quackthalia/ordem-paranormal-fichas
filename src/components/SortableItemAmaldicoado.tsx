@@ -8,8 +8,6 @@ import {
   isVestimentaAmaldicoada
 } from '../utils/vestimentasRules';
 import { formatarTexto } from '../utils/formatters';
-import { substituirDadosNoHtml } from '../utils/dadosIcons';
-import { renderizarTextoComDados } from './TextoComDados';
 import { Collapse } from './Collapse';
 import { CustomSelect } from './CustomSelect';
 import { useSortable } from '@dnd-kit/sortable';
@@ -220,7 +218,7 @@ export function SortableItemAmaldicoado({ item, isExpanded, toggleExpandir, remo
                     }`}
                   >
                     {item.armaEnergeticaAtiva
-                      ? renderizarTextoComDados(`Arma Energética Ativa (${variacaoArmadura === 'Robusta' ? '4d12' : '3d10'} • +10 Atq)`)
+                      ? `Arma Energética Ativa (${variacaoArmadura === 'Robusta' ? '4d12' : '3d10'} • +10 Atq)`
                       : 'Ativar Arma Energética'}
                   </button>
                 ) : (
@@ -540,5 +538,5 @@ function formatarDescricao(texto: string): string {
     resultado = resultado.replace(/\*(.*?)\*/g, '<strong>$1</strong>');
     resultado = resultado.replace(/_(.*?)_/g, '<em>$1</em>');
   }
-  return substituirDadosNoHtml(resultado);
+  return resultado;
 }

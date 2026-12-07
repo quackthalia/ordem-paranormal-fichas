@@ -1,6 +1,5 @@
 ﻿import React from 'react';
 import { useRPG } from '../../context/RPGContext';
-import { renderizarTextoComDados } from '../../components/TextoComDados';
 
 export const BonusCondicionaisPanel: React.FC = () => {
   const { 
@@ -40,13 +39,13 @@ export const BonusCondicionaisPanel: React.FC = () => {
             {regrasAutomaticasAtivas.has(30) && (
               <div className="text-xs text-zinc-300 px-2 py-1.5 rounded border border-zinc-800/50 bg-zinc-950/30 flex gap-1.5 items-start leading-snug">
                 <span className="text-green-500 font-bold mt-[-1px]">•</span>
-                <span>{renderizarTextoComDados('+2d20 no primeiro teste de Diplomacia, Enganação, Intimidação ou Intuição que fizer em uma cena (Primeira Impressão)')}</span>
+                <span>+2d20 no primeiro teste de Diplomacia, Enganação, Intimidação ou Intuição que fizer em uma cena (Primeira Impressão)</span>
               </div>
             )}
             {regrasAutomaticasAtivas.has(2201) && (
               <div className="text-xs text-zinc-300 px-2 py-1.5 rounded border border-zinc-800/50 bg-zinc-950/30 flex gap-1.5 items-start leading-snug">
                 <span className="text-green-500 font-bold mt-[-1px]">•</span>
-                <span>{renderizarTextoComDados('+1d20 em testes de perícia para fugir em uma perseguição (Correria Desesperada)')}</span>
+                <span>+1d20 em testes de perícia para fugir em uma perseguição (Correria Desesperada)</span>
               </div>
             )}
             {temIntuitivo10 && (
@@ -59,42 +58,42 @@ export const BonusCondicionaisPanel: React.FC = () => {
               <>
                 <div className="text-xs text-zinc-300 px-2 py-1.5 rounded border border-zinc-800/50 bg-zinc-950/30 flex gap-1.5 items-start leading-snug">
                   <span className="text-green-500 font-bold mt-[-1px]">•</span>
-                  <span>{renderizarTextoComDados('+1d20 em testes para resistir a doenças (Mais Bela Infestação)')}</span>
+                  <span>+1d20 em testes para resistir a doenças (Mais Bela Infestação)</span>
                 </div>
                 <div className="text-xs text-zinc-300 px-2 py-1.5 rounded border border-zinc-800/50 bg-zinc-950/30 flex gap-1.5 items-start leading-snug">
                   <span className="text-red-400 font-bold mt-[-1px]">•</span>
-                  <span>{renderizarTextoComDados('-1d20 em testes de Percepção para ouvir (Mais Bela Infestação)')}</span>
+                  <span>-1d20 em testes de Percepção para ouvir (Mais Bela Infestação)</span>
                 </div>
               </>
             )}
             {temPerseverante40 && (
               <div className="text-xs text-zinc-300 px-2 py-1.5 rounded border border-zinc-800/50 bg-zinc-950/30 flex gap-1.5 items-start leading-snug">
                 <span className="text-green-500 font-bold mt-[-1px]">•</span>
-                <span>{renderizarTextoComDados('+1d20 em teste para fugir de um inimigo (Perseverante)')}</span>
+                <span>+1d20 em teste para fugir de um inimigo (Perseverante)</span>
               </div>
             )}
             {temMataLeao10 && (
               <>
                 <div className="text-xs text-zinc-300 px-2 py-1.5 rounded border border-zinc-800/50 bg-zinc-950/30 flex gap-1.5 items-start leading-snug">
                   <span className="text-green-500 font-bold mt-[-1px]">•</span>
-                  <span>{renderizarTextoComDados('+2d20 em testes de manobra para Agarrar (Mata Leão)')}</span>
+                  <span>+2d20 em testes de manobra para Agarrar (Mata Leão)</span>
                 </div>
                 <div className="text-xs text-zinc-300 px-2 py-1.5 rounded border border-zinc-800/50 bg-zinc-950/30 flex gap-1.5 items-start leading-snug">
                   <span className="text-green-500 font-bold mt-[-1px]">•</span>
-                  <span>{renderizarTextoComDados('+1d20 em testes para manter um ser Agarrado (Mata Leão)')}</span>
+                  <span>+1d20 em testes para manter um ser Agarrado (Mata Leão)</span>
                 </div>
               </>
             )}
             {temMonstruoso40 && isMonstruosoAtivo40 && monstruosoElemento === 'Sangue' && (
               <div className="text-xs text-zinc-300 px-2 py-1.5 rounded border border-zinc-800/50 bg-zinc-950/30 flex gap-1.5 items-start leading-snug">
                 <span className="text-green-500 font-bold mt-[-1px]">•</span>
-                <span>{renderizarTextoComDados(`Gastar ação de movimento e 1 a ${atributosFinais.FOR} PE para recuperar 1d8 PV por PE gasto (Ser Macabro - Sangue)`)}</span>
+                <span>Gastar ação de movimento e 1 a {atributosFinais.FOR} PE para recuperar 1d8 PV por PE gasto (Ser Macabro - Sangue)</span>
               </div>
             )}
             {temMonstruoso40 && isMonstruosoAtivo40 && monstruosoElemento === 'Energia' && (
               <div className="text-xs text-zinc-300 px-2 py-1.5 rounded border border-zinc-800/50 bg-zinc-950/30 flex gap-1.5 items-start leading-snug">
                 <span className="text-green-500 font-bold mt-[-1px]">•</span>
-                <span>{renderizarTextoComDados(`Gastar 1 a ${atributosFinais.AGI} PE ao acertar ataque corpo a corpo para causar +1d6 Energia por PE gasto (Ser Macabro - Energia)`)}</span>
+                <span>Gastar 1 a {atributosFinais.AGI} PE ao acertar ataque corpo a corpo para causar +1d6 Energia por PE gasto (Ser Macabro - Energia)</span>
               </div>
             )}
             
@@ -102,11 +101,11 @@ export const BonusCondicionaisPanel: React.FC = () => {
               <>
                 <div className="text-xs text-zinc-300 px-2 py-1.5 rounded border border-zinc-800/50 bg-zinc-950/30 flex gap-1.5 items-start leading-snug">
                   <span className="text-green-500 font-bold mt-[-1px]">•</span>
-                  <span>{renderizarTextoComDados('+2d20 em testes de Intuição contra pessoas que estejam alheias à sua presença (Observador Nato)')}</span>
+                  <span>+2d20 em testes de Intuição contra pessoas que estejam alheias à sua presença (Observador Nato)</span>
                 </div>
                 <div className="text-xs text-zinc-300 px-2 py-1.5 rounded border border-zinc-800/50 bg-zinc-950/30 flex gap-1.5 items-start leading-snug">
                   <span className="text-green-500 font-bold mt-[-1px]">•</span>
-                  <span>{renderizarTextoComDados('+2d20 em testes de Percepção para observar enquanto estiver escondido (Observador Nato)')}</span>
+                  <span>+2d20 em testes de Percepção para observar enquanto estiver escondido (Observador Nato)</span>
                 </div>
               </>
             )}
@@ -114,7 +113,7 @@ export const BonusCondicionaisPanel: React.FC = () => {
               <div key={idx} className="text-xs text-zinc-300 px-2 py-1.5 rounded border border-zinc-800/50 bg-zinc-950/30 flex justify-between items-start group leading-snug">
                 <div className="flex gap-1.5 items-start">
                   <span className="text-zinc-500 font-bold mt-[-1px]">•</span>
-                  <span>{renderizarTextoComDados(bonus)}</span>
+                  <span>{bonus}</span>
                 </div>
                 <button onClick={() => {
                   const lines = bonusDadosCondicionais.split('\n').filter(s => s.trim() !== '');
@@ -154,7 +153,7 @@ export const BonusCondicionaisPanel: React.FC = () => {
                 <div className="text-xs text-zinc-300 px-2 py-1.5 rounded border border-zinc-800/50 bg-zinc-950/30 flex gap-1.5 items-start leading-snug">
                   <span className="text-red-400 font-bold mt-[-1px]">•</span>
                   <span>
-                    {renderizarTextoComDados(`-1d20 em testes de resistência contra efeitos de ${elemFerido || 'seu elemento'} (Mácula Ritualística)`)}
+                    -1d20 em testes de resistência contra efeitos de {elemFerido || 'seu elemento'} (Mácula Ritualística)
                   </span>
                 </div>
               );
@@ -162,19 +161,19 @@ export const BonusCondicionaisPanel: React.FC = () => {
             {regrasAutomaticasAtivas.has(106) && (
               <div className="text-xs text-zinc-300 px-2 py-1.5 rounded border border-zinc-800/50 bg-zinc-950/30 flex gap-1.5 items-start leading-snug">
                 <span className="text-green-500 font-bold mt-[-1px]">•</span>
-                <span>{renderizarTextoComDados('+1d6 em testes baseados em Intelecto (Ser Testado - Conhecimento)')}</span>
+                <span>+1d6 em testes baseados em Intelecto (Ser Testado - Conhecimento)</span>
               </div>
             )}
             {regrasAutomaticasAtivas.has(107) && (
               <>
                 <div className="text-xs text-zinc-300 px-2 py-1.5 rounded border border-zinc-800/50 bg-zinc-950/30 flex gap-1.5 items-start leading-snug">
                   <span className="text-green-500 font-bold mt-[-1px]">•</span>
-                  <span>{renderizarTextoComDados('+1d6 em testes de ataque (Ser Testado - Energia)')}</span>
+                  <span>+1d6 em testes de ataque (Ser Testado - Energia)</span>
                 </div>
                 {queimarVigCount > 0 && (
                   <div className="text-xs text-zinc-300 px-2 py-1.5 rounded border border-zinc-800/50 bg-zinc-950/30 flex gap-1.5 items-start leading-snug">
                     <span className="text-green-500 font-bold mt-[-1px]">•</span>
-                    <span>{renderizarTextoComDados(`+${queimarVigCount}d4 em testes de ataque (Ser Testado - Energia)`)}</span>
+                    <span>+{queimarVigCount}d4 em testes de ataque (Ser Testado - Energia)</span>
                   </div>
                 )}
               </>
@@ -182,7 +181,7 @@ export const BonusCondicionaisPanel: React.FC = () => {
             {regrasAutomaticasAtivas.has(108) && (
               <div className="text-xs text-zinc-300 px-2 py-1.5 rounded border border-zinc-800/50 bg-zinc-950/30 flex gap-1.5 items-start leading-snug">
                 <span className="text-green-500 font-bold mt-[-1px]">•</span>
-                <span>{renderizarTextoComDados('+1d8 em testes de ataques corpo a corpo (Ser Expurgado - Sangue)')}</span>
+                <span>+1d8 em testes de ataques corpo a corpo (Ser Expurgado - Sangue)</span>
               </div>
             )}
             
@@ -190,7 +189,7 @@ export const BonusCondicionaisPanel: React.FC = () => {
               <div key={idx} className="text-xs text-zinc-300 px-2 py-1.5 rounded border border-zinc-800/50 bg-zinc-950/30 flex justify-between items-start group leading-snug">
                 <div className="flex gap-1.5 items-start">
                   <span className="text-zinc-500 font-bold mt-[-1px]">•</span>
-                  <span>{renderizarTextoComDados(bonus)}</span>
+                  <span>{bonus}</span>
                 </div>
                 <button onClick={() => {
                   const lines = bonusDadosAtivos.split('\n').filter(s => s.trim() !== '');

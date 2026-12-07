@@ -21,14 +21,14 @@ export const DADO_SPECS: Record<DadoLados, DadoSpec> = {
   6: {
     shape: 'rect',
     numClass: 'op-dado-num-1',
-    paddingTop: '0.5px',
+    paddingTop: '2px',
   },
   8: {
     shape: 'polygon',
     points: '12,0.8 23.2,12 12,23.2 0.8,12',
     strokeWidth: 0.9,
     numClass: 'op-dado-num-1',
-    paddingTop: '0.5px',
+    paddingTop: '2px',
   },
   10: {
     shape: 'polygon',

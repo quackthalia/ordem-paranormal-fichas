@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useRPG } from '../context/RPGContext';
-import type { CatalisadorArmaduraRobotica, ItemAmaldicoadoInventario, VariacaoArmaduraRobotica } from '../types';
+import type { ItemAmaldicoadoInventario, VariacaoArmaduraRobotica } from '../types';
 import {
   extrairVariacaoArmadura,
   filtrarDescricaoArmaduraRobotica,
@@ -343,32 +343,6 @@ export function SortableItemAmaldicoado({ item, isExpanded, toggleExpandir, remo
                   );
                 })}
               </div>
-
-              {variacaoArmadura === 'Mística' && (
-                <div className="flex flex-col gap-1 pt-2 border-t border-zinc-800/60">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
-                    Catalisador de Energia
-                  </span>
-                  <CustomSelect
-                    value={item.catalisadorArmadura || ''}
-                    onChange={(val) =>
-                      itensAmaldicoadosHook.atualizarItemInventario(item.id, {
-                        catalisadorArmadura: (val || undefined) as CatalisadorArmaduraRobotica | undefined,
-                      })
-                    }
-                    options={[
-                      { value: '', label: 'Selecione um catalisador...' },
-                      { value: 'Ampliador', label: 'Ampliador (+1 passo alcance ou 2× área)' },
-                      { value: 'Perturbador', label: 'Perturbador (+2 DT em Energia)' },
-                      { value: 'Potencializador', label: 'Potencializador (+1 dado de dano)' },
-                      { value: 'Prolongador', label: 'Prolongador (duração dobrada)' },
-                    ]}
-                    placeholder="Selecione um catalisador..."
-                    className="w-full text-xs"
-                    wrapperClassName="w-full"
-                  />
-                </div>
-              )}
             </div>
           )}
           

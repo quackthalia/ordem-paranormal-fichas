@@ -380,7 +380,6 @@ export interface ItemAmaldicoado {
 }
 
 export type VariacaoArmaduraRobotica = 'Robusta' | 'Esguia' | 'Mística';
-export type CatalisadorArmaduraRobotica = 'Ampliador' | 'Perturbador' | 'Potencializador' | 'Prolongador';
 
 export interface ItemAmaldicoadoInventario {
   id: string;
@@ -390,7 +389,6 @@ export interface ItemAmaldicoadoInventario {
   variacaoArmadura?: VariacaoArmaduraRobotica;
   armaEnergeticaAtiva?: boolean;
   campoProtetorAtivo?: boolean;
-  catalisadorArmadura?: CatalisadorArmaduraRobotica;
   descOriginalArmadura?: string;
 }
 

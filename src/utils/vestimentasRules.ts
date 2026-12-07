@@ -11,7 +11,6 @@ export interface VestimentasBonus {
   atributos: Partial<Record<AtributoKey, number>>;
   temProtecaoPesada: boolean;
   temProtecaoLeve: boolean;
-  bonusDtEnergia: number;
 }
 
 /**
@@ -163,7 +162,6 @@ export function calcularBonusVestimentas(
   const atributos: Partial<Record<AtributoKey, number>> = {};
   let temProtecaoPesada = false;
   let temProtecaoLeve = false;
-  let bonusDtEnergia = 0;
 
   const equipadas = itensAmaldicoadosInventario.filter(
     i => i.equipado && isVestimentaAmaldicoada(i.item)
@@ -261,9 +259,6 @@ export function calcularBonusVestimentas(
       } else if (variacao === 'Mística') {
         atributos.PRE = (atributos.PRE || 0) + 1;
         atributos.INT = (atributos.INT || 0) + 1;
-        if (inv.catalisadorArmadura === 'Perturbador') {
-          bonusDtEnergia += 2;
-        }
         if (inv.campoProtetorAtivo) {
           resistenciasExtras.push('Balístico/Corte/Impacto/Perfuração 30 (Médio+)');
           vulnerabilidadesExtras.push('Balístico/Corte/Impacto/Perfuração (Curto/Adjacente)');
@@ -282,7 +277,6 @@ export function calcularBonusVestimentas(
     vulnerabilidadesExtras,
     atributos,
     temProtecaoPesada,
-    temProtecaoLeve,
-    bonusDtEnergia
+    temProtecaoLeve
   };
 }

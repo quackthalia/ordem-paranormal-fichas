@@ -285,7 +285,6 @@ const AbasPanelInner: React.FC = () => {
     temVampiro10, temVampiro40, temVampiro65, temVampiro99, vampiroArquetipo,
     temServente10, temServente40, temServente65, temServente99, serventeElementoPrimario, serventeElementoSecundario,
     temGraduado10, temGraduado40, temGraduado65, temLamina10, temExorcista40, temPossuido65,
-    bonusVestimentas,
   } = useRPG();
 
   const [escolhendoRitualPlaceholder, setEscolhendoRitualPlaceholder] = React.useState<{ origem: string, nex?: number, maxCirculo?: number, circuloFixo?: number, elementoFiltro?: string } | null>(null);
@@ -4379,8 +4378,7 @@ return (
                             });
                             const bonusDtEspecialista = temEspecialistaElemento ? 2 : 0;
                             const bonusDtGraduado65 = temGraduado65 ? 5 : 0;
-                            const bonusDtArmadura = elemento.toLowerCase() === 'energia' ? (bonusVestimentas?.bonusDtEnergia || 0) : 0;
-                            const baseDT = 10 + (atributosFinais[atrParaDT] || 0) + nivel + (hasAntena ? 3 : 0) + (bonusMaldicoes?.bonusDT || 0) + bonusDtMonstruoso + bonusDtEspecialista + bonusDtGraduado65 + bonusDtArmadura;
+                            const baseDT = 10 + (atributosFinais[atrParaDT] || 0) + nivel + (hasAntena ? 3 : 0) + (bonusMaldicoes?.bonusDT || 0) + bonusDtMonstruoso + bonusDtEspecialista + bonusDtGraduado65;
                             
                             return (
                               <div key={elemento} className="mt-2 mb-2 flex flex-col gap-2.5">
@@ -4388,7 +4386,7 @@ return (
                                   <span className="h-2 w-2 rounded-full shrink-0" style={{ background: obterCorBadge(elemento) || '#52525b' }}></span>
                                   <span className="text-[0.6rem] font-bold uppercase tracking-[0.15em] text-zinc-500">{elemento}</span>
                                   <div className="flex-1 border-t border-zinc-800/50"></div>
-                                  <span className="text-[10px] font-bold uppercase tracking-widest text-zinc-500" title={`10 + ${atrParaDT} + Nível${bonusDtGraduado65 ? ' + 5 (Rituais Eficientes)' : ''}${bonusDtMonstruoso ? ' + 2 (Tatuagem Ritualística)' : ''}${bonusDtEspecialista ? ' + 2 (Especialista em Elemento)' : ''}${bonusDtArmadura ? ' + 2 (Armadura Mística - Perturbador)' : ''}`}>DT {baseDT}</span>
+                                  <span className="text-[10px] font-bold uppercase tracking-widest text-zinc-500" title={`10 + ${atrParaDT} + Nível${bonusDtGraduado65 ? ' + 5 (Rituais Eficientes)' : ''}${bonusDtMonstruoso ? ' + 2 (Tatuagem Ritualística)' : ''}${bonusDtEspecialista ? ' + 2 (Especialista em Elemento)' : ''}`}>DT {baseDT}</span>
                                 </div>
                                 <div className="flex flex-col gap-2.5">
                                 {ritualsOfElement.map(ritual => {

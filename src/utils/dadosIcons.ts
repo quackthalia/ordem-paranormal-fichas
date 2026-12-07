@@ -16,7 +16,7 @@ export const DADO_SPECS: Record<DadoLados, DadoSpec> = {
     points: '12,1.2 23.2,21.8 0.8,21.8',
     strokeWidth: 1.1,
     numClass: 'op-dado-num-1',
-    paddingTop: '5px',
+    paddingTop: '3.5px',
   },
   6: {
     shape: 'rect',
@@ -36,7 +36,7 @@ export const DADO_SPECS: Record<DadoLados, DadoSpec> = {
     strokeWidth: 0.9,
     numClass: 'op-dado-num-2',
     paddingTop: '0.5px',
-    paddingRight: '1px',
+    paddingRight: '0.5px',
   },
   12: {
     shape: 'polygon',
@@ -62,15 +62,16 @@ export function gerarDadoBadgeHtml(lados: DadoLados): string {
   const spec = DADO_SPECS[lados];
   const shapeHtml =
     spec.shape === 'rect'
-      ? '<rect x="2" y="2" width="20" height="20" rx="2.5" fill="currentColor" />'
+      ? '<rect x="3.8" y="3.8" width="16.4" height="16.4" rx="2.2" fill="currentColor" />'
       : `<polygon points="${spec.points}" fill="currentColor" stroke="currentColor" stroke-width="${spec.strokeWidth ?? 1}" stroke-linejoin="round" />`;
   const styleParts: string[] = [];
   if (spec.paddingTop) styleParts.push(`padding-top:${spec.paddingTop}`);
   if (spec.paddingBottom) styleParts.push(`padding-bottom:${spec.paddingBottom}`);
   if (spec.paddingRight) styleParts.push(`padding-right:${spec.paddingRight}`);
   const styleAttr = styleParts.length > 0 ? ` style="${styleParts.join(';')}"` : '';
+  const badgeClass = lados === 6 ? 'op-dado-badge op-dado-badge-d6' : 'op-dado-badge';
 
-  return `<span class="op-dado-badge" aria-hidden="true"><svg class="op-dado-svg" viewBox="0 0 24 24">${shapeHtml}</svg><span class="op-dado-num ${spec.numClass}"${styleAttr}>${lados}</span></span>`;
+  return `<span class="${badgeClass}" aria-hidden="true"><svg class="op-dado-svg" viewBox="0 0 24 24">${shapeHtml}</svg><span class="op-dado-num ${spec.numClass}"${styleAttr}>${lados}</span></span>`;
 }
 
 /** Substitui notações de dados (d4..d20) mantendo a quantidade como texto normal e trocando o dado pelo ícone. */

@@ -171,13 +171,17 @@ body:has(.fixed.inset-0) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: clamp(17px, 1.4em, 20px);
-  height: clamp(17px, 1.4em, 20px);
-  vertical-align: -0.28em;
-  margin-left: 1.5px;
+  width: clamp(14px, 1.18em, 17px);
+  height: clamp(14px, 1.18em, 17px);
+  vertical-align: -0.2em;
+  margin-left: 0;
   line-height: 1;
   user-select: none;
   flex-shrink: 0;
+}
+
+.op-dado-badge-d6 {
+  margin-left: -1px;
 }
 
 .op-dado-svg {
@@ -201,10 +205,10 @@ body:has(.fixed.inset-0) {
 }
 
 .op-dado-num-1 {
-  font-size: 9.5px;
+  font-size: 8.5px;
 }
 
 .op-dado-num-2 {
-  font-size: 8.5px;
-  letter-spacing: -0.05em;
+  font-size: 7.5px;
+  letter-spacing: -0.04em;
 }

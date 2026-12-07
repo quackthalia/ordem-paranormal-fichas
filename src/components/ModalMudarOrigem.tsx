@@ -5,6 +5,7 @@ import type { Origem } from '../types';
 import { Collapse } from './Collapse';
 import { CustomSelect } from './CustomSelect';
 import { AutoBadge } from './AutoBadge';
+import { substituirDadosNoHtml } from '../utils/dadosIcons';
 
 function formatarDescricao(texto: string): string {
   if (!texto) return '';
@@ -19,7 +20,7 @@ function formatarDescricao(texto: string): string {
   }
   resultado = resultado.replace(/\+\+([\s\S]*?)\+\+/g, '<span class="semi-auto-part">$1</span>');
   resultado = resultado.replace(/\n/g, '<br />');
-  return resultado;
+  return substituirDadosNoHtml(resultado);
 }
 
 interface ModalMudarOrigemProps {

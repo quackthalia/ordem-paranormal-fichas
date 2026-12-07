@@ -8,6 +8,7 @@ import type { Poder } from '../types';
 import { verificarPreRequisitos, formatarTextoPreRequisitos } from '../utils/preRequisitos';
 import type { ContextoPreRequisitos } from '../utils/preRequisitos';
 import { ModalEscolherRitualAprendido } from './ModalEscolherRitualAprendido';
+import { substituirDadosNoHtml } from '../utils/dadosIcons';
 
 function formatarDescricao(texto: string): string {
   if (!texto) return '';
@@ -21,7 +22,7 @@ function formatarDescricao(texto: string): string {
     resultado = resultado.replace(/_(.*?)_/g, '<em>$1</em>');
   }
   resultado = resultado.replace(/\n/g, '<br />');
-  return resultado;
+  return substituirDadosNoHtml(resultado);
 }
 
 export const ModalPoderOutraClasse: React.FC<{ isOpen: boolean; onClose: () => void; categoriaPermitida?: 'combate' | 'utilidade' | 'gerais' }> = ({ isOpen, onClose, categoriaPermitida }) => {

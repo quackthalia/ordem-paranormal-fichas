@@ -305,7 +305,9 @@ interface RPGContextType {
   ) => Promise<void>;
 }
 
-const RPGContext = createContext<RPGContextType | null>(null);
+const RPGContext: React.Context<RPGContextType | null> =
+  ((globalThis as any).__OP_RPG_CONTEXT__ as React.Context<RPGContextType | null> | undefined) ??
+  ((globalThis as any).__OP_RPG_CONTEXT__ = createContext<RPGContextType | null>(null));
 
 // ============================================================
 // PROVIDER

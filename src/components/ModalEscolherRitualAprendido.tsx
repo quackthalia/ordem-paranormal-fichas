@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { InputOtimizado } from './InputOtimizado';
 import { Collapse } from './Collapse';
 import type { Ritual } from '../types';
+import { substituirDadosNoHtml } from '../utils/dadosIcons';
 
 interface Props {
   isOpen: boolean;
@@ -43,7 +44,7 @@ function formatarDescricao(texto: string): string {
     resultado = resultado.replace(/_(.*?)_/g, '<em>$1</em>');
   }
   resultado = resultado.replace(/\n/g, '<br />');
-  return resultado;
+  return substituirDadosNoHtml(resultado);
 }
 
 export const ModalEscolherRitualAprendido: React.FC<Props> = ({ 

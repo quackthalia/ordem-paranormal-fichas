@@ -1,4 +1,5 @@
 import React from 'react';
+import { renderizarTextoComDados } from '../components/TextoComDados';
 
 export function formatarTexto(texto: string) {
   if (!texto) return texto;
@@ -9,11 +10,11 @@ export function formatarTexto(texto: string) {
   
   return parts.map((part, index) => {
     if (part.startsWith('*') && part.endsWith('*') && part.length > 2) {
-      return <strong key={index} className="font-bold text-zinc-200">{part.slice(1, -1)}</strong>;
+      return <strong key={index} className="font-bold text-zinc-200">{renderizarTextoComDados(part.slice(1, -1))}</strong>;
     }
     if (part.startsWith('_') && part.endsWith('_') && part.length > 2) {
-      return <em key={index} className="italic">{part.slice(1, -1)}</em>;
+      return <em key={index} className="italic">{renderizarTextoComDados(part.slice(1, -1))}</em>;
     }
-    return part;
+    return <React.Fragment key={index}>{renderizarTextoComDados(part)}</React.Fragment>;
   });
 }

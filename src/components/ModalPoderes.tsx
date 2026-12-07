@@ -11,6 +11,7 @@ import type { AbaModalPoderes, Poder } from '../types';
 import { verificarPreRequisitos, formatarTextoPreRequisitos } from '../utils/preRequisitos';
 import type { ContextoPreRequisitos } from '../utils/preRequisitos';
 import { sortPorElementoENome, calcularNivel } from '../utils/rpgRules';
+import { substituirDadosNoHtml } from '../utils/dadosIcons';
 
 const PATAMARES_COMBATE = [15, 25, 35, 45, 55, 65, 75, 85, 95];
 
@@ -50,7 +51,7 @@ function formatarDescricao(texto: string): string {
     resultado = resultado.replace(/_(.*?)_/g, '<em>$1</em>');
   }
   resultado = resultado.replace(/\n/g, '<br />');
-  return resultado;
+  return substituirDadosNoHtml(resultado);
 }
 
 /** Card de poder (reutilizado) */

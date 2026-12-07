@@ -7,6 +7,7 @@ import type { Poder, PoderParanormal, Trilha } from '../types';
 import { sortPorElementoENome, calcularNivel } from '../utils/rpgRules';
 import { useRPG } from '../context/RPGContext';
 import { verificarPreRequisitos, formatarTextoPreRequisitos } from '../utils/preRequisitos';
+import { substituirDadosNoHtml } from '../utils/dadosIcons';
 
 function formatarDescricao(texto: string): string {
   if (!texto) return '';
@@ -20,7 +21,7 @@ function formatarDescricao(texto: string): string {
     resultado = resultado.replace(/_(.*?)_/g, '<em>$1</em>');
   }
   resultado = resultado.replace(/\n/g, '<br />');
-  return resultado;
+  return substituirDadosNoHtml(resultado);
 }
 
 const CORES_ELEMENTOS: Record<string, string> = {

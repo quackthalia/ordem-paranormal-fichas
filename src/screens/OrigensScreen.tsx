@@ -2,6 +2,7 @@ import React from 'react';
 import { useRPG } from '../context/RPGContext';
 import { Collapse } from '../components/Collapse';
 import { CustomSelect } from '../components/CustomSelect';
+import { renderizarTextoComDados } from '../components/TextoComDados';
 
 export const OrigensScreen: React.FC = () => {
   const { setTelaAtual, origensHook } = useRPG();
@@ -230,7 +231,7 @@ export const OrigensScreen: React.FC = () => {
 
                   <p>
                     <strong className="text-green-500">{origem.Nome_Poder}. </strong>
-                    {origem.Descricao_Poder}
+                    {renderizarTextoComDados(origem.Descricao_Poder)}
                   </p>
                 </div>
               

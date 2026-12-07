@@ -3,6 +3,7 @@ import { useRPG } from '../context/RPGContext';
 import type { ItemAmaldicoadoInventario } from '../types';
 import { isVestimentaAmaldicoada } from '../utils/vestimentasRules';
 import { formatarTexto } from '../utils/formatters';
+import { substituirDadosNoHtml } from '../utils/dadosIcons';
 import { Collapse } from './Collapse';
 import { CustomSelect } from './CustomSelect';
 import { useSortable } from '@dnd-kit/sortable';
@@ -416,5 +417,5 @@ function formatarDescricao(texto: string): string {
     resultado = resultado.replace(/\*(.*?)\*/g, '<strong>$1</strong>');
     resultado = resultado.replace(/_(.*?)_/g, '<em>$1</em>');
   }
-  return resultado;
+  return substituirDadosNoHtml(resultado);
 }

@@ -160,3 +160,21 @@ body:has(.fixed.inset-0) {
 .fixed.inset-0 {
   overscroll-behavior: contain;
 }
+
+/* Ícones inline de dados do sistema (d4, d6, d8, d10, d12, d20) */
+.op-dado-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  vertical-align: -0.22em;
+  line-height: 1;
+}
+
+.op-dado-svg {
+  display: inline-block;
+  width: 1.25em;
+  height: 1.25em;
+  flex-shrink: 0;
+}

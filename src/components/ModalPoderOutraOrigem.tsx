@@ -8,6 +8,7 @@ import { supabase } from '../services/supabase';
 import type { Origem } from '../types';
 import { ModalEscolherRitualAprendido } from './ModalEscolherRitualAprendido';
 import type { ContextoPreRequisitos } from '../utils/preRequisitos';
+import { substituirDadosNoHtml } from '../utils/dadosIcons';
 
 function formatarDescricao(texto: string): string {
   if (!texto) return '';
@@ -22,7 +23,7 @@ function formatarDescricao(texto: string): string {
   }
   resultado = resultado.replace(/\+\+([\s\S]*?)\+\+/g, '<span class="semi-auto-part">$1</span>');
   resultado = resultado.replace(/\n/g, '<br />');
-  return resultado;
+  return substituirDadosNoHtml(resultado);
 }
 
 export const ModalPoderOutraOrigem: React.FC<{ isOpen: boolean; onClose: () => void }> = ({ isOpen, onClose }) => {

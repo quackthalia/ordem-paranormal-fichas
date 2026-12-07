@@ -6,6 +6,7 @@ import { ModalMunicoes } from './ModalMunicoes';
 import { ModalGranadas } from './ModalGranadas';
 import { ModalAntena } from './ModalAntena';
 import { CustomSelect } from '../../components/CustomSelect';
+import { renderizarTextoComDados } from '../../components/TextoComDados';
 
 const ATRIBUTO_OPTIONS = [
   { label: 'FOR', value: 'FOR' },
@@ -559,7 +560,7 @@ const ArmaCombateCard: React.FC<ArmaCombateCardProps> = React.memo(({ armaInv, e
                 <span className="relative group/imp cursor-help">
                   <span className="text-sm text-orange-400">🔨</span>
                   <span className="absolute left-full top-0 -mt-1 ml-2 opacity-0 invisible group-hover/imp:opacity-100 group-hover/imp:visible transition-all duration-300 group-hover/imp:delay-500 delay-0 w-52 p-2 bg-zinc-800 border border-zinc-700 text-xs text-zinc-300 rounded z-50 text-center shadow-lg pointer-events-none">
-                    Arma improvisada: Sofre -1d20 em testes de ataque com essa arma.
+                    {renderizarTextoComDados('Arma improvisada: Sofre -1d20 em testes de ataque com essa arma.')}
                   </span>
                 </span>
               )}
@@ -575,7 +576,7 @@ const ArmaCombateCard: React.FC<ArmaCombateCardProps> = React.memo(({ armaInv, e
               <span className="relative group/auto cursor-help">
                 <span className="text-sm text-blue-400">🔄</span>
                 <span className="absolute left-full top-0 -mt-1 ml-2 opacity-0 invisible group-hover/auto:opacity-100 group-hover/auto:visible transition-all duration-300 group-hover/auto:delay-500 delay-0 w-52 p-2 bg-zinc-800 border border-zinc-700 text-xs text-zinc-300 rounded z-50 text-center shadow-lg pointer-events-none">
-                  Pode disparar rajadas. Quando dispara uma rajada, você sofre -1d20 no teste de ataque, mas causa 1 dado de dano adicional do mesmo tipo.
+                  {renderizarTextoComDados('Pode disparar rajadas. Quando dispara uma rajada, você sofre -1d20 no teste de ataque, mas causa 1 dado de dano adicional do mesmo tipo.')}
                 </span>
               </span>
             )}
@@ -583,7 +584,7 @@ const ArmaCombateCard: React.FC<ArmaCombateCardProps> = React.memo(({ armaInv, e
               <span className="relative group/prof cursor-help">
                 <span className="text-sm text-red-500">⚠️</span>
                 <span className="absolute left-full top-0 -mt-1 ml-2 opacity-0 invisible group-hover/prof:opacity-100 group-hover/prof:visible transition-all duration-300 group-hover/prof:delay-500 delay-0 w-52 p-2 bg-zinc-800 border border-zinc-700 text-xs text-zinc-300 rounded z-50 text-center shadow-lg pointer-events-none">
-                  Você não possui proficiência com esta arma, recebendo -2d20 em testes de ataque com ela.
+                  {renderizarTextoComDados('Você não possui proficiência com esta arma, recebendo -2d20 em testes de ataque com ela.')}
                 </span>
               </span>
             )}
@@ -612,7 +613,7 @@ const ArmaCombateCard: React.FC<ArmaCombateCardProps> = React.memo(({ armaInv, e
             )}
           </div>
           <span className="text-xs text-zinc-400">
-            <span className="font-bold text-green-400">Dano:</span> {danoHeader.replace(/\[.*?\]/g, '') || '-'} 
+            <span className="font-bold text-green-400">Dano:</span> {renderizarTextoComDados(danoHeader.replace(/\[.*?\]/g, '') || '-')} 
             <span className="mx-2 text-zinc-700">|</span>
             {isLancadorGranadas ? (
                 <><span className="font-bold text-green-400">DT:</span> {dtGranada}</>
@@ -623,7 +624,7 @@ const ArmaCombateCard: React.FC<ArmaCombateCardProps> = React.memo(({ armaInv, e
                   {armaInv.id === 'mordida-virtual' && arma.Especial_Arma && (
                     <>
                       <span className="mx-2 text-zinc-700">|</span>
-                      <span className="font-bold text-green-400">Custo:</span> <span className="text-zinc-300 font-semibold">{arma.Especial_Arma}</span>
+                      <span className="font-bold text-green-400">Custo:</span> <span className="text-zinc-300 font-semibold">{renderizarTextoComDados(arma.Especial_Arma)}</span>
                     </>
                   )}
 
@@ -716,7 +717,7 @@ const ArmaCombateCard: React.FC<ArmaCombateCardProps> = React.memo(({ armaInv, e
             
                 {activeAmmo?.municao?.granada_dano && (
                   <span className="text-zinc-300 w-full">
-                    <span className="font-bold text-green-400">Explosivo:</span> {activeAmmo.municao.granada_dano} (DT {activeAmmo.municao.granada_dt || '-'})
+                    <span className="font-bold text-green-400">Explosivo:</span> {renderizarTextoComDados(activeAmmo.municao.granada_dano)} (DT {activeAmmo.municao.granada_dt || '-'})
                   </span>
                 )}
               </div>
@@ -728,7 +729,7 @@ const ArmaCombateCard: React.FC<ArmaCombateCardProps> = React.memo(({ armaInv, e
             <div className="flex flex-wrap gap-x-4 gap-y-1 mb-1">
               {parsedDano.map((pd, index) => (
                 <span key={index} className="text-zinc-300">
-                  <span className="font-bold text-green-400 capitalize">{pd.label.toLowerCase()}:</span> {pd.valor} <span className="text-zinc-500 text-[10px] ml-1">({pd.tipo})</span>
+                  <span className="font-bold text-green-400 capitalize">{pd.label.toLowerCase()}:</span> {renderizarTextoComDados(pd.valor)} <span className="text-zinc-500 text-[10px] ml-1">({pd.tipo})</span>
                 </span>
               ))}
             </div>
@@ -765,7 +766,7 @@ const ArmaCombateCard: React.FC<ArmaCombateCardProps> = React.memo(({ armaInv, e
                 Efeito:
               </span>
               <div className="mt-1 flex flex-col gap-1 text-zinc-300">
-                {armaInv.arma.Descricao_Item}
+                {renderizarTextoComDados(armaInv.arma.Descricao_Item)}
               </div>
             </div>
           )}

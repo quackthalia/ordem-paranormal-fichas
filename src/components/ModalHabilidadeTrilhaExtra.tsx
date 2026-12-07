@@ -7,6 +7,7 @@ import { InputOtimizado } from './InputOtimizado';
 import { useRPG } from '../context/RPGContext';
 import { calcularNivel } from '../utils/rpgRules';
 import type { Trilha } from '../types';
+import { substituirDadosNoHtml } from '../utils/dadosIcons';
 
 function formatarDescricao(texto: string): string {
   if (!texto) return '';
@@ -21,7 +22,7 @@ function formatarDescricao(texto: string): string {
   }
   resultado = resultado.replace(/\+\+([\s\S]*?)\+\+/g, '<span class="semi-auto-part">$1</span>');
   resultado = resultado.replace(/\n/g, '<br />');
-  return resultado;
+  return substituirDadosNoHtml(resultado);
 }
 
 interface ModalHabilidadeTrilhaExtraProps {

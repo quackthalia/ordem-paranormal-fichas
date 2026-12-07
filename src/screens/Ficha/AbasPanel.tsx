@@ -10,6 +10,8 @@ import { CustomSelect } from '../../components/CustomSelect';
 import { Collapse } from '../../components/Collapse';
 import { AutoBadge } from '../../components/AutoBadge';
 import { ModalEditarTrilha } from '../../components/ModalEditarTrilha';
+import { substituirDadosNoHtml } from '../../utils/dadosIcons';
+import { renderizarTextoComDados } from '../../components/TextoComDados';
 import type { HabilidadeItem, CategoriaHabilidade, VersaoRitual } from '../../types';
 import {
   calcularBonusAtaqueEspecial,
@@ -195,7 +197,7 @@ function formatarDescricao(texto: string): string {
   }
   resultado = resultado.replace(/\+\+([\s\S]*?)\+\+/g, '<span class="semi-auto-part">$1</span>');
   resultado = resultado.replace(/\n/g, '<br />');
-  return resultado;
+  return substituirDadosNoHtml(resultado);
 }
 
 /**
@@ -1907,7 +1909,7 @@ const AbasPanelInner: React.FC = () => {
                                                     : 'bg-zinc-900 border-zinc-800 text-zinc-400 hover:border-zinc-700 hover:text-zinc-200'
                                                 }`}
                                               >
-                                                Já era Veterano (+1d20)
+                                                {renderizarTextoComDados('Já era Veterano (+1d20)')}
                                               </button>
                                             </div>
                                           </div>
@@ -2223,7 +2225,7 @@ const AbasPanelInner: React.FC = () => {
                                               />
                                             )}
                                             <span className="font-bold text-zinc-200 text-xs truncate">
-                                              {regras['nex_experiencia'] ? `Nível ${calcularNivel(nexLvl)}` : `NEX ${nexLvl}%`} - <span className="text-zinc-300">{vampNomeOpcaoEscolhida ? `${nomeHab} — ${vampNomeOpcaoEscolhida}` : nomeHab}</span>
+                                              {regras['nex_experiencia'] ? `Nível ${calcularNivel(nexLvl)}` : `NEX ${nexLvl}%`} - <span className="text-zinc-300">{renderizarTextoComDados(vampNomeOpcaoEscolhida ? `${nomeHab} — ${vampNomeOpcaoEscolhida}` : nomeHab)}</span>
                                             </span>
                                             <AutoBadge value={(t as any)[`Auto_${nexLvl}`]} compact />
                                           </div>
@@ -2670,7 +2672,7 @@ return (
                                                 <p className="text-xs text-zinc-300">
                                                   {afinidadeEscolhida.toLowerCase() === 'sangue' && 'Poder de código 204: Presente da Obsessão (Sangue) — Uma vez por rodada, você pode gastar 6 PE para recuperar 50 PV. Quando faz isso, até o início do seu próximo turno, os bônus por treinamento em suas perícias baseadas em Força e Vigor, e em Intimidação, mudam para +35. As demais perícias baseadas em Presença mudam para –10. Você pode ativar esse poder mesmo inconsciente.'}
                                                    {afinidadeEscolhida.toLowerCase() === 'morte' && 'Poder de código 205: Presente do Tempo (Morte) — Uma vez por rodada, você pode gastar 6 PE para receber um turno adicional na última contagem de iniciativa da rodada. Você pode ativar essa habilidade mesmo inconsciente.'}
-                                                   {afinidadeEscolhida.toLowerCase() === 'conhecimento' && 'Poder de código 206: Presente do Saber (Conhecimento) — Uma vez por cena, você pode gastar 6 PE para reescrever uma fração de seu próprio ser. Você recebe um poder qualquer até o fim da cena. Você deve cumprir os pré-requisitos do poder escolhido, e não pode escolher poderes de trilha de NEX 99%. A cada vez que usa este poder, você deve fazer um teste de Vontade (DT 15 + 5 para cada vez que usou este poder na mesma missão). Se falhar, perde 1d6 pontos de Sanidade para cada vez que usou esse poder nesta missão.'}
+                                                   {afinidadeEscolhida.toLowerCase() === 'conhecimento' && renderizarTextoComDados('Poder de código 206: Presente do Saber (Conhecimento) — Uma vez por cena, você pode gastar 6 PE para reescrever uma fração de seu próprio ser. Você recebe um poder qualquer até o fim da cena. Você deve cumprir os pré-requisitos do poder escolhido, e não pode escolher poderes de trilha de NEX 99%. A cada vez que usa este poder, você deve fazer um teste de Vontade (DT 15 + 5 para cada vez que usou este poder na mesma missão). Se falhar, perde 1d6 pontos de Sanidade para cada vez que usou esse poder nesta missão.')}
                                                    {afinidadeEscolhida.toLowerCase() === 'energia' && 'Poder de código 207: Presente do Espaço (Energia) — Uma vez por rodada, você pode gastar 6 PE para se teletransportar para outro ponto em alcance médio. Você não precisa conhecer o local para onde vai nem precisa vê-lo, mas se teletransportar-se para um espaço ocupado vai ser arremessado para o espaço disponível mais próximo.'}
                                                  </p>
                                               </div>
@@ -2707,7 +2709,7 @@ return (
                                                        : 'bg-zinc-900 border-zinc-800 text-zinc-400 hover:border-zinc-700 hover:text-zinc-200'
                                                    }`}
                                                  >
-                                                   Já era Veterano (+1d20)
+                                                   {renderizarTextoComDados('Já era Veterano (+1d20)')}
                                                  </button>
                                                </div>
                                              </div>

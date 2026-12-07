@@ -379,11 +379,19 @@ export interface ItemAmaldicoado {
   ritualSeloKey?: string;
 }
 
+export type VariacaoArmaduraRobotica = 'Robusta' | 'Esguia' | 'Mística';
+export type CatalisadorArmaduraRobotica = 'Ampliador' | 'Perturbador' | 'Potencializador' | 'Prolongador';
+
 export interface ItemAmaldicoadoInventario {
   id: string;
   item: ItemAmaldicoado;
   equipado?: boolean;
   defesaAtualToracica?: number;
+  variacaoArmadura?: VariacaoArmaduraRobotica;
+  armaEnergeticaAtiva?: boolean;
+  campoProtetorAtivo?: boolean;
+  catalisadorArmadura?: CatalisadorArmaduraRobotica;
+  descOriginalArmadura?: string;
 }
 
 export interface GrupoArma {

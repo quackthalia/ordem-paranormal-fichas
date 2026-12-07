@@ -125,7 +125,7 @@ interface ArmaCombateCardProps {
 }
 
 const ArmaCombateCard: React.FC<ArmaCombateCardProps> = React.memo(({ armaInv, estaExpandida, toggleExpandir, modificacoesHook, maldicoesHook, onAddMunicao, municoesHook, itensHook, armasHook }) => {
-  const { atributosFinais, proficienciasTotais, regrasAutomaticasAtivas, status, regras, trilhasHook, poderesExtras, nivel, nex, danoDeMovimento, bonusMaldicoes, devorarIntCount, temDobroPerito, protecoesHook } = useRPG();
+  const { atributosFinais, proficienciasTotais, regrasAutomaticasAtivas, status, regras, trilhasHook, poderesExtras, nivel, nex, danoDeMovimento, bonusMaldicoes, bonusVestimentas, devorarIntCount, temDobroPerito, protecoesHook } = useRPG();
   const effectiveNex = regras['nex_experiencia'] ? (nivel * 5) : nex;
   const isAniquilador = trilhasHook.trilhaSelecionada?.Codigo_Trilha === 1;
   const armaFavId = isAniquilador ? poderesExtras["aniquilador_arma_favorita"] : null;
@@ -426,12 +426,12 @@ const ArmaCombateCard: React.FC<ArmaCombateCardProps> = React.memo(({ armaInv, e
     danoSelecionadoEditado = danoSelecionadoEditado.replace(/(\d+)d(\d+)/gi, (m, p1, p2) => `${Number(p1) + 1}d${p2}`);
   }
   // Regra 137 (Cavaleiro - Armadura Real): vestindo Proteção Pesada, ataques corpo a corpo com arma de duas mãos somam metade da Defesa da proteção no dano
-  if (regrasAutomaticasAtivas.has(137) && isCorpoACorpo && protecoesHook) {
+  if (regrasAutomaticasAtivas.has(137) && isCorpoACorpo && (protecoesHook || bonusVestimentas?.temProtecaoPesada)) {
     const empLower = (arma.Empunhadura_Arma || '').toLowerCase();
     const empParts = empLower.includes('/') ? empLower.split('/').map(s => s.trim()) : [empLower];
     const empAtual = empParts[currentDanoIdx] ?? empParts[0] ?? '';
     if (empAtual.includes('duas m') || empAtual.includes('2 m')) {
-      const protecoesPesadasEquipadas = protecoesHook.protecoesInventario.filter(
+      const protecoesPesadasEquipadas = (protecoesHook?.protecoesInventario || []).filter(
         p => p.equipado && p.protecao.Proficiencia?.toLowerCase().includes('pesada') && !p.protecao.Nome_Protecao?.toLowerCase().includes('escudo')
       );
       let maxDefPesada = 0;
@@ -451,6 +451,9 @@ const ArmaCombateCard: React.FC<ArmaCombateCardProps> = React.memo(({ armaInv, e
         const totalDef = baseDef + extraMod + extraMald;
         if (totalDef > maxDefPesada) maxDefPesada = totalDef;
       });
+      if (bonusVestimentas?.temProtecaoPesada && maxDefPesada < 10) {
+        maxDefPesada = 10;
+      }
       const bonusCavaleiro = Math.floor(maxDefPesada / 2);
       if (bonusCavaleiro > 0) {
         extrasStr += `+${bonusCavaleiro}`;
@@ -520,6 +523,9 @@ const ArmaCombateCard: React.FC<ArmaCombateCardProps> = React.memo(({ armaInv, e
   let bonusAtaque = 0;
     if (arma.Nome_Item?.trim().toLowerCase().includes('enraivecido') || arma.Nome_Item?.trim().toLowerCase().includes('arcabuz dos moretti')) {
       bonusAtaque += 2;
+    }
+    if (armaInv.id === 'arma-energetica-robusta-virtual' || armaInv.id === 'arma-energetica-esguia-virtual') {
+      bonusAtaque += 10;
     }
     // Bônus de ataque vem apenas de modificações (como Certeira, Alongada, etc.)
   modsAtivas.forEach(m => {
@@ -667,7 +673,7 @@ const ArmaCombateCard: React.FC<ArmaCombateCardProps> = React.memo(({ armaInv, e
         <div className="mt-3 pt-3 border-t border-zinc-800/50 flex flex-col gap-2 relative z-10 text-xs">
           
           {/* MUNIÇÃO ACOPLADA */}
-          {(((arma.Tipo_Arma?.toLowerCase() !== 'corpo a corpo' && arma.Tipo_Arma?.toLowerCase() !== 'corpo-a-corpo') || arma.Nome_Item?.trim().toLowerCase() === 'a antena' || arma.Nome_Item?.trim().toLowerCase() === 'a antena\r') && arma.Tipo_Arma && !(arma.Nome_Item?.toLowerCase().includes('arcabuz dos moretti') || arma.Nome_Item?.toLowerCase().includes('fuzil alheio'))) && (
+          {(((arma.Tipo_Arma?.toLowerCase() !== 'corpo a corpo' && arma.Tipo_Arma?.toLowerCase() !== 'corpo-a-corpo') || arma.Nome_Item?.trim().toLowerCase() === 'a antena' || arma.Nome_Item?.trim().toLowerCase() === 'a antena\r') && arma.Tipo_Arma && armaInv.id !== 'arma-energetica-esguia-virtual' && !(arma.Nome_Item?.toLowerCase().includes('arcabuz dos moretti') || arma.Nome_Item?.toLowerCase().includes('fuzil alheio'))) && (
             <div className="flex items-center gap-x-2 gap-y-1 mb-1 flex-wrap">
               <span className="text-zinc-300">
                 <span className="font-bold text-green-400">{municoesAcopladasList[0]?.isRitual ? 'Ritual:' : 'Munição:'}</span>{' '}
@@ -759,7 +765,7 @@ const ArmaCombateCard: React.FC<ArmaCombateCardProps> = React.memo(({ armaInv, e
             )}
           </div>
 
-          {armaInv.id === 'mordida-virtual' && armaInv.arma.Descricao_Item && (
+          {(armaInv.id === 'mordida-virtual' || armaInv.id === 'arma-energetica-robusta-virtual' || armaInv.id === 'arma-energetica-esguia-virtual') && armaInv.arma.Descricao_Item && (
             <div className="mt-2 pt-2 border-t border-zinc-800/50 text-xs text-zinc-300 leading-relaxed whitespace-pre-line">
               <span className="font-bold text-green-400">
                 Efeito:

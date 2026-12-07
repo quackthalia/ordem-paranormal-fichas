@@ -283,7 +283,7 @@ export const PericiasTable: React.FC = React.memo(() => {
     trilhasHook, nivel, nex, regras, atributosFinais,
     jaTinhaPericiaTrilha, jaTinhaProfissaoTrilha, poderesExtras,
     poderesHook, temExorcista40, temMonstruoso10, temMonstruoso40, isMonstruosoAtivo10, isMonstruosoAtivo40, monstruosoElemento,
-    bloquearIntimidacaoVampiro
+    bloquearIntimidacaoVampiro, bonusVestimentas
   } = useRPG();
   const { pericias, handleMudarPericia, limites, totais, profissoes, setProfissoes } = periciasHook;
 
@@ -307,7 +307,7 @@ export const PericiasTable: React.FC = React.memo(() => {
     }
   };
 
-  const temProtecaoLeve = protecoesHook?.protecoesInventario.some(p => p.equipado && p.protecao.Proficiencia?.toLowerCase().includes('leve')) || false;
+  const temProtecaoLeve = protecoesHook?.protecoesInventario.some(p => p.equipado && p.protecao.Proficiencia?.toLowerCase().includes('leve')) || bonusVestimentas?.temProtecaoLeve || false;
 
   const formatarDescricaoHTML = (texto: string) => {
     let resultado = texto;

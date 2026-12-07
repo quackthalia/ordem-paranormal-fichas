@@ -764,7 +764,15 @@ export const InventarioPanel = React.memo(function InventarioPanel() {
   };
 
   const armasExibidas = useMemo(() => {
-    const base = (armasHook?.armasInventario || []).filter(a => a.id !== 'coronhada-virtual' && a.id !== 'ataque-desarmado-virtual' && a.id !== 'mordida-virtual' && a.id !== 'golpe-desarmado-acrobacia-virtual');
+    const base = (armasHook?.armasInventario || []).filter(
+      a =>
+        a.id !== 'coronhada-virtual' &&
+        a.id !== 'ataque-desarmado-virtual' &&
+        a.id !== 'mordida-virtual' &&
+        a.id !== 'golpe-desarmado-acrobacia-virtual' &&
+        a.id !== 'arma-energetica-robusta-virtual' &&
+        a.id !== 'arma-energetica-esguia-virtual'
+    );
     if (!buscaItem) return base;
     const search = buscaItem.toLowerCase();
     return base.filter((item: ArmaInventario) => item.arma.Nome_Item.toLowerCase().includes(search));

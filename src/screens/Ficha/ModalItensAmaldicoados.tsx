@@ -3,6 +3,8 @@ import { useRPG } from '../../context/RPGContext';
 import { formatarTexto } from '../../utils/formatters';
 import { CustomSelect } from '../../components/CustomSelect';
 import { Collapse } from '../../components/Collapse';
+import { isArmaduraRobotica, filtrarDescricaoArmaduraRobotica } from '../../utils/vestimentasRules';
+import type { VariacaoArmaduraRobotica } from '../../types';
 
 interface ModalItensAmaldicoadosProps {
   isEmbedded?: boolean;
@@ -29,6 +31,7 @@ export function ModalItensAmaldicoados({ isEmbedded, aberto, fechar }: ModalIten
       setFiltroCategoria('Todas');
       setFiltroEspacos('Todos');
       setFiltroFonte('Todas');
+      setEscolhendoArmadura(null);
     }
   }, [aberto]);
   
@@ -39,6 +42,7 @@ export function ModalItensAmaldicoados({ isEmbedded, aberto, fechar }: ModalIten
   const [filtroCategoria, setFiltroCategoria] = useState<string>('Todas');
   const [filtroEspacos, setFiltroEspacos] = useState<string>('Todos');
   const [filtroFonte, setFiltroFonte] = useState<string>('Todas');
+  const [escolhendoArmadura, setEscolhendoArmadura] = useState<number | null>(null);
 
   const itensFiltrados = useMemo(() => {
     let baseItens = [
@@ -261,170 +265,149 @@ export function ModalItensAmaldicoados({ isEmbedded, aberto, fechar }: ModalIten
               <span className="text-zinc-500 italic">Nenhum item amaldiçoado encontrado.</span>
               <span className="text-zinc-700 text-xs">Total na base: {itens.length}</span>
             </div>
-          ) : (
-            <div className="flex flex-col md:flex-row gap-3 items-start">
-              <div className="flex flex-col gap-3 w-full flex-1 min-w-0">
-                {itensFiltrados.filter((_, i) => i % 2 === 0).map(item => {
-                  const isExpanded = !!expandidos[item.Codigo_Item_Ama];
-                  return (
-                    <div 
-                      key={item.Codigo_Item_Ama}
-                      className={`bg-zinc-900/40 border border-zinc-800/80 rounded p-2 hover:border-green-500/50 hover:bg-zinc-900/80 group flex flex-col  overflow-hidden transition-all duration-300 ease-in-out cursor-pointer`} onClick={() => toggleExpandir(item.Codigo_Item_Ama)}
-                    >
-                      <div className="flex items-start justify-between gap-2 mb-2  " >
-                        <h3 className="font-bold text-zinc-200 group-hover:text-green-400 transition select-none flex-1 mt-0.5 truncate">
-                          {item.Nome_Ama}
-                        </h3>
-                        <div className="flex items-center gap-2">
-                          {item.Elemento_Ama ? (() => {
-                              const elStr = item.Elemento_Ama.toLowerCase();
-                              const corText = elStr.includes('medo') ? 'bg-zinc-200/80 text-zinc-950 px-1' :
-                                              elStr.includes('sangue') ? 'text-red-500' :
-                                              elStr.includes('morte') ? 'bg-black/50 text-white px-1' :
-                                              elStr.includes('conhecimento') ? 'text-yellow-500' :
-                                              elStr.includes('energia') ? 'text-purple-500' : 
-                                              'text-zinc-400';
-                              return (
-                                <span className={`text-[10px] font-bold rounded-sm truncate uppercase tracking-wider w-fit ${corText}`}>
-                                  {item.Elemento_Ama}
-                                </span>
-                              );
-                          })() : <span className="text-[10px] font-bold text-zinc-500 truncate uppercase tracking-wider">Sem Elemento</span>}
-                          <div className="w-5 text-center text-zinc-500 text-xs flex-shrink-0">{isExpanded ? '▲' : '▼'}</div>
-                        </div>
-                      </div>
-                      
-                      <div className="flex-1 " >
-                        <Collapse isOpen={isExpanded} previewHeight="36px">
-                          <p className="text-xs text-zinc-400 mb-2 leading-relaxed whitespace-pre-wrap select-none ">
-                            {formatarTexto(item.Desc_Ama)}
-                          </p>
-                        </Collapse>
-                      </div>
+          ) : (() => {
+            const VARIACOES_ARMADURA: VariacaoArmaduraRobotica[] = ['Robusta', 'Esguia', 'Mística'];
+            const renderCard = (item: any) => {
+              const isExpanded = !!expandidos[item.Codigo_Item_Ama];
+              const isArmaduraRob = item._tipo !== 'arma' && isArmaduraRobotica(item);
+              const estaEscolhendoTipo = isArmaduraRob && escolhendoArmadura === item.Codigo_Item_Ama;
 
-                      <div className="flex flex-nowrap items-center gap-2 mt-auto overflow-hidden transition-all duration-300 ease-in-out text-[11px] border-t border-zinc-800/50 pt-2">
-                        <span className="text-zinc-500">
-                          <span className="text-zinc-400 font-semibold">Espaços:</span> {item.Espacos_Ama}
-                        </span>
-                        <span className="text-zinc-500 flex items-center gap-1">
-                          • <span className="text-zinc-400 font-semibold">Categoria:</span> <span className={`uppercase tracking-wider text-zinc-400`}>{item.Categoria_Ama}</span>
-                        </span>
-                        
-                        <button 
+              return (
+                <div 
+                  key={item.Codigo_Item_Ama}
+                  className="bg-zinc-900/40 border border-zinc-800/80 rounded p-2 hover:border-green-500/50 hover:bg-zinc-900/80 group flex flex-col overflow-hidden transition-all duration-300 ease-in-out cursor-pointer"
+                  onClick={() => toggleExpandir(item.Codigo_Item_Ama)}
+                >
+                  <div className="flex items-start justify-between gap-2 mb-2">
+                    <h3 className="font-bold text-zinc-200 group-hover:text-green-400 transition select-none flex-1 mt-0.5 truncate">
+                      {String(item.Nome_Ama || '').trim()}
+                    </h3>
+                    <div className="flex items-center gap-2">
+                      {item.Elemento_Ama ? (() => {
+                          const elStr = item.Elemento_Ama.toLowerCase();
+                          const corText = elStr.includes('medo') ? 'bg-zinc-200/80 text-zinc-950 px-1' :
+                                          elStr.includes('sangue') ? 'text-red-500' :
+                                          elStr.includes('morte') ? 'bg-black/50 text-white px-1' :
+                                          elStr.includes('conhecimento') ? 'text-yellow-500' :
+                                          elStr.includes('energia') ? 'text-purple-500' : 
+                                          'text-zinc-400';
+                          return (
+                            <span className={`text-[10px] font-bold rounded-sm truncate uppercase tracking-wider w-fit ${corText}`}>
+                              {item.Elemento_Ama}
+                            </span>
+                          );
+                      })() : <span className="text-[10px] font-bold text-zinc-500 truncate uppercase tracking-wider">Sem Elemento</span>}
+                      <div className="w-5 text-center text-zinc-500 text-xs flex-shrink-0">{isExpanded ? '▲' : '▼'}</div>
+                    </div>
+                  </div>
+                  
+                  <div className="flex-1">
+                    <Collapse isOpen={isExpanded} previewHeight="36px">
+                      <p className="text-xs text-zinc-400 mb-2 leading-relaxed whitespace-pre-wrap select-none">
+                        {formatarTexto(item.Desc_Ama)}
+                      </p>
+                    </Collapse>
+                  </div>
+
+                  <div className="flex flex-nowrap items-center gap-2 mt-auto overflow-hidden transition-all duration-300 ease-in-out text-[11px] border-t border-zinc-800/50 pt-2">
+                    <span className="text-zinc-500">
+                      <span className="text-zinc-400 font-semibold">Espaços:</span> {item.Espacos_Ama}
+                    </span>
+                    <span className="text-zinc-500 flex items-center gap-1">
+                      • <span className="text-zinc-400 font-semibold">Categoria:</span> <span className="uppercase tracking-wider text-zinc-400">{item.Categoria_Ama}</span>
+                    </span>
+                    
+                    {estaEscolhendoTipo ? (
+                      <div
+                        className="ml-auto flex gap-1 items-center bg-zinc-950 p-1 rounded border border-zinc-800 shrink-0"
+                        onClick={e => e.stopPropagation()}
+                      >
+                        <span className="text-[0.55rem] text-zinc-500 uppercase font-bold px-1 hidden sm:inline">Tipo:</span>
+                        {VARIACOES_ARMADURA.map(variacao => (
+                          <button
+                            key={variacao}
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              const nomeLimpo = String(item.Nome_Ama || '').trim();
+                              const descOrig = String(item.Desc_Ama || '');
+                              adicionarItem(
+                                {
+                                  ...item,
+                                  Nome_Ama: `${nomeLimpo} (${variacao})`,
+                                  Desc_Ama: filtrarDescricaoArmaduraRobotica(descOrig, variacao),
+                                },
+                                {
+                                  variacaoArmadura: variacao,
+                                  descOriginalArmadura: descOrig,
+                                }
+                              );
+                              setEscolhendoArmadura(null);
+                              fechar();
+                            }}
+                            className="rounded px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-zinc-900 hover:bg-purple-900/60 text-zinc-200 hover:text-purple-200 border border-zinc-700 hover:border-purple-600/70 transition-colors"
+                          >
+                            {variacao}
+                          </button>
+                        ))}
+                        <button
+                          type="button"
                           onClick={(e) => {
                             e.stopPropagation();
-                            if (item._tipo === 'arma') {
-    armasHook?.adicionarArma({ ...item, isAmaldicoada: true, isDuplaObsessivaLinked: item.Nome_Item?.includes('Dupla Obsessiva') ? true : undefined });
-    if (item.Nome_Item === 'Dupla Obsessiva (Maça)') {
-      const florete = armasAmaldicoadas?.find(a => a.Nome_Item === 'Dupla Obsessiva (Florete)');
-      if (florete) armasHook?.adicionarArma({ ...florete, Dano_Secundario: florete['Dano-Arma_Sec'], _tipo: 'arma', isAmaldicoada: true, isDuplaObsessivaLinked: true, isDuplaObsessivaCompanion: true });
-    }
-    if (item.Nome_Item === 'Dupla Obsessiva (Florete)') {
-      const maca = armasAmaldicoadas?.find(a => a.Nome_Item === 'Dupla Obsessiva (Maça)');
-      if (maca) armasHook?.adicionarArma({ ...maca, Dano_Secundario: maca['Dano-Arma_Sec'], _tipo: 'arma', isAmaldicoada: true, isDuplaObsessivaLinked: true, isDuplaObsessivaCompanion: true });
-    }
-        console.log('Adicionou arma amaldicoada', item.Nome_Item);
-  } else {
-    if (item.Nome_Ama === 'Dedo Decepado') {
-        window.localStorage.setItem('dedoDecepadoAguardando', JSON.stringify(item));
-        setNexModalAberto(`extra_dedo_decepado_${Date.now()}`);
-      } else {
-        adicionarItem(item);
-      }
-  }
-                            fechar();
+                            setEscolhendoArmadura(null);
                           }}
-                          className="ml-auto shrink-0 px-3 py-1 bg-green-700 hover:bg-green-600 text-white rounded font-bold text-[10px] uppercase tracking-wider transition-colors active:scale-95"
+                          className="ml-0.5 rounded px-1 py-0.5 text-[10px] font-bold text-zinc-500 hover:text-zinc-100 hover:bg-zinc-800 transition-colors"
                         >
-                          + Adicionar
+                          ✕
                         </button>
                       </div>
-                    </div>
-                  );
-                })}
-              </div>
-              <div className="flex flex-col gap-3 w-full flex-1 min-w-0">
-                {itensFiltrados.filter((_, i) => i % 2 !== 0).map(item => {
-                  const isExpanded = !!expandidos[item.Codigo_Item_Ama];
-                  return (
-                    <div 
-                      key={item.Codigo_Item_Ama}
-                      className={`bg-zinc-900/40 border border-zinc-800/80 rounded p-2 hover:border-green-500/50 hover:bg-zinc-900/80 group flex flex-col  overflow-hidden transition-all duration-300 ease-in-out cursor-pointer`} onClick={() => toggleExpandir(item.Codigo_Item_Ama)}
-                    >
-                      <div className="flex items-start justify-between gap-2 mb-2  " >
-                        <h3 className="font-bold text-zinc-200 group-hover:text-green-400 transition select-none flex-1 mt-0.5 truncate">
-                          {item.Nome_Ama}
-                        </h3>
-                        <div className="flex items-center gap-2">
-                          {item.Elemento_Ama ? (() => {
-                              const elStr = item.Elemento_Ama.toLowerCase();
-                              const corText = elStr.includes('medo') ? 'bg-zinc-200/80 text-zinc-950 px-1' :
-                                              elStr.includes('sangue') ? 'text-red-500' :
-                                              elStr.includes('morte') ? 'bg-black/50 text-white px-1' :
-                                              elStr.includes('conhecimento') ? 'text-yellow-500' :
-                                              elStr.includes('energia') ? 'text-purple-500' : 
-                                              'text-zinc-400';
-                              return (
-                                <span className={`text-[10px] font-bold rounded-sm truncate uppercase tracking-wider w-fit ${corText}`}>
-                                  {item.Elemento_Ama}
-                                </span>
-                              );
-                          })() : <span className="text-[10px] font-bold text-zinc-500 truncate uppercase tracking-wider">Sem Elemento</span>}
-                          <div className="w-5 text-center text-zinc-500 text-xs flex-shrink-0">{isExpanded ? '▲' : '▼'}</div>
-                        </div>
-                      </div>
-                      
-                      <div className="flex-1 " >
-                        <Collapse isOpen={isExpanded} previewHeight="36px">
-                          <p className="text-xs text-zinc-400 mb-2 leading-relaxed whitespace-pre-wrap select-none ">
-                            {formatarTexto(item.Desc_Ama)}
-                          </p>
-                        </Collapse>
-                      </div>
+                    ) : (
+                      <button 
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          if (item._tipo === 'arma') {
+                            armasHook?.adicionarArma({ ...item, isAmaldicoada: true, isDuplaObsessivaLinked: item.Nome_Item?.includes('Dupla Obsessiva') ? true : undefined });
+                            if (item.Nome_Item === 'Dupla Obsessiva (Maça)') {
+                              const florete = armasAmaldicoadas?.find(a => a.Nome_Item === 'Dupla Obsessiva (Florete)');
+                              if (florete) armasHook?.adicionarArma({ ...florete, Dano_Secundario: florete['Dano-Arma_Sec'], _tipo: 'arma', isAmaldicoada: true, isDuplaObsessivaLinked: true, isDuplaObsessivaCompanion: true });
+                            }
+                            if (item.Nome_Item === 'Dupla Obsessiva (Florete)') {
+                              const maca = armasAmaldicoadas?.find(a => a.Nome_Item === 'Dupla Obsessiva (Maça)');
+                              if (maca) armasHook?.adicionarArma({ ...maca, Dano_Secundario: maca['Dano-Arma_Sec'], _tipo: 'arma', isAmaldicoada: true, isDuplaObsessivaLinked: true, isDuplaObsessivaCompanion: true });
+                            }
+                            fechar();
+                          } else if (isArmaduraRob) {
+                            setEscolhendoArmadura(item.Codigo_Item_Ama);
+                          } else if (item.Nome_Ama === 'Dedo Decepado') {
+                            window.localStorage.setItem('dedoDecepadoAguardando', JSON.stringify(item));
+                            setNexModalAberto(`extra_dedo_decepado_${Date.now()}`);
+                            fechar();
+                          } else {
+                            adicionarItem(item);
+                            fechar();
+                          }
+                        }}
+                        className="ml-auto shrink-0 px-3 py-1 bg-green-700 hover:bg-green-600 text-white rounded font-bold text-[10px] uppercase tracking-wider transition-colors active:scale-95"
+                      >
+                        + Adicionar
+                      </button>
+                    )}
+                  </div>
+                </div>
+              );
+            };
 
-                      <div className="flex flex-nowrap items-center gap-2 mt-auto overflow-hidden transition-all duration-300 ease-in-out text-[11px] border-t border-zinc-800/50 pt-2">
-                        <span className="text-zinc-500">
-                          <span className="text-zinc-400 font-semibold">Espaços:</span> {item.Espacos_Ama}
-                        </span>
-                        <span className="text-zinc-500 flex items-center gap-1">
-                          • <span className="text-zinc-400 font-semibold">Categoria:</span> <span className={`uppercase tracking-wider text-zinc-400`}>{item.Categoria_Ama}</span>
-                        </span>
-                        
-                        <button 
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            if (item._tipo === 'arma') {
-    armasHook?.adicionarArma({ ...item, isAmaldicoada: true, isDuplaObsessivaLinked: item.Nome_Item?.includes('Dupla Obsessiva') ? true : undefined }); 
-    if (item.Nome_Item === 'Dupla Obsessiva (Maça)') {
-      const florete = armasAmaldicoadas?.find(a => a.Nome_Item === 'Dupla Obsessiva (Florete)');
-      if (florete) armasHook?.adicionarArma({ ...florete, Dano_Secundario: florete['Dano-Arma_Sec'], _tipo: 'arma', isAmaldicoada: true, isDuplaObsessivaLinked: true, isDuplaObsessivaCompanion: true });
-    }
-    if (item.Nome_Item === 'Dupla Obsessiva (Florete)') {
-      const maca = armasAmaldicoadas?.find(a => a.Nome_Item === 'Dupla Obsessiva (Maça)');
-      if (maca) armasHook?.adicionarArma({ ...maca, Dano_Secundario: maca['Dano-Arma_Sec'], _tipo: 'arma', isAmaldicoada: true, isDuplaObsessivaLinked: true, isDuplaObsessivaCompanion: true });
-    }
-        console.log('Adicionou arma amaldicoada', item.Nome_Item);
-  } else {
-    if (item.Nome_Ama === 'Dedo Decepado') {
-        window.localStorage.setItem('dedoDecepadoAguardando', JSON.stringify(item));
-        setNexModalAberto(`extra_dedo_decepado_${Date.now()}`);
-      } else {
-        adicionarItem(item);
-      }
-  }
-                            fechar();
-                          }}
-                          className="ml-auto shrink-0 px-3 py-1 bg-green-700 hover:bg-green-600 text-white rounded font-bold text-[10px] uppercase tracking-wider transition-colors active:scale-95"
-                        >
-                          + Adicionar
-                        </button>
-                      </div>
-                    </div>
-                  );
-                })}
+            return (
+              <div className="flex flex-col md:flex-row gap-3 items-start">
+                <div className="flex flex-col gap-3 w-full flex-1 min-w-0">
+                  {itensFiltrados.filter((_, i) => i % 2 === 0).map(renderCard)}
+                </div>
+                <div className="flex flex-col gap-3 w-full flex-1 min-w-0">
+                  {itensFiltrados.filter((_, i) => i % 2 !== 0).map(renderCard)}
+                </div>
               </div>
-            </div>
-          )}
+            );
+          })()}
         </div>
       </div>
   );

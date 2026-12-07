@@ -1,4 +1,4 @@
-import type { ItemAmaldicoadoInventario, ItemGeralInventario } from '../types';
+import type { AtributoKey, ItemAmaldicoadoInventario, ItemGeralInventario, VariacaoArmaduraRobotica } from '../types';
 
 export interface VestimentasBonus {
   pv: number;
@@ -8,6 +8,10 @@ export interface VestimentasBonus {
   pericias: Record<string, number>;
   resistenciasExtras: string[];
   vulnerabilidadesExtras: string[];
+  atributos: Partial<Record<AtributoKey, number>>;
+  temProtecaoPesada: boolean;
+  temProtecaoLeve: boolean;
+  bonusDtEnergia: number;
 }
 
 /**
@@ -57,12 +61,79 @@ export function calcularBonusPericiasItensGerais(
   return total;
 }
 
+export function isArmaduraRobotica(item: {
+  Codigo_Item_Ama: number;
+  Nome_Ama?: string | null;
+}): boolean {
+  const nome = String(item.Nome_Ama || '').trim().toLowerCase();
+  return (
+    item.Codigo_Item_Ama === 70 ||
+    nome.includes('armadura robótica inteligente') ||
+    nome.includes('armadura robotica inteligente')
+  );
+}
+
+export function extrairVariacaoArmadura(
+  inv: ItemAmaldicoadoInventario
+): VariacaoArmaduraRobotica | null {
+  if (inv.variacaoArmadura) return inv.variacaoArmadura;
+  const nome = String(inv.item?.Nome_Ama || '').trim().toLowerCase();
+  if (nome.includes('(robusta)')) return 'Robusta';
+  if (nome.includes('(esguia)')) return 'Esguia';
+  if (nome.includes('(mística)') || nome.includes('(mistica)')) return 'Mística';
+  return null;
+}
+
+export function filtrarDescricaoArmaduraRobotica(
+  descCompleta: string,
+  variacao: VariacaoArmaduraRobotica
+): string {
+  const linhas = String(descCompleta || '').split(/\r?\n/);
+  const bulletRegex = /^\s*•\s*\*?(Robusta|Esguia|M[íi]stica)\b/i;
+
+  const firstBulletIdx = linhas.findIndex(l => bulletRegex.test(l));
+  if (firstBulletIdx === -1) return descCompleta;
+
+  let lastBulletIdx = firstBulletIdx;
+  for (let i = firstBulletIdx; i < linhas.length; i++) {
+    if (bulletRegex.test(linhas[i])) lastBulletIdx = i;
+  }
+
+  const normalizar = (s: string) =>
+    s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const alvoNorm = normalizar(variacao);
+
+  const introLines = linhas
+    .slice(0, firstBulletIdx)
+    .map(l =>
+      l
+        .replace(/Quando pega este item,?\s*escolha um tipo entre Robusta,\s*Esguia ou M[íi]stica:?/gi, '')
+        .trim()
+    )
+    .filter(Boolean);
+
+  const chosenBulletLines = linhas
+    .slice(firstBulletIdx, lastBulletIdx + 1)
+    .filter(l => {
+      const m = l.match(bulletRegex);
+      return m ? normalizar(m[1]) === alvoNorm : false;
+    });
+
+  const outroLines = linhas
+    .slice(lastBulletIdx + 1)
+    .map(l => l.trim())
+    .filter(Boolean);
+
+  return [...introLines, ...chosenBulletLines, ...outroLines].join('\n');
+}
+
 export function isVestimentaAmaldicoada(item: {
   Codigo_Item_Ama: number;
   Nome_Ama?: string | null;
   'Vestimenta?'?: string | null;
 }): boolean {
   if (String(item['Vestimenta?'] || '').toLowerCase() === 'true') return true;
+  if (isArmaduraRobotica(item)) return true;
   const nome = String(item.Nome_Ama || '').toLowerCase();
   return (
     item.Codigo_Item_Ama === 14 ||
@@ -89,6 +160,10 @@ export function calcularBonusVestimentas(
   const pericias: Record<string, number> = { ...calcularBonusPericiasItensGerais(itensGeraisInventario) };
   const resistenciasExtras: string[] = [];
   const vulnerabilidadesExtras: string[] = [];
+  const atributos: Partial<Record<AtributoKey, number>> = {};
+  let temProtecaoPesada = false;
+  let temProtecaoLeve = false;
+  let bonusDtEnergia = 0;
 
   const equipadas = itensAmaldicoadosInventario.filter(
     i => i.equipado && isVestimentaAmaldicoada(i.item)
@@ -163,7 +238,51 @@ export function calcularBonusVestimentas(
     if (id === 72 || nomeAmaLower.includes('kamikaze')) {
       defesa += 2;
     }
+    // Armadura Robótica Inteligente
+    if (isArmaduraRobotica(inv.item)) {
+      const variacao = extrairVariacaoArmadura(inv);
+      if (variacao === 'Robusta') {
+        temProtecaoPesada = true;
+        defesa += 10;
+        pv += 30;
+        atributos.FOR = (atributos.FOR || 0) + 1;
+        resistenciasExtras.push('Dano 10');
+        if (inv.armaEnergeticaAtiva) {
+          vulnerabilidadesExtras.push('Balístico', 'Corte', 'Impacto', 'Perfuração');
+        }
+      } else if (variacao === 'Esguia') {
+        temProtecaoLeve = true;
+        defesa += 5;
+        atributos.AGI = (atributos.AGI || 0) + 1;
+        pericias['Reflexos'] = (pericias['Reflexos'] || 0) + 15;
+        if (inv.armaEnergeticaAtiva) {
+          vulnerabilidadesExtras.push('Balístico', 'Corte', 'Impacto', 'Perfuração');
+        }
+      } else if (variacao === 'Mística') {
+        atributos.PRE = (atributos.PRE || 0) + 1;
+        atributos.INT = (atributos.INT || 0) + 1;
+        if (inv.catalisadorArmadura === 'Perturbador') {
+          bonusDtEnergia += 2;
+        }
+        if (inv.campoProtetorAtivo) {
+          resistenciasExtras.push('Balístico/Corte/Impacto/Perfuração 30 (Médio+)');
+          vulnerabilidadesExtras.push('Balístico/Corte/Impacto/Perfuração (Curto/Adjacente)');
+        }
+      }
+    }
   }
 
-  return { pv, pe, defesa, deslocamento, pericias, resistenciasExtras, vulnerabilidadesExtras };
+  return {
+    pv,
+    pe,
+    defesa,
+    deslocamento,
+    pericias,
+    resistenciasExtras,
+    vulnerabilidadesExtras,
+    atributos,
+    temProtecaoPesada,
+    temProtecaoLeve,
+    bonusDtEnergia
+  };
 }

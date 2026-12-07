@@ -33,9 +33,12 @@ export function useItensAmaldicoados() {
     return () => { cancelled = true; };
   }, []);
 
-  const adicionarItem = useCallback((item: ItemAmaldicoado) => {
+  const adicionarItem = useCallback((
+    item: ItemAmaldicoado,
+    extras?: Partial<Omit<ItemAmaldicoadoInventario, 'id' | 'item'>>
+  ) => {
     const newId = (typeof crypto !== 'undefined' && crypto.randomUUID) ? crypto.randomUUID() : Math.random().toString(36).substring(2, 15);
-    setItensAmaldicoadosInventario(prev => [...prev, { id: newId, item }]);
+    setItensAmaldicoadosInventario(prev => [...prev, { id: newId, item, ...extras }]);
   }, []);
 
   const removerItem = useCallback((id: string) => {
@@ -63,10 +66,35 @@ export function useItensAmaldicoados() {
     }));
   }, []);
 
+  const atualizarItemInventario = useCallback((
+    id: string,
+    patch: Partial<Omit<ItemAmaldicoadoInventario, 'id'>>
+  ) => {
+    setItensAmaldicoadosInventario(prev => prev.map(inv => {
+      if (inv.id === id) {
+        return {
+          ...inv,
+          ...patch,
+          item: patch.item ? { ...inv.item, ...patch.item } : inv.item
+        };
+      }
+      return inv;
+    }));
+  }, []);
+
   const toggleEquipadoSimples = useCallback((id: string, overrideValue?: boolean) => {
     setItensAmaldicoadosInventario(prev => prev.map(i => {
       if (i.id === id) {
-        return { ...i, equipado: overrideValue !== undefined ? overrideValue : !i.equipado };
+        const novoEquipado = overrideValue !== undefined ? overrideValue : !i.equipado;
+        if (!novoEquipado) {
+          return {
+            ...i,
+            equipado: false,
+            ...(i.armaEnergeticaAtiva ? { armaEnergeticaAtiva: false } : {}),
+            ...(i.campoProtetorAtivo ? { campoProtetorAtivo: false } : {})
+          };
+        }
+        return { ...i, equipado: true };
       }
       return i;
     }));
@@ -105,6 +133,7 @@ export function useItensAmaldicoados() {
     removerItem, 
     reordenarItens, 
     editarItem,
+    atualizarItemInventario,
     toggleEquipadoSimples,
     alterarDefesaToracica,
     contagemPorCategoria,
@@ -118,6 +147,7 @@ export function useItensAmaldicoados() {
     removerItem,
     reordenarItens,
     editarItem,
+    atualizarItemInventario,
     toggleEquipadoSimples,
     alterarDefesaToracica,
     contagemPorCategoria,

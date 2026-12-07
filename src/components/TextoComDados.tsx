@@ -4,14 +4,11 @@ import { DADO_SPECS, DADO_REGEX_SOURCE, type DadoLados } from '../utils/dadosIco
 /** Ícone da silhueta de um dado do sistema (d4, d6, d8, d10, d12 ou d20) com número HTML nítido sobreposto. */
 export const DadoIcon: React.FC<{ lados: DadoLados; className?: string }> = ({ lados, className }) => {
   const spec = DADO_SPECS[lados];
-  const badgeClasses = ['op-dado-badge', lados === 6 ? 'op-dado-badge-d6' : '', className || '']
-    .filter(Boolean)
-    .join(' ');
   return (
-    <span className={badgeClasses} aria-hidden="true">
+    <span className={className ? `op-dado-badge ${className}` : 'op-dado-badge'} aria-hidden="true">
       <svg className="op-dado-svg" viewBox="0 0 24 24">
         {spec.shape === 'rect' ? (
-          <rect x="3.8" y="3.8" width="16.4" height="16.4" rx="2.2" fill="currentColor" />
+          <rect x="2" y="2" width="20" height="20" rx="2.5" fill="currentColor" />
         ) : (
           <polygon
             points={spec.points}

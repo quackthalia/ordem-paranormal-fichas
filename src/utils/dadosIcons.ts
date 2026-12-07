@@ -50,7 +50,7 @@ export const DADO_SPECS: Record<DadoLados, DadoSpec> = {
     points: '12,0.6 22.4,6.4 22.4,17.6 12,23.4 1.6,17.6 1.6,6.4',
     strokeWidth: 0.8,
     numClass: 'op-dado-num-2',
-    paddingTop: '0.5px',
+    paddingTop: '2px',
   },
 };
 

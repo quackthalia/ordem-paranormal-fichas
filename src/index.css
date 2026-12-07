@@ -160,3 +160,63 @@ body:has(.fixed.inset-0) {
 .fixed.inset-0 {
   overscroll-behavior: contain;
 }
+
+/* Filtros de elemento (Selos circulares na aba de Rituais) */
+.elemento-seal-btn {
+  background: radial-gradient(circle at 50% 42%, var(--el-bg-inner) 0%, rgba(9, 9, 11, 0.94) 76%);
+  border: 1px solid var(--el-border);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 200ms ease,
+              box-shadow 220ms ease,
+              opacity 200ms ease,
+              background 220ms ease;
+}
+
+.elemento-seal-btn:hover {
+  transform: translateY(-2px) scale(1.07);
+  border-color: var(--el-border-hover);
+  box-shadow: 0 0 16px -3px var(--el-glow), inset 0 0 12px var(--el-halo);
+}
+
+.elemento-seal-btn[data-active="true"] {
+  transform: translateY(-1px) scale(1.1);
+  border-color: var(--el-border-active);
+  background: radial-gradient(circle at 50% 42%, var(--el-bg-active) 0%, rgba(9, 9, 11, 0.96) 78%);
+  box-shadow: 0 0 20px -2px var(--el-glow), inset 0 0 14px var(--el-halo);
+}
+
+.elemento-seal-btn[data-dimmed="true"] {
+  opacity: 0.34;
+  border-color: rgba(63, 63, 70, 0.32);
+  background: rgba(9, 9, 11, 0.72);
+  box-shadow: none;
+}
+
+.elemento-seal-btn[data-dimmed="true"]:hover {
+  opacity: 0.92;
+  border-color: var(--el-border-hover);
+  background: radial-gradient(circle at 50% 42%, var(--el-bg-inner) 0%, rgba(9, 9, 11, 0.94) 76%);
+  box-shadow: 0 0 14px -3px var(--el-glow), inset 0 0 10px var(--el-halo);
+}
+
+.elemento-seal-img {
+  filter: var(--el-img-filter-idle);
+  transition: filter 200ms ease, transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.elemento-seal-btn:hover .elemento-seal-img {
+  filter: var(--el-img-filter-hover);
+}
+
+.elemento-seal-btn[data-active="true"] .elemento-seal-img {
+  filter: var(--el-img-filter-active);
+}
+
+.elemento-seal-btn[data-dimmed="true"] .elemento-seal-img {
+  filter: grayscale(1) brightness(0.75);
+}
+
+.elemento-seal-btn[data-dimmed="true"]:hover .elemento-seal-img {
+  filter: var(--el-img-filter-hover);
+}

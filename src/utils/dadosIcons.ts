@@ -35,7 +35,7 @@ export const DADO_SPECS: Record<DadoLados, DadoSpec> = {
     points: '12,0.8 23.0,10.4 20.4,15.8 12,23.2 3.6,15.8 1.0,10.4',
     strokeWidth: 0.9,
     numClass: 'op-dado-num-2',
-    paddingTop: '0.5px',
+    paddingTop: '2.5px',
     paddingRight: '0.5px',
   },
   12: {

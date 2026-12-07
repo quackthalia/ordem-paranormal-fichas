@@ -4,73 +4,73 @@ export interface DadoSpec {
   shape: 'polygon' | 'rect';
   points?: string;
   strokeWidth?: number;
-  textY: number;
-  fontSize: number;
-  letterSpacing?: number;
+  numClass: 'op-dado-num-1' | 'op-dado-num-2';
+  paddingTop?: string;
+  paddingBottom?: string;
 }
 
 export const DADO_SPECS: Record<DadoLados, DadoSpec> = {
   4: {
     shape: 'polygon',
-    points: '12,1.8 22.8,20.8 1.2,20.8',
-    strokeWidth: 1.2,
-    textY: 15.8,
-    fontSize: 11.2,
+    points: '12,1.2 23.2,21.8 0.8,21.8',
+    strokeWidth: 1.1,
+    numClass: 'op-dado-num-1',
+    paddingTop: '5px',
   },
   6: {
     shape: 'rect',
-    textY: 12.6,
-    fontSize: 12.8,
+    numClass: 'op-dado-num-1',
+    paddingTop: '0.5px',
   },
   8: {
     shape: 'polygon',
-    points: '12,1.2 22.2,12 12,22.8 1.8,12',
+    points: '12,0.8 23.2,12 12,23.2 0.8,12',
     strokeWidth: 0.9,
-    textY: 12.6,
-    fontSize: 11.8,
+    numClass: 'op-dado-num-1',
+    paddingTop: '0.5px',
   },
   10: {
     shape: 'polygon',
-    points: '12,1.2 22.2,9.4 12,22.8 1.8,9.4',
+    points: '12,0.8 23.2,9.2 20.2,16.2 12,23.2 3.8,16.2 0.8,9.2',
     strokeWidth: 0.9,
-    textY: 11.3,
-    fontSize: 9.2,
-    letterSpacing: -0.6,
+    numClass: 'op-dado-num-2',
+    paddingBottom: '0.5px',
   },
   12: {
     shape: 'polygon',
-    points: '12,1.5 22.4,9.1 18.4,21.5 5.6,21.5 1.6,9.1',
-    strokeWidth: 1,
-    textY: 13.4,
-    fontSize: 9.5,
-    letterSpacing: -0.6,
+    points: '12,0.8 23.2,9 19,22.2 5,22.2 0.8,9',
+    strokeWidth: 0.9,
+    numClass: 'op-dado-num-2',
+    paddingTop: '1.5px',
   },
   20: {
     shape: 'polygon',
-    points: '12,1 21.6,6.5 21.6,17.5 12,23 2.4,17.5 2.4,6.5',
+    points: '12,0.6 22.4,6.4 22.4,17.6 12,23.4 1.6,17.6 1.6,6.4',
     strokeWidth: 0.8,
-    textY: 12.5,
-    fontSize: 9.5,
-    letterSpacing: -0.6,
+    numClass: 'op-dado-num-2',
+    paddingTop: '0.5px',
   },
 };
 
 export const DADO_REGEX_SOURCE =
   '(?:(?<![a-zA-Z0-9_#])(\\d+)?|(?<![a-zA-Z])([+\\-\\u2212\\u2013]\\d*))[dD](20|12|10|8|6|4)(?![a-zA-Z0-9_])';
 
-/** Gera o SVG inline da silhueta geométrica de um dado do sistema. */
-export function gerarDadoSvgHtml(lados: DadoLados): string {
+/** Gera o badge HTML inline da silhueta geométrica de um dado com seu número nítido sobreposto. */
+export function gerarDadoBadgeHtml(lados: DadoLados): string {
   const spec = DADO_SPECS[lados];
   const shapeHtml =
     spec.shape === 'rect'
-      ? '<rect x="2.5" y="2.5" width="19" height="19" rx="2.4" fill="currentColor" />'
+      ? '<rect x="2" y="2" width="20" height="20" rx="2.5" fill="currentColor" />'
       : `<polygon points="${spec.points}" fill="currentColor" stroke="currentColor" stroke-width="${spec.strokeWidth ?? 1}" stroke-linejoin="round" />`;
-  const lsAttr = spec.letterSpacing ? ` letter-spacing="${spec.letterSpacing}"` : '';
+  const styleParts: string[] = [];
+  if (spec.paddingTop) styleParts.push(`padding-top:${spec.paddingTop}`);
+  if (spec.paddingBottom) styleParts.push(`padding-bottom:${spec.paddingBottom}`);
+  const styleAttr = styleParts.length > 0 ? ` style="${styleParts.join(';')}"` : '';
 
-  return `<svg class="op-dado-svg" viewBox="0 0 24 24" aria-hidden="true">${shapeHtml}<text x="12" y="${spec.textY}" text-anchor="middle" dominant-baseline="central" fill="#09090b" font-family="ui-sans-serif, system-ui, sans-serif" font-weight="900" font-size="${spec.fontSize}"${lsAttr}>${lados}</text></svg>`;
+  return `<span class="op-dado-badge" aria-hidden="true"><svg class="op-dado-svg" viewBox="0 0 24 24">${shapeHtml}</svg><span class="op-dado-num ${spec.numClass}"${styleAttr}>${lados}</span></span>`;
 }
 
-/** Substitui notações de dados (d4..d20) por ícones inline fora de tags HTML. */
+/** Substitui notações de dados (d4..d20) mantendo a quantidade como texto normal e trocando o dado pelo ícone. */
 export function substituirDadosNoHtml(html: string): string {
   if (!html || typeof html !== 'string') return html;
 
@@ -82,7 +82,7 @@ export function substituirDadosNoHtml(html: string): string {
       return chunk.replace(regex, (match, g1, g2, g3) => {
         const qty = g1 ?? g2 ?? '';
         const lados = Number(g3) as DadoLados;
-        return `<span class="op-dado-inline" title="${match}">${qty}${gerarDadoSvgHtml(lados)}</span>`;
+        return `<span class="op-dado-wrap" title="${match}">${qty}${gerarDadoBadgeHtml(lados)}</span>`;
       });
     })
     .join('');

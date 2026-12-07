@@ -1,44 +1,38 @@
 import React from 'react';
 import { DADO_SPECS, DADO_REGEX_SOURCE, type DadoLados } from '../utils/dadosIcons';
 
-/** Ícone SVG da silhueta de um dado do sistema (d4, d6, d8, d10, d12 ou d20). */
+/** Ícone da silhueta de um dado do sistema (d4, d6, d8, d10, d12 ou d20) com número HTML nítido sobreposto. */
 export const DadoIcon: React.FC<{ lados: DadoLados; className?: string }> = ({ lados, className }) => {
   const spec = DADO_SPECS[lados];
   return (
-    <svg
-      className={className ? `op-dado-svg ${className}` : 'op-dado-svg'}
-      viewBox="0 0 24 24"
-      aria-hidden="true"
-    >
-      {spec.shape === 'rect' ? (
-        <rect x="2.5" y="2.5" width="19" height="19" rx="2.4" fill="currentColor" />
-      ) : (
-        <polygon
-          points={spec.points}
-          fill="currentColor"
-          stroke="currentColor"
-          strokeWidth={spec.strokeWidth ?? 1}
-          strokeLinejoin="round"
-        />
-      )}
-      <text
-        x="12"
-        y={spec.textY}
-        textAnchor="middle"
-        dominantBaseline="central"
-        fill="#09090b"
-        fontFamily="ui-sans-serif, system-ui, sans-serif"
-        fontWeight="900"
-        fontSize={spec.fontSize}
-        letterSpacing={spec.letterSpacing}
+    <span className={className ? `op-dado-badge ${className}` : 'op-dado-badge'} aria-hidden="true">
+      <svg className="op-dado-svg" viewBox="0 0 24 24">
+        {spec.shape === 'rect' ? (
+          <rect x="2" y="2" width="20" height="20" rx="2.5" fill="currentColor" />
+        ) : (
+          <polygon
+            points={spec.points}
+            fill="currentColor"
+            stroke="currentColor"
+            strokeWidth={spec.strokeWidth ?? 1}
+            strokeLinejoin="round"
+          />
+        )}
+      </svg>
+      <span
+        className={`op-dado-num ${spec.numClass}`}
+        style={{
+          paddingTop: spec.paddingTop,
+          paddingBottom: spec.paddingBottom,
+        }}
       >
         {lados}
-      </text>
-    </svg>
+      </span>
+    </span>
   );
 };
 
-/** Converte notações de dados (d4..d20) dentro de um texto em elementos React com o ícone correspondente. */
+/** Mantém a quantidade como texto normal do parágrafo e converte apenas o dado (d4..d20) em ícone. */
 export function renderizarTextoComDados(texto: string | null | undefined): React.ReactNode {
   if (!texto || typeof texto !== 'string') return texto;
 
@@ -57,8 +51,8 @@ export function renderizarTextoComDados(texto: string | null | undefined): React
     const qty = match[1] ?? match[2] ?? '';
     const lados = Number(match[3]) as DadoLados;
     nodes.push(
-      <span key={`dado-${keyIdx++}`} className="op-dado-inline" title={match[0]}>
-        {qty && <span className="tabular-nums">{qty}</span>}
+      <span key={`dado-${keyIdx++}`} className="op-dado-wrap" title={match[0]}>
+        {qty}
         <DadoIcon lados={lados} />
       </span>
     );

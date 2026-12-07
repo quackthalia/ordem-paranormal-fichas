@@ -51,10 +51,11 @@ export function renderizarTextoComDados(texto: string | null | undefined): React
     }
     const qty = match[1] ?? match[2] ?? '';
     const lados = Number(match[3]) as DadoLados;
+    const spaced = Boolean(qty) && !qty.endsWith('1');
     nodes.push(
       <span key={`dado-${keyIdx++}`} className="op-dado-wrap" title={match[0]}>
         {qty}
-        <DadoIcon lados={lados} />
+        <DadoIcon lados={lados} className={spaced ? 'op-dado-badge-spaced' : undefined} />
       </span>
     );
     lastIndex = match.index + match[0].length;

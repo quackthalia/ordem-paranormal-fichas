@@ -58,7 +58,7 @@ export const DADO_REGEX_SOURCE =
   '(?:(?<![a-zA-Z0-9_#])(\\d+)?|(?<![a-zA-Z])([+\\-\\u2212\\u2013]\\d*))[dD](20|12|10|8|6|4)(?![a-zA-Z0-9_])';
 
 /** Gera o badge HTML inline da silhueta geométrica de um dado com seu número nítido sobreposto. */
-export function gerarDadoBadgeHtml(lados: DadoLados): string {
+export function gerarDadoBadgeHtml(lados: DadoLados, spaced?: boolean): string {
   const spec = DADO_SPECS[lados];
   const shapeHtml =
     spec.shape === 'rect'
@@ -69,8 +69,9 @@ export function gerarDadoBadgeHtml(lados: DadoLados): string {
   if (spec.paddingBottom) styleParts.push(`padding-bottom:${spec.paddingBottom}`);
   if (spec.paddingRight) styleParts.push(`padding-right:${spec.paddingRight}`);
   const styleAttr = styleParts.length > 0 ? ` style="${styleParts.join(';')}"` : '';
+  const badgeClass = spaced ? 'op-dado-badge op-dado-badge-spaced' : 'op-dado-badge';
 
-  return `<span class="op-dado-badge" aria-hidden="true"><svg class="op-dado-svg" viewBox="0 0 24 24">${shapeHtml}</svg><span class="op-dado-num ${spec.numClass}"${styleAttr}>${lados}</span></span>`;
+  return `<span class="${badgeClass}" aria-hidden="true"><svg class="op-dado-svg" viewBox="0 0 24 24">${shapeHtml}</svg><span class="op-dado-num ${spec.numClass}"${styleAttr}>${lados}</span></span>`;
 }
 
 /** Substitui notações de dados (d4..d20) mantendo a quantidade como texto normal e trocando o dado pelo ícone. */
@@ -85,7 +86,8 @@ export function substituirDadosNoHtml(html: string): string {
       return chunk.replace(regex, (match, g1, g2, g3) => {
         const qty = g1 ?? g2 ?? '';
         const lados = Number(g3) as DadoLados;
-        return `<span class="op-dado-wrap" title="${match}">${qty}${gerarDadoBadgeHtml(lados)}</span>`;
+        const spaced = Boolean(qty) && !qty.endsWith('1');
+        return `<span class="op-dado-wrap" title="${match}">${qty}${gerarDadoBadgeHtml(lados, spaced)}</span>`;
       });
     })
     .join('');

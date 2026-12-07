@@ -180,6 +180,10 @@ body:has(.fixed.inset-0) {
   flex-shrink: 0;
 }
 
+.op-dado-badge-spaced {
+  margin-left: 1.5px;
+}
+
 .op-dado-svg {
   display: block;
   width: 100%;

@@ -69,32 +69,36 @@ const FILTROS_ELEMENTOS_RITUAIS = [
     label: 'Sangue',
     src: '/images/elemento-sangue.png',
     imgScale: 1.18,
-    cor: '#b31717',
-    activeBg: 'bg-red-950/25',
+    idleClass: 'bg-zinc-900/80 border-red-900/50 hover:border-red-600 hover:bg-red-950/40',
+    activeClass: 'bg-red-950/80 border-red-600 ring-2 ring-inset ring-black/40',
+    dimmedHoverClass: 'hover:border-red-700 hover:bg-red-950/40',
   },
   {
     key: 'morte',
     label: 'Morte',
     src: '/images/elemento-morte.png',
     imgScale: 0.92,
-    cor: '#d4d4d8',
-    activeBg: 'bg-zinc-800/45',
+    idleClass: 'bg-zinc-950 border-zinc-700/80 hover:border-zinc-400 hover:bg-black',
+    activeClass: 'bg-black border-zinc-300 ring-2 ring-inset ring-zinc-900/80',
+    dimmedHoverClass: 'hover:border-zinc-500 hover:bg-black',
   },
   {
     key: 'conhecimento',
     label: 'Conhecimento',
     src: '/images/elemento-conhecimento.png',
     imgScale: 0.88,
-    cor: '#b07902',
-    activeBg: 'bg-amber-950/25',
+    idleClass: 'bg-zinc-900/80 border-amber-900/50 hover:border-amber-600 hover:bg-amber-950/40',
+    activeClass: 'bg-amber-950/80 border-amber-600 ring-2 ring-inset ring-black/40',
+    dimmedHoverClass: 'hover:border-amber-700 hover:bg-amber-950/40',
   },
   {
     key: 'energia',
     label: 'Energia',
     src: '/images/elemento-energia.png',
     imgScale: 1.06,
-    cor: '#af27d9',
-    activeBg: 'bg-purple-950/25',
+    idleClass: 'bg-zinc-900/80 border-purple-900/50 hover:border-purple-600 hover:bg-purple-950/40',
+    activeClass: 'bg-purple-950/80 border-purple-500 ring-2 ring-inset ring-black/40',
+    dimmedHoverClass: 'hover:border-purple-700 hover:bg-purple-950/40',
   },
 ] as const;
 
@@ -3832,60 +3836,60 @@ return (
                 <button onClick={() => setModalRituaisExtraAberto(true)} className="whitespace-nowrap rounded border border-zinc-700 bg-zinc-800 px-3 py-2 text-xs font-bold text-zinc-200 transition hover:border-green-800 hover:bg-green-950/40">+ Adicionar</button>
               </div>
 
-              <div className="mb-4 flex items-stretch border-b border-zinc-800" role="group" aria-label="Filtrar rituais por elemento">
-                {FILTROS_ELEMENTOS_RITUAIS.map(el => {
-                  const ativo = filtrosElementosRituais.includes(el.key);
-                  const temFiltroAtivo = filtrosElementosRituais.length > 0;
-                  return (
+              <div className="mb-4 flex items-center gap-3">
+                <div className="flex-1 border-t border-zinc-800" />
+                <div className="flex items-center gap-2.5" role="group" aria-label="Filtrar rituais por elemento">
+                  {FILTROS_ELEMENTOS_RITUAIS.map(el => {
+                    const ativo = filtrosElementosRituais.includes(el.key);
+                    const temFiltroAtivo = filtrosElementosRituais.length > 0;
+                    const dimmed = temFiltroAtivo && !ativo;
+                    return (
+                      <button
+                        key={el.key}
+                        type="button"
+                        onClick={() =>
+                          setFiltrosElementosRituais(prev =>
+                            prev.includes(el.key) ? prev.filter(item => item !== el.key) : [...prev, el.key]
+                          )
+                        }
+                        title={el.label}
+                        aria-label={`Filtrar por ${el.label}`}
+                        aria-pressed={ativo}
+                        className={`group flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border transition-colors ${
+                          ativo
+                            ? el.activeClass
+                            : dimmed
+                            ? `border-zinc-800/70 bg-zinc-950/70 opacity-35 hover:opacity-85 ${el.dimmedHoverClass}`
+                            : el.idleClass
+                        }`}
+                      >
+                        <span className="flex h-6 w-6 items-center justify-center">
+                          <img
+                            src={el.src}
+                            alt={el.label}
+                            draggable={false}
+                            className={`h-full w-full object-contain select-none transition-opacity ${
+                              ativo ? 'opacity-100' : 'opacity-75 group-hover:opacity-100'
+                            }`}
+                            style={{ transform: `scale(${el.imgScale})` }}
+                          />
+                        </span>
+                      </button>
+                    );
+                  })}
+                  {filtrosElementosRituais.length > 0 && (
                     <button
-                      key={el.key}
                       type="button"
-                      onClick={() =>
-                        setFiltrosElementosRituais(prev =>
-                          prev.includes(el.key) ? prev.filter(item => item !== el.key) : [...prev, el.key]
-                        )
-                      }
-                      title={el.label}
-                      aria-label={`Filtrar por ${el.label}`}
-                      aria-pressed={ativo}
-                      className={`group flex flex-1 cursor-pointer items-center justify-center border-b-2 py-2 transition-colors ${
-                        ativo
-                          ? el.activeBg
-                          : 'border-transparent bg-transparent hover:bg-zinc-900/60'
-                      }`}
-                      style={{
-                        borderBottomColor: ativo ? el.cor : undefined,
-                      }}
+                      onClick={() => setFiltrosElementosRituais([])}
+                      title="Limpar filtros"
+                      aria-label="Limpar filtros de elemento"
+                      className="flex h-6 w-6 cursor-pointer items-center justify-center rounded-full border border-zinc-800 bg-zinc-900/70 text-xs leading-none text-zinc-500 transition-colors hover:border-zinc-600 hover:text-zinc-200"
                     >
-                      <span className="flex h-6 w-6 items-center justify-center">
-                        <img
-                          src={el.src}
-                          alt={el.label}
-                          draggable={false}
-                          className={`h-full w-full object-contain select-none transition-opacity ${
-                            ativo
-                              ? 'opacity-100'
-                              : temFiltroAtivo
-                              ? 'opacity-25 group-hover:opacity-75'
-                              : 'opacity-65 group-hover:opacity-100'
-                          }`}
-                          style={{ transform: `scale(${el.imgScale})` }}
-                        />
-                      </span>
+                      &times;
                     </button>
-                  );
-                })}
-                {filtrosElementosRituais.length > 0 && (
-                  <button
-                    type="button"
-                    onClick={() => setFiltrosElementosRituais([])}
-                    title="Limpar filtros"
-                    aria-label="Limpar filtros de elemento"
-                    className="flex shrink-0 cursor-pointer items-center justify-center px-2.5 text-sm text-zinc-500 transition-colors hover:bg-zinc-900/60 hover:text-zinc-200"
-                  >
-                    &times;
-                  </button>
-                )}
+                  )}
+                </div>
+                <div className="flex-1 border-t border-zinc-800" />
               </div>
 
               <div className="flex flex-1 flex-col gap-1 overflow-y-auto pr-1 min-h-0 custom-scrollbar">

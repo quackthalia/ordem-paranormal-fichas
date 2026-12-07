@@ -68,73 +68,33 @@ const FILTROS_ELEMENTOS_RITUAIS = [
     key: 'sangue',
     label: 'Sangue',
     src: '/images/elemento-sangue.png',
-    imgScale: 1.12,
-    textColor: '#f87171',
-    dotColor: '#ef4444',
-    border: 'rgba(220, 38, 38, 0.32)',
-    borderHover: 'rgba(239, 68, 68, 0.72)',
-    borderActive: 'rgba(248, 113, 113, 0.95)',
-    bgInner: 'rgba(153, 27, 27, 0.24)',
-    bgActive: 'rgba(185, 28, 28, 0.42)',
-    glow: 'rgba(239, 68, 68, 0.7)',
-    halo: 'rgba(220, 38, 38, 0.35)',
-    imgFilterIdle: 'url(#op-tint-sangue) drop-shadow(0 0 2px rgba(239, 68, 68, 0.35))',
-    imgFilterHover: 'url(#op-tint-sangue) drop-shadow(0 0 6px rgba(239, 68, 68, 0.8))',
-    imgFilterActive: 'url(#op-tint-sangue) drop-shadow(0 0 8px rgba(248, 113, 113, 0.95))',
+    imgScale: 1.18,
+    cor: '#b31717',
+    activeBg: 'bg-red-950/25',
   },
   {
     key: 'morte',
     label: 'Morte',
     src: '/images/elemento-morte.png',
-    imgScale: 1.02,
-    textColor: '#e4e4e7',
-    dotColor: '#f4f4f5',
-    border: 'rgba(161, 161, 170, 0.28)',
-    borderHover: 'rgba(228, 228, 231, 0.68)',
-    borderActive: 'rgba(255, 255, 255, 0.92)',
-    bgInner: 'rgba(63, 63, 70, 0.26)',
-    bgActive: 'rgba(82, 82, 91, 0.38)',
-    glow: 'rgba(244, 244, 245, 0.5)',
-    halo: 'rgba(228, 228, 231, 0.22)',
-    imgFilterIdle: 'url(#op-tint-morte) drop-shadow(0 0 2px rgba(255, 255, 255, 0.25))',
-    imgFilterHover: 'url(#op-tint-morte) drop-shadow(0 0 6px rgba(255, 255, 255, 0.7))',
-    imgFilterActive: 'url(#op-tint-morte) drop-shadow(0 0 8px rgba(255, 255, 255, 0.9))',
+    imgScale: 0.92,
+    cor: '#d4d4d8',
+    activeBg: 'bg-zinc-800/45',
   },
   {
     key: 'conhecimento',
     label: 'Conhecimento',
     src: '/images/elemento-conhecimento.png',
-    imgScale: 0.90,
-    textColor: '#fbbf24',
-    dotColor: '#f59e0b',
-    border: 'rgba(217, 119, 6, 0.32)',
-    borderHover: 'rgba(245, 158, 11, 0.75)',
-    borderActive: 'rgba(251, 191, 36, 0.95)',
-    bgInner: 'rgba(146, 64, 14, 0.24)',
-    bgActive: 'rgba(180, 83, 9, 0.42)',
-    glow: 'rgba(245, 158, 11, 0.7)',
-    halo: 'rgba(217, 119, 6, 0.35)',
-    imgFilterIdle: 'url(#op-tint-conhecimento) drop-shadow(0 0 2px rgba(245, 158, 11, 0.35))',
-    imgFilterHover: 'url(#op-tint-conhecimento) drop-shadow(0 0 6px rgba(251, 191, 36, 0.8))',
-    imgFilterActive: 'url(#op-tint-conhecimento) drop-shadow(0 0 8px rgba(252, 211, 77, 0.95))',
+    imgScale: 0.88,
+    cor: '#b07902',
+    activeBg: 'bg-amber-950/25',
   },
   {
     key: 'energia',
     label: 'Energia',
     src: '/images/elemento-energia.png',
     imgScale: 1.06,
-    textColor: '#c084fc',
-    dotColor: '#a855f7',
-    border: 'rgba(147, 51, 234, 0.34)',
-    borderHover: 'rgba(192, 132, 252, 0.75)',
-    borderActive: 'rgba(216, 180, 254, 0.95)',
-    bgInner: 'rgba(107, 33, 168, 0.26)',
-    bgActive: 'rgba(126, 34, 206, 0.45)',
-    glow: 'rgba(168, 85, 247, 0.75)',
-    halo: 'rgba(147, 51, 234, 0.38)',
-    imgFilterIdle: 'url(#op-tint-energia) drop-shadow(0 0 2px rgba(192, 132, 252, 0.35))',
-    imgFilterHover: 'url(#op-tint-energia) drop-shadow(0 0 6px rgba(192, 132, 252, 0.85))',
-    imgFilterActive: 'url(#op-tint-energia) drop-shadow(0 0 8px rgba(216, 180, 254, 0.95))',
+    cor: '#af27d9',
+    activeBg: 'bg-purple-950/25',
   },
 ] as const;
 
@@ -3872,84 +3832,60 @@ return (
                 <button onClick={() => setModalRituaisExtraAberto(true)} className="whitespace-nowrap rounded border border-zinc-700 bg-zinc-800 px-3 py-2 text-xs font-bold text-zinc-200 transition hover:border-green-800 hover:bg-green-950/40">+ Adicionar</button>
               </div>
 
-              <div className="mb-4 flex items-center gap-3 pt-1">
-                <div className="h-px flex-1 bg-gradient-to-r from-transparent via-zinc-800/80 to-zinc-700/60" />
-                <div className="flex items-center gap-3" role="group" aria-label="Filtrar rituais por elemento">
-                  {FILTROS_ELEMENTOS_RITUAIS.map(el => {
-                    const ativo = filtrosElementosRituais.includes(el.key);
-                    const temFiltroAtivo = filtrosElementosRituais.length > 0;
-                    const dimmed = temFiltroAtivo && !ativo;
-                    return (
-                      <div key={el.key} className="relative flex flex-col items-center">
-                        <button
-                          type="button"
-                          data-active={ativo ? 'true' : 'false'}
-                          data-dimmed={dimmed ? 'true' : 'false'}
-                          onClick={() =>
-                            setFiltrosElementosRituais(prev =>
-                              prev.includes(el.key) ? prev.filter(item => item !== el.key) : [...prev, el.key]
-                            )
-                          }
-                          aria-label={`Filtrar por ${el.label}`}
-                          aria-pressed={ativo}
-                          className="elemento-seal-btn group relative flex h-11 w-11 cursor-pointer items-center justify-center rounded-full focus:outline-none"
-                          style={{
-                            ['--el-border' as any]: el.border,
-                            ['--el-border-hover' as any]: el.borderHover,
-                            ['--el-border-active' as any]: el.borderActive,
-                            ['--el-bg-inner' as any]: el.bgInner,
-                            ['--el-bg-active' as any]: el.bgActive,
-                            ['--el-glow' as any]: el.glow,
-                            ['--el-halo' as any]: el.halo,
-                            ['--el-img-filter-idle' as any]: el.imgFilterIdle,
-                            ['--el-img-filter-hover' as any]: el.imgFilterHover,
-                            ['--el-img-filter-active' as any]: el.imgFilterActive,
-                          }}
-                        >
-                          <span
-                            className="pointer-events-none absolute -top-7 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-full bg-zinc-950/95 px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.14em] opacity-0 shadow-lg ring-1 ring-white/10 transition-all duration-150 group-hover:-top-8 group-hover:opacity-100"
-                            style={{ color: el.textColor }}
-                          >
-                            {el.label}
-                          </span>
-                          <span className="flex h-7 w-7 items-center justify-center">
-                            <img
-                              src={el.src}
-                              alt={el.label}
-                              draggable={false}
-                              className="elemento-seal-img h-full w-full object-contain select-none"
-                              style={{ transform: `scale(${el.imgScale})` }}
-                            />
-                          </span>
-                        </button>
-                        <span
-                          className="pointer-events-none mt-1.5 h-1 w-1 rounded-full transition-all duration-200"
-                          style={{
-                            backgroundColor: el.dotColor,
-                            boxShadow: ativo ? `0 0 8px 1px ${el.glow}` : 'none',
-                            opacity: ativo ? 1 : 0,
-                            transform: ativo ? 'scale(1)' : 'scale(0.4)',
-                          }}
-                        />
-                      </div>
-                    );
-                  })}
-                  {filtrosElementosRituais.length > 0 && (
+              <div className="mb-4 flex items-stretch border-b border-zinc-800" role="group" aria-label="Filtrar rituais por elemento">
+                {FILTROS_ELEMENTOS_RITUAIS.map(el => {
+                  const ativo = filtrosElementosRituais.includes(el.key);
+                  const temFiltroAtivo = filtrosElementosRituais.length > 0;
+                  return (
                     <button
+                      key={el.key}
                       type="button"
-                      onClick={() => setFiltrosElementosRituais([])}
-                      title="Limpar filtros de elemento"
-                      aria-label="Limpar filtros de elemento"
-                      className="mb-2.5 ml-0.5 flex h-7 w-7 cursor-pointer items-center justify-center rounded-full bg-zinc-900/90 text-zinc-400 ring-1 ring-zinc-700/60 transition-all duration-200 hover:bg-zinc-800 hover:text-zinc-100 hover:ring-zinc-500"
+                      onClick={() =>
+                        setFiltrosElementosRituais(prev =>
+                          prev.includes(el.key) ? prev.filter(item => item !== el.key) : [...prev, el.key]
+                        )
+                      }
+                      title={el.label}
+                      aria-label={`Filtrar por ${el.label}`}
+                      aria-pressed={ativo}
+                      className={`group flex flex-1 cursor-pointer items-center justify-center border-b-2 py-2 transition-colors ${
+                        ativo
+                          ? el.activeBg
+                          : 'border-transparent bg-transparent hover:bg-zinc-900/60'
+                      }`}
+                      style={{
+                        borderBottomColor: ativo ? el.cor : undefined,
+                      }}
                     >
-                      <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="M18 6 6 18" />
-                        <path d="m6 6 12 12" />
-                      </svg>
+                      <span className="flex h-6 w-6 items-center justify-center">
+                        <img
+                          src={el.src}
+                          alt={el.label}
+                          draggable={false}
+                          className={`h-full w-full object-contain select-none transition-opacity ${
+                            ativo
+                              ? 'opacity-100'
+                              : temFiltroAtivo
+                              ? 'opacity-25 group-hover:opacity-75'
+                              : 'opacity-65 group-hover:opacity-100'
+                          }`}
+                          style={{ transform: `scale(${el.imgScale})` }}
+                        />
+                      </span>
                     </button>
-                  )}
-                </div>
-                <div className="h-px flex-1 bg-gradient-to-l from-transparent via-zinc-800/80 to-zinc-700/60" />
+                  );
+                })}
+                {filtrosElementosRituais.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setFiltrosElementosRituais([])}
+                    title="Limpar filtros"
+                    aria-label="Limpar filtros de elemento"
+                    className="flex shrink-0 cursor-pointer items-center justify-center px-2.5 text-sm text-zinc-500 transition-colors hover:bg-zinc-900/60 hover:text-zinc-200"
+                  >
+                    &times;
+                  </button>
+                )}
               </div>
 
               <div className="flex flex-1 flex-col gap-1 overflow-y-auto pr-1 min-h-0 custom-scrollbar">
@@ -5039,22 +4975,6 @@ return (
 
   return (
     <div ref={splitContainerRef} className="flex flex-col h-full min-h-0 relative overflow-hidden">
-      <svg width="0" height="0" style={{ position: 'absolute', overflow: 'hidden', pointerEvents: 'none' }} aria-hidden="true">
-        <defs>
-          <filter id="op-tint-sangue" colorInterpolationFilters="sRGB">
-            <feColorMatrix type="matrix" values="0.95 0 0 0 0  0 0.25 0 0 0  0 0 0.27 0 0  0 0 0 1 0" />
-          </filter>
-          <filter id="op-tint-morte" colorInterpolationFilters="sRGB">
-            <feColorMatrix type="matrix" values="0.96 0 0 0 0  0 0.96 0 0 0  0 0 0.98 0 0  0 0 0 1 0" />
-          </filter>
-          <filter id="op-tint-conhecimento" colorInterpolationFilters="sRGB">
-            <feColorMatrix type="matrix" values="0.98 0 0 0 0  0 0.75 0 0 0  0 0 0.16 0 0  0 0 0 1 0" />
-          </filter>
-          <filter id="op-tint-energia" colorInterpolationFilters="sRGB">
-            <feColorMatrix type="matrix" values="0.78 0 0 0 0  0 0.50 0 0 0  0 0 0.99 0 0  0 0 0 1 0" />
-          </filter>
-        </defs>
-      </svg>
       {renderPainelAbas(
         layoutAbas.topTabs,
         abaDireita as AbaId,

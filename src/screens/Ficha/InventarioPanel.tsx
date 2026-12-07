@@ -15,7 +15,6 @@ import { ModalEditarItemAmaldicoado } from '../../components/ModalEditarItemAmal
 import { CustomSelect } from '../../components/CustomSelect';
 import { Collapse } from '../../components/Collapse';
 import { calcularEspacosFinais } from '../../utils/rpgRules';
-import { renderizarTextoComDados } from '../../components/TextoComDados';
 import {
   DndContext,
   closestCenter,
@@ -219,7 +218,7 @@ function SortableItemGeral({ item, isExpanded, toggleExpandir, removerItem, stri
               )}
 
               {danoExplosivo && (
-                <span><span className="font-bold text-green-400">Dano:</span> {renderizarTextoComDados(danoExplosivo)}</span>
+                <span><span className="font-bold text-green-400">Dano:</span> {danoExplosivo}</span>
               )}
             </div>
             {(modsAtuais.length > 0 || maldicoesAtuais.length > 0) && (
@@ -292,7 +291,7 @@ function SortableItemGeral({ item, isExpanded, toggleExpandir, removerItem, stri
               <span><span className="text-green-400 font-bold">DT:</span> {stringDT}</span>
             )}
             {danoExplosivo && (
-              <span><span className="text-green-400 font-bold">Dano:</span> {renderizarTextoComDados(danoExplosivo)}</span>
+              <span><span className="text-green-400 font-bold">Dano:</span> {danoExplosivo}</span>
             )}
 
               {((Array.isArray(item.maldicoes) ? item.maldicoes : []).length > 0) && (
@@ -1973,7 +1972,7 @@ function SortableArmaItem({
 
 
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-zinc-300 mt-0.5">
-              <span><span className="font-bold text-green-400">Dano:</span> {renderizarTextoComDados(`${stats.dano}${stats.danoSecundario ? ((stats.danoSecundario.trim().startsWith('+') || stats.danoSecundario.trim().startsWith('*')) ? stats.danoSecundario.trim() : '+' + stats.danoSecundario.trim()) : ''}`)}</span>
+              <span><span className="font-bold text-green-400">Dano:</span> {stats.dano}{stats.danoSecundario ? ((stats.danoSecundario.trim().startsWith('+') || stats.danoSecundario.trim().startsWith('*')) ? stats.danoSecundario.trim() : '+' + stats.danoSecundario.trim()) : ''}</span>
               {isLancadorGranadas ? (
                   <span><span className="font-bold text-green-400">DT:</span> {stats.dtGranada || '-'}</span>
                 ) : (
@@ -2030,7 +2029,7 @@ function SortableArmaItem({
                 <span className="relative group/imp cursor-help">
                   <span className="text-sm text-orange-400">🔨</span>
                   <span className="absolute right-full top-0 -mt-1 mr-2 opacity-0 invisible group-hover/imp:opacity-100 group-hover/imp:visible transition-all duration-300 group-hover/imp:delay-500 delay-0 w-52 p-2 bg-zinc-800 border border-zinc-700 text-xs text-zinc-300 rounded z-50 text-center shadow-lg pointer-events-none">
-                    {renderizarTextoComDados('Arma improvisada: Sofre -1d20 em testes de ataque com essa arma.')}
+                    Arma improvisada: Sofre -1d20 em testes de ataque com essa arma.
                   </span>
                 </span>
               )}
@@ -2046,7 +2045,7 @@ function SortableArmaItem({
               <span className="relative group/auto cursor-help">
                 <span className="text-sm text-blue-400">🔄</span>
                 <span className="absolute right-full top-0 -mt-1 mr-2 opacity-0 invisible group-hover/auto:opacity-100 group-hover/auto:visible transition-all duration-300 group-hover/auto:delay-500 delay-0 w-52 p-2 bg-zinc-800 border border-zinc-700 text-xs text-zinc-300 rounded z-50 text-center shadow-lg pointer-events-none">
-                  {renderizarTextoComDados('Pode disparar rajadas. Quando dispara uma rajada, você sofre -1d20 no teste de ataque, mas causa 1 dado de dano adicional do mesmo tipo.')}
+                  Pode disparar rajadas. Quando dispara uma rajada, você sofre -1d20 no teste de ataque, mas causa 1 dado de dano adicional do mesmo tipo.
                 </span>
               </span>
             )}
@@ -2054,7 +2053,7 @@ function SortableArmaItem({
               <span className="relative group/prof cursor-help">
                 <span className="text-sm text-red-500">⚠️</span>
                 <span className="absolute right-full top-0 -mt-1 mr-2 opacity-0 invisible group-hover/prof:opacity-100 group-hover/prof:visible transition-all duration-300 group-hover/prof:delay-500 delay-0 w-52 p-2 bg-zinc-800 border border-zinc-700 text-xs text-zinc-300 rounded z-50 text-center shadow-lg pointer-events-none">
-                  {renderizarTextoComDados('Você não possui proficiência com esta arma, recebendo -2d20 em testes de ataque com ela.')}
+                  Você não possui proficiência com esta arma, recebendo -2d20 em testes de ataque com ela.
                 </span>
               </span>
             )}
@@ -2076,7 +2075,7 @@ function SortableArmaItem({
             {stats.alcance && <span><span className="text-green-400 font-bold">Alcance:</span> {stats.alcance}</span>}
             <span><span className="text-green-400 font-bold">Tipo:</span> {municoesAcopladasList[0]?.municao?.Codigo_Municao === 63 ? 'Impacto' : arma.Tipo_Dano_Arma}</span>
               {municoesAcopladasList[0]?.municao?.Codigo_Municao === 67 && municoesAcopladasList[0]?.municao?.granada_dano && (
-                <span><span className="text-green-400 font-bold">Explosivo:</span> {renderizarTextoComDados(municoesAcopladasList[0].municao.granada_dano)} (DT {municoesAcopladasList[0].municao.granada_dt || '-'})</span>
+                <span><span className="text-green-400 font-bold">Explosivo:</span> {municoesAcopladasList[0].municao.granada_dano} (DT {municoesAcopladasList[0].municao.granada_dt || '-'})</span>
               )}
               {isLancadorGranadas && granadaAcoplada && (
                 <span><span className="text-green-400 font-bold">Granada:</span> {granadaAcoplada.Nome_Item}</span>
@@ -2594,7 +2593,7 @@ function SortableProtecaoItem({
             <span className="relative group/prof cursor-help">
               <span className="text-sm text-red-500">⚠️</span>
               <span className="absolute right-full top-0 -mt-1 mr-2 opacity-0 invisible group-hover/prof:opacity-100 group-hover/prof:visible transition-all duration-300 group-hover/prof:delay-500 delay-0 w-52 p-2 bg-zinc-800 border border-zinc-700 text-xs text-zinc-300 rounded z-50 text-center shadow-lg pointer-events-none">
-                {renderizarTextoComDados('Se você usar uma proteção com a qual não seja proficiente, sofre -2d20 em testes baseados em Força ou Agilidade.')}
+                Se você usar uma proteção com a qual não seja proficiente, sofre -2d20 em testes baseados em Força ou Agilidade.
               </span>
             </span>
           )}

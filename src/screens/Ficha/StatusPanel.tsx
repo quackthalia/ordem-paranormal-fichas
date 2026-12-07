@@ -3,7 +3,6 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useRPG } from '../../context/RPGContext';
 import { NEX_OPTIONS, CORES_ELEMENTOS, obterElementoOpressor } from '../../utils/rpgRules';
 import { ModalAfinidade } from '../../components/ModalAfinidade';
-import { renderizarTextoComDados } from '../../components/TextoComDados';
 
 export const StatusPanel: React.FC = React.memo(() => {
   const {
@@ -152,7 +151,7 @@ export const StatusPanel: React.FC = React.memo(() => {
                 <ul className="flex list-disc flex-col gap-2 pl-4">
                   <li>Não precisa de componentes ritualísticos para conjurar rituais deste elemento.</li>
                   <li>Pode aprender rituais que exigem afinidade com este elemento.</li>
-                  <li>{renderizarTextoComDados(`Recebe +2d20 em testes contra efeitos de ${afinidadeEscolhida}. Sofre -2d20 em testes contra efeitos de ${obterElementoOpressor(afinidadeEscolhida)}.`)}</li>
+                  <li>Recebe +2d20 em testes contra efeitos de {afinidadeEscolhida}. Sofre -2d20 em testes contra efeitos de {obterElementoOpressor(afinidadeEscolhida)}.</li>
                   <li>Pode escolher poderes paranormais deste elemento uma segunda vez para receber o benefício listado na linha "Afinidade".</li>
                 </ul>
               </div>

@@ -6,7 +6,6 @@ import type { Protecao } from '../../types';
 import { formatarTexto } from '../../utils/formatters';
 import { CustomSelect } from '../../components/CustomSelect';
 import { Collapse } from '../../components/Collapse';
-import { renderizarTextoComDados } from '../../components/TextoComDados';
 interface ModalProtecoesProps {
   isEmbedded?: boolean;
   aberto: boolean;
@@ -190,7 +189,7 @@ export function ModalProtecoes({ isEmbedded, aberto, onFechar }: ModalProtecoesP
                           <span className="relative group/prof cursor-help">
                             <span className="text-sm text-red-500">⚠️</span>
                             <span className="absolute right-0 top-full mt-1 opacity-0 invisible group-hover/prof:opacity-100 group-hover/prof:visible transition-all duration-300 group-hover/prof:delay-500 delay-0 w-48 p-2 bg-zinc-800 border border-green-700/50 text-xs text-green-200 rounded z-50 text-center shadow-lg pointer-events-none">
-                              {renderizarTextoComDados('Se você usar uma proteção com a qual não seja proficiente, sofre -2d20 em testes baseados em Força ou Agilidade.')}
+                              Se você usar uma proteção com a qual não seja proficiente, sofre -2d20 em testes baseados em Força ou Agilidade.
                             </span>
                           </span>
                         )}
@@ -258,7 +257,7 @@ export function ModalProtecoes({ isEmbedded, aberto, onFechar }: ModalProtecoesP
                           <span className="relative group/prof cursor-help">
                             <span className="text-sm text-red-500">⚠️</span>
                             <span className="absolute right-0 top-full mt-1 opacity-0 invisible group-hover/prof:opacity-100 group-hover/prof:visible transition-all duration-300 group-hover/prof:delay-500 delay-0 w-48 p-2 bg-zinc-800 border border-green-700/50 text-xs text-green-200 rounded z-50 text-center shadow-lg pointer-events-none">
-                              {renderizarTextoComDados('Se você usar uma proteção com a qual não seja proficiente, sofre -2d20 em testes baseados em Força ou Agilidade.')}
+                              Se você usar uma proteção com a qual não seja proficiente, sofre -2d20 em testes baseados em Força ou Agilidade.
                             </span>
                           </span>
                         )}

@@ -2,7 +2,6 @@ import React, { useState, useMemo , useRef, useEffect} from 'react';
 import type { Ritual, ClasseRPG } from '../types';
 import { sortPorElementoENome, isRitualExclusivoTrilha99 } from '../utils/rpgRules';
 import { Collapse } from './Collapse';
-import { substituirDadosNoHtml } from '../utils/dadosIcons';
 
 interface ModalRituaisExtraProps {
   getSimboloUrl?: (codigo: number, elemento?: string) => string;
@@ -58,7 +57,7 @@ function formatarDescricao(texto: string): string {
     resultado = resultado.replace(/_(.*?)_/g, '<em>$1</em>');
   }
   resultado = resultado.replace(/\n/g, '<br />');
-  return substituirDadosNoHtml(resultado);
+  return resultado;
 }
 
 export const ModalRituaisExtra: React.FC<ModalRituaisExtraProps> = ({

@@ -6,7 +6,6 @@ import type { Arma } from '../../types';
 import { formatarTexto } from '../../utils/formatters';
 import { CustomSelect } from '../../components/CustomSelect';
 import { Collapse } from '../../components/Collapse';
-import { renderizarTextoComDados } from '../../components/TextoComDados';
 
 export function formatarCritico(critico: number, multiplicador: number): string {
   if (critico === 20 && multiplicador === 2) return 'x2';
@@ -305,7 +304,7 @@ export function ModalArmas({ isEmbedded, aberto, onFechar }: ModalArmasProps) {
                           <span className="relative group/auto cursor-help">
                             <span className="text-sm text-blue-400">🔄</span>
                             <span className="absolute right-0 top-full mt-1 opacity-0 invisible group-hover/auto:opacity-100 group-hover/auto:visible transition-all duration-300 group-hover/auto:delay-500 delay-0 w-48 p-2 bg-zinc-800 border border-zinc-700 text-xs text-zinc-300 rounded z-50 text-center shadow-lg pointer-events-none">
-                              {renderizarTextoComDados('Pode disparar tiros únicos ou rajadas (-1d20 no ataque, +1 dado de dano).')}
+                              Pode disparar tiros únicos ou rajadas (-1d20 no ataque, +1 dado de dano).
                             </span>
                           </span>
                         )}
@@ -313,7 +312,7 @@ export function ModalArmas({ isEmbedded, aberto, onFechar }: ModalArmasProps) {
                           <span className="relative group/prof cursor-help">
                             <span className="text-sm text-red-500">⚠️</span>
                             <span className="absolute right-0 top-full mt-1 opacity-0 invisible group-hover/prof:opacity-100 group-hover/prof:visible transition-all duration-300 group-hover/prof:delay-500 delay-0 w-48 p-2 bg-zinc-800 border border-green-700/50 text-xs text-green-200 rounded z-50 text-center shadow-lg pointer-events-none">
-                              {renderizarTextoComDados('Se você atacar com uma arma com a qual não seja proficiente, sofre -2d20 nos testes de ataque.')}
+                              Se você atacar com uma arma com a qual não seja proficiente, sofre -2d20 nos testes de ataque.
                             </span>
                           </span>
                         )}
@@ -324,7 +323,7 @@ export function ModalArmas({ isEmbedded, aberto, onFechar }: ModalArmasProps) {
                     <div className="flex-1 flex flex-col shrink-0">
                       <div className="flex items-center flex-nowrap gap-3 text-xs overflow-hidden transition-all duration-300 ease-in-out text-zinc-300 mb-2">
                         <span>
-                          <span className="font-bold text-green-400">Dano:</span> {renderizarTextoComDados(danoPrint)}
+                          <span className="font-bold text-green-400">Dano:</span> {danoPrint}
                         </span>
                         {isLancadorGranadas ? (<span><span className="font-bold text-green-400">DT:</span> -</span>) : (critico && (<span><span className="font-bold text-zinc-400">Crítico:</span> {critico}</span>))}
                         {arma.dt_item && <span><span className="font-bold text-green-400">DT:</span> {calcularDT(arma.dt_item, arma.Categoria_Item?.toLowerCase().includes('explosivos') || arma.Nome_Item?.toLowerCase().includes('explosivo'))}</span>}
@@ -415,7 +414,7 @@ export function ModalArmas({ isEmbedded, aberto, onFechar }: ModalArmasProps) {
                           <span className="relative group/auto cursor-help">
                             <span className="text-sm text-blue-400">🔄</span>
                             <span className="absolute right-0 top-full mt-1 opacity-0 invisible group-hover/auto:opacity-100 group-hover/auto:visible transition-all duration-300 group-hover/auto:delay-500 delay-0 w-48 p-2 bg-zinc-800 border border-zinc-700 text-xs text-zinc-300 rounded z-50 text-center shadow-lg pointer-events-none">
-                              {renderizarTextoComDados('Pode disparar tiros únicos ou rajadas (-1d20 no ataque, +1 dado de dano).')}
+                              Pode disparar tiros únicos ou rajadas (-1d20 no ataque, +1 dado de dano).
                             </span>
                           </span>
                         )}
@@ -423,7 +422,7 @@ export function ModalArmas({ isEmbedded, aberto, onFechar }: ModalArmasProps) {
                           <span className="relative group/prof cursor-help">
                             <span className="text-sm text-red-500">⚠️</span>
                             <span className="absolute right-0 top-full mt-1 opacity-0 invisible group-hover/prof:opacity-100 group-hover/prof:visible transition-all duration-300 group-hover/prof:delay-500 delay-0 w-48 p-2 bg-zinc-800 border border-green-700/50 text-xs text-green-200 rounded z-50 text-center shadow-lg pointer-events-none">
-                              {renderizarTextoComDados('Se você atacar com uma arma com a qual não seja proficiente, sofre -2d20 nos testes de ataque.')}
+                              Se você atacar com uma arma com a qual não seja proficiente, sofre -2d20 nos testes de ataque.
                             </span>
                           </span>
                         )}
@@ -434,7 +433,7 @@ export function ModalArmas({ isEmbedded, aberto, onFechar }: ModalArmasProps) {
                     <div className="flex-1 flex flex-col shrink-0">
                       <div className="flex items-center flex-nowrap gap-3 text-xs overflow-hidden transition-all duration-300 ease-in-out text-zinc-300 mb-2">
                         <span>
-                          <span className="font-bold text-green-400">Dano:</span> {renderizarTextoComDados(danoPrint)}
+                          <span className="font-bold text-green-400">Dano:</span> {danoPrint}
                         </span>
                         {isLancadorGranadas ? (<span><span className="font-bold text-green-400">DT:</span> -</span>) : (critico && (<span><span className="font-bold text-zinc-400">Crítico:</span> {critico}</span>))}
                         {arma.dt_item && <span><span className="font-bold text-green-400">DT:</span> {calcularDT(arma.dt_item, arma.Categoria_Item?.toLowerCase().includes('explosivos') || arma.Nome_Item?.toLowerCase().includes('explosivo'))}</span>}

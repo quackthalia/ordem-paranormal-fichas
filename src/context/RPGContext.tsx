@@ -1849,9 +1849,20 @@ const temPossuido = (trilhasHook.trilhaSelecionada?.Codigo_Trilha === 23 && (reg
       });
     }
 
+    // Regra 136 (Dançarino - Graciosidade Superba): +2 Reflexos (Acrobacia) ou +2 Fortitude (Atletismo)
+    if (regrasAutomaticasAtivas.has(136) && origensHook.origemSelecionada?.Codigo_Origem === 64) {
+      const escolhaDancarino = origensHook.origemSelecionada.escolhaRegra6 || 'p2';
+      if (escolhaDancarino === 'p2') {
+        comb['Reflexos'] = (comb['Reflexos'] || 0) + 2;
+      } else if (escolhaDancarino === 'pesp') {
+        comb['Fortitude'] = (comb['Fortitude'] || 0) + 2;
+      }
+    }
+
     return comb;
   }, [
     bonusVestimentas.pericias,
+    origensHook.origemSelecionada,
     bonusMaldicoes.pericias,
     bonusMaldicoes.atributos,
     trilhasHook.trilhaSelecionada,

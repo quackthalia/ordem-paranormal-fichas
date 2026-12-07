@@ -8,6 +8,7 @@ import { sortPorElementoENome, calcularNivel } from '../utils/rpgRules';
 import { useRPG } from '../context/RPGContext';
 import { verificarPreRequisitos, formatarTextoPreRequisitos } from '../utils/preRequisitos';
 import { substituirDadosNoHtml } from '../utils/dadosIcons';
+import { renderizarTextoComDados } from './TextoComDados';
 
 function formatarDescricao(texto: string): string {
   if (!texto) return '';
@@ -563,7 +564,7 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
                     <div className="mt-2 text-left border-t border-zinc-800/50 pt-2 flex flex-col gap-2">
                       {ehParanormal && 'Afinidade' in poder && poder.Afinidade && (
                         <p className="text-xs leading-relaxed text-zinc-300">
-                          <strong className="text-green-400 font-bold">Afinidade:</strong> {poder.Afinidade}
+                          <strong className="text-green-400 font-bold">Afinidade:</strong> {renderizarTextoComDados(poder.Afinidade)}
                         </p>
                       )}
 

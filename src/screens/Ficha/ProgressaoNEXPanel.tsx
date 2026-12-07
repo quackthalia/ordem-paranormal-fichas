@@ -4,6 +4,7 @@ import { ToolbarFormato } from '../../components/ToolbarFormato';
 import { obterCorBadge } from '../../utils/rpgRules';
 import { useProgressaoNex, type ProgressaoNexItem } from '../../hooks/useProgressaoNex';
 import { Collapse } from '../../components/Collapse';
+import { substituirDadosNoHtml } from '../../utils/dadosIcons';
 
 function obterCorTexto(elemento: string): string {
   if (!elemento) return '#ffffff';
@@ -253,5 +254,5 @@ const ProgressaoBlock = ({ item, nexPatamar }: { item: ProgressaoNexItem, nexPat
 function formatarDescricaoProg(texto: string) {
   let t = texto.replace(/_(.*?)_/g, '<em class="text-zinc-500 italic">$1</em>');
   t = t.replace(/\*(.*?)\*/g, '<strong class="text-zinc-100">$1</strong>');
-  return t;
+  return substituirDadosNoHtml(t);
 }

@@ -12,6 +12,7 @@ import { verificarPreRequisitos, formatarTextoPreRequisitos } from '../utils/pre
 import type { ContextoPreRequisitos } from '../utils/preRequisitos';
 import { sortPorElementoENome, calcularNivel } from '../utils/rpgRules';
 import { substituirDadosNoHtml } from '../utils/dadosIcons';
+import { renderizarTextoComDados } from './TextoComDados';
 
 const PATAMARES_COMBATE = [15, 25, 35, 45, 55, 65, 75, 85, 95];
 
@@ -157,7 +158,7 @@ function PoderCard({
           <div className="mt-2 text-left border-t border-zinc-800/50 pt-2 flex flex-col gap-2">
             {ehParanormal && paranormalData?.Afinidade && (
               <p className="text-xs leading-relaxed text-zinc-300">
-                <strong className="text-green-400 font-bold">Afinidade:</strong> {paranormalData.Afinidade}
+                <strong className="text-green-400 font-bold">Afinidade:</strong> {renderizarTextoComDados(paranormalData.Afinidade)}
               </p>
             )}
 

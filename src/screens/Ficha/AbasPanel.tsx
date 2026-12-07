@@ -1622,7 +1622,7 @@ const AbasPanelInner: React.FC = () => {
                                 <span className="whitespace-nowrap rounded bg-green-900/40 px-2.5 py-1 text-[0.65rem] font-bold uppercase tracking-wider text-green-400 transition group-hover:bg-green-900/60 group-hover:text-green-300">+ Adicionar</span>
                               </div>
                               <div className="border-t border-zinc-800/50 px-4 py-3 text-left text-xs leading-relaxed text-zinc-500 transition group-hover:text-zinc-400">
-                                {hab.descricao}
+                                {renderizarTextoComDados(hab.descricao)}
                               </div>
                             </div>
                           );
@@ -3210,7 +3210,7 @@ return (
                                       </div>
                                     )}
                                     <p>
-                                      <strong className={hab.afinidadeAtiva ? 'text-zinc-100' : 'text-zinc-400'}>Afinidade:</strong> {hab.afinidade}
+                                      <strong className={hab.afinidadeAtiva ? 'text-zinc-100' : 'text-zinc-400'}>Afinidade:</strong> {renderizarTextoComDados(hab.afinidade)}
                                     </p>
                                     {hab.afinidadeAtiva && hab.afinidadeAdquiridaKey && (
                                       <div className="mt-2 flex justify-end">
@@ -3241,7 +3241,7 @@ return (
                                         </span>
                                       )}
                                     </div>
-                                    <div className="text-xs text-zinc-400">{hab.subPoder.descricao}</div>
+                                    <div className="text-xs text-zinc-400">{renderizarTextoComDados(hab.subPoder.descricao)}</div>
                                   </div>
                                 )}
 

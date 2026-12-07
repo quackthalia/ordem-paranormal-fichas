@@ -171,7 +171,7 @@ export const OrigensScreen: React.FC = () => {
               {/* CONTEÚDO EXPANSÍVEL */}
               <Collapse isOpen={estaExpandida}>
                 <div className="border-t border-zinc-800 px-5 pb-5 pt-4 text-left leading-relaxed text-zinc-400">
-                  <p className="mb-3">{origem.Descricao}</p>
+                  <p className="mb-3">{renderizarTextoComDados(origem.Descricao)}</p>
                   
                   {origem.Codigo_Per_Regra === 6 ? (
                     <div className="mb-4 rounded-md border border-zinc-700 bg-zinc-800 p-4">

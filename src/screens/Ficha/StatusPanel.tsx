@@ -33,8 +33,8 @@ export const StatusPanel: React.FC = React.memo(() => {
 
   const regraSemSanidade = regras['sem_sanidade'];
 
-  const [modoReduzir, setModoReduzir] = useState(false);
-  const desativarModoReduzir = useCallback(() => setModoReduzir(false), []);
+  const [modoAjuste, setModoAjuste] = useState(false);
+  const desativarModoAjuste = useCallback(() => setModoAjuste(false), []);
 
   const {
     pvAtual, pvMax, setPvMax, setPvAtual,
@@ -96,7 +96,9 @@ export const StatusPanel: React.FC = React.memo(() => {
   return (
     <div>
       {/* LINHA: NEX + PE/TURNO + AFINIDADE + DESLOCAMENTO */}
-      <div className="mb-8 flex flex-wrap items-start gap-2 sm:gap-4 justify-between sm:justify-start border-b border-zinc-800 pb-5">
+      <div className="relative mb-6 flex flex-wrap items-start gap-2 sm:gap-4 justify-between sm:justify-start pb-5">
+        {/* Separador superior com brilho verde IRIS */}
+        <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-[1px] bg-gradient-to-r from-green-500/60 via-zinc-700/70 to-transparent shadow-[0_0_8px_rgba(34,197,94,0.35)]" />
         {/* PE/TURNO */}
         <div className="flex flex-col items-center gap-1.5">
           <div className="flex h-9 min-w-[3.5rem] items-center justify-center rounded border border-zinc-700 bg-zinc-900/60 px-3 text-base font-bold text-white">
@@ -197,21 +199,35 @@ export const StatusPanel: React.FC = React.memo(() => {
       <div className="mb-3 flex items-center justify-start">
         <button
           type="button"
-          onClick={() => setModoReduzir(prev => !prev)}
-          className={`flex items-center gap-1.5 rounded border px-2.5 py-1 text-xs font-bold transition select-none cursor-pointer ${
-            modoReduzir
-              ? 'border-red-600/80 bg-red-950/40 text-red-300 shadow-[0_0_12px_rgba(220,38,38,0.2)]'
-              : 'border-zinc-800 bg-zinc-900/60 text-zinc-400 hover:border-zinc-700 hover:bg-zinc-900 hover:text-zinc-200'
+          onClick={() => setModoAjuste(prev => !prev)}
+          className={`group ml-1 inline-flex items-center gap-1.5 bg-transparent border-none p-0 text-[11px] font-semibold uppercase tracking-widest transition-colors duration-200 select-none cursor-pointer ${
+            modoAjuste
+              ? 'text-zinc-200 hover:text-white'
+              : 'text-zinc-500 hover:text-zinc-200'
           }`}
-          title={modoReduzir ? 'Cancelar redução de status' : 'Ativar modo de redução de status'}
+          title={modoAjuste ? 'Fechar ajuste rápido (Esc)' : 'Reduzir ou adicionar pontos rapidamente'}
         >
-          <span className="text-sm leading-none font-bold">−</span>
-          <span className="text-[11px] uppercase tracking-wider font-semibold">
-            {modoReduzir ? 'Cancelar' : 'Reduzir'}
-          </span>
+          {modoAjuste ? (
+            <>
+              <svg className="h-3 w-3 text-zinc-400 transition-colors group-hover:text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
+              <span>Fechar</span>
+            </>
+          ) : (
+            <>
+              <svg className="h-3.5 w-3.5 text-zinc-500 transition-colors group-hover:text-green-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M12 4v8" />
+                <path d="M8 8h8" />
+                <path d="M8 18h8" />
+              </svg>
+              <span>Alterar</span>
+            </>
+          )}
         </button>
       </div>
-      <div className="mb-8 flex flex-col gap-6">
+      <div className="mb-4 flex flex-col gap-6">
         {/* VIDA — usa a função com temporário */}
         <BarraStatus
           titulo="Vida"
@@ -223,8 +239,8 @@ export const StatusPanel: React.FC = React.memo(() => {
           setValorMax={setPvMax}
           alterarStatus={alterarPvComTemp} // ← TROCADO
           bloquearLetras={bloquearLetras}
-          modoReduzir={modoReduzir}
-          onDeducaoRealizada={desativarModoReduzir}
+          modoAjuste={modoAjuste}
+          onAjusteRealizado={desativarModoAjuste}
           hasTemp={hasPvTemp}
           setHasTemp={setHasPvTemp}
           tempAtual={pvTempAtual}
@@ -291,8 +307,8 @@ export const StatusPanel: React.FC = React.memo(() => {
             setValorMax={setSanMax}
             alterarStatus={(qtd) => alterarStatus('san', qtd)}
             bloquearLetras={bloquearLetras}
-            modoReduzir={modoReduzir}
-            onDeducaoRealizada={desativarModoReduzir}
+            modoAjuste={modoAjuste}
+            onAjusteRealizado={desativarModoAjuste}
             isMorrendo={sanAtual === 0}
             maxMorrendo={3}
             morrendoCount={Number(poderesExtras['enlouquecendo_count'] || 0)}
@@ -321,8 +337,8 @@ export const StatusPanel: React.FC = React.memo(() => {
             setValorMax={setPeMax}
             alterarStatus={alterarPeComTemp}
             bloquearLetras={bloquearLetras}
-            modoReduzir={modoReduzir}
-            onDeducaoRealizada={desativarModoReduzir}
+            modoAjuste={modoAjuste}
+            onAjusteRealizado={desativarModoAjuste}
             hasTemp={hasPeTemp}
             setHasTemp={setHasPeTemp}
             tempAtual={peTempAtual}
@@ -343,8 +359,8 @@ export const StatusPanel: React.FC = React.memo(() => {
             setValorMax={() => {}}
             alterarStatus={(qtd) => status.setPpAtual(prev => Math.max(0, Math.min(ppMax, (prev ?? 0) + qtd)))}
             bloquearLetras={bloquearLetras}
-            modoReduzir={modoReduzir}
-            onDeducaoRealizada={desativarModoReduzir}
+            modoAjuste={modoAjuste}
+            onAjusteRealizado={desativarModoAjuste}
           />
         )}
 
@@ -359,8 +375,8 @@ export const StatusPanel: React.FC = React.memo(() => {
             setValorMax={setPdMax}
             alterarStatus={(qtd) => alterarStatus('pd', qtd)}
             bloquearLetras={bloquearLetras}
-            modoReduzir={modoReduzir}
-            onDeducaoRealizada={desativarModoReduzir}
+            modoAjuste={modoAjuste}
+            onAjusteRealizado={desativarModoAjuste}
             hasTemp={hasPdTemp}
             setHasTemp={setHasPdTemp}
             tempAtual={pdTempAtual}
@@ -394,8 +410,8 @@ interface BarraStatusProps {
   setValorMax: React.Dispatch<React.SetStateAction<number>>;
   alterarStatus: (qtd: number) => void;
   bloquearLetras: (e: React.KeyboardEvent<HTMLInputElement>) => void;
-  modoReduzir?: boolean;
-  onDeducaoRealizada?: () => void;
+  modoAjuste?: boolean;
+  onAjusteRealizado?: () => void;
   hasTemp?: boolean;
   setHasTemp?: React.Dispatch<React.SetStateAction<boolean>>;
   tempAtual?: number;
@@ -405,20 +421,52 @@ interface BarraStatusProps {
 }
 
 const btnSeta =
-  'px-2 text-lg font-bold text-zinc-300 transition select-none hover:text-white bg-transparent border-none';
+  'px-2 py-0.5 rounded text-lg font-bold text-white/90 transition select-none hover:text-white hover:bg-black/20 active:scale-95 bg-transparent border-none';
+
+interface StatusBarTheme {
+  preenchimento: string;
+  tempPreenchimento: string;
+  tabClass: string;
+}
+
+const STATUS_BAR_THEMES: Record<string, StatusBarTheme> = {
+  Vida: {
+    preenchimento: 'bg-red-700/80',
+    tempPreenchimento: 'bg-red-500/45',
+    tabClass: 'status-tab-rough-1',
+  },
+  Sanidade: {
+    preenchimento: 'bg-zinc-400/55',
+    tempPreenchimento: 'bg-zinc-300/35',
+    tabClass: 'status-tab-rough-2',
+  },
+  Esforço: {
+    preenchimento: 'bg-amber-600/80',
+    tempPreenchimento: 'bg-amber-400/45',
+    tabClass: 'status-tab-rough-3',
+  },
+  Possessão: {
+    preenchimento: 'bg-teal-600/80',
+    tempPreenchimento: 'bg-teal-400/45',
+    tabClass: 'status-tab-rough-2',
+  },
+  Determinação: {
+    preenchimento: 'bg-purple-600/80',
+    tempPreenchimento: 'bg-purple-400/45',
+    tabClass: 'status-tab-rough-1',
+  },
+};
 
 function BarraStatus({
   titulo,
-  corBarra,
-  corTempClasses,
   valorAtual,
   setValorAtual,
   valorMax,
   setValorMax,
   alterarStatus,
   bloquearLetras,
-  modoReduzir,
-  onDeducaoRealizada,
+  modoAjuste,
+  onAjusteRealizado,
   hasTemp,
   setHasTemp,
   tempAtual,
@@ -439,73 +487,113 @@ function BarraStatus({
 }) {
   const percentual = valorMax > 0 ? Math.min(100, (valorAtual / valorMax) * 100) : 0;
   const percentualTemp = tempMax && tempMax > 0 && tempAtual !== undefined ? Math.min(100, (tempAtual / tempMax) * 100) : 0;
+  const tema = STATUS_BAR_THEMES[titulo] || STATUS_BAR_THEMES.Vida;
+  const isMachucado = titulo === 'Vida' && valorAtual > 0 && valorAtual <= Math.floor(valorMax / 2);
 
-  const [deducaoValor, setDeducaoValor] = useState('');
-  const deducaoInputRef = useRef<HTMLInputElement>(null);
+  const [ajusteValor, setAjusteValor] = useState('');
+  const ajusteInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    if (modoReduzir) {
-      setDeducaoValor('');
+    if (modoAjuste) {
+      setAjusteValor('');
     }
-  }, [modoReduzir]);
+  }, [modoAjuste]);
 
-  const aplicarDeducao = () => {
-    const qtd = Number(deducaoValor);
+  const qtdAjuste = Number(ajusteValor);
+  const temValorValido = !isNaN(qtdAjuste) && qtdAjuste > 0;
+
+  const aplicarAjuste = (multiplicador: 1 | -1) => {
+    const qtd = Number(ajusteValor);
     if (!isNaN(qtd) && qtd > 0) {
-      alterarStatus(-qtd);
-      setDeducaoValor('');
-      onDeducaoRealizada?.();
+      alterarStatus(qtd * multiplicador);
+      setAjusteValor('');
+      onAjusteRealizado?.();
     }
   };
 
-  const handleDeducaoKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === 'Enter') {
+  const handleAjusteKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === '-') {
       e.preventDefault();
-      aplicarDeducao();
+      aplicarAjuste(-1);
+      return true;
+    } else if (e.key === '+') {
+      e.preventDefault();
+      aplicarAjuste(1);
+      return true;
     } else if (e.key === 'Escape') {
       e.preventDefault();
-      onDeducaoRealizada?.();
+      onAjusteRealizado?.();
+      return true;
     }
+    return false;
   };
   return (
     <div className="relative">
       {/* CABEÇALHO */}
-      <div className="mb-1.5 flex h-7 items-center justify-between">
-        <div className="flex items-center gap-2.5">
-          <span className="ml-1 text-sm font-bold uppercase tracking-wider text-white">{titulo}</span>
+      <div className="relative z-0 flex h-8 items-end justify-between">
+        <div className="flex items-end gap-2">
+          <div className={`${tema.tabClass} -ml-2.5 -mb-[6px] bg-white pl-3 pr-7 pt-1 pb-[6px] select-none flex items-center gap-1.5`}>
+            <span className="h-1.5 w-1.5 shrink-0 bg-green-500 shadow-[0_0_6px_rgba(34,197,94,0.9)]" />
+            <span className="block text-xs font-extrabold uppercase tracking-wider text-zinc-950 leading-tight">
+              {titulo}
+            </span>
+          </div>
+          {isMachucado && !modoAjuste && (
+            <span className="mb-1 text-[10px] font-bold uppercase tracking-widest text-red-400/90">
+              • Machucado
+            </span>
+          )}
 
-          {/* CAMPO ANIMADO DE REDUÇÃO (LADO ESQUERDO) */}
+          {/* CAMPO ANIMADO DE AJUSTE (− / +) */}
           <AnimatePresence>
-            {modoReduzir && (
+            {modoAjuste && (
               <motion.div
-                initial={{ opacity: 0, scale: 0.9, x: -10 }}
+                initial={{ opacity: 0, scale: 0.92, x: -8 }}
                 animate={{ opacity: 1, scale: 1, x: 0 }}
-                exit={{ opacity: 0, scale: 0.9, x: -10 }}
-                transition={{ duration: 0.2, ease: "easeOut" }}
-                className="flex items-center rounded border border-zinc-700 bg-zinc-900/95 px-2 py-0.5 shadow-md"
+                exit={{ opacity: 0, scale: 0.92, x: -8 }}
+                transition={{ duration: 0.18, ease: "easeOut" }}
+                className="mb-1 flex items-center overflow-hidden rounded-md border border-zinc-700/80 bg-zinc-950/90 shadow-md"
               >
-                <span className="text-sm font-bold text-zinc-400 select-none mr-1">−</span>
+                <button
+                  type="button"
+                  onClick={() => aplicarAjuste(-1)}
+                  disabled={!temValorValido}
+                  className={`flex h-6 w-6 items-center justify-center border-r border-zinc-800 text-sm font-bold transition select-none ${
+                    temValorValido
+                      ? 'text-red-400 hover:bg-red-950/60 hover:text-red-300 cursor-pointer'
+                      : 'text-zinc-600 cursor-not-allowed'
+                  }`}
+                  title="Reduzir (ou tecla -)"
+                >
+                  −
+                </button>
                 <input
-                  ref={deducaoInputRef}
+                  ref={ajusteInputRef}
                   type="number"
                   min="1"
                   autoFocus={titulo === "Vida"}
                   onKeyDown={(e) => {
-                    bloquearLetras(e);
-                    handleDeducaoKeyDown(e);
+                    if (!handleAjusteKeyDown(e)) {
+                      bloquearLetras(e);
+                    }
                   }}
-                  value={deducaoValor}
-                  onChange={(e) => setDeducaoValor(e.target.value)}
-                  className="w-12 bg-transparent text-center text-xs font-bold text-white outline-none placeholder:text-zinc-600 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                  value={ajusteValor}
+                  onChange={(e) => setAjusteValor(e.target.value)}
+                  className="h-6 w-11 bg-transparent text-center text-xs font-bold text-white outline-none placeholder:text-zinc-600 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                   placeholder="0"
                 />
                 <button
                   type="button"
-                  onClick={aplicarDeducao}
-                  className="ml-1 px-1 text-xs font-bold text-green-500 hover:text-green-400 transition cursor-pointer select-none"
-                  title="Confirmar (Enter)"
+                  onClick={() => aplicarAjuste(1)}
+                  disabled={!temValorValido}
+                  className={`flex h-6 w-6 items-center justify-center border-l border-zinc-800 text-sm font-bold transition select-none ${
+                    temValorValido
+                      ? 'text-emerald-400 hover:bg-emerald-950/60 hover:text-emerald-300 cursor-pointer'
+                      : 'text-zinc-600 cursor-not-allowed'
+                  }`}
+                  title="Adicionar (ou tecla +)"
                 >
-                  ✓
+                  +
                 </button>
               </motion.div>
             )}
@@ -514,7 +602,7 @@ function BarraStatus({
 
         {/* LADO DIREITO: + TEMPORÁRIO */}
         {setHasTemp && (
-          <label className="flex cursor-pointer items-center gap-1.5 text-xs text-zinc-400 transition hover:text-zinc-200">
+          <label className="mb-1 flex cursor-pointer items-center gap-1.5 text-xs text-zinc-400 transition hover:text-zinc-200">
             <input
               type="checkbox"
               className="accent-green-600"
@@ -533,82 +621,87 @@ function BarraStatus({
       </div>
 
       {/* CORPO */}
-      <div className="flex w-full overflow-visible">
+      <div className="relative z-10 flex w-full overflow-visible drop-shadow-[0_0_8px_rgba(34,197,94,0.14)]">
         {isMorrendo ? (
           <div
-            className={`relative flex items-center justify-between overflow-hidden rounded border border-zinc-800 bg-zinc-900/40 px-3.5 py-2.5 transition-all duration-300 ease-out ${hasTemp ? 'w-[71.5%]' : 'w-full'}`}
+            className={`chamfer-bar-outer p-[1.5px] bg-white transition-all duration-300 ease-out ${hasTemp ? 'w-[71.5%]' : 'w-full'}`}
           >
-            {/* Círculos de turnos morrendo */}
-            <div className="flex items-center gap-2">
-              {Array.from({ length: maxMorrendo }).map((_, i) => {
-                const isMarked = i < morrendoCount;
-                return (
-                  <button
-                    key={i}
-                    type="button"
-                    title={titulo === 'Sanidade' ? `Rodada ${i + 1} enlouquecendo` : `Turno ${i + 1} morrendo`}
-                    onClick={() => onToggleMorrendo?.(i)}
-                    className={`h-5 w-5 rounded-full border-2 transition-colors flex items-center justify-center cursor-pointer ${
-                      isMarked
-                        ? 'border-zinc-300 bg-zinc-300'
-                        : 'border-zinc-600 bg-transparent hover:border-zinc-400'
-                    }`}
-                  />
-                );
-              })}
-            </div>
+            <div className="chamfer-bar-inner relative flex items-center justify-between overflow-hidden bg-zinc-900 px-3.5 py-2.5">
+              {/* Círculos de turnos morrendo */}
+              <div className="flex items-center gap-2">
+                {Array.from({ length: maxMorrendo }).map((_, i) => {
+                  const isMarked = i < morrendoCount;
+                  return (
+                    <button
+                      key={i}
+                      type="button"
+                      title={titulo === 'Sanidade' ? `Rodada ${i + 1} enlouquecendo` : `Turno ${i + 1} morrendo`}
+                      onClick={() => onToggleMorrendo?.(i)}
+                      className={`h-5 w-5 rounded-full border-2 transition-colors flex items-center justify-center cursor-pointer ${
+                        isMarked
+                          ? 'border-zinc-300 bg-zinc-300'
+                          : 'border-zinc-600 bg-transparent hover:border-zinc-400'
+                      }`}
+                    />
+                  );
+                })}
+              </div>
 
-            {/* Botão CURAR / RECUPERAR */}
-            <button
-              type="button"
-              onClick={onCurarMorrendo}
-              className="absolute left-1/2 -translate-x-1/2 rounded border border-green-800/80 bg-zinc-900 px-3 py-1 text-[0.65rem] font-bold uppercase tracking-wider text-green-500 transition hover:border-green-700 hover:bg-green-950/40 hover:text-green-400 cursor-pointer"
-            >
-              {titulo === 'Sanidade' ? 'Estabilizar' : 'Curar'}
-            </button>
+              {/* Botão CURAR / RECUPERAR */}
+              <button
+                type="button"
+                onClick={onCurarMorrendo}
+                className="absolute left-1/2 -translate-x-1/2 rounded bg-green-950/70 px-3 py-1 text-[0.65rem] font-bold uppercase tracking-wider text-green-400 transition hover:bg-green-900/70 hover:text-green-300 cursor-pointer"
+              >
+                {titulo === 'Sanidade' ? 'Estabilizar' : 'Curar'}
+              </button>
 
-            {/* Valor Atual / Max (0/94) */}
-            <div className="flex items-center gap-1 font-bold text-lg text-white select-none">
-              <span>0</span>
-              <span className="text-lg text-zinc-400 font-normal">/</span>
-              <span>{valorMax}</span>
+              {/* Valor Atual / Max (0/94) */}
+              <div className="flex items-center gap-1 font-bold text-lg text-white select-none">
+                <span>0</span>
+                <span className="text-lg text-white/90 font-normal">/</span>
+                <span>{valorMax}</span>
+              </div>
             </div>
           </div>
         ) : (
           <div
-            className={`relative flex items-center justify-between overflow-hidden rounded border p-2.5 transition-all duration-300 ease-out ${corBarra} ${hasTemp ? 'w-[71.5%]' : 'w-full'}`}
+            className={`chamfer-bar-outer p-[1.5px] bg-white transition-all duration-300 ease-out ${hasTemp ? 'w-[71.5%]' : 'w-full'}`}
           >
-            {/* Preenchimento proporcional */}
-            <div
-              className="absolute inset-y-0 left-0 bg-white/5 transition-all"
-              style={{ width: `${percentual}%` }}
-            />
-            <div className="relative shrink-0">
-              <button onClick={() => alterarStatus(-5)} className={btnSeta} title="-5">«</button>
-              <button onClick={() => alterarStatus(-1)} className={btnSeta} title="-1">‹</button>
-            </div>
-            <div className="relative flex items-center gap-1 shrink-0">
-              <input
-                type="number"
-                onKeyDown={bloquearLetras}
-                value={valorAtual}
-                onChange={(e) => setValorAtual(Math.max(0, Math.min(valorMax, Number(e.target.value))))}
-                className="w-9 bg-transparent text-center text-lg font-bold text-white outline-none"
-                title={`Editar ${titulo} Atual`}
+            <div className="chamfer-bar-inner relative flex items-center justify-between overflow-hidden bg-zinc-900 p-2.5">
+              {/* Preenchimento sólido proporcional (a parte vazia fica cinza) */}
+              <div
+                className={`pointer-events-none absolute inset-y-0 left-0 transition-all duration-300 ease-out ${tema.preenchimento}`}
+                style={{ width: `${percentual}%` }}
               />
-              <span className="text-lg text-zinc-400">/</span>
-              <input
-                type="number"
-                onKeyDown={bloquearLetras}
-                value={valorMax}
-                onChange={(e) => setValorMax(Math.max(1, Number(e.target.value)))}
-                className="w-11 bg-transparent text-center text-lg font-bold text-white outline-none"
-                title={`Editar ${titulo} Máxima`}
-              />
-            </div>
-            <div className="relative shrink-0">
-              <button onClick={() => alterarStatus(1)} className={btnSeta} title="+1">›</button>
-              <button onClick={() => alterarStatus(5)} className={btnSeta} title="+5">»</button>
+
+              <div className="relative z-10 flex items-center gap-0.5 shrink-0">
+                <button onClick={() => alterarStatus(-5)} className={btnSeta} title="-5">«</button>
+                <button onClick={() => alterarStatus(-1)} className={btnSeta} title="-1">‹</button>
+              </div>
+              <div className="relative z-10 flex items-center gap-1 shrink-0">
+                <input
+                  type="number"
+                  onKeyDown={bloquearLetras}
+                  value={valorAtual}
+                  onChange={(e) => setValorAtual(Math.max(0, Math.min(valorMax, Number(e.target.value))))}
+                  className="w-9 bg-transparent text-center text-lg font-bold text-white outline-none"
+                  title={`Editar ${titulo} Atual`}
+                />
+                <span className="text-lg text-white/90">/</span>
+                <input
+                  type="number"
+                  onKeyDown={bloquearLetras}
+                  value={valorMax}
+                  onChange={(e) => setValorMax(Math.max(1, Number(e.target.value)))}
+                  className="w-11 bg-transparent text-center text-lg font-bold text-white outline-none"
+                  title={`Editar ${titulo} Máxima`}
+                />
+              </div>
+              <div className="relative z-10 flex items-center gap-0.5 shrink-0">
+                <button onClick={() => alterarStatus(1)} className={btnSeta} title="+1">›</button>
+                <button onClick={() => alterarStatus(5)} className={btnSeta} title="+5">»</button>
+              </div>
             </div>
           </div>
         )}
@@ -618,28 +711,30 @@ function BarraStatus({
           <div 
             className={`transition-all duration-300 ease-out overflow-hidden flex items-stretch ${hasTemp ? 'w-[28.5%] pl-2.5 opacity-100 translate-x-0' : 'w-0 pl-0 opacity-0 translate-x-4'}`}
           >
-            <div className={`relative flex w-full items-center justify-center gap-1 rounded border border-dashed p-2.5 whitespace-nowrap min-w-[80px] overflow-hidden ${corTempClasses}`}>
-              {/* Preenchimento proporcional do Temporário */}
-              <div
-                className="absolute inset-y-0 left-0 bg-white/5 transition-all duration-300"
-                style={{ width: `${percentualTemp}%` }}
-              />
-              <div className="relative flex items-center gap-1">
-                <input
-                  type="number"
-                  onKeyDown={bloquearLetras}
-                  value={tempAtual}
-                  onChange={(e) => setTempAtual(Math.max(0, Number(e.target.value)))}
-                  className="w-8 bg-transparent text-center font-bold text-white outline-none shrink-0"
+            <div className="chamfer-bar-outer p-[1.5px] bg-white w-full min-w-[80px] flex">
+              <div className="chamfer-bar-inner relative flex w-full items-center justify-center gap-1 bg-zinc-900 p-2.5 whitespace-nowrap overflow-hidden">
+                {/* Preenchimento sólido proporcional do Temporário */}
+                <div
+                  className={`pointer-events-none absolute inset-y-0 left-0 transition-all duration-300 ease-out ${tema.tempPreenchimento}`}
+                  style={{ width: `${percentualTemp}%` }}
                 />
-                <span className="text-zinc-400 shrink-0">/</span>
-                <input
-                  type="number"
-                  onKeyDown={bloquearLetras}
-                  value={tempMax}
-                  onChange={(e) => setTempMax(Math.max(0, Number(e.target.value)))}
-                  className="w-8 bg-transparent text-center font-bold text-white outline-none shrink-0"
-                />
+                <div className="relative z-10 flex items-center gap-1">
+                  <input
+                    type="number"
+                    onKeyDown={bloquearLetras}
+                    value={tempAtual}
+                    onChange={(e) => setTempAtual(Math.max(0, Number(e.target.value)))}
+                    className="w-8 bg-transparent text-center font-bold text-white outline-none shrink-0"
+                  />
+                  <span className="text-white/90 shrink-0">/</span>
+                  <input
+                    type="number"
+                    onKeyDown={bloquearLetras}
+                    value={tempMax}
+                    onChange={(e) => setTempMax(Math.max(0, Number(e.target.value)))}
+                    className="w-8 bg-transparent text-center font-bold text-white outline-none shrink-0"
+                  />
+                </div>
               </div>
             </div>
           </div>

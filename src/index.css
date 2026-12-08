@@ -160,3 +160,67 @@ body:has(.fixed.inset-0) {
 .fixed.inset-0 {
   overscroll-behavior: contain;
 }
+
+/* Cantos chanfrados (cortadinhos) para as barras de status */
+.chamfer-bar-outer {
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+}
+
+.chamfer-bar-inner {
+  clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+}
+
+/* Abas brancas com recorte irregular/orgânico (estilo ficha Ordem Paranormal II) */
+.status-tab-rough-1 {
+  clip-path: polygon(
+    2px 3px,
+    18% 0px,
+    20% 2px,
+    58% 1px,
+    61% 3px,
+    calc(100% - 18px) 0px,
+    calc(100% - 12px) 38%,
+    calc(100% - 14px) 44%,
+    100% 94%,
+    calc(100% - 2px) 100%,
+    0px 100%,
+    3px 62%,
+    0px 52%,
+    2px 18%
+  );
+}
+
+.status-tab-rough-2 {
+  clip-path: polygon(
+    0px 2px,
+    32% 0px,
+    35% 3px,
+    74% 0px,
+    calc(100% - 16px) 2px,
+    calc(100% - 10px) 48%,
+    calc(100% - 12px) 54%,
+    100% 100%,
+    2px 100%,
+    0px 72%,
+    3px 58%,
+    1px 28%
+  );
+}
+
+.status-tab-rough-3 {
+  clip-path: polygon(
+    3px 0px,
+    24% 2px,
+    27% 0px,
+    66% 1px,
+    69% 3px,
+    calc(100% - 19px) 0px,
+    calc(100% - 13px) 32%,
+    calc(100% - 15px) 40%,
+    calc(100% - 4px) 84%,
+    100% 100%,
+    0px 100%,
+    2px 68%,
+    0px 36%
+  );
+}

@@ -614,7 +614,7 @@ const AtributosFicha = React.memo(function AtributosFicha() {
           <span className="font-display text-sm uppercase tracking-[0.12em] text-zinc-100 leading-none select-none">
             NEX
           </span>
-          <div className="relative w-[44px] h-[50px] flex items-center justify-center group">
+          <div className="relative w-[46px] h-[50px] flex items-center justify-center group">
             <img
               src="/d20-hex.png"
               alt="NEX"
@@ -674,11 +674,11 @@ const AtributosFicha = React.memo(function AtributosFicha() {
 
         {regras['nex_experiencia'] && (
           <div className="absolute top-[4%] -right-[3%] z-40 flex items-center gap-1.5">
-            <div className="relative w-[44px] h-[50px] flex items-center justify-center group">
+            <div className="relative w-[46px] h-[50px] flex items-center justify-center group">
               <img
                 src="/d20-hex.png"
                 alt="Nível"
-                className="pointer-events-none absolute inset-0 h-full w-full object-contain block transition group-hover:brightness-95"
+                className="pointer-events-none absolute inset-0 h-full w-full object-contain block -scale-x-100 transition group-hover:brightness-95"
               />
               <div className="relative z-10 flex items-center justify-center w-full h-full">
                 <CustomSelect
@@ -899,90 +899,169 @@ const DefesaPanel = React.memo(function DefesaPanel() {
   const bonusDefesaRegra4 = qtdRegra4 > 0 ? qtdRegra4 * 2 : (regrasAutomaticasAtivas.has(4) ? 2 : 0);
 
   return (
-    <div className="mt-8 flex flex-wrap items-center justify-between gap-2.5 xl:gap-3.5 rounded-lg border border-zinc-800 bg-zinc-900/60 p-3.5 xl:p-4">
-      <div className="flex items-center gap-2.5 xl:gap-3">
-        <div className="flex h-11 w-11 xl:h-12 xl:w-12 shrink-0 items-center justify-center rounded-lg border-2 border-zinc-200 text-xl xl:text-2xl font-bold text-white">
-          {defesaTotal}
+    <div className="mt-2 pt-7 relative">
+      {/* Linha separatória com brilho verde IRIS */}
+      <div className="pointer-events-none absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-green-500/60 via-zinc-700/70 to-transparent shadow-[0_0_8px_rgba(34,197,94,0.35)]" />
+
+      <div className="flex items-center justify-between gap-4">
+      {/* DEFESA — ESCUDO + BLOCO CHANFRADO DA FÓRMULA + FAIXA BRANCA */}
+      <div className="relative flex flex-1 min-w-0 items-end group">
+        {/* Escudo sobreposto à esquerda alcançando do topo até o final do bloco */}
+        <div className="relative z-20 -mb-1 flex h-[80px] w-[70px] shrink-0 items-center justify-center drop-shadow-[0_0_8px_rgba(34,197,94,0.18)] transition-all duration-200 group-hover:drop-shadow-[0_0_10px_rgba(34,197,94,0.45)]">
+          <svg
+            viewBox="0 0 60 68"
+            className="pointer-events-none absolute inset-0 h-full w-full"
+            fill="none"
+          >
+            <path
+              d="M30 2 L56 10 L53.5 38 C51.5 51.5 41 60.5 30 65.5 C19 60.5 8.5 51.5 6.5 38 L4 10 Z"
+              fill="#09090b"
+              stroke="white"
+              strokeWidth="2.2"
+              strokeLinejoin="miter"
+            />
+          </svg>
+          <span className="relative z-10 -mt-1 text-2xl font-black text-white select-none">
+            {defesaTotal}
+          </span>
         </div>
-        <div>
-          <div className="text-[11px] font-bold uppercase tracking-wider text-zinc-400">Defesa</div>
-          <div className="mt-0.5 flex items-center gap-1 whitespace-nowrap text-xs xl:text-sm text-zinc-300">
-            = 10 + AGI +
-            <div className="relative flex flex-col items-center">
-              <input
-                type="number"
-                onKeyDown={bloquearLetras}
-                value={defEquip || ''}
-                placeholder="0"
-                title="Defesa de equipamento"
-                onChange={e => setDefEquip(Math.max(0, Number(e.target.value)))}
-                className="w-8 xl:w-9 border-b border-zinc-600 bg-transparent text-center font-bold text-white outline-none focus:border-green-600"
-              />
-              <span className="absolute top-full text-[9px] uppercase tracking-wider text-zinc-500 mt-0.5">Equip.</span>
+
+        {/* Bloco chanfrado + aba branca DEFESA saindo atrás do escudo */}
+        <div className="relative -ml-9 flex flex-1 min-w-0 flex-col">
+          <div className="relative z-0 flex items-end">
+            <div className="status-tab-rough-1 -mb-[6px] bg-white pl-12 pr-8 pt-1 pb-[6px] select-none flex items-center gap-1.5">
+              <span className="h-1.5 w-1.5 shrink-0 bg-green-500 shadow-[0_0_6px_rgba(34,197,94,0.9)]" />
+              <span className="block text-xs font-black uppercase tracking-[0.15em] text-zinc-950 leading-tight">
+                Defesa
+              </span>
             </div>
-            +
-            <div className="relative flex flex-col items-center">
-              <input
-                type="number"
-                onKeyDown={bloquearLetras}
-                value={(() => {
-                  const defOutrosBonusRegra = bonusDefesaRegra4 + (regrasAutomaticasAtivas.has(12) ? 2 : 0) + (regrasAutomaticasAtivas.has(136) ? 3 : 0) + (defOutrosBonusRegra72 || 0) + (defOutrosBonusRegra107 || 0);
-                  const temProtecaoPesada = protecoesHook?.protecoesInventario.some(p => p.equipado && p.protecao.Proficiencia?.toLowerCase().includes('pesada')) || false;
-                  const bonusRegra21 = (regrasAutomaticasAtivas.has(21) && temProtecaoPesada) ? 2 : 0;
-                  const temProtecaoLeve = protecoesHook?.protecoesInventario.some(p => p.equipado && p.protecao.Proficiencia?.toLowerCase().includes('leve')) || false;
-                  const bonusRegra25 = (regrasAutomaticasAtivas.has(25) && temProtecaoLeve) ? 2 : 0;
-                  const isMachucado = status.pvAtual !== null && status.pvMax > 0 && status.pvAtual <= Math.floor(status.pvMax / 2);
-                  const temInquebravel = trilhasHook.trilhaSelecionada?.Codigo_Trilha === 5 && (regras['nex_experiencia'] ? (nivel >= 20) : (nex >= 99));
-                  const bonusTrilha5 = (temInquebravel && isMachucado) ? 5 : 0;
-                  const bonusDefesa34 = bonusDefesaTrilha34 || 0;
-                  const bonusVamp = defOutrosBonusVampiro || 0;
-                  return defOutros + defOutrosBonusRegra + bonusRegra21 + bonusRegra25 + bonusTrilha5 + bonusDefesa34 + bonusVamp + totalDefesaProtecoes + (bonusVestimentas?.defesa || 0) + (bonusMaldicoes?.defesa || 0) || '';
-                })()}
-                placeholder="0"
-                title="Outros bônus de defesa"
-                onChange={e => {
-                  const valDigitado = Math.max(0, Number(e.target.value));
-                  const defOutrosBonusRegra = bonusDefesaRegra4 + (regrasAutomaticasAtivas.has(12) ? 2 : 0) + (regrasAutomaticasAtivas.has(136) ? 3 : 0) + (defOutrosBonusRegra72 || 0) + (defOutrosBonusRegra107 || 0);
-                  const temProtecaoPesada = protecoesHook?.protecoesInventario.some(p => p.equipado && p.protecao.Proficiencia?.toLowerCase().includes('pesada')) || false;
-                  const bonusRegra21 = (regrasAutomaticasAtivas.has(21) && temProtecaoPesada) ? 2 : 0;
-                  const temProtecaoLeve = protecoesHook?.protecoesInventario.some(p => p.equipado && p.protecao.Proficiencia?.toLowerCase().includes('leve')) || false;
-                  const bonusRegra25 = (regrasAutomaticasAtivas.has(25) && temProtecaoLeve) ? 2 : 0;
-                  const isMachucado = status.pvAtual !== null && status.pvMax > 0 && status.pvAtual <= Math.floor(status.pvMax / 2);
-                  const temInquebravel = trilhasHook.trilhaSelecionada?.Codigo_Trilha === 5 && (regras['nex_experiencia'] ? (nivel >= 20) : (nex >= 99));
-                  const bonusTrilha5 = (temInquebravel && isMachucado) ? 5 : 0;
-                  const bonusDefesa34 = bonusDefesaTrilha34 || 0;
-                  const bonusVamp = defOutrosBonusVampiro || 0;
-                  setDefOutros(Math.max(0, valDigitado - defOutrosBonusRegra - bonusRegra21 - bonusRegra25 - bonusTrilha5 - bonusDefesa34 - bonusVamp - totalDefesaProtecoes - (bonusVestimentas?.defesa || 0) - (bonusMaldicoes?.defesa || 0)));
-                }}
-                className="w-8 xl:w-9 border-b border-zinc-600 bg-transparent text-center font-bold text-white outline-none focus:border-green-600"
-              />
-              <span className="absolute top-full text-[9px] uppercase tracking-wider text-zinc-500 mt-0.5">Outros</span>
+          </div>
+          <div className="relative z-10 drop-shadow-[0_0_8px_rgba(34,197,94,0.14)]">
+            <div className="chamfer-bar-outer p-[1.5px] bg-white flex">
+              <div className="chamfer-bar-inner flex flex-1 items-center gap-1 whitespace-nowrap bg-zinc-950 pl-10 pr-3 pt-3 pb-5 text-xs text-zinc-200">
+                <span className="font-semibold text-zinc-300">= 10 + AGI +</span>
+                <div className="relative flex flex-col items-center">
+                  <input
+                    type="number"
+                    onKeyDown={bloquearLetras}
+                    value={defEquip || ''}
+                    placeholder="0"
+                    title="Defesa de equipamento"
+                    onChange={e => setDefEquip(Math.max(0, Number(e.target.value)))}
+                    className="w-7 border-b border-white/50 bg-transparent text-center font-bold text-white outline-none transition focus:border-green-400"
+                  />
+                  <span className="absolute top-full text-[8px] uppercase tracking-wider text-zinc-400 mt-0.5">Equip.</span>
+                </div>
+                <span className="font-semibold text-zinc-300">+</span>
+                <div className="relative flex flex-col items-center">
+                  <input
+                    type="number"
+                    onKeyDown={bloquearLetras}
+                    value={(() => {
+                      const defOutrosBonusRegra = bonusDefesaRegra4 + (regrasAutomaticasAtivas.has(12) ? 2 : 0) + (regrasAutomaticasAtivas.has(136) ? 3 : 0) + (defOutrosBonusRegra72 || 0) + (defOutrosBonusRegra107 || 0);
+                      const temProtecaoPesada = protecoesHook?.protecoesInventario.some(p => p.equipado && p.protecao.Proficiencia?.toLowerCase().includes('pesada')) || false;
+                      const bonusRegra21 = (regrasAutomaticasAtivas.has(21) && temProtecaoPesada) ? 2 : 0;
+                      const temProtecaoLeve = protecoesHook?.protecoesInventario.some(p => p.equipado && p.protecao.Proficiencia?.toLowerCase().includes('leve')) || false;
+                      const bonusRegra25 = (regrasAutomaticasAtivas.has(25) && temProtecaoLeve) ? 2 : 0;
+                      const isMachucado = status.pvAtual !== null && status.pvMax > 0 && status.pvAtual <= Math.floor(status.pvMax / 2);
+                      const temInquebravel = trilhasHook.trilhaSelecionada?.Codigo_Trilha === 5 && (regras['nex_experiencia'] ? (nivel >= 20) : (nex >= 99));
+                      const bonusTrilha5 = (temInquebravel && isMachucado) ? 5 : 0;
+                      const bonusDefesa34 = bonusDefesaTrilha34 || 0;
+                      const bonusVamp = defOutrosBonusVampiro || 0;
+                      return defOutros + defOutrosBonusRegra + bonusRegra21 + bonusRegra25 + bonusTrilha5 + bonusDefesa34 + bonusVamp + totalDefesaProtecoes + (bonusVestimentas?.defesa || 0) + (bonusMaldicoes?.defesa || 0) || '';
+                    })()}
+                    placeholder="0"
+                    title="Outros bônus de defesa"
+                    onChange={e => {
+                      const valDigitado = Math.max(0, Number(e.target.value));
+                      const defOutrosBonusRegra = bonusDefesaRegra4 + (regrasAutomaticasAtivas.has(12) ? 2 : 0) + (regrasAutomaticasAtivas.has(136) ? 3 : 0) + (defOutrosBonusRegra72 || 0) + (defOutrosBonusRegra107 || 0);
+                      const temProtecaoPesada = protecoesHook?.protecoesInventario.some(p => p.equipado && p.protecao.Proficiencia?.toLowerCase().includes('pesada')) || false;
+                      const bonusRegra21 = (regrasAutomaticasAtivas.has(21) && temProtecaoPesada) ? 2 : 0;
+                      const temProtecaoLeve = protecoesHook?.protecoesInventario.some(p => p.equipado && p.protecao.Proficiencia?.toLowerCase().includes('leve')) || false;
+                      const bonusRegra25 = (regrasAutomaticasAtivas.has(25) && temProtecaoLeve) ? 2 : 0;
+                      const isMachucado = status.pvAtual !== null && status.pvMax > 0 && status.pvAtual <= Math.floor(status.pvMax / 2);
+                      const temInquebravel = trilhasHook.trilhaSelecionada?.Codigo_Trilha === 5 && (regras['nex_experiencia'] ? (nivel >= 20) : (nex >= 99));
+                      const bonusTrilha5 = (temInquebravel && isMachucado) ? 5 : 0;
+                      const bonusDefesa34 = bonusDefesaTrilha34 || 0;
+                      const bonusVamp = defOutrosBonusVampiro || 0;
+                      setDefOutros(Math.max(0, valDigitado - defOutrosBonusRegra - bonusRegra21 - bonusRegra25 - bonusTrilha5 - bonusDefesa34 - bonusVamp - totalDefesaProtecoes - (bonusVestimentas?.defesa || 0) - (bonusMaldicoes?.defesa || 0)));
+                    }}
+                    className="w-7 border-b border-white/50 bg-transparent text-center font-bold text-white outline-none transition focus:border-green-400"
+                  />
+                  <span className="absolute top-full text-[8px] uppercase tracking-wider text-zinc-400 mt-0.5">Outros</span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </div>
 
-      <div className="flex flex-col items-center">
-        <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-400">Bloqueio</span>
-        <input
-          type="number"
-          onKeyDown={bloquearLetras}
-          value={bloqueio || ''}
-          placeholder="0"
-          onChange={e => { bloqueioOverride.current = true; setBloqueio(Math.max(0, Number(e.target.value))); }}
-          className="mt-1 w-10 xl:w-11 border-b border-zinc-600 bg-transparent text-center text-base xl:text-lg font-bold text-white outline-none focus:border-green-600"
-        />
+      {/* BLOQUEIO E ESQUIVA — BEM PRÓXIMOS ENTRE SI */}
+      <div className="flex shrink-0 items-center gap-1.5">
+        {/* BLOQUEIO — OCTÓGONO LIMPO */}
+        <div className="flex flex-col items-center group">
+          <div className="relative flex h-[60px] w-[60px] items-center justify-center drop-shadow-[0_0_8px_rgba(34,197,94,0.16)] transition-all duration-200 group-hover:drop-shadow-[0_0_10px_rgba(34,197,94,0.45)]">
+            <svg
+              viewBox="0 0 48 48"
+              className="pointer-events-none absolute inset-0 h-full w-full"
+              fill="none"
+            >
+              <polygon
+                points="14,2 34,2 46,14 46,34 34,46 14,46 2,34 2,14"
+                fill="#09090b"
+                stroke="white"
+                strokeWidth="2"
+              />
+            </svg>
+            <input
+              type="number"
+              onKeyDown={bloquearLetras}
+              value={bloqueio || ''}
+              placeholder="0"
+              onChange={e => { bloqueioOverride.current = true; setBloqueio(Math.max(0, Number(e.target.value))); }}
+              className="relative z-10 w-12 bg-transparent text-center text-xl font-black text-white outline-none focus:text-green-400 transition-colors"
+            />
+          </div>
+          <div className="status-tab-rough-2 -mt-2.5 ml-1.5 relative z-20 bg-white pl-2 pr-4 py-[2px] select-none flex items-center gap-1">
+            <span className="h-1 w-1 shrink-0 bg-green-500 shadow-[0_0_5px_rgba(34,197,94,0.9)]" />
+            <span className="block text-[10px] font-black uppercase tracking-wider text-zinc-950 leading-tight">
+              Bloqueio
+            </span>
+          </div>
+        </div>
+
+        {/* ESQUIVA — PARALELOGRAMO LIMPO */}
+        <div className="flex flex-col items-center group">
+          <div className="relative flex h-[60px] w-[66px] items-center justify-center drop-shadow-[0_0_8px_rgba(34,197,94,0.16)] transition-all duration-200 group-hover:drop-shadow-[0_0_10px_rgba(34,197,94,0.45)]">
+            <svg
+              viewBox="0 0 54 48"
+              className="pointer-events-none absolute inset-0 h-full w-full"
+              fill="none"
+            >
+              <polygon
+                points="14,3 52,3 40,45 2,45"
+                fill="#09090b"
+                stroke="white"
+                strokeWidth="2"
+              />
+            </svg>
+            <input
+              type="number"
+              onKeyDown={bloquearLetras}
+              value={esquiva || ''}
+              placeholder="0"
+              onChange={e => { esquivaOverride.current = true; setEsquiva(Math.max(0, Number(e.target.value))); }}
+              className="relative z-10 w-12 bg-transparent text-center text-xl font-black text-white outline-none focus:text-green-400 transition-colors"
+            />
+          </div>
+          <div className="status-tab-rough-3 -mt-2.5 ml-1 relative z-20 bg-white pl-2 pr-4 py-[2px] select-none flex items-center gap-1">
+            <span className="h-1 w-1 shrink-0 bg-green-500 shadow-[0_0_5px_rgba(34,197,94,0.9)]" />
+            <span className="block text-[10px] font-black uppercase tracking-wider text-zinc-950 leading-tight">
+              Esquiva
+            </span>
+          </div>
+        </div>
       </div>
-      <div className="flex flex-col items-center">
-        <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-400">Esquiva</span>
-        <input
-          type="number"
-          onKeyDown={bloquearLetras}
-          value={esquiva || ''}
-          placeholder="0"
-          onChange={e => { esquivaOverride.current = true; setEsquiva(Math.max(0, Number(e.target.value))); }}
-          className="mt-1 w-10 xl:w-11 border-b border-zinc-600 bg-transparent text-center text-base xl:text-lg font-bold text-white outline-none focus:border-green-600"
-        />
       </div>
     </div>
   );

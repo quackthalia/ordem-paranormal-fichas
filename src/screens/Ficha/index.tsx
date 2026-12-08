@@ -501,6 +501,18 @@ const NIVEL_OPTIONS = Array.from({ length: 20 }, (_, i) => i + 1);
 const AtributosFicha = React.memo(function AtributosFicha() {
   const [opcoesAbertas, setOpcoesAbertas] = React.useState(false);
   const [nexDraft, setNexDraft] = React.useState<string | null>(null);
+  const opcoesRef = React.useRef<HTMLDivElement>(null);
+
+  React.useEffect(() => {
+    if (!opcoesAbertas) return;
+    const handleClickOutside = (e: MouseEvent) => {
+      if (opcoesRef.current && !opcoesRef.current.contains(e.target as Node)) {
+        setOpcoesAbertas(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, [opcoesAbertas]);
   const { 
     atributos, setAtributos, bonusAtributos, setBonusAtributos, bloquearLetras, atributosFinais, 
     nex, setNex, regras, regrasAtivasAtributos, setRegrasAtivasAtributos, pontosRestantes, alterarAtributo, nivel, setNivel,
@@ -576,37 +588,61 @@ const AtributosFicha = React.memo(function AtributosFicha() {
   };
 
   return (
-    <div className="mb-0 mt-4 flex flex-col items-center w-full relative">
-      <div className="w-full flex justify-end items-start z-50 px-2 md:px-4 mb-1 relative min-h-[36px]">
-        <div className="flex flex-col items-end gap-1.5 absolute right-2 md:right-4 top-0 z-50">
-          <button 
-            onClick={() => setOpcoesAbertas(!opcoesAbertas)}
-            className={`h-9 text-zinc-500 hover:text-zinc-300 transition-all flex items-center gap-1.5 bg-zinc-900/80 border border-zinc-800 px-3 rounded-lg shadow-lg shadow-black/20 ${opcoesAbertas ? 'text-green-500' : ''}`}
-            title="Opções de Atributos"
+    <div className="mb-0 mt-2 flex flex-col items-center w-full relative">
+      <div ref={opcoesRef} className="w-full flex justify-end items-center z-50 px-1 mb-0.5 relative">
+        <button
+          type="button"
+          onClick={() => setOpcoesAbertas(!opcoesAbertas)}
+          className={`relative p-1 bg-transparent border-none transition-colors cursor-pointer ${
+            opcoesAbertas ? 'text-green-400' : 'text-zinc-500 hover:text-zinc-200'
+          }`}
+          title="Regras de Atributos"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="15"
+            height="15"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className={`transition-transform duration-300 ${opcoesAbertas ? 'rotate-90' : ''}`}
           >
-            <span className="text-[10px] font-bold uppercase tracking-wider">Regras</span>
-            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={`transition-transform duration-300 ${opcoesAbertas ? 'rotate-90' : ''}`}><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg>
-          </button>
-          
-          <div className={`overflow-hidden transition-all duration-300 ease-in-out origin-top-right ${opcoesAbertas ? 'max-h-24 opacity-100' : 'max-h-0 opacity-0'}`}>
-            <div className="bg-zinc-900/95 border border-zinc-700/50 px-3 py-2 rounded-lg flex flex-col items-end gap-1.5 shadow-lg shadow-black/80">
-              <label className="flex cursor-pointer items-center gap-2 text-[10px] uppercase tracking-wider text-zinc-400 font-bold hover:text-zinc-200 transition-colors">
-                <input
-                  type="checkbox"
-                  className="cursor-pointer accent-green-600"
-                  checked={regrasAtivasAtributos}
-                  onChange={(e) => setRegrasAtivasAtributos(e.target.checked)}
-                />
-                {regrasAtivasAtributos ? 'Regras Ativas' : 'Modo Livre'}
-              </label>
-              {regrasAtivasAtributos && (
-                <span className={`text-[10px] uppercase tracking-wider font-bold ${pontosRestantes > 0 ? 'text-green-500' : 'text-zinc-500'}`}>
-                  Disponível: {pontosRestantes}
-                </span>
-              )}
+            <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+          {regrasAtivasAtributos && pontosRestantes > 0 && !opcoesAbertas && (
+            <span
+              className="absolute top-0.5 right-0.5 h-1.5 w-1.5 rounded-full bg-green-500 shadow-[0_0_6px_rgba(34,197,94,0.9)]"
+              title={`${pontosRestantes} ponto(s) disponível(is)`}
+            />
+          )}
+        </button>
+
+        {opcoesAbertas && (
+          <div className="absolute right-1 top-full mt-1 z-50 drop-shadow-[0_6px_18px_rgba(0,0,0,0.85)]">
+            <div className="chamfer-bar-outer bg-zinc-700 p-[1px]">
+              <div className="chamfer-bar-inner bg-zinc-950/95 px-3.5 py-2.5 flex flex-col items-end gap-1.5 whitespace-nowrap">
+                <label className="flex cursor-pointer items-center gap-2 text-[10px] uppercase tracking-wider text-zinc-300 font-bold hover:text-white transition-colors">
+                  <input
+                    type="checkbox"
+                    className="cursor-pointer accent-green-600"
+                    checked={regrasAtivasAtributos}
+                    onChange={(e) => setRegrasAtivasAtributos(e.target.checked)}
+                  />
+                  {regrasAtivasAtributos ? 'Regras Ativas' : 'Modo Livre'}
+                </label>
+                {regrasAtivasAtributos && (
+                  <span className={`text-[10px] uppercase tracking-wider font-bold ${pontosRestantes > 0 ? 'text-green-400' : 'text-zinc-500'}`}>
+                    Disponível: {pontosRestantes}
+                  </span>
+                )}
+              </div>
             </div>
           </div>
-        </div>
+        )}
       </div>
 
       <div className="relative w-full max-w-[328px] pt-6">

@@ -1576,27 +1576,31 @@ function BadgeBlock({
                   animate={{ opacity: 1, scale: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.7, y: 4 }}
                   transition={{ duration: 0.18, ease: 'easeOut' }}
-                  className="badge-chamfer-inner flex items-center gap-1.5 px-2.5 py-1 text-xs font-bold tracking-wide text-white max-w-full"
-                  style={{ backgroundColor: obterCorBadge(item.text) }}
+                  className="badge-chamfer-outer bg-white/85 p-[1px] max-w-full"
                   title={item.isExtra ? "Fornecido por uma Regra (não pode ser apagado)" : undefined}
                 >
-                  <span className="break-all leading-tight">{item.text}</span>
-                  {!item.isExtra && (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        if (item.indicesNormais && item.indicesNormais.length > 0) {
-                          setItens(itens.filter((_, j) => !item.indicesNormais!.includes(j)));
-                        } else if (item.originalIndex !== undefined) {
-                          setItens(itens.filter((_, j) => j !== item.originalIndex));
-                        }
-                      }}
-                      className="ml-0.5 leading-none text-white/75 transition-colors hover:text-white cursor-pointer"
-                      title="Remover"
-                    >
-                      ✕
-                    </button>
-                  )}
+                  <div
+                    className="badge-chamfer-inner flex items-center gap-1.5 px-2.5 py-1 text-xs font-bold tracking-wide text-white"
+                    style={{ backgroundColor: obterCorBadge(item.text) }}
+                  >
+                    <span className="break-all leading-tight">{item.text}</span>
+                    {!item.isExtra && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (item.indicesNormais && item.indicesNormais.length > 0) {
+                            setItens(itens.filter((_, j) => !item.indicesNormais!.includes(j)));
+                          } else if (item.originalIndex !== undefined) {
+                            setItens(itens.filter((_, j) => j !== item.originalIndex));
+                          }
+                        }}
+                        className="ml-0.5 leading-none text-white/75 transition-colors hover:text-white cursor-pointer"
+                        title="Remover"
+                      >
+                        ✕
+                      </button>
+                    )}
+                  </div>
                 </motion.div>
               ))}
             </AnimatePresence>

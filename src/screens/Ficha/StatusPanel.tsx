@@ -98,7 +98,7 @@ export const StatusPanel: React.FC = React.memo(() => {
       {/* LINHA: PE/TURNO + PP/TURNO + AFINIDADE + DESLOCAMENTO */}
       <div className="relative mb-6 flex flex-wrap items-center justify-between gap-4 pb-5">
         {/* Separador superior com brilho verde IRIS */}
-        <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-[1px] bg-gradient-to-r from-green-500/60 via-zinc-700/70 to-transparent shadow-[0_0_8px_rgba(34,197,94,0.35)]" />
+        <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-green-500/60 via-zinc-700/70 to-transparent shadow-[0_0_8px_rgba(34,197,94,0.35)]" />
 
         {/* PE/TURNO — LOSANGO DE ENERGIA */}
         <div className="group flex flex-col items-center">

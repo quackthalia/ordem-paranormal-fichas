@@ -929,8 +929,7 @@ const DefesaPanel = React.memo(function DefesaPanel() {
         {/* Bloco chanfrado + aba branca DEFESA saindo atrás do escudo */}
         <div className="relative -ml-9 flex flex-1 min-w-0 flex-col">
           <div className="relative z-0 flex items-end">
-            <div className="status-tab-rough-1 -mb-[6px] bg-white pl-12 pr-8 pt-1 pb-[6px] select-none flex items-center gap-1">
-              <span aria-hidden="true" className="shrink-0 font-mono text-xs font-black leading-none text-green-600">&gt;</span>
+            <div className="status-tab-rough-1 -mb-[6px] bg-white pl-12 pr-8 pt-1 pb-[6px] select-none flex items-center">
               <span className="block text-xs font-black uppercase tracking-[0.15em] text-zinc-950 leading-tight">
                 Defesa
               </span>
@@ -1022,8 +1021,7 @@ const DefesaPanel = React.memo(function DefesaPanel() {
               className="relative z-10 w-12 bg-transparent text-center text-xl font-black text-white outline-none focus:text-green-400 transition-colors"
             />
           </div>
-          <div className="status-tab-rough-2 -mt-2.5 ml-1.5 relative z-20 bg-white pl-2 pr-4 py-[2px] select-none flex items-center gap-1">
-            <span aria-hidden="true" className="shrink-0 font-mono text-[10px] font-black leading-none text-green-600">&gt;</span>
+          <div className="status-tab-rough-2 -mt-2.5 ml-1.5 relative z-20 bg-white pl-2 pr-4 py-[2px] select-none flex items-center">
             <span className="block text-[10px] font-black uppercase tracking-wider text-zinc-950 leading-tight">
               Bloqueio
             </span>
@@ -1054,8 +1052,7 @@ const DefesaPanel = React.memo(function DefesaPanel() {
               className="relative z-10 w-12 bg-transparent text-center text-xl font-black text-white outline-none focus:text-green-400 transition-colors"
             />
           </div>
-          <div className="status-tab-rough-3 -mt-2.5 ml-1 relative z-20 bg-white pl-2 pr-4 py-[2px] select-none flex items-center gap-1">
-            <span aria-hidden="true" className="shrink-0 font-mono text-[10px] font-black leading-none text-green-600">&gt;</span>
+          <div className="status-tab-rough-3 -mt-2.5 ml-1 relative z-20 bg-white pl-2 pr-4 py-[2px] select-none flex items-center">
             <span className="block text-[10px] font-black uppercase tracking-wider text-zinc-950 leading-tight">
               Esquiva
             </span>

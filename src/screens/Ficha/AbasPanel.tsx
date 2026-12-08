@@ -63,6 +63,45 @@ const CORES_ELEMENTOS: Record<string, string> = {
   lista: '#888888',
 };
 
+const FILTROS_ELEMENTOS_RITUAIS = [
+  {
+    key: 'sangue',
+    label: 'Sangue',
+    src: '/images/elemento-sangue.png',
+    imgScale: 1.18,
+    idleClass: 'bg-zinc-900/80 border-red-900/50 hover:border-red-600 hover:bg-red-950/40',
+    activeClass: 'bg-red-950/80 border-red-600 ring-2 ring-inset ring-black/40',
+    dimmedHoverClass: 'hover:border-red-700 hover:bg-red-950/40',
+  },
+  {
+    key: 'morte',
+    label: 'Morte',
+    src: '/images/elemento-morte.png',
+    imgScale: 0.92,
+    idleClass: 'bg-zinc-950 border-zinc-700/80 hover:border-zinc-400 hover:bg-black',
+    activeClass: 'bg-black border-zinc-300 ring-2 ring-inset ring-zinc-900/80',
+    dimmedHoverClass: 'hover:border-zinc-500 hover:bg-black',
+  },
+  {
+    key: 'conhecimento',
+    label: 'Conhecimento',
+    src: '/images/elemento-conhecimento.png',
+    imgScale: 0.88,
+    idleClass: 'bg-zinc-900/80 border-amber-900/50 hover:border-amber-600 hover:bg-amber-950/40',
+    activeClass: 'bg-amber-950/80 border-amber-600 ring-2 ring-inset ring-black/40',
+    dimmedHoverClass: 'hover:border-amber-700 hover:bg-amber-950/40',
+  },
+  {
+    key: 'energia',
+    label: 'Energia',
+    src: '/images/elemento-energia.png',
+    imgScale: 1.06,
+    idleClass: 'bg-zinc-900/80 border-purple-900/50 hover:border-purple-600 hover:bg-purple-950/40',
+    activeClass: 'bg-purple-950/80 border-purple-500 ring-2 ring-inset ring-black/40',
+    dimmedHoverClass: 'hover:border-purple-700 hover:bg-purple-950/40',
+  },
+] as const;
+
 const CORES_ELEMENTOS_BOTOES: Record<string, { ativo: string; inativo: string }> = {
   Sangue: {
     ativo: 'bg-red-950/80 border-red-500 text-red-200 shadow-[0_0_8px_rgba(239,68,68,0.3)]',
@@ -478,6 +517,7 @@ const AbasPanelInner: React.FC = () => {
   const [slotDominarAtivo, setSlotDominarAtivo] = React.useState<string>('extra_regra37');
   const [modalTrilhaPossuido65Aberto, setModalTrilhaPossuido65Aberto] = React.useState(false);
   const [filtroRituais, setFiltroRituais] = React.useState('');
+  const [filtrosElementosRituais, setFiltrosElementosRituais] = React.useState<string[]>([]);
   const [subAbaRituais, setSubAbaRituais] = React.useState<'rituais' | 'grimorio'>('rituais');
   const [editandoTrilha, setEditandoTrilha] = React.useState(false);
   const [editandoVersatilidade, setEditandoVersatilidade] = React.useState(false);
@@ -3759,7 +3799,7 @@ return (
 
           return (
             <div className="flex flex-1 min-h-0 flex-col">
-              <div className="mb-5 flex items-center justify-between gap-4">
+              <div className="mb-4 flex items-center justify-between gap-4">
                 <span className="text-sm font-bold text-zinc-400">Rituais Aprendidos ({rituaisHook.rituaisAprendidos?.length || 0})</span>
               </div>
 
@@ -3788,12 +3828,68 @@ return (
                 </div>
               )}
 
-              <div className="mb-5 flex items-center gap-4">
+              <div className="mb-3.5 flex items-center gap-4">
                 <InputOtimizado value={filtroRituais} onChange={setFiltroRituais}
                   placeholder="Filtrar rituais..."
                   className="flex-1 border-b border-zinc-700 bg-transparent py-2 text-zinc-100 outline-none placeholder:text-zinc-600 focus:border-green-700"
                 />
                 <button onClick={() => setModalRituaisExtraAberto(true)} className="whitespace-nowrap rounded border border-zinc-700 bg-zinc-800 px-3 py-2 text-xs font-bold text-zinc-200 transition hover:border-green-800 hover:bg-green-950/40">+ Adicionar</button>
+              </div>
+
+              <div className="mb-4 flex items-center gap-3">
+                <div className="flex-1 border-t border-zinc-800" />
+                <div className="flex items-center gap-2.5" role="group" aria-label="Filtrar rituais por elemento">
+                  {FILTROS_ELEMENTOS_RITUAIS.map(el => {
+                    const ativo = filtrosElementosRituais.includes(el.key);
+                    const temFiltroAtivo = filtrosElementosRituais.length > 0;
+                    const dimmed = temFiltroAtivo && !ativo;
+                    return (
+                      <button
+                        key={el.key}
+                        type="button"
+                        onClick={() =>
+                          setFiltrosElementosRituais(prev =>
+                            prev.includes(el.key) ? prev.filter(item => item !== el.key) : [...prev, el.key]
+                          )
+                        }
+                        title={el.label}
+                        aria-label={`Filtrar por ${el.label}`}
+                        aria-pressed={ativo}
+                        className={`group flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border transition-colors ${
+                          ativo
+                            ? el.activeClass
+                            : dimmed
+                            ? `border-zinc-800/70 bg-zinc-950/70 opacity-35 hover:opacity-85 ${el.dimmedHoverClass}`
+                            : el.idleClass
+                        }`}
+                      >
+                        <span className="flex h-6 w-6 items-center justify-center">
+                          <img
+                            src={el.src}
+                            alt={el.label}
+                            draggable={false}
+                            className={`h-full w-full object-contain select-none transition-opacity ${
+                              ativo ? 'opacity-100' : 'opacity-75 group-hover:opacity-100'
+                            }`}
+                            style={{ transform: `scale(${el.imgScale})` }}
+                          />
+                        </span>
+                      </button>
+                    );
+                  })}
+                  {filtrosElementosRituais.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => setFiltrosElementosRituais([])}
+                      title="Limpar filtros"
+                      aria-label="Limpar filtros de elemento"
+                      className="flex h-6 w-6 cursor-pointer items-center justify-center rounded-full border border-zinc-800 bg-zinc-900/70 text-xs leading-none text-zinc-500 transition-colors hover:border-zinc-600 hover:text-zinc-200"
+                    >
+                      &times;
+                    </button>
+                  )}
+                </div>
+                <div className="flex-1 border-t border-zinc-800" />
               </div>
 
               <div className="flex flex-1 flex-col gap-1 overflow-y-auto pr-1 min-h-0 custom-scrollbar">
@@ -3812,42 +3908,73 @@ return (
 
 
                 {/* Agrupamento por Círculo usando Rituais Aprendidos */}
-              {[1, 2, 3, 4].map(circulo => {
-                const rituaisAprendidosNesteCirculo = (rituaisHook.rituaisAprendidos || [])
-                  .map(ra => {
-                    const base = rituaisHook.rituais.find(r => r.Codigo_Ritual === ra.codigo_ritual);
-                    return base ? { ...base, Origem: ra.origem, ElementoEscolhidoPermanente: ra.elemento_escolhido, customNome: ra.customNome, customDesc: ra.customDesc, customProps: ra.customProps, learnedNome: ra.nome, Fonte: ra.fonte || base.Fonte } : null;
-                  })
-                  .filter(r => {
-                    if (!r || r.Circulo_Ritual !== circulo) return false;
-                    const isGrimorio = r.Origem?.startsWith('graduado_40');
-                    const hasGrimorioActive = isGraduado40 || (rituaisHook.rituaisAprendidos || []).some(ra => ra.origem?.startsWith('graduado_40'));
-                    return (hasGrimorioActive && subAbaRituais === 'grimorio') ? isGrimorio : !isGrimorio;
-                  })
-                  .sort((a, b) => {
-                    if (!a || !b) return 0;
-                    return sortPorElementoENome(
-                      { el: a.ElementoEscolhidoPermanente || a.Elemento_Ritual, nm: a.customNome || a.Nome_Ritual },
-                      { el: b.ElementoEscolhidoPermanente || b.Elemento_Ritual, nm: b.customNome || b.Nome_Ritual },
-                      obj => obj?.el,
-                      obj => obj?.nm
-                    );
+              {(() => {
+                const gruposPorCirculo = [1, 2, 3, 4].map(circulo => {
+                  const rituaisAprendidosNesteCirculo = (rituaisHook.rituaisAprendidos || [])
+                    .map(ra => {
+                      const base = rituaisHook.rituais.find(r => r.Codigo_Ritual === ra.codigo_ritual);
+                      return base ? { ...base, Origem: ra.origem, ElementoEscolhidoPermanente: ra.elemento_escolhido, customNome: ra.customNome, customDesc: ra.customDesc, customProps: ra.customProps, learnedNome: ra.nome, Fonte: ra.fonte || base.Fonte } : null;
+                    })
+                    .filter(r => {
+                      if (!r || r.Circulo_Ritual !== circulo) return false;
+                      const isGrimorio = r.Origem?.startsWith('graduado_40');
+                      const hasGrimorioActive = isGraduado40 || (rituaisHook.rituaisAprendidos || []).some(ra => ra.origem?.startsWith('graduado_40'));
+                      return (hasGrimorioActive && subAbaRituais === 'grimorio') ? isGrimorio : !isGrimorio;
+                    })
+                    .sort((a, b) => {
+                      if (!a || !b) return 0;
+                      return sortPorElementoENome(
+                        { el: a.ElementoEscolhidoPermanente || a.Elemento_Ritual, nm: a.customNome || a.Nome_Ritual },
+                        { el: b.ElementoEscolhidoPermanente || b.Elemento_Ritual, nm: b.customNome || b.Nome_Ritual },
+                        obj => obj?.el,
+                        obj => obj?.nm
+                      );
+                    });
+
+                  // Aplica filtros de elemento e pesquisa de rituais
+                  const rituaisAprendidosNesteCirculoFiltrados = rituaisAprendidosNesteCirculo.filter(r => {
+                    if (!r) return false;
+                    if (filtrosElementosRituais.length > 0) {
+                      const isLista = (r.Elemento_Ritual || '').toLowerCase() === 'lista' || (r.Elemento_Ritual || '').toLowerCase() === 'varia';
+                      const elementoCustom = r.customProps?.['normal']?.Elemento_Ritual || r.customProps?.['discente']?.Elemento_Ritual || r.customProps?.['verdadeiro']?.Elemento_Ritual;
+                      const elementoEfetivo = (elementoCustom || (isLista ? (r.ElementoEscolhidoPermanente || 'Sangue') : r.Elemento_Ritual) || '').toLowerCase();
+                      if (!filtrosElementosRituais.some(el => elementoEfetivo.includes(el))) return false;
+                    }
+                    if (!filtroRituais.trim()) return true;
+                    const search = filtroRituais.toLowerCase();
+                    return (r.customNome || r.Nome_Ritual).toLowerCase().includes(search);
                   });
 
-                // Aplica filtro de pesquisa de rituais
-                const rituaisAprendidosNesteCirculoFiltrados = rituaisAprendidosNesteCirculo.filter(r => {
-                  if (!r) return false;
-                  if (!filtroRituais.trim()) return true;
-                  const search = filtroRituais.toLowerCase();
-                  return (r.customNome || r.Nome_Ritual).toLowerCase().includes(search);
-                });
+                  // Slots vazios pertencentes a este círculo
+                  const slotsVaziosNesteCirculo = visibleRitualSlots.filter(s => {
+                    if (s.maxCirculo !== circulo) return false;
+                    if (filtrosElementosRituais.length === 0) return true;
+                    const slotEl = ((s as any).elementoFiltro || '').toLowerCase();
+                    return slotEl ? filtrosElementosRituais.some(el => slotEl.includes(el)) : false;
+                  });
 
-                // Slots vazios pertencentes a este círculo
-                const slotsVaziosNesteCirculo = visibleRitualSlots.filter(s => s.maxCirculo === circulo);
+                  return { circulo, rituaisAprendidosNesteCirculoFiltrados, slotsVaziosNesteCirculo };
+                }).filter(g => g.rituaisAprendidosNesteCirculoFiltrados.length > 0 || g.slotsVaziosNesteCirculo.length > 0);
 
-                if (rituaisAprendidosNesteCirculoFiltrados.length === 0 && slotsVaziosNesteCirculo.length === 0) return null;
+                if (!rituaisHook.loading && hasAnyRitual && gruposPorCirculo.length === 0 && (filtrosElementosRituais.length > 0 || filtroRituais.trim().length > 0)) {
+                  return (
+                    <div className="mt-8 flex flex-col items-center gap-2 text-center text-zinc-500">
+                      <p className="text-sm">Nenhum ritual encontrado para esse filtro.</p>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setFiltrosElementosRituais([]);
+                          setFiltroRituais('');
+                        }}
+                        className="cursor-pointer text-xs font-bold uppercase tracking-wider text-green-500 transition hover:text-green-400"
+                      >
+                        Limpar filtros
+                      </button>
+                    </div>
+                  );
+                }
 
-                return (
+                return gruposPorCirculo.map(({ circulo, rituaisAprendidosNesteCirculoFiltrados, slotsVaziosNesteCirculo }) => (
                   <div key={circulo} className="mb-4">
                     {/* Header do grupo — mesma estética dos poderes */}
                     <div className="mb-2 flex items-center gap-3">
@@ -4749,8 +4876,8 @@ return (
                         })()}
                     </div>
                   </div>
-                );
-              })}
+                ));
+              })()}
             </div>
             </div>
           );

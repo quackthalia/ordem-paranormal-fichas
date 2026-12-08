@@ -283,7 +283,7 @@ export const PericiasTable: React.FC = React.memo(() => {
     trilhasHook, nivel, nex, regras, atributosFinais,
     jaTinhaPericiaTrilha, jaTinhaProfissaoTrilha, poderesExtras,
     poderesHook, temExorcista40, temMonstruoso10, temMonstruoso40, isMonstruosoAtivo10, isMonstruosoAtivo40, monstruosoElemento,
-    bloquearIntimidacaoVampiro
+    bloquearIntimidacaoVampiro, bonusVestimentas
   } = useRPG();
   const { pericias, handleMudarPericia, limites, totais, profissoes, setProfissoes } = periciasHook;
 
@@ -307,7 +307,7 @@ export const PericiasTable: React.FC = React.memo(() => {
     }
   };
 
-  const temProtecaoLeve = protecoesHook?.protecoesInventario.some(p => p.equipado && p.protecao.Proficiencia?.toLowerCase().includes('leve')) || false;
+  const temProtecaoLeve = protecoesHook?.protecoesInventario.some(p => p.equipado && p.protecao.Proficiencia?.toLowerCase().includes('leve')) || bonusVestimentas?.temProtecaoLeve || false;
 
   const formatarDescricaoHTML = (texto: string) => {
     let resultado = texto;
@@ -473,20 +473,13 @@ export const PericiasTable: React.FC = React.memo(() => {
               const bonusRegra13 = (nome === 'Vontade' && regrasAutomaticasAtivas.has(13)) ? 2 : 0;
               const bonusRegra14 = (nome === 'Vontade' && regrasAutomaticasAtivas.has(14)) ? -2 : 0;
               const bonusRegra25 = (nome === 'Reflexos' && regrasAutomaticasAtivas.has(25) && temProtecaoLeve) ? 2 : 0;
-              const escolhaDancarino = origensHook.origemSelecionada?.Codigo_Origem === 64
-                ? (origensHook.origemSelecionada.escolhaRegra6 || ((pericias['Atletismo']?.treino || 0) >= 5 && (pericias['Acrobacia']?.treino || 0) === 0 ? 'pesp' : 'p2'))
-                : null;
-              const bonusRegra136 = regrasAutomaticasAtivas.has(136) && (
-                (nome === 'Reflexos' && escolhaDancarino === 'p2') ||
-                (nome === 'Fortitude' && escolhaDancarino === 'pesp')
-              ) ? 2 : 0;
               const bonusTrilha4 = (nome === 'Iniciativa' && temOperacoesEspeciais) ? 5 : 0;
     const bonusTrilha7 = ((nome === 'Atletismo' || nome === 'Crime') && temGatuno) ? 5 : 0;
               
               // Nota: dadosPericia.outros já inclui periciasHook.bonusVestimentas (vestimentas, utensílios, amuleto sagrado, maldições, itens amaldiçoados e trilhas) e bonusRegra40
               const bonusMonstruoso10 = 0;
               const isPericiaBloqueada = nome === 'Intimidação' && bloquearIntimidacaoVampiro;
-              const totalBonus = dadosPericia.treino + dadosPericia.outros + bonusRegra8 + bonusRegra13 + bonusRegra14 + bonusRegra25 + bonusRegra136 + bonusTrilha4 + bonusTrilha7 + bonusMonstruoso10;
+              const totalBonus = dadosPericia.treino + dadosPericia.outros + bonusRegra8 + bonusRegra13 + bonusRegra14 + bonusRegra25 + bonusTrilha4 + bonusTrilha7 + bonusMonstruoso10;
               const corTexto = isPericiaBloqueada ? '!text-zinc-600 line-through' : (COR_TREINO[dadosPericia.treino] ?? 'text-white');
               const corBorda = isPericiaBloqueada ? 'border-zinc-700 opacity-40' : (BORDA_TREINO[dadosPericia.treino] ?? 'border-zinc-600');
 
@@ -620,11 +613,11 @@ export const PericiasTable: React.FC = React.memo(() => {
                     <input
                       type="number"
                       onKeyDown={bloquearLetras}
-                      value={(dadosPericia.outros + bonusRegra8 + bonusRegra13 + bonusRegra14 + bonusRegra25 + bonusRegra136 + bonusTrilha4 + bonusTrilha7 + bonusMonstruoso10) === 0 ? '' : (dadosPericia.outros + bonusRegra8 + bonusRegra13 + bonusRegra14 + bonusRegra25 + bonusRegra136 + bonusTrilha4 + bonusTrilha7 + bonusMonstruoso10)}
+                      value={(dadosPericia.outros + bonusRegra8 + bonusRegra13 + bonusRegra14 + bonusRegra25 + bonusTrilha4 + bonusTrilha7 + bonusMonstruoso10) === 0 ? '' : (dadosPericia.outros + bonusRegra8 + bonusRegra13 + bonusRegra14 + bonusRegra25 + bonusTrilha4 + bonusTrilha7 + bonusMonstruoso10)}
                       placeholder="0"
                       onChange={(e) => {
                         const bonusInternosHook = (periciasHook.bonusRegra40?.[nome] || 0) + (periciasHook.bonusVestimentas?.[nome] || 0) + (periciasHook.bonusAtributoDinamico?.[nome] || 0);
-                        handleMudarPericia(nome, 'outros', Math.max(0, Number(e.target.value) - bonusRegra8 - bonusRegra13 - bonusRegra14 - bonusRegra25 - bonusRegra136 - bonusTrilha4 - bonusTrilha7 - bonusMonstruoso10 - bonusInternosHook));
+                        handleMudarPericia(nome, 'outros', Math.max(0, Number(e.target.value) - bonusRegra8 - bonusRegra13 - bonusRegra14 - bonusRegra25 - bonusTrilha4 - bonusTrilha7 - bonusMonstruoso10 - bonusInternosHook));
                       }}
                       className={`w-7 2xl:w-9 border-b bg-transparent text-center font-bold outline-none text-xs 2xl:text-sm ${corTexto} ${corBorda}`}
                     />

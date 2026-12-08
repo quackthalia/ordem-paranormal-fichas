@@ -959,9 +959,9 @@ const DefesaPanel = React.memo(function DefesaPanel() {
                     onKeyDown={bloquearLetras}
                     value={(() => {
                       const defOutrosBonusRegra = bonusDefesaRegra4 + (regrasAutomaticasAtivas.has(12) ? 2 : 0) + (regrasAutomaticasAtivas.has(136) ? 3 : 0) + (defOutrosBonusRegra72 || 0) + (defOutrosBonusRegra107 || 0);
-                      const temProtecaoPesada = protecoesHook?.protecoesInventario.some(p => p.equipado && p.protecao.Proficiencia?.toLowerCase().includes('pesada')) || false;
+                      const temProtecaoPesada = protecoesHook?.protecoesInventario.some(p => p.equipado && p.protecao.Proficiencia?.toLowerCase().includes('pesada')) || bonusVestimentas?.temProtecaoPesada || false;
                       const bonusRegra21 = (regrasAutomaticasAtivas.has(21) && temProtecaoPesada) ? 2 : 0;
-                      const temProtecaoLeve = protecoesHook?.protecoesInventario.some(p => p.equipado && p.protecao.Proficiencia?.toLowerCase().includes('leve')) || false;
+                      const temProtecaoLeve = protecoesHook?.protecoesInventario.some(p => p.equipado && p.protecao.Proficiencia?.toLowerCase().includes('leve')) || bonusVestimentas?.temProtecaoLeve || false;
                       const bonusRegra25 = (regrasAutomaticasAtivas.has(25) && temProtecaoLeve) ? 2 : 0;
                       const isMachucado = status.pvAtual !== null && status.pvMax > 0 && status.pvAtual <= Math.floor(status.pvMax / 2);
                       const temInquebravel = trilhasHook.trilhaSelecionada?.Codigo_Trilha === 5 && (regras['nex_experiencia'] ? (nivel >= 20) : (nex >= 99));
@@ -975,9 +975,9 @@ const DefesaPanel = React.memo(function DefesaPanel() {
                     onChange={e => {
                       const valDigitado = Math.max(0, Number(e.target.value));
                       const defOutrosBonusRegra = bonusDefesaRegra4 + (regrasAutomaticasAtivas.has(12) ? 2 : 0) + (regrasAutomaticasAtivas.has(136) ? 3 : 0) + (defOutrosBonusRegra72 || 0) + (defOutrosBonusRegra107 || 0);
-                      const temProtecaoPesada = protecoesHook?.protecoesInventario.some(p => p.equipado && p.protecao.Proficiencia?.toLowerCase().includes('pesada')) || false;
+                      const temProtecaoPesada = protecoesHook?.protecoesInventario.some(p => p.equipado && p.protecao.Proficiencia?.toLowerCase().includes('pesada')) || bonusVestimentas?.temProtecaoPesada || false;
                       const bonusRegra21 = (regrasAutomaticasAtivas.has(21) && temProtecaoPesada) ? 2 : 0;
-                      const temProtecaoLeve = protecoesHook?.protecoesInventario.some(p => p.equipado && p.protecao.Proficiencia?.toLowerCase().includes('leve')) || false;
+                      const temProtecaoLeve = protecoesHook?.protecoesInventario.some(p => p.equipado && p.protecao.Proficiencia?.toLowerCase().includes('leve')) || bonusVestimentas?.temProtecaoLeve || false;
                       const bonusRegra25 = (regrasAutomaticasAtivas.has(25) && temProtecaoLeve) ? 2 : 0;
                       const isMachucado = status.pvAtual !== null && status.pvMax > 0 && status.pvAtual <= Math.floor(status.pvMax / 2);
                       const temInquebravel = trilhasHook.trilhaSelecionada?.Codigo_Trilha === 5 && (regras['nex_experiencia'] ? (nivel >= 20) : (nex >= 99));
@@ -1234,7 +1234,7 @@ const ProtecoesPanel = React.memo(function ProtecoesPanel() {
     proficienciasExtras.push('Armas de Fogo (Balas Longas)');
   }
 
-  const temProtecaoPesada = protecoesHook?.protecoesInventario.some(p => p.equipado && p.protecao.Proficiencia?.toLowerCase().includes('pesada')) || false;
+  const temProtecaoPesada = protecoesHook?.protecoesInventario.some(p => p.equipado && p.protecao.Proficiencia?.toLowerCase().includes('pesada')) || bonusVestimentas?.temProtecaoPesada || false;
   let bonusDefesaRegra21 = 0;
   let bonusResistenciaFisica = 0;
 
@@ -1270,6 +1270,15 @@ const ProtecoesPanel = React.memo(function ProtecoesPanel() {
          protecoesExtras.push('Escudo (Proteção Pesada)');
        }
     });
+  }
+  if (bonusVestimentas?.temProtecaoPesada) {
+    if (rdProtecao < 2) rdProtecao = 2;
+    if (!protecoesExtras.includes('Proteção Pesada')) {
+      protecoesExtras.push('Proteção Pesada');
+    }
+  }
+  if (bonusVestimentas?.temProtecaoLeve && !protecoesExtras.includes('Proteção Leve')) {
+    protecoesExtras.push('Proteção Leve');
   }
   bonusResistenciaFisica += rdProtecao;
   

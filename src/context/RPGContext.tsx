@@ -30,7 +30,7 @@ import { useMunicoes } from '../hooks/useMunicoes';
 import { useProtecoes } from '../hooks/useProtecoes';
 import { useItens } from '../hooks/useItens';
 import { useItensAmaldicoados } from '../hooks/useItensAmaldicoados';
-import { calcularBonusVestimentas, isVestimentaAmaldicoada, type VestimentasBonus } from '../utils/vestimentasRules';
+import { calcularBonusVestimentas, extrairVariacaoArmadura, isArmaduraRobotica, isVestimentaAmaldicoada, type VestimentasBonus } from '../utils/vestimentasRules';
 import { calcularBonusMaldicoes, type MaldicoesBonusGlobais } from '../utils/maldicoesRules';
 import { useModificacoes } from '../hooks/useModificacoes';
 import { useMaldicoes } from '../hooks/useMaldicoes';
@@ -305,7 +305,9 @@ interface RPGContextType {
   ) => Promise<void>;
 }
 
-const RPGContext = createContext<RPGContextType | null>(null);
+const RPGContext: React.Context<RPGContextType | null> =
+  ((globalThis as any).__OP_RPG_CONTEXT__ as React.Context<RPGContextType | null> | undefined) ??
+  ((globalThis as any).__OP_RPG_CONTEXT__ = createContext<RPGContextType | null>(null));
 
 // ============================================================
 // PROVIDER
@@ -844,6 +846,17 @@ export function RPGProvider({ children }: { children: React.ReactNode }) {
     poderesExtras['vampiro_opcao_40'] === '2'
   );
 
+  const itensAmaldicoadosHook = useItensAmaldicoados();
+
+  const armaduraEnergeticaAtivaTipo = useMemo<'Robusta' | 'Esguia' | null>(() => {
+    const armaduraAtiva = itensAmaldicoadosHook.itensAmaldicoadosInventario.find(
+      i => i.equipado && isArmaduraRobotica(i.item) && i.armaEnergeticaAtiva
+    );
+    if (!armaduraAtiva) return null;
+    const v = extrairVariacaoArmadura(armaduraAtiva);
+    return (v === 'Robusta' || v === 'Esguia') ? v : null;
+  }, [itensAmaldicoadosHook.itensAmaldicoadosInventario]);
+
   const opcoesTrilhasArmas = useMemo(() => ({
     temArtistaMarcialTrilha: temArtistaMarcialTrilha10,
     temArtistaMarcialDuplicata: temArtistaMarcialAprimorado,
@@ -854,7 +867,8 @@ export function RPGProvider({ children }: { children: React.ReactNode }) {
     temVampiro99,
     vampiroArquetipo,
     vampiroOpcao40: poderesExtras['vampiro_opcao_40'],
-  }), [temArtistaMarcialTrilha10, temArtistaMarcialAprimorado, temAcrobata10, temVampiro10, temVampiro40, temVampiro65, temVampiro99, vampiroArquetipo, poderesExtras]);
+    armaduraEnergeticaAtivaTipo,
+  }), [temArtistaMarcialTrilha10, temArtistaMarcialAprimorado, temAcrobata10, temVampiro10, temVampiro40, temVampiro65, temVampiro99, vampiroArquetipo, poderesExtras, armaduraEnergeticaAtivaTipo]);
 
   const armasHook = useArmas(effectiveNex, regrasAutomaticasAtivas, opcoesTrilhasArmas);
   const municoesHook = useMunicoes();
@@ -868,7 +882,6 @@ export function RPGProvider({ children }: { children: React.ReactNode }) {
 
   const maxVestimentasMonstruoso = apenasEscudosMonstruoso ? 0 : (regrasAutomaticasAtivas.has(23) ? 3 : 2);
   const itensHook = useItens(maxVestimentasMonstruoso);
-  const itensAmaldicoadosHook = useItensAmaldicoados();
 
   const isProtecaoToracica = (item: { item: { Codigo_Item_Ama: number; Nome_Ama: string } }) => {
     const nome = item.item.Nome_Ama.toLowerCase();
@@ -881,7 +894,7 @@ export function RPGProvider({ children }: { children: React.ReactNode }) {
       const isEscudo = target.protecao.Proficiencia?.toLowerCase().includes('escudo') || target.protecao.Nome_Protecao?.toLowerCase().includes('escudo');
       if (!isEscudo && !apenasEscudosMonstruoso) {
         itensAmaldicoadosHook.itensAmaldicoadosInventario.forEach(i => {
-          if (i.equipado && isProtecaoToracica(i)) {
+          if (i.equipado && (isProtecaoToracica(i) || isArmaduraRobotica(i.item))) {
             itensAmaldicoadosHook.toggleEquipadoSimples(i.id, false);
           }
         });
@@ -924,8 +937,27 @@ export function RPGProvider({ children }: { children: React.ReactNode }) {
       return;
     }
 
+    if (isAmaldicoado) {
+      const itemAlvo = itensAmaldicoadosHook.itensAmaldicoadosInventario.find(i => i.id === id);
+      if (itemAlvo && isArmaduraRobotica(itemAlvo.item)) {
+        protecoesHookRaw.setProtecoesInventario(prev =>
+          prev.map(p => {
+            const isEscudo = p.protecao.Proficiencia?.toLowerCase().includes('escudo') || p.protecao.Nome_Protecao?.toLowerCase().includes('escudo');
+            return p.equipado && !isEscudo ? { ...p, equipado: false } : p;
+          })
+        );
+        itensAmaldicoadosHook.itensAmaldicoadosInventario.forEach(i => {
+          if (i.id !== id && i.equipado && (isArmaduraRobotica(i.item) || isProtecaoToracica(i))) {
+            itensAmaldicoadosHook.toggleEquipadoSimples(i.id, false);
+          }
+        });
+        itensAmaldicoadosHook.toggleEquipadoSimples(id, true);
+        return;
+      }
+    }
+
     const vestimentasGeraisEquipadas = itensHook.itensInventario.filter(i => i.equipado && (i.item.Nome_Item.toLowerCase().includes('vestimenta') || i.item.Nome_Item.toLowerCase().includes('amuleto sagrado')));
-    const vestimentasAmaldicoadasEquipadas = itensAmaldicoadosHook.itensAmaldicoadosInventario.filter(i => i.equipado && isVestimentaAmaldicoada(i.item));
+    const vestimentasAmaldicoadasEquipadas = itensAmaldicoadosHook.itensAmaldicoadosInventario.filter(i => i.equipado && isVestimentaAmaldicoada(i.item) && !isArmaduraRobotica(i.item));
 
     const totalEquipadas = vestimentasGeraisEquipadas.length + vestimentasAmaldicoadasEquipadas.length;
 
@@ -946,6 +978,11 @@ export function RPGProvider({ children }: { children: React.ReactNode }) {
             return p.equipado && !isEscudo ? { ...p, equipado: false } : p;
           })
         );
+        itensAmaldicoadosHook.itensAmaldicoadosInventario.forEach(i => {
+          if (i.id !== id && i.equipado && isArmaduraRobotica(i.item)) {
+            itensAmaldicoadosHook.toggleEquipadoSimples(i.id, false);
+          }
+        });
       }
       itensAmaldicoadosHook.toggleEquipadoSimples(id, true);
     } else {
@@ -1156,10 +1193,10 @@ export function RPGProvider({ children }: { children: React.ReactNode }) {
   const atributosBaseComBonus = useMemo(() => {
     const obj = { ...atributos };
     (Object.keys(obj) as AtributoKey[]).forEach(k => {
-      obj[k] += bonusAtributos[k] + (bonusMaldicoes.atributos[k] || 0) + bonusTrilhasAtributos[k];
+      obj[k] += bonusAtributos[k] + (bonusMaldicoes.atributos[k] || 0) + (bonusVestimentas.atributos[k] || 0) + bonusTrilhasAtributos[k];
     });
     return obj;
-  }, [atributos, bonusAtributos, bonusMaldicoes, bonusTrilhasAtributos]);
+  }, [atributos, bonusAtributos, bonusMaldicoes, bonusVestimentas.atributos, bonusTrilhasAtributos]);
 
   const temCascaGrossa = (trilhasHook.trilhaSelecionada?.Codigo_Trilha === 5 && (regras['nex_experiencia'] ? effectiveNivel >= 2 : effectiveNex >= 10)) || (trilhasHook.versatilidadeSelecionada?.Codigo_Trilha === 5 && (regras['nex_experiencia'] ? effectiveNivel >= 10 : effectiveNex >= 50));
   const bonusPvTrilha5 = temCascaGrossa ? effectiveNivel : 0;
@@ -1331,11 +1368,11 @@ export function RPGProvider({ children }: { children: React.ReactNode }) {
   const atrMonstruosoPe: AtributoKey = monstruosoElemento === 'Sangue' ? 'FOR' : monstruosoElemento === 'Morte' ? 'VIG' : monstruosoElemento === 'Conhecimento' ? 'INT' : 'AGI';
   const bonusPeMonstruoso = (temMonstruoso40 && isMonstruosoAtivo40) ? Math.max(0, atributosBaseComBonus[atrMonstruosoPe] - atributosBaseComBonus.PRE) * effectiveNivel : 0;
 
-  // Carisma (+1 PRE de maldição) não fornece PE adicionais
+  // Carisma (+1 PRE de maldição) e bônus de equipamento (+1 PRE) não fornecem PE adicionais
   const atributosParaStatus = useMemo(() => ({
     ...atributosBaseComBonus,
-    PRE: atributosBaseComBonus.PRE - (bonusMaldicoes.atributos.PRE || 0)
-  }), [atributosBaseComBonus, bonusMaldicoes.atributos.PRE]);
+    PRE: atributosBaseComBonus.PRE - (bonusMaldicoes.atributos.PRE || 0) - (bonusVestimentas.atributos.PRE || 0)
+  }), [atributosBaseComBonus, bonusMaldicoes.atributos.PRE, bonusVestimentas.atributos.PRE]);
 
   const status = useStatus(
     classe, 
@@ -1442,6 +1479,7 @@ const temPossuido = (trilhasHook.trilhaSelecionada?.Codigo_Trilha === 23 && (reg
       }
     });
     itensAmaldicoadosHook.itensAmaldicoadosInventario.forEach(i => {
+      if (isArmaduraRobotica(i.item) && i.equipado) return;
       total += Number(i.item.Espacos_Ama) || 0;
     });
     return total;
@@ -1697,11 +1735,11 @@ const temPossuido = (trilhasHook.trilhaSelecionada?.Codigo_Trilha === 23 && (reg
     return exp;
   }, [regrasAutomaticasAtivas, poderesExtras, regras, effectiveNivel, effectiveNex, poderesHook.poderesEscolhidos]);
 
-  // Sagacidade (+1 INT de maldição) e reduções temporárias (Devorar INT) não alteram a quantidade de perícias aprendidas
+  // Sagacidade (+1 INT de maldição), bônus de equipamento (+1 INT) e reduções temporárias (Devorar INT) não alteram a quantidade de perícias aprendidas
   const atributosParaPericias = useMemo(() => ({
     ...atributosBaseComBonus,
-    INT: atributosBaseComBonus.INT - (bonusMaldicoes.atributos.INT || 0)
-  }), [atributosBaseComBonus, bonusMaldicoes.atributos.INT]);
+    INT: atributosBaseComBonus.INT - (bonusMaldicoes.atributos.INT || 0) - (bonusVestimentas.atributos.INT || 0)
+  }), [atributosBaseComBonus, bonusMaldicoes.atributos.INT, bonusVestimentas.atributos.INT]);
 
   const atributosFinaisParaPericiasBonus = useMemo(() => ({
     ...atributosFinais,
@@ -1849,9 +1887,20 @@ const temPossuido = (trilhasHook.trilhaSelecionada?.Codigo_Trilha === 23 && (reg
       });
     }
 
+    // Regra 136 (Dançarino - Graciosidade Superba): +2 Reflexos (Acrobacia) ou +2 Fortitude (Atletismo)
+    if (regrasAutomaticasAtivas.has(136) && origensHook.origemSelecionada?.Codigo_Origem === 64) {
+      const escolhaDancarino = origensHook.origemSelecionada.escolhaRegra6 || 'p2';
+      if (escolhaDancarino === 'p2') {
+        comb['Reflexos'] = (comb['Reflexos'] || 0) + 2;
+      } else if (escolhaDancarino === 'pesp') {
+        comb['Fortitude'] = (comb['Fortitude'] || 0) + 2;
+      }
+    }
+
     return comb;
   }, [
     bonusVestimentas.pericias,
+    origensHook.origemSelecionada,
     bonusMaldicoes.pericias,
     bonusMaldicoes.atributos,
     trilhasHook.trilhaSelecionada,
@@ -2231,10 +2280,10 @@ const temPossuido = (trilhasHook.trilhaSelecionada?.Codigo_Trilha === 23 && (reg
   const defOutrosBonusRegra12 = regrasAutomaticasAtivas.has(12) ? 2 : 0;
   const defOutrosBonusRegra136 = regrasAutomaticasAtivas.has(136) ? 3 : 0;
   
-  const temProtecaoPesada = protecoesHook?.protecoesInventario.some(p => p.equipado && p.protecao.Proficiencia?.toLowerCase().includes('pesada')) || false;
+  const temProtecaoPesada = protecoesHook?.protecoesInventario.some(p => p.equipado && p.protecao.Proficiencia?.toLowerCase().includes('pesada')) || bonusVestimentas?.temProtecaoPesada || false;
   const defOutrosBonusRegra21 = (regrasAutomaticasAtivas.has(21) && temProtecaoPesada) ? 2 : 0;
   
-  const temProtecaoLeve = protecoesHook?.protecoesInventario.some(p => p.equipado && p.protecao.Proficiencia?.toLowerCase().includes('leve')) || false;
+  const temProtecaoLeve = protecoesHook?.protecoesInventario.some(p => p.equipado && p.protecao.Proficiencia?.toLowerCase().includes('leve')) || bonusVestimentas?.temProtecaoLeve || false;
   const defOutrosBonusRegra25 = (regrasAutomaticasAtivas.has(25) && temProtecaoLeve) ? 2 : 0;
   const isMachucado = status.pvAtual !== null && status.pvMax > 0 && status.pvAtual <= Math.floor(status.pvMax / 2);
   const temInquebravel = trilhasHook.trilhaSelecionada?.Codigo_Trilha === 5 && (regras['nex_experiencia'] ? effectiveNivel >= 20 : effectiveNex >= 99);

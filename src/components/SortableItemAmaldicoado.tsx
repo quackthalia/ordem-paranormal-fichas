@@ -1,7 +1,12 @@
 import { useState } from 'react';
 import { useRPG } from '../context/RPGContext';
-import type { ItemAmaldicoadoInventario } from '../types';
-import { isVestimentaAmaldicoada } from '../utils/vestimentasRules';
+import type { ItemAmaldicoadoInventario, VariacaoArmaduraRobotica } from '../types';
+import {
+  extrairVariacaoArmadura,
+  filtrarDescricaoArmaduraRobotica,
+  isArmaduraRobotica,
+  isVestimentaAmaldicoada
+} from '../utils/vestimentasRules';
 import { formatarTexto } from '../utils/formatters';
 import { Collapse } from './Collapse';
 import { CustomSelect } from './CustomSelect';
@@ -42,8 +47,31 @@ function obterValorVersao(
 }
 
 export function SortableItemAmaldicoado({ item, isExpanded, toggleExpandir, removerItem, stringDT, onEditar, toggleEquipado, isOverlay }: SortableItemAmaldicoadoProps) {
-  const { modificacoesHook, rituaisHook, itensAmaldicoadosHook, versaoRitual, setVersaoRitual, temMonstruoso99, monstruosoElemento } = useRPG();
+  const { modificacoesHook, rituaisHook, itensAmaldicoadosHook, versaoRitual, setVersaoRitual, temMonstruoso99, monstruosoElemento, atributosFinais, regras, nivel, nex } = useRPG();
   const [ritualExpandido, setRitualExpandido] = useState(false);
+
+  const isArmaduraRob = isArmaduraRobotica(item.item);
+  const variacaoArmadura = isArmaduraRob ? extrairVariacaoArmadura(item) : null;
+  const dtCampoProtetor = 10 + (atributosFinais?.PRE || 0) + (regras['nex_experiencia'] ? nivel : Math.floor(nex / 5));
+
+  const trocarVariacaoArmadura = (novaVariacao: VariacaoArmaduraRobotica) => {
+    const descBase =
+      item.descOriginalArmadura ||
+      itensAmaldicoadosHook.itens.find(c => c.Codigo_Item_Ama === 70)?.Desc_Ama ||
+      item.item.Desc_Ama ||
+      '';
+    itensAmaldicoadosHook.atualizarItemInventario(item.id, {
+      variacaoArmadura: novaVariacao,
+      descOriginalArmadura: descBase,
+      armaEnergeticaAtiva: false,
+      campoProtetorAtivo: false,
+      item: {
+        ...item.item,
+        Nome_Ama: `Armadura Robótica Inteligente (${novaVariacao})`,
+        Desc_Ama: filtrarDescricaoArmaduraRobotica(descBase, novaVariacao),
+      },
+    });
+  };
 
   const {
     attributes,
@@ -99,7 +127,7 @@ export function SortableItemAmaldicoado({ item, isExpanded, toggleExpandir, remo
         >
           <div className="flex flex-col gap-1.5 flex-1 min-w-0">
             <span className="font-bold text-sm text-zinc-100 truncate leading-none mt-0.5">
-              {item.item.Nome_Ama}
+              {String(item.item.Nome_Ama || '').trim()}
               {item.item.Nome_Ama === 'Selos Paranormais' && item.item.ritualSeloKey ? (() => {
                  const ritualA = rituaisHook.rituaisAprendidos.find(r => `${r.codigo_ritual}_${r.origem}` === item.item.ritualSeloKey);
                  if (!ritualA) return '';
@@ -146,6 +174,72 @@ export function SortableItemAmaldicoado({ item, isExpanded, toggleExpandir, remo
                     +
                   </button>
                 </div>
+              </div>
+            )}
+
+            {isArmaduraRob && !variacaoArmadura && (
+              <div
+                className="flex items-center gap-1.5 flex-wrap mt-0.5"
+                onPointerDown={(e) => e.stopPropagation()}
+                onClick={(e) => e.stopPropagation()}
+              >
+                <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">Tipo:</span>
+                {(['Robusta', 'Esguia', 'Mística'] as VariacaoArmaduraRobotica[]).map(v => (
+                  <button
+                    key={v}
+                    type="button"
+                    onClick={() => trocarVariacaoArmadura(v)}
+                    className="px-2 py-0.5 rounded bg-zinc-900 hover:bg-purple-950/60 text-zinc-300 hover:text-purple-200 border border-zinc-700/80 hover:border-purple-600/70 text-[10px] font-bold uppercase tracking-wider transition-colors"
+                  >
+                    {v}
+                  </button>
+                ))}
+              </div>
+            )}
+
+            {isArmaduraRob && variacaoArmadura && item.equipado && (
+              <div
+                className="flex items-center gap-2 flex-wrap mt-0.5"
+                onPointerDown={(e) => e.stopPropagation()}
+                onClick={(e) => e.stopPropagation()}
+              >
+                {(variacaoArmadura === 'Robusta' || variacaoArmadura === 'Esguia') ? (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      itensAmaldicoadosHook.atualizarItemInventario(item.id, {
+                        armaEnergeticaAtiva: !item.armaEnergeticaAtiva,
+                      })
+                    }
+                    className={`px-2 py-0.5 rounded border text-[10px] font-bold uppercase tracking-wider transition-colors ${
+                      item.armaEnergeticaAtiva
+                        ? 'bg-purple-950/70 border-purple-600/70 text-purple-300'
+                        : 'bg-zinc-900 border-zinc-700/80 text-zinc-400 hover:text-zinc-200 hover:border-purple-700/60'
+                    }`}
+                  >
+                    {item.armaEnergeticaAtiva
+                      ? `Arma Energética Ativa (${variacaoArmadura === 'Robusta' ? '4d12' : '3d10'} • +10 Atq)`
+                      : 'Ativar Arma Energética'}
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      itensAmaldicoadosHook.atualizarItemInventario(item.id, {
+                        campoProtetorAtivo: !item.campoProtetorAtivo,
+                      })
+                    }
+                    className={`px-2 py-0.5 rounded border text-[10px] font-bold uppercase tracking-wider transition-colors ${
+                      item.campoProtetorAtivo
+                        ? 'bg-purple-950/70 border-purple-600/70 text-purple-300'
+                        : 'bg-zinc-900 border-zinc-700/80 text-zinc-400 hover:text-zinc-200 hover:border-purple-700/60'
+                    }`}
+                  >
+                    {item.campoProtetorAtivo
+                      ? `Campo Protetor Ativo (DT ${dtCampoProtetor})`
+                      : 'Ativar Campo Protetor'}
+                  </button>
+                )}
               </div>
             )}
             
@@ -216,11 +310,39 @@ export function SortableItemAmaldicoado({ item, isExpanded, toggleExpandir, remo
         <div className="border-t border-zinc-800 px-3 py-3 text-xs bg-zinc-950/80 flex flex-col gap-2 relative z-10" onClick={e => e.stopPropagation()}>
           <div className="flex flex-col gap-1 mt-1">
             <span><span className="text-green-400 font-bold">Categoria:</span> {item.item.Categoria_Ama}</span>
-            <span><span className="text-green-400 font-bold">Espaços:</span> {item.item.Espacos_Ama}</span>
+            <span><span className="text-green-400 font-bold">Espaços:</span> {isArmaduraRob && item.equipado ? '0 (7 desequipada)' : item.item.Espacos_Ama}</span>
           </div>
           <div className="flex flex-col gap-1 mt-1">
             <p className="text-zinc-400 text-xs leading-relaxed whitespace-pre-wrap">{formatarTexto(item.item.Desc_Ama)}</p>
           </div>
+
+          {isArmaduraRob && (
+            <div className="mt-3 bg-zinc-950/60 border border-zinc-800 rounded p-3 flex flex-col gap-2.5 relative" onClick={e => e.stopPropagation()}>
+              <div className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest absolute -top-2.5 left-3 bg-zinc-900 px-1 border border-zinc-800 rounded-sm">
+                Variação da Armadura
+              </div>
+
+              <div className="grid grid-cols-3 gap-1.5 mt-1">
+                {(['Robusta', 'Esguia', 'Mística'] as VariacaoArmaduraRobotica[]).map(v => {
+                  const ativa = variacaoArmadura === v;
+                  return (
+                    <button
+                      key={v}
+                      type="button"
+                      onClick={() => trocarVariacaoArmadura(v)}
+                      className={`py-1.5 px-2 rounded border text-[11px] font-bold uppercase tracking-wider transition-colors ${
+                        ativa
+                          ? 'bg-purple-950/60 border-purple-600/70 text-purple-200'
+                          : 'bg-zinc-900 border-zinc-800 text-zinc-400 hover:text-zinc-200 hover:border-zinc-700'
+                      }`}
+                    >
+                      {v}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
           
 
 

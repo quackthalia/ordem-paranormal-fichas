@@ -15,6 +15,7 @@ export function useArmas(
     temVampiro99?: boolean;
     vampiroArquetipo?: string;
     vampiroOpcao40?: string;
+    armaduraEnergeticaAtivaTipo?: 'Robusta' | 'Esguia' | null;
   }
 ) {
   const [armas, setArmas] = useState<Arma[]>([]);
@@ -315,8 +316,81 @@ export function useArmas(
         changed = true;
       }
 
+      // 1.3 Arma Energética - Armadura Robótica Inteligente (Robusta / Esguia)
+      const robustaIndex = next.findIndex(a => a.id === 'arma-energetica-robusta-virtual');
+      if (opcoesTrilhas?.armaduraEnergeticaAtivaTipo === 'Robusta') {
+        if (robustaIndex === -1) {
+          next.push({
+            id: 'arma-energetica-robusta-virtual',
+            arma: {
+              Codigo_Arma: -5,
+              Nome_Item: 'Arma Energética (Robusta)',
+              Descricao_Item: 'Arma energética ativada da Armadura Robótica Inteligente (Robusta). Concede +10 em testes de ataque, mas você fica vulnerável a dano Balístico, de Corte, de Impacto e de Perfuração enquanto estiver ativada.',
+              Proficiencia: 'Armas Táticas',
+              Tipo_Arma: 'Corpo a Corpo',
+              Empunhadura_Arma: 'Duas Mãos',
+              Dano_Arma: '4d12',
+              Critico_Arma: 18,
+              Multiplicador_Arma: 3,
+              Tipo_Dano_Arma: 'Energia',
+              Alcance_Item: null,
+              Categoria_Item: 'IV',
+              'Espaços_Item': 0,
+              'Agil?': false,
+              Capacidade_Municao: null,
+              dt_item: null,
+              'Automatica?': false,
+              Fonte_Arma: 'Item Amaldiçoado',
+              Elemento_Arma: 'Energia'
+            } as any,
+            modificacoes: [],
+            municoesAcopladas: []
+          });
+          changed = true;
+        }
+      } else if (robustaIndex !== -1) {
+        next = next.filter(a => a.id !== 'arma-energetica-robusta-virtual');
+        changed = true;
+      }
+
+      const esguiaIndex = next.findIndex(a => a.id === 'arma-energetica-esguia-virtual');
+      if (opcoesTrilhas?.armaduraEnergeticaAtivaTipo === 'Esguia') {
+        if (esguiaIndex === -1) {
+          next.push({
+            id: 'arma-energetica-esguia-virtual',
+            arma: {
+              Codigo_Arma: -6,
+              Nome_Item: 'Arma Energética (Esguia)',
+              Descricao_Item: 'Arma energética ativada da Armadura Robótica Inteligente (Esguia). Concede +10 em testes de ataque, mas você fica vulnerável a dano Balístico, de Corte, de Impacto e de Perfuração enquanto estiver ativada.',
+              Proficiencia: 'Armas Táticas',
+              Tipo_Arma: 'Arma de Fogo',
+              Empunhadura_Arma: 'Duas Mãos',
+              Dano_Arma: '3d10',
+              Critico_Arma: 18,
+              Multiplicador_Arma: 2,
+              Tipo_Dano_Arma: 'Energia',
+              Alcance_Item: 'Médio',
+              Categoria_Item: 'IV',
+              'Espaços_Item': 0,
+              'Agil?': false,
+              Capacidade_Municao: null,
+              dt_item: null,
+              'Automatica?': false,
+              Fonte_Arma: 'Item Amaldiçoado',
+              Elemento_Arma: 'Energia'
+            } as any,
+            modificacoes: [],
+            municoesAcopladas: []
+          });
+          changed = true;
+        }
+      } else if (esguiaIndex !== -1) {
+        next = next.filter(a => a.id !== 'arma-energetica-esguia-virtual');
+        changed = true;
+      }
+
       // 2. Coronhada
-      const armasDeFogo = next.filter(a => a.id !== 'coronhada-virtual' && a.id !== 'ataque-desarmado-virtual' && a.id !== 'golpe-desarmado-acrobacia-virtual' && (a.arma.Tipo_Arma?.toLowerCase() || '').includes('fogo'));
+      const armasDeFogo = next.filter(a => a.id !== 'coronhada-virtual' && a.id !== 'ataque-desarmado-virtual' && a.id !== 'golpe-desarmado-acrobacia-virtual' && a.id !== 'arma-energetica-robusta-virtual' && a.id !== 'arma-energetica-esguia-virtual' && (a.arma.Tipo_Arma?.toLowerCase() || '').includes('fogo'));
       const coronhadaIndex = next.findIndex(a => a.id === 'coronhada-virtual');
       const hasCoronhada = coronhadaIndex !== -1;
 
@@ -391,7 +465,8 @@ export function useArmas(
     opcoesTrilhas?.temVampiro65,
     opcoesTrilhas?.temVampiro99,
     opcoesTrilhas?.vampiroArquetipo,
-    opcoesTrilhas?.vampiroOpcao40
+    opcoesTrilhas?.vampiroOpcao40,
+    opcoesTrilhas?.armaduraEnergeticaAtivaTipo
   ]);
 
   const adicionarArma = useCallback((arma: Arma) => {

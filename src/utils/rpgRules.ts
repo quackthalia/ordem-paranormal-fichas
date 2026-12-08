@@ -352,10 +352,11 @@ export function obterCorBadge(texto: string): string {
   if (txt.includes('quimico')) return '#22A822';
   if (txt.includes('mental') || txt.includes('mentais')) return '#436EEE';
 
-  // Mesma família azul-acinzentado das armas, com contraste mais perceptível entre Simples, Táticas e Pesadas
-  if (txt.includes('arma') && txt.includes('simples')) return '#7C9EC0';
+  // Mesma família azul-acinzentado das armas, com contraste mais perceptível entre Simples/Leves, Táticas e Pesadas
+  if (txt.includes('arma') && (txt.includes('simples') || txt.includes('leve'))) return '#7C9EC0';
   if (txt.includes('arma') && txt.includes('tatica')) return '#4E6E8E';
   if (txt.includes('arma') && txt.includes('pesada')) return '#2B3E52';
+  if (txt.includes('arma')) return '#4E6E8E';
 
   // Mesma família verde-musgo das proteções Leve e Pesada
   if (txt.includes('leve')) return '#6E9B6E';

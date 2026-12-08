@@ -463,15 +463,17 @@ export const FichaScreen: React.FC = () => {
           
           <div className="flex flex-col md:flex-row w-full justify-between gap-4 xl:gap-6 2xl:gap-8 min-w-0">
             {/* COLUNA ESQUERDA: Atributos + Status + Defesa + Proteções */}
-            <div className="flex flex-1 flex-col gap-5 pb-10 min-w-0">
+            <div className="flex flex-1 md:flex-[0.88] xl:flex-[0.86] flex-col gap-3 pb-10 min-w-0">
               <AtributosFicha />
-              <StatusPanel />
+              <div className="-mt-2">
+                <StatusPanel />
+              </div>
               <DefesaPanel />
               <ProtecoesPanel />
             </div>
 
             {/* COLUNA MEIO: Perícias */}
-            <div className="flex flex-1 flex-col pb-10 min-w-0">
+            <div className="flex flex-1 md:flex-[1.12] xl:flex-[1.14] flex-col pb-10 min-w-0">
               <PericiasTable />
             </div>
           </div>
@@ -574,7 +576,7 @@ const AtributosFicha = React.memo(function AtributosFicha() {
   };
 
   return (
-    <div className="mb-6 mt-6 flex flex-col items-center w-full relative">
+    <div className="mb-0 mt-4 flex flex-col items-center w-full relative">
       <div className="w-full flex justify-end items-start z-50 px-2 md:px-4 mb-1 relative min-h-[36px]">
         <div className="flex flex-col items-end gap-1.5 absolute right-2 md:right-4 top-0 z-50">
           <button 
@@ -607,7 +609,7 @@ const AtributosFicha = React.memo(function AtributosFicha() {
         </div>
       </div>
 
-      <div className="relative w-full max-w-[340px] aspect-square">
+      <div className="relative w-full max-w-[315px] aspect-square">
         <img src="/images/atributos-bg.png" alt="Atributos" className="w-full h-full object-contain pointer-events-none drop-shadow-[0_0_20px_rgba(255,255,255,0.05)]" />
 
         <div className="absolute top-[4%] -left-[3%] z-40 flex items-center gap-1.5">

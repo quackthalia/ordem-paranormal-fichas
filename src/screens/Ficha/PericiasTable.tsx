@@ -385,11 +385,11 @@ export const PericiasTable: React.FC = React.memo(() => {
           <thead>
             <tr className="border-b border-zinc-700 text-[11px] 2xl:text-xs uppercase tracking-wider text-zinc-400">
               <th className="py-1 2xl:py-1.5 w-11 2xl:w-13" />
-              <th className="pl-1 2xl:pl-1.5 pr-1 2xl:pr-2 py-1 2xl:py-1.5 text-left w-full">Perícia</th>
-              <th className="px-0.5 2xl:px-1 py-1 2xl:py-1.5 text-center whitespace-nowrap">Dados</th>
-              <th className="px-0.5 2xl:px-1 py-1 2xl:py-1.5 text-center whitespace-nowrap">Bônus</th>
-              <th className="px-0.5 2xl:px-1 py-1 2xl:py-1.5 text-center whitespace-nowrap">Treino</th>
-              <th className="px-0.5 2xl:px-1 py-1 2xl:py-1.5 text-center whitespace-nowrap">Outros</th>
+              <th className="pl-1 2xl:pl-1.5 pr-3 2xl:pr-4 py-1 2xl:py-1.5 text-left w-full">Perícia</th>
+              <th className="px-2 2xl:px-3 py-1 2xl:py-1.5 text-center whitespace-nowrap">Dados</th>
+              <th className="px-2 2xl:px-3 py-1 2xl:py-1.5 text-center whitespace-nowrap">Bônus</th>
+              <th className="px-2 2xl:px-3 py-1 2xl:py-1.5 text-center whitespace-nowrap">Treino</th>
+              <th className="px-2 2xl:px-3 py-1 2xl:py-1.5 text-center whitespace-nowrap">Outros</th>
             </tr>
           </thead>
           <tbody>
@@ -560,7 +560,7 @@ export const PericiasTable: React.FC = React.memo(() => {
                     </div>
                   </td>
 
-                  <td className={`px-0.5 2xl:px-1 py-1 2xl:py-1.5 text-center text-xs 2xl:text-sm ${corTexto}`}>
+                  <td className={`px-2 2xl:px-3 py-1 2xl:py-1.5 text-center text-xs 2xl:text-sm ${corTexto}`}>
                     <div className="flex items-center justify-center gap-0.5">
                       <span>(</span>
                       <CustomSelect
@@ -584,11 +584,11 @@ export const PericiasTable: React.FC = React.memo(() => {
                     </div>
                   </td>
 
-                  <td className={`px-0.5 2xl:px-1 py-1 2xl:py-1.5 text-center font-bold text-xs 2xl:text-sm whitespace-nowrap ${corTexto}`}>
+                  <td className={`px-2 2xl:px-3 py-1 2xl:py-1.5 text-center font-bold text-xs 2xl:text-sm whitespace-nowrap ${corTexto}`}>
                     ( {totalBonus} )
                   </td>
 
-                  <td className="px-0.5 2xl:px-1 py-1 2xl:py-1.5 text-center">
+                  <td className="px-2 2xl:px-3 py-1 2xl:py-1.5 text-center">
                     <div className="flex justify-center">
                       <CustomSelect
                         value={String(dadosPericia.treino)}
@@ -609,7 +609,7 @@ export const PericiasTable: React.FC = React.memo(() => {
                     </div>
                   </td>
 
-                  <td className="px-0.5 2xl:px-1 py-1 2xl:py-1.5 text-center">
+                  <td className="px-2 2xl:px-3 py-1 2xl:py-1.5 text-center">
                     <input
                       type="number"
                       onKeyDown={bloquearLetras}

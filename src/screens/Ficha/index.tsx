@@ -609,10 +609,8 @@ const AtributosFicha = React.memo(function AtributosFicha() {
         </div>
       </div>
 
-      <div className="relative w-full max-w-[328px] aspect-square">
-        <img src="/images/atributos-bg.png" alt="Atributos" className="w-full h-full object-contain pointer-events-none drop-shadow-[0_0_20px_rgba(255,255,255,0.05)]" />
-
-        <div className="absolute top-[4%] -left-[3%] z-40 flex items-center gap-1.5">
+      <div className="relative w-full max-w-[328px] pt-6">
+        <div className="absolute top-0 -left-[3%] z-40 flex items-center gap-1.5">
           <span className="font-display text-sm uppercase tracking-[0.12em] text-zinc-100 leading-none select-none">
             NEX
           </span>
@@ -675,7 +673,7 @@ const AtributosFicha = React.memo(function AtributosFicha() {
         </div>
 
         {regras['nex_experiencia'] && (
-          <div className="absolute top-[4%] -right-[3%] z-40 flex items-center gap-1.5">
+          <div className="absolute top-0 -right-[3%] z-40 flex items-center gap-1.5">
             <div className="relative w-[46px] h-[50px] flex items-center justify-center group">
               <img
                 src="/d20-hex.png"
@@ -703,12 +701,16 @@ const AtributosFicha = React.memo(function AtributosFicha() {
             </span>
           </div>
         )}
-        
-        {renderAtributo('AGI', 'top-[16%] left-[50%] -translate-x-1/2 -translate-y-1/2')}
-        {renderAtributo('INT', 'top-[36%] right-[19%] translate-x-1/2 -translate-y-1/2')}
-        {renderAtributo('VIG', 'top-[74%] right-[28%] translate-x-1/2 -translate-y-1/2')}
-        {renderAtributo('PRE', 'top-[74%] left-[27%] -translate-x-1/2 -translate-y-1/2')}
-        {renderAtributo('FOR', 'top-[36%] left-[19%] -translate-x-1/2 -translate-y-1/2')}
+
+        <div className="relative w-full aspect-square">
+          <img src="/images/atributos-bg.png" alt="Atributos" className="w-full h-full object-contain pointer-events-none drop-shadow-[0_0_20px_rgba(255,255,255,0.05)]" />
+          
+          {renderAtributo('AGI', 'top-[16%] left-[50%] -translate-x-1/2 -translate-y-1/2')}
+          {renderAtributo('INT', 'top-[36%] right-[19%] translate-x-1/2 -translate-y-1/2')}
+          {renderAtributo('VIG', 'top-[74%] right-[28%] translate-x-1/2 -translate-y-1/2')}
+          {renderAtributo('PRE', 'top-[74%] left-[27%] -translate-x-1/2 -translate-y-1/2')}
+          {renderAtributo('FOR', 'top-[36%] left-[19%] -translate-x-1/2 -translate-y-1/2')}
+        </div>
       </div>
 
       <div className="w-full px-2">

@@ -96,43 +96,74 @@ export const StatusPanel: React.FC = React.memo(() => {
   return (
     <div>
       {/* LINHA: PE/TURNO + PP/TURNO + AFINIDADE + DESLOCAMENTO */}
-      <div className="relative mb-6 flex flex-wrap items-end gap-3 sm:gap-4 justify-between sm:justify-start pb-5">
+      <div className="relative mb-6 flex flex-wrap items-center gap-4 sm:gap-5 justify-between sm:justify-start pb-5">
         {/* Separador superior com brilho verde IRIS */}
         <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-[1px] bg-gradient-to-r from-green-500/60 via-zinc-700/70 to-transparent shadow-[0_0_8px_rgba(34,197,94,0.35)]" />
 
-        {/* PE/TURNO */}
-        <div className="group flex flex-col items-start">
-          <div className="relative z-0 flex items-end">
-            <div className="status-tab-rough-2 -mb-[5px] bg-white pl-2.5 pr-5 pt-0.5 pb-[5px] select-none flex items-center">
-              <span className="block text-[10px] font-black uppercase tracking-wider text-zinc-950 leading-tight">
-                PE/Turno
-              </span>
-            </div>
+        {/* PE/TURNO — LOSANGO DE ENERGIA */}
+        <div className="group flex flex-col items-center">
+          <div className="relative flex h-[62px] w-[68px] items-center justify-center drop-shadow-[0_0_8px_rgba(34,197,94,0.16)] transition-all duration-200 group-hover:drop-shadow-[0_0_10px_rgba(34,197,94,0.45)]">
+            <svg
+              viewBox="0 0 68 62"
+              className="pointer-events-none absolute inset-0 h-full w-full"
+              fill="none"
+            >
+              <polygon
+                points="34,2 66,31 34,60 2,31"
+                fill="#09090b"
+                stroke="white"
+                strokeWidth="2"
+                strokeLinejoin="miter"
+              />
+              {/* Linhas geométricas sutis de núcleo nos vértices */}
+              <polygon
+                points="34,8 59,31 34,54 9,31"
+                fill="none"
+                stroke="rgba(255,255,255,0.18)"
+                strokeWidth="1"
+              />
+            </svg>
+            <span className="relative z-10 text-xl font-black text-white select-none">
+              {peTurno}
+            </span>
           </div>
-          <div className="relative z-10 w-full drop-shadow-[0_0_8px_rgba(34,197,94,0.16)] transition-all duration-200 group-hover:drop-shadow-[0_0_10px_rgba(34,197,94,0.45)]">
-            <div className="chamfer-bar-outer bg-white p-[1.5px]">
-              <div className="chamfer-bar-inner flex h-10 min-w-[5.25rem] items-center justify-center bg-zinc-950 px-3 text-lg font-black text-white select-none">
-                {peTurno}
-              </div>
-            </div>
+          <div className="status-tab-rough-2 -mt-2.5 relative z-20 bg-white pl-2.5 pr-4 py-[2px] select-none flex items-center">
+            <span className="block text-[10px] font-black uppercase tracking-wider text-zinc-950 leading-tight">
+              PE/Turno
+            </span>
           </div>
         </div>
 
         {ppMax > 0 && (
-          <div className="group flex flex-col items-start">
-            <div className="relative z-0 flex items-end">
-              <div className="status-tab-rough-3 -mb-[5px] bg-white pl-2.5 pr-5 pt-0.5 pb-[5px] select-none flex items-center">
-                <span className="block text-[10px] font-black uppercase tracking-wider text-teal-700 leading-tight">
-                  PP/Turno
-                </span>
-              </div>
+          <div className="group flex flex-col items-center">
+            <div className="relative flex h-[62px] w-[68px] items-center justify-center drop-shadow-[0_0_8px_rgba(45,212,191,0.2)] transition-all duration-200 group-hover:drop-shadow-[0_0_10px_rgba(45,212,191,0.5)]">
+              <svg
+                viewBox="0 0 68 62"
+                className="pointer-events-none absolute inset-0 h-full w-full"
+                fill="none"
+              >
+                <polygon
+                  points="34,2 66,31 34,60 2,31"
+                  fill="#09090b"
+                  stroke="#2dd4bf"
+                  strokeWidth="2"
+                  strokeLinejoin="miter"
+                />
+                <polygon
+                  points="34,8 59,31 34,54 9,31"
+                  fill="none"
+                  stroke="rgba(45,212,191,0.25)"
+                  strokeWidth="1"
+                />
+              </svg>
+              <span className="relative z-10 text-xl font-black text-teal-300 select-none">
+                {ppTurno}
+              </span>
             </div>
-            <div className="relative z-10 w-full drop-shadow-[0_0_8px_rgba(45,212,191,0.2)] transition-all duration-200 group-hover:drop-shadow-[0_0_10px_rgba(45,212,191,0.45)]">
-              <div className="chamfer-bar-outer bg-teal-400 p-[1.5px]">
-                <div className="chamfer-bar-inner flex h-10 min-w-[5.25rem] items-center justify-center bg-zinc-950 px-3 text-lg font-black text-teal-300 select-none">
-                  {ppTurno}
-                </div>
-              </div>
+            <div className="status-tab-rough-3 -mt-2.5 relative z-20 bg-white pl-2.5 pr-4 py-[2px] select-none flex items-center">
+              <span className="block text-[10px] font-black uppercase tracking-wider text-teal-700 leading-tight">
+                PP/Turno
+              </span>
             </div>
           </div>
         )}
@@ -183,51 +214,71 @@ export const StatusPanel: React.FC = React.memo(() => {
           </div>
         )}
 
-        {/* DESLOCAMENTO */}
+        {/* DESLOCAMENTO — SETA DE VELOCIDADE COM RASTRO CHEVRON */}
         <div
           title={sobrecarregado ? 'Sobrecarregado: –3m de deslocamento' : undefined}
           className="group flex flex-col items-start"
         >
-          <div className="relative z-0 flex items-end">
-            <div className={`status-tab-rough-1 -mb-[5px] pl-2.5 pr-6 pt-0.5 pb-[5px] select-none flex items-center ${sobrecarregado ? 'bg-red-500' : 'bg-white'}`}>
+          <div className="relative z-0 flex items-end pl-3">
+            <div className={`status-tab-rough-1 -mb-[5px] pl-3 pr-6 pt-0.5 pb-[5px] select-none flex items-center ${sobrecarregado ? 'bg-red-500' : 'bg-white'}`}>
               <span className={`block text-[10px] font-black uppercase tracking-wider leading-tight ${sobrecarregado ? 'text-white' : 'text-zinc-950'}`}>
                 Deslocamento
               </span>
             </div>
           </div>
-          <div className={`relative z-10 transition-all duration-200 ${
-            sobrecarregado
-              ? 'drop-shadow-[0_0_8px_rgba(239,68,68,0.28)] group-hover:drop-shadow-[0_0_10px_rgba(239,68,68,0.5)]'
-              : 'drop-shadow-[0_0_8px_rgba(34,197,94,0.16)] group-hover:drop-shadow-[0_0_10px_rgba(34,197,94,0.45)]'
-          }`}>
-            <div className={`chamfer-bar-outer p-[1.5px] transition-colors ${sobrecarregado ? 'bg-red-500' : 'bg-white'}`}>
-              <div className="chamfer-bar-inner flex h-10 items-center justify-center gap-0.5 bg-zinc-950 px-3 text-base font-black">
-                <input
-                  type="number"
-                  value={deslocamentoTotalM}
-                  onChange={(e) => {
-                    const totalM = Number(e.target.value);
-                    const m = totalM - bonusDeslocTotal;
-                    setDeslocM(m);
-                    setDeslocQ(Math.floor(m / 1.5));
-                  }}
-                  className={`w-8 bg-transparent text-center font-black outline-none transition-colors ${sobrecarregado ? 'text-red-400 focus:text-red-300' : 'text-white focus:text-green-400'}`}
-                />
-                <span className="text-xs font-bold text-zinc-500">m</span>
-                <span className="mx-1 text-xs font-bold text-zinc-600">/</span>
-                <input
-                  type="number"
-                  value={Math.max(0, deslocQ + Math.floor(bonusDeslocTotal / 1.5))}
-                  onChange={(e) => {
-                    const bonusDeslocQ = Math.floor(bonusDeslocTotal / 1.5);
-                    const totalQ = Number(e.target.value);
-                    const q = totalQ - bonusDeslocQ;
-                    setDeslocQ(q);
-                    setDeslocM(q * 1.5);
-                  }}
-                  className={`w-7 bg-transparent text-center font-black outline-none transition-colors ${sobrecarregado ? 'text-red-400 focus:text-red-300' : 'text-white focus:text-green-400'}`}
-                />
-                <span className="text-xs font-bold text-zinc-500">q</span>
+          <div className="relative z-10 flex items-center">
+            {/* Rastro chevron de velocidade à esquerda */}
+            <svg
+              viewBox="0 0 18 44"
+              className={`-mr-2 h-[44px] w-[18px] shrink-0 transition-all duration-200 ${
+                sobrecarregado
+                  ? 'opacity-30 text-red-500'
+                  : 'text-white/55 group-hover:text-green-400 group-hover:-translate-x-0.5'
+              }`}
+              fill="none"
+            >
+              <polyline
+                points="3,3 14,22 3,41"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="square"
+                strokeLinejoin="miter"
+              />
+            </svg>
+            <div className={`transition-all duration-200 ${
+              sobrecarregado
+                ? 'drop-shadow-[0_0_8px_rgba(239,68,68,0.28)] group-hover:drop-shadow-[0_0_10px_rgba(239,68,68,0.5)]'
+                : 'drop-shadow-[0_0_8px_rgba(34,197,94,0.16)] group-hover:drop-shadow-[0_0_10px_rgba(34,197,94,0.45)]'
+            }`}>
+              <div className={`speed-arrow-outer py-[1.5px] pl-[2.5px] pr-[2.5px] transition-colors ${sobrecarregado ? 'bg-red-500' : 'bg-white'}`}>
+                <div className="speed-arrow-inner flex h-[41px] items-center justify-center gap-0.5 bg-zinc-950 pl-5 pr-6 text-base font-black">
+                  <input
+                    type="number"
+                    value={deslocamentoTotalM}
+                    onChange={(e) => {
+                      const totalM = Number(e.target.value);
+                      const m = totalM - bonusDeslocTotal;
+                      setDeslocM(m);
+                      setDeslocQ(Math.floor(m / 1.5));
+                    }}
+                    className={`w-8 bg-transparent text-center text-lg font-black outline-none transition-colors ${sobrecarregado ? 'text-red-400 focus:text-red-300' : 'text-white focus:text-green-400'}`}
+                  />
+                  <span className="text-[11px] font-bold uppercase text-zinc-400">m</span>
+                  <span className="mx-1.5 h-4 w-[1.5px] rotate-[18deg] bg-zinc-700" aria-hidden="true" />
+                  <input
+                    type="number"
+                    value={Math.max(0, deslocQ + Math.floor(bonusDeslocTotal / 1.5))}
+                    onChange={(e) => {
+                      const bonusDeslocQ = Math.floor(bonusDeslocTotal / 1.5);
+                      const totalQ = Number(e.target.value);
+                      const q = totalQ - bonusDeslocQ;
+                      setDeslocQ(q);
+                      setDeslocM(q * 1.5);
+                    }}
+                    className={`w-7 bg-transparent text-center text-lg font-black outline-none transition-colors ${sobrecarregado ? 'text-red-400 focus:text-red-300' : 'text-white focus:text-green-400'}`}
+                  />
+                  <span className="text-[11px] font-bold uppercase text-zinc-400">q</span>
+                </div>
               </div>
             </div>
           </div>

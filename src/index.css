@@ -170,6 +170,15 @@ body:has(.fixed.inset-0) {
   clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
 }
 
+/* Seta/chevron de velocidade para Deslocamento */
+.speed-arrow-outer {
+  clip-path: polygon(0 0, calc(100% - 15px) 0, 100% 50%, calc(100% - 15px) 100%, 0 100%, 11px 50%);
+}
+
+.speed-arrow-inner {
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%, 10.5px 50%);
+}
+
 /* Abas brancas com recorte irregular/orgânico (estilo ficha Ordem Paranormal II) */
 .status-tab-rough-1 {
   clip-path: polygon(

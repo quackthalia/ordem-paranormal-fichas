@@ -1,4 +1,5 @@
 import React, { useRef, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { useRPG } from '../../context/RPGContext';
 import { CustomSelect } from '../../components/CustomSelect';
 import { Collapse } from '../../components/Collapse';
@@ -588,12 +589,42 @@ const AtributosFicha = React.memo(function AtributosFicha() {
   };
 
   return (
-    <div className="mb-0 mt-2 flex flex-col items-center w-full relative">
-      <div ref={opcoesRef} className="w-full flex justify-end items-center z-50 px-1 mb-0.5 relative">
+    <div className="mb-0 mt-1 flex flex-col items-center w-full relative">
+      <div ref={opcoesRef} className="w-full h-7 mb-2 flex justify-end items-center gap-2.5 z-50 px-1">
+        <AnimatePresence>
+          {opcoesAbertas && (
+            <motion.div
+              initial={{ opacity: 0, x: 10 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: 10 }}
+              transition={{ duration: 0.18, ease: 'easeOut' }}
+              className="flex items-center gap-2.5 whitespace-nowrap"
+            >
+              <label className="flex cursor-pointer items-center gap-1.5 text-[10px] uppercase tracking-wider text-zinc-300 font-bold hover:text-white transition-colors select-none">
+                <input
+                  type="checkbox"
+                  className="cursor-pointer accent-green-600"
+                  checked={regrasAtivasAtributos}
+                  onChange={(e) => setRegrasAtivasAtributos(e.target.checked)}
+                />
+                {regrasAtivasAtributos ? 'Regras Ativas' : 'Modo Livre'}
+              </label>
+              {regrasAtivasAtributos && (
+                <>
+                  <span className="h-3 w-[1px] bg-zinc-800" aria-hidden="true" />
+                  <span className={`text-[10px] uppercase tracking-wider font-bold select-none ${pontosRestantes > 0 ? 'text-green-400' : 'text-zinc-500'}`}>
+                    Disponível: {pontosRestantes}
+                  </span>
+                </>
+              )}
+            </motion.div>
+          )}
+        </AnimatePresence>
+
         <button
           type="button"
           onClick={() => setOpcoesAbertas(!opcoesAbertas)}
-          className={`relative p-1 bg-transparent border-none transition-colors cursor-pointer ${
+          className={`relative p-1 bg-transparent border-none transition-colors cursor-pointer shrink-0 ${
             opcoesAbertas ? 'text-green-400' : 'text-zinc-500 hover:text-zinc-200'
           }`}
           title="Regras de Atributos"
@@ -620,32 +651,6 @@ const AtributosFicha = React.memo(function AtributosFicha() {
             />
           )}
         </button>
-
-        {opcoesAbertas && (
-          <div className="absolute right-8 top-1/2 -translate-y-1/2 z-50 drop-shadow-[0_4px_14px_rgba(0,0,0,0.85)]">
-            <div className="chamfer-bar-outer bg-zinc-700 p-[1px]">
-              <div className="chamfer-bar-inner bg-zinc-950/95 px-3 py-1.5 flex items-center gap-3 whitespace-nowrap">
-                <label className="flex cursor-pointer items-center gap-1.5 text-[10px] uppercase tracking-wider text-zinc-300 font-bold hover:text-white transition-colors">
-                  <input
-                    type="checkbox"
-                    className="cursor-pointer accent-green-600"
-                    checked={regrasAtivasAtributos}
-                    onChange={(e) => setRegrasAtivasAtributos(e.target.checked)}
-                  />
-                  {regrasAtivasAtributos ? 'Regras Ativas' : 'Modo Livre'}
-                </label>
-                {regrasAtivasAtributos && (
-                  <>
-                    <span className="h-3 w-[1px] bg-zinc-800" aria-hidden="true" />
-                    <span className={`text-[10px] uppercase tracking-wider font-bold ${pontosRestantes > 0 ? 'text-green-400' : 'text-zinc-500'}`}>
-                      Disponível: {pontosRestantes}
-                    </span>
-                  </>
-                )}
-              </div>
-            </div>
-          </div>
-        )}
       </div>
 
       <div className="relative w-full max-w-[328px] pt-6">

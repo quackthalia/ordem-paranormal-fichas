@@ -96,7 +96,7 @@ export const StatusPanel: React.FC = React.memo(() => {
   return (
     <div>
       {/* LINHA: PE/TURNO + PP/TURNO + AFINIDADE + DESLOCAMENTO */}
-      <div className="relative mb-6 flex flex-wrap items-center gap-4 sm:gap-5 justify-between sm:justify-start pb-5">
+      <div className="relative mb-6 flex flex-wrap items-center justify-between gap-4 pb-5">
         {/* Separador superior com brilho verde IRIS */}
         <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-[1px] bg-gradient-to-r from-green-500/60 via-zinc-700/70 to-transparent shadow-[0_0_8px_rgba(34,197,94,0.35)]" />
 
@@ -217,7 +217,7 @@ export const StatusPanel: React.FC = React.memo(() => {
         {/* DESLOCAMENTO — SETA DE VELOCIDADE COM RASTRO CHEVRON */}
         <div
           title={sobrecarregado ? 'Sobrecarregado: –3m de deslocamento' : undefined}
-          className="group flex flex-col items-start"
+          className="group ml-auto flex flex-col items-start"
         >
           <div className="relative z-0 flex items-end pl-3">
             <div className={`status-tab-rough-1 -mb-[5px] pl-3 pr-6 pt-0.5 pb-[5px] select-none flex items-center ${sobrecarregado ? 'bg-red-500' : 'bg-white'}`}>
@@ -251,33 +251,37 @@ export const StatusPanel: React.FC = React.memo(() => {
                 : 'drop-shadow-[0_0_8px_rgba(34,197,94,0.16)] group-hover:drop-shadow-[0_0_10px_rgba(34,197,94,0.45)]'
             }`}>
               <div className={`speed-arrow-outer py-[1.5px] pl-[2.5px] pr-[2.5px] transition-colors ${sobrecarregado ? 'bg-red-500' : 'bg-white'}`}>
-                <div className="speed-arrow-inner flex h-[41px] items-center justify-center gap-0.5 bg-zinc-950 pl-5 pr-6 text-base font-black">
-                  <input
-                    type="number"
-                    value={deslocamentoTotalM}
-                    onChange={(e) => {
-                      const totalM = Number(e.target.value);
-                      const m = totalM - bonusDeslocTotal;
-                      setDeslocM(m);
-                      setDeslocQ(Math.floor(m / 1.5));
-                    }}
-                    className={`w-8 bg-transparent text-center text-lg font-black outline-none transition-colors ${sobrecarregado ? 'text-red-400 focus:text-red-300' : 'text-white focus:text-green-400'}`}
-                  />
-                  <span className="text-[11px] font-bold uppercase text-zinc-400">m</span>
-                  <span className="mx-1.5 h-4 w-[1.5px] rotate-[18deg] bg-zinc-700" aria-hidden="true" />
-                  <input
-                    type="number"
-                    value={Math.max(0, deslocQ + Math.floor(bonusDeslocTotal / 1.5))}
-                    onChange={(e) => {
-                      const bonusDeslocQ = Math.floor(bonusDeslocTotal / 1.5);
-                      const totalQ = Number(e.target.value);
-                      const q = totalQ - bonusDeslocQ;
-                      setDeslocQ(q);
-                      setDeslocM(q * 1.5);
-                    }}
-                    className={`w-7 bg-transparent text-center text-lg font-black outline-none transition-colors ${sobrecarregado ? 'text-red-400 focus:text-red-300' : 'text-white focus:text-green-400'}`}
-                  />
-                  <span className="text-[11px] font-bold uppercase text-zinc-400">q</span>
+                <div className="speed-arrow-inner flex h-[41px] items-center justify-center bg-zinc-950 pl-5 pr-6 font-black">
+                  <div className="inline-flex items-baseline">
+                    <input
+                      type="number"
+                      value={deslocamentoTotalM}
+                      onChange={(e) => {
+                        const totalM = Number(e.target.value);
+                        const m = totalM - bonusDeslocTotal;
+                        setDeslocM(m);
+                        setDeslocQ(Math.floor(m / 1.5));
+                      }}
+                      className={`w-7 bg-transparent text-right text-lg font-black leading-none outline-none transition-colors ${sobrecarregado ? 'text-red-400 focus:text-red-300' : 'text-white focus:text-green-400'}`}
+                    />
+                    <span className="ml-0.5 text-xs font-bold leading-none text-zinc-400">m</span>
+                  </div>
+                  <span className="mx-2 h-4 w-[1.5px] rotate-[18deg] bg-zinc-700" aria-hidden="true" />
+                  <div className="inline-flex items-baseline">
+                    <input
+                      type="number"
+                      value={Math.max(0, deslocQ + Math.floor(bonusDeslocTotal / 1.5))}
+                      onChange={(e) => {
+                        const bonusDeslocQ = Math.floor(bonusDeslocTotal / 1.5);
+                        const totalQ = Number(e.target.value);
+                        const q = totalQ - bonusDeslocQ;
+                        setDeslocQ(q);
+                        setDeslocM(q * 1.5);
+                      }}
+                      className={`w-6 bg-transparent text-right text-lg font-black leading-none outline-none transition-colors ${sobrecarregado ? 'text-red-400 focus:text-red-300' : 'text-white focus:text-green-400'}`}
+                    />
+                    <span className="ml-0.5 text-xs font-bold leading-none text-zinc-400">q</span>
+                  </div>
                 </div>
               </div>
             </div>

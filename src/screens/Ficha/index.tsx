@@ -8,7 +8,7 @@ import { StatusPanel } from './StatusPanel';
 import { PericiasTable } from './PericiasTable';
 import { AbasPanel } from './AbasPanel';
 import { ModalPoderes } from '../../components/ModalPoderes';
-import { obterCorBadge } from '../../utils/rpgRules';
+import { obterEstiloBadge } from '../../utils/rpgRules';
 import { CharacterHeader } from './CharacterHeader';
 import { BonusCondicionaisPanel } from './BonusCondicionaisPanel';
 import { MatrixBackground } from './MatrixBackground';
@@ -1401,7 +1401,10 @@ const ProtecoesPanel = React.memo(function ProtecoesPanel() {
   }
 
   return (
-    <div className="mt-6 flex w-full flex-col gap-5">
+    <div className="relative mt-4 pt-6 flex w-full flex-col gap-5">
+      {/* Linha separatória com brilho verde IRIS */}
+      <div className="pointer-events-none absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-green-500/60 via-zinc-700/70 to-transparent shadow-[0_0_8px_rgba(34,197,94,0.35)]" />
+
       <BadgeBlock titulo="Proteção" itens={protecoes} setItens={setProtecoes} itensExtras={protecoesExtras} />
 
       <BadgeBlock titulo="Resistências" itens={resistencias} setItens={setResistencias} itensExtras={resistenciasExtras} />
@@ -1410,7 +1413,7 @@ const ProtecoesPanel = React.memo(function ProtecoesPanel() {
       <div className="flex flex-col">
         <button 
           onClick={() => setMostrarOutros(!mostrarOutros)}
-          className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-zinc-500 hover:text-zinc-300 transition w-fit mt-1"
+          className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-zinc-200 hover:text-white transition w-fit mt-1 cursor-pointer"
         >
           <svg 
             width="12" 
@@ -1421,7 +1424,7 @@ const ProtecoesPanel = React.memo(function ProtecoesPanel() {
             strokeWidth="2.5" 
             strokeLinecap="round" 
             strokeLinejoin="round"
-            className={`transition-transform duration-200 ${mostrarOutros ? 'rotate-90' : ''}`}
+            className={`text-green-400 transition-transform duration-200 ${mostrarOutros ? 'rotate-90' : ''}`}
           >
             <polyline points="9 18 15 12 9 6" />
           </svg>
@@ -1457,9 +1460,9 @@ function BadgeBlock({
   const [inputValue, setInputValue] = React.useState('');
 
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-col gap-2.5">
       <div className="flex items-center gap-2.5">
-        <span className="min-w-36 text-xs font-bold uppercase tracking-wider text-zinc-400">{titulo}</span>
+        <span className="min-w-36 text-xs font-extrabold uppercase tracking-[0.1em] text-zinc-100">{titulo}</span>
         <input
           type="text"
           value={inputValue}
@@ -1471,7 +1474,7 @@ function BadgeBlock({
               setInputValue('');
             }
           }}
-          className="flex-1 border-b border-zinc-800 bg-transparent py-1 text-white outline-none placeholder:text-zinc-600 focus:border-green-700"
+          className="flex-1 border-b border-zinc-700 bg-transparent py-1 text-sm text-zinc-100 outline-none placeholder:text-zinc-400 transition-colors focus:border-green-500"
         />
       </div>
       {(itens.length > 0 || itensExtras.length > 0) && (() => {
@@ -1492,7 +1495,7 @@ function BadgeBlock({
         if (isResistencia) {
           const map = new Map<string, { tipoDisplay: string; valorTotal: number; hasValor: boolean; indicesNormais: number[]; temExtra: boolean; id: string }>();
 
-          const processItem = (text: string, isExtra: boolean, originalIndex: number, id: string) => {
+          const processItem = (text: string, isExtra: boolean, originalIndex: number) => {
             const trimmed = text.trim();
             const match = trimmed.match(/^(.*?)(?:\s+(\d+))$/);
             if (match) {
@@ -1506,7 +1509,7 @@ function BadgeBlock({
                   hasValor: true,
                   indicesNormais: isExtra ? [] : [originalIndex],
                   temExtra: isExtra,
-                  id
+                  id: `res-${key}`
                 });
               } else {
                 const existing = map.get(key)!;
@@ -1523,7 +1526,7 @@ function BadgeBlock({
                   hasValor: false,
                   indicesNormais: isExtra ? [] : [originalIndex],
                   temExtra: isExtra,
-                  id
+                  id: `res-${key}`
                 });
               } else {
                 const existing = map.get(key)!;
@@ -1533,8 +1536,8 @@ function BadgeBlock({
             }
           };
 
-          itensExtras.forEach((text, i) => processItem(text, true, i, `extra-${i}`));
-          itens.forEach((text, i) => processItem(text, false, i, `normal-${i}`));
+          itensExtras.forEach((text, i) => processItem(text, true, i));
+          itens.forEach((text, i) => processItem(text, false, i));
 
           listaItens = Array.from(map.values()).map(entry => ({
             text: entry.hasValor ? `${entry.tipoDisplay} ${entry.valorTotal}` : entry.tipoDisplay,
@@ -1543,9 +1546,15 @@ function BadgeBlock({
             id: entry.id
           }));
         } else {
+          const contagemKeys: Record<string, number> = {};
+          const nextId = (prefix: string, text: string) => {
+            const k = `${prefix}-${text.trim().toLowerCase()}`;
+            contagemKeys[k] = (contagemKeys[k] || 0) + 1;
+            return `${k}-${contagemKeys[k]}`;
+          };
           listaItens = [
-            ...itensExtras.map((text, i) => ({ text, isExtra: true, originalIndex: i, id: `extra-${i}` })),
-            ...itens.map((text, i) => ({ text, isExtra: false, originalIndex: i, id: `normal-${i}` }))
+            ...itensExtras.map((text, i) => ({ text, isExtra: true, originalIndex: i, id: nextId('extra', text) })),
+            ...itens.map((text, i) => ({ text, isExtra: false, originalIndex: i, id: nextId('normal', text) }))
           ];
         }
 
@@ -1558,31 +1567,47 @@ function BadgeBlock({
 
         return (
           <div className="flex flex-wrap gap-2 pl-[154px]">
-            {todosItens.map(item => (
-              <div
-                key={item.id}
-                className="flex items-center gap-1.5 rounded border bg-zinc-900 px-2 py-1 text-sm text-zinc-100 max-w-full"
-                style={{ borderColor: obterCorBadge(item.text) }}
-                title={item.isExtra ? "Fornecido por uma Regra (não pode ser apagado)" : undefined}
-              >
-                <span className="break-all">{item.text}</span>
-                {!item.isExtra && (
-                  <button
-                    onClick={() => {
-                      if (item.indicesNormais && item.indicesNormais.length > 0) {
-                        setItens(itens.filter((_, j) => !item.indicesNormais!.includes(j)));
-                      } else if (item.originalIndex !== undefined) {
-                        setItens(itens.filter((_, j) => j !== item.originalIndex));
-                      }
-                    }}
-                    className="px-0.5 text-zinc-500 transition hover:text-green-500"
-                    title="Remover"
+            <AnimatePresence mode="popLayout">
+              {todosItens.map(item => {
+                const { bg, border } = obterEstiloBadge(item.text);
+                return (
+                  <motion.div
+                    key={item.id}
+                    layout
+                    initial={{ opacity: 0, scale: 0.78, y: -4 }}
+                    animate={{ opacity: 1, scale: 1, y: 0 }}
+                    exit={{ opacity: 0, scale: 0.7, y: 4 }}
+                    transition={{ duration: 0.18, ease: 'easeOut' }}
+                    className="badge-chamfer-outer p-[1px] max-w-full shadow-sm"
+                    style={{ backgroundColor: border }}
+                    title={item.isExtra ? "Fornecido por uma Regra (não pode ser apagado)" : undefined}
                   >
-                    ✕
-                  </button>
-                )}
-              </div>
-            ))}
+                    <div
+                      className="badge-chamfer-inner flex items-center gap-1.5 px-2.5 py-1 text-xs font-bold tracking-wide text-white"
+                      style={{ backgroundColor: bg }}
+                    >
+                      <span className="break-all leading-tight">{item.text}</span>
+                      {!item.isExtra && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            if (item.indicesNormais && item.indicesNormais.length > 0) {
+                              setItens(itens.filter((_, j) => !item.indicesNormais!.includes(j)));
+                            } else if (item.originalIndex !== undefined) {
+                              setItens(itens.filter((_, j) => j !== item.originalIndex));
+                            }
+                          }}
+                          className="ml-0.5 leading-none text-white/70 transition-colors hover:text-white cursor-pointer"
+                          title="Remover"
+                        >
+                          ✕
+                        </button>
+                      )}
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </AnimatePresence>
           </div>
         );
       })()}

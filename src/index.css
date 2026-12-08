@@ -179,6 +179,15 @@ body:has(.fixed.inset-0) {
   clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%, 10.5px 50%);
 }
 
+/* Badges chanfradas preenchidas (Proteções, Resistências, Proficiências) */
+.badge-chamfer-outer {
+  clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+}
+
+.badge-chamfer-inner {
+  clip-path: polygon(5px 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%, 0 5px);
+}
+
 /* Abas brancas com recorte irregular/orgânico (estilo ficha Ordem Paranormal II) */
 .status-tab-rough-1 {
   clip-path: polygon(

@@ -115,19 +115,12 @@ export const StatusPanel: React.FC = React.memo(() => {
                 strokeWidth="2"
                 strokeLinejoin="miter"
               />
-              {/* Linhas geométricas sutis de núcleo nos vértices */}
-              <polygon
-                points="34,8 59,31 34,54 9,31"
-                fill="none"
-                stroke="rgba(255,255,255,0.18)"
-                strokeWidth="1"
-              />
             </svg>
             <span className="relative z-10 text-xl font-black text-white select-none">
               {peTurno}
             </span>
           </div>
-          <div className="status-tab-rough-2 -mt-2.5 relative z-20 bg-white pl-2.5 pr-4 py-[2px] select-none flex items-center">
+          <div className="status-tab-rough-2 -mt-2.5 ml-1.5 relative z-20 bg-white pl-2.5 pr-4 py-[2px] select-none flex items-center">
             <span className="block text-[10px] font-black uppercase tracking-wider text-zinc-950 leading-tight">
               PE/Turno
             </span>
@@ -149,18 +142,12 @@ export const StatusPanel: React.FC = React.memo(() => {
                   strokeWidth="2"
                   strokeLinejoin="miter"
                 />
-                <polygon
-                  points="34,8 59,31 34,54 9,31"
-                  fill="none"
-                  stroke="rgba(45,212,191,0.25)"
-                  strokeWidth="1"
-                />
               </svg>
               <span className="relative z-10 text-xl font-black text-teal-300 select-none">
                 {ppTurno}
               </span>
             </div>
-            <div className="status-tab-rough-3 -mt-2.5 relative z-20 bg-white pl-2.5 pr-4 py-[2px] select-none flex items-center">
+            <div className="status-tab-rough-3 -mt-2.5 ml-1.5 relative z-20 bg-white pl-2.5 pr-4 py-[2px] select-none flex items-center">
               <span className="block text-[10px] font-black uppercase tracking-wider text-teal-700 leading-tight">
                 PP/Turno
               </span>
@@ -219,9 +206,9 @@ export const StatusPanel: React.FC = React.memo(() => {
           title={sobrecarregado ? 'Sobrecarregado: –3m de deslocamento' : undefined}
           className="group ml-auto flex flex-col items-start"
         >
-          <div className="relative z-0 flex items-end pl-3">
-            <div className={`status-tab-rough-1 -mb-[5px] pl-3 pr-6 pt-0.5 pb-[5px] select-none flex items-center ${sobrecarregado ? 'bg-red-500' : 'bg-white'}`}>
-              <span className={`block text-[10px] font-black uppercase tracking-wider leading-tight ${sobrecarregado ? 'text-white' : 'text-zinc-950'}`}>
+          <div className="relative z-0 flex items-end pl-2.5">
+            <div className={`status-tab-rough-1 -mb-[6px] pl-3.5 pr-12 pt-1 pb-[6px] select-none flex items-center ${sobrecarregado ? 'bg-red-500' : 'bg-white'}`}>
+              <span className={`block text-[11px] font-black uppercase tracking-[0.12em] leading-tight ${sobrecarregado ? 'text-white' : 'text-zinc-950'}`}>
                 Deslocamento
               </span>
             </div>

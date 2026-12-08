@@ -929,8 +929,8 @@ const DefesaPanel = React.memo(function DefesaPanel() {
         {/* Bloco chanfrado + aba branca DEFESA saindo atrás do escudo */}
         <div className="relative -ml-9 flex flex-1 min-w-0 flex-col">
           <div className="relative z-0 flex items-end">
-            <div className="status-tab-rough-1 -mb-[6px] bg-white pl-12 pr-8 pt-1 pb-[6px] select-none flex items-center gap-1.5">
-              <span className="h-1.5 w-1.5 shrink-0 bg-green-500 shadow-[0_0_6px_rgba(34,197,94,0.9)]" />
+            <div className="status-tab-rough-1 -mb-[6px] bg-white pl-12 pr-8 pt-1 pb-[6px] select-none flex items-center gap-1">
+              <span aria-hidden="true" className="shrink-0 font-mono text-xs font-black leading-none text-green-600">&gt;</span>
               <span className="block text-xs font-black uppercase tracking-[0.15em] text-zinc-950 leading-tight">
                 Defesa
               </span>
@@ -1023,7 +1023,7 @@ const DefesaPanel = React.memo(function DefesaPanel() {
             />
           </div>
           <div className="status-tab-rough-2 -mt-2.5 ml-1.5 relative z-20 bg-white pl-2 pr-4 py-[2px] select-none flex items-center gap-1">
-            <span className="h-1 w-1 shrink-0 bg-green-500 shadow-[0_0_5px_rgba(34,197,94,0.9)]" />
+            <span aria-hidden="true" className="shrink-0 font-mono text-[10px] font-black leading-none text-green-600">&gt;</span>
             <span className="block text-[10px] font-black uppercase tracking-wider text-zinc-950 leading-tight">
               Bloqueio
             </span>
@@ -1055,7 +1055,7 @@ const DefesaPanel = React.memo(function DefesaPanel() {
             />
           </div>
           <div className="status-tab-rough-3 -mt-2.5 ml-1 relative z-20 bg-white pl-2 pr-4 py-[2px] select-none flex items-center gap-1">
-            <span className="h-1 w-1 shrink-0 bg-green-500 shadow-[0_0_5px_rgba(34,197,94,0.9)]" />
+            <span aria-hidden="true" className="shrink-0 font-mono text-[10px] font-black leading-none text-green-600">&gt;</span>
             <span className="block text-[10px] font-black uppercase tracking-wider text-zinc-950 leading-tight">
               Esquiva
             </span>

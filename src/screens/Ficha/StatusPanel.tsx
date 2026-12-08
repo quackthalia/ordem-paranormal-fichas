@@ -532,8 +532,8 @@ function BarraStatus({
       {/* CABEÇALHO */}
       <div className="relative z-0 flex h-8 items-end justify-between">
         <div className="flex items-end gap-2">
-          <div className={`${tema.tabClass} -ml-2.5 -mb-[6px] bg-white pl-3 pr-7 pt-1 pb-[6px] select-none flex items-center gap-1.5`}>
-            <span className="h-1.5 w-1.5 shrink-0 bg-green-500 shadow-[0_0_6px_rgba(34,197,94,0.9)]" />
+          <div className={`${tema.tabClass} -ml-2.5 -mb-[6px] bg-white pl-3 pr-7 pt-1 pb-[6px] select-none flex items-center gap-1`}>
+            <span aria-hidden="true" className="shrink-0 font-mono text-xs font-black leading-none text-green-600">&gt;</span>
             <span className="block text-xs font-extrabold uppercase tracking-wider text-zinc-950 leading-tight">
               {titulo}
             </span>

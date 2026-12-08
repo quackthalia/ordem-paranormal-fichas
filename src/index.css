@@ -185,7 +185,7 @@ body:has(.fixed.inset-0) {
 }
 
 .badge-chamfer-inner {
-  clip-path: polygon(4.5px 0, 100% 0, 100% calc(100% - 4.5px), calc(100% - 4.5px) 100%, 0 100%, 0 4.5px);
+  clip-path: polygon(5px 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%, 0 5px);
 }
 
 /* Abas brancas com recorte irregular/orgânico (estilo ficha Ordem Paranormal II) */

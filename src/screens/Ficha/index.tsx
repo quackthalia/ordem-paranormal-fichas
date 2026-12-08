@@ -1576,8 +1576,8 @@ function BadgeBlock({
                   animate={{ opacity: 1, scale: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.7, y: 4 }}
                   transition={{ duration: 0.18, ease: 'easeOut' }}
-                  className="badge-chamfer-outer p-[2px] max-w-full"
-                  style={{ backgroundColor: `color-mix(in srgb, ${obterCorBadge(item.text)} 62%, #000000)` }}
+                  className="badge-chamfer-outer p-[1px] max-w-full shadow-sm"
+                  style={{ backgroundColor: `color-mix(in srgb, ${obterCorBadge(item.text)} 68%, #ffffff)` }}
                   title={item.isExtra ? "Fornecido por uma Regra (não pode ser apagado)" : undefined}
                 >
                   <div

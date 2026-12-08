@@ -458,12 +458,12 @@ export const FichaScreen: React.FC = () => {
         <div className="flex flex-col xl:flex-row w-full justify-between gap-4 xl:gap-6 2xl:gap-10">
         
         {/* BLOCO ESQUERDO: Header + (Atributos e Perícias) */}
-        <div className="flex xl:flex-[1.5_1.5_60%] 2xl:flex-[1.63_1.63_62%] flex-col gap-6 min-w-0">
+        <div className="flex xl:flex-[1.7_1.7_63%] 2xl:flex-[1.78_1.78_64%] flex-col gap-6 min-w-0">
           <CharacterHeader />
           
           <div className="flex flex-col md:flex-row w-full justify-between gap-4 xl:gap-5 2xl:gap-7 min-w-0">
             {/* COLUNA ESQUERDA: Atributos + Status + Defesa + Proteções */}
-            <div className="flex flex-1 md:flex-[0.95] xl:flex-[0.95] flex-col gap-3 pb-10 min-w-0">
+            <div className="flex flex-1 md:flex-[0.92] xl:flex-[0.92] flex-col gap-3 pb-10 min-w-0">
               <AtributosFicha />
               <div className="-mt-2">
                 <StatusPanel />
@@ -473,14 +473,14 @@ export const FichaScreen: React.FC = () => {
             </div>
 
             {/* COLUNA MEIO: Perícias */}
-            <div className="flex flex-1 md:flex-[1.05] xl:flex-[1.05] flex-col pb-10 min-w-0">
+            <div className="flex flex-1 md:flex-[1.08] xl:flex-[1.08] md:min-w-[390px] 2xl:min-w-[445px] flex-col pb-10">
               <PericiasTable />
             </div>
           </div>
         </div>
 
         {/* COLUNA DIREITA: Abas (Combate, Habilidades, Rituais...) */}
-        <div className="relative w-full xl:w-auto xl:min-w-[320px] xl:flex-[1_1_40%] 2xl:flex-[1_1_38%] xl:self-stretch">
+        <div className="relative w-full xl:w-auto xl:min-w-[300px] xl:flex-[1_1_37%] 2xl:flex-[1_1_36%] xl:self-stretch">
           <div className="h-[72vh] min-h-[520px] xl:h-auto xl:min-h-0 xl:absolute xl:inset-0 pb-10 xl:pt-[22px]">
             <AbasPanel />
           </div>

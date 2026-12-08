@@ -501,8 +501,8 @@ export const PericiasTable: React.FC = React.memo(() => {
                       />
                     </div>
                   </td>
-                  <td className={`pl-1 2xl:pl-1.5 pr-1 2xl:pr-2 py-1 2xl:py-1.5 font-bold text-xs 2xl:text-sm ${corTexto}`}>
-                    <div className="flex items-center gap-1 min-w-0">
+                  <td className={`pl-1 2xl:pl-1.5 pr-2 2xl:pr-3 py-1 2xl:py-1.5 font-bold text-xs 2xl:text-sm whitespace-nowrap ${corTexto}`}>
+                    <div className="flex items-center gap-1">
                       {nome === 'Profissão' && dadosPericia.treino >= 5 && (
                         <button
                           onClick={() => {
@@ -519,7 +519,7 @@ export const PericiasTable: React.FC = React.memo(() => {
                         </button>
                       )}
                       <span 
-                        className={`cursor-pointer transition truncate ${isPericiaBloqueada ? 'cursor-not-allowed hover:text-red-400' : 'hover:underline hover:text-green-400'}`}
+                        className={`cursor-pointer transition whitespace-nowrap ${isPericiaBloqueada ? 'cursor-not-allowed hover:text-red-400' : 'hover:underline hover:text-green-400'}`}
                         onClick={() => setPericiaAberta({ nome: isPericiaBloqueada ? `${nome} (Bloqueada)` : nome, descricao: isPericiaBloqueada ? 'Esta perícia foi bloqueada pela trilha Vontade Vampírica (Inocência aparente te torna incapaz de usar Intimidação).' : (dadosPericia.descricao || 'Sem descrição..') })}
                         title={isPericiaBloqueada ? 'Incapaz de usar Intimidação (Vontade Vampírica)' : undefined}
                       >

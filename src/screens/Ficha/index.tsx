@@ -622,10 +622,10 @@ const AtributosFicha = React.memo(function AtributosFicha() {
         </button>
 
         {opcoesAbertas && (
-          <div className="absolute right-1 top-full mt-1 z-50 drop-shadow-[0_6px_18px_rgba(0,0,0,0.85)]">
+          <div className="absolute right-8 top-1/2 -translate-y-1/2 z-50 drop-shadow-[0_4px_14px_rgba(0,0,0,0.85)]">
             <div className="chamfer-bar-outer bg-zinc-700 p-[1px]">
-              <div className="chamfer-bar-inner bg-zinc-950/95 px-3.5 py-2.5 flex flex-col items-end gap-1.5 whitespace-nowrap">
-                <label className="flex cursor-pointer items-center gap-2 text-[10px] uppercase tracking-wider text-zinc-300 font-bold hover:text-white transition-colors">
+              <div className="chamfer-bar-inner bg-zinc-950/95 px-3 py-1.5 flex items-center gap-3 whitespace-nowrap">
+                <label className="flex cursor-pointer items-center gap-1.5 text-[10px] uppercase tracking-wider text-zinc-300 font-bold hover:text-white transition-colors">
                   <input
                     type="checkbox"
                     className="cursor-pointer accent-green-600"
@@ -635,9 +635,12 @@ const AtributosFicha = React.memo(function AtributosFicha() {
                   {regrasAtivasAtributos ? 'Regras Ativas' : 'Modo Livre'}
                 </label>
                 {regrasAtivasAtributos && (
-                  <span className={`text-[10px] uppercase tracking-wider font-bold ${pontosRestantes > 0 ? 'text-green-400' : 'text-zinc-500'}`}>
-                    Disponível: {pontosRestantes}
-                  </span>
+                  <>
+                    <span className="h-3 w-[1px] bg-zinc-800" aria-hidden="true" />
+                    <span className={`text-[10px] uppercase tracking-wider font-bold ${pontosRestantes > 0 ? 'text-green-400' : 'text-zinc-500'}`}>
+                      Disponível: {pontosRestantes}
+                    </span>
+                  </>
                 )}
               </div>
             </div>

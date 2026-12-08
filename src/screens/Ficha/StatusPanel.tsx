@@ -95,24 +95,45 @@ export const StatusPanel: React.FC = React.memo(() => {
 
   return (
     <div>
-      {/* LINHA: NEX + PE/TURNO + AFINIDADE + DESLOCAMENTO */}
-      <div className="relative mb-6 flex flex-wrap items-start gap-2 sm:gap-4 justify-between sm:justify-start pb-5">
+      {/* LINHA: PE/TURNO + PP/TURNO + AFINIDADE + DESLOCAMENTO */}
+      <div className="relative mb-6 flex flex-wrap items-end gap-3 sm:gap-4 justify-between sm:justify-start pb-5">
         {/* Separador superior com brilho verde IRIS */}
         <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-[1px] bg-gradient-to-r from-green-500/60 via-zinc-700/70 to-transparent shadow-[0_0_8px_rgba(34,197,94,0.35)]" />
+
         {/* PE/TURNO */}
-        <div className="flex flex-col items-center gap-1.5">
-          <div className="flex h-9 min-w-[3.5rem] items-center justify-center rounded border border-zinc-700 bg-zinc-900/60 px-3 text-base font-bold text-white">
-            {peTurno}
+        <div className="group flex flex-col items-start">
+          <div className="relative z-0 flex items-end">
+            <div className="status-tab-rough-2 -mb-[5px] bg-white pl-2.5 pr-5 pt-0.5 pb-[5px] select-none flex items-center">
+              <span className="block text-[10px] font-black uppercase tracking-wider text-zinc-950 leading-tight">
+                PE/Turno
+              </span>
+            </div>
           </div>
-          <span className="text-xs font-bold uppercase tracking-wider text-zinc-400">PE/Turno</span>
+          <div className="relative z-10 w-full drop-shadow-[0_0_8px_rgba(34,197,94,0.16)] transition-all duration-200 group-hover:drop-shadow-[0_0_10px_rgba(34,197,94,0.45)]">
+            <div className="chamfer-bar-outer bg-white p-[1.5px]">
+              <div className="chamfer-bar-inner flex h-10 min-w-[5.25rem] items-center justify-center bg-zinc-950 px-3 text-lg font-black text-white select-none">
+                {peTurno}
+              </div>
+            </div>
+          </div>
         </div>
 
         {ppMax > 0 && (
-          <div className="flex flex-col items-center gap-1.5">
-            <div className="flex h-9 min-w-[3.5rem] items-center justify-center rounded border border-teal-600 px-3 text-base font-bold text-teal-400 bg-teal-950/20">
-              {ppTurno}
+          <div className="group flex flex-col items-start">
+            <div className="relative z-0 flex items-end">
+              <div className="status-tab-rough-3 -mb-[5px] bg-white pl-2.5 pr-5 pt-0.5 pb-[5px] select-none flex items-center">
+                <span className="block text-[10px] font-black uppercase tracking-wider text-teal-700 leading-tight">
+                  PP/Turno
+                </span>
+              </div>
             </div>
-            <span className="text-xs font-bold uppercase tracking-wider text-teal-400">PP/Turno</span>
+            <div className="relative z-10 w-full drop-shadow-[0_0_8px_rgba(45,212,191,0.2)] transition-all duration-200 group-hover:drop-shadow-[0_0_10px_rgba(45,212,191,0.45)]">
+              <div className="chamfer-bar-outer bg-teal-400 p-[1.5px]">
+                <div className="chamfer-bar-inner flex h-10 min-w-[5.25rem] items-center justify-center bg-zinc-950 px-3 text-lg font-black text-teal-300 select-none">
+                  {ppTurno}
+                </div>
+              </div>
+            </div>
           </div>
         )}
 
@@ -163,35 +184,53 @@ export const StatusPanel: React.FC = React.memo(() => {
         )}
 
         {/* DESLOCAMENTO */}
-        <div className="flex flex-col items-center gap-1.5">
-          <div title={sobrecarregado ? 'Sobrecarregado: –3m de deslocamento' : undefined} className={`flex h-9 items-center justify-center rounded border px-2.5 text-base font-bold transition-colors ${sobrecarregado ? 'border-red-500/60 bg-red-950/20 text-red-400' : 'border-zinc-700 bg-zinc-900/60 text-white'}`}>
-            <input
-              type="number"
-              value={deslocamentoTotalM}
-              onChange={(e) => {
-                const totalM = Number(e.target.value);
-                const m = totalM - bonusDeslocTotal;
-                setDeslocM(m);
-                setDeslocQ(Math.floor(m / 1.5));
-              }}
-              className="w-9 bg-transparent text-center font-bold text-white outline-none"
-            />
-            <span className="text-sm text-zinc-400">m /</span>
-            <input
-              type="number"
-              value={Math.max(0, deslocQ + Math.floor(bonusDeslocTotal / 1.5))}
-              onChange={(e) => {
-                const bonusDeslocQ = Math.floor(bonusDeslocTotal / 1.5);
-                const totalQ = Number(e.target.value);
-                const q = totalQ - bonusDeslocQ;
-                setDeslocQ(q);
-                setDeslocM(q * 1.5);
-              }}
-              className="w-9 bg-transparent text-center font-bold text-white outline-none"
-            />
-            <span className="text-sm text-zinc-400">q</span>
+        <div
+          title={sobrecarregado ? 'Sobrecarregado: –3m de deslocamento' : undefined}
+          className="group flex flex-col items-start"
+        >
+          <div className="relative z-0 flex items-end">
+            <div className={`status-tab-rough-1 -mb-[5px] pl-2.5 pr-6 pt-0.5 pb-[5px] select-none flex items-center ${sobrecarregado ? 'bg-red-500' : 'bg-white'}`}>
+              <span className={`block text-[10px] font-black uppercase tracking-wider leading-tight ${sobrecarregado ? 'text-white' : 'text-zinc-950'}`}>
+                Deslocamento
+              </span>
+            </div>
           </div>
-          <span className={`text-xs font-bold uppercase tracking-wider ${sobrecarregado ? 'text-red-400' : 'text-zinc-400'}`}>Deslocamento</span>
+          <div className={`relative z-10 transition-all duration-200 ${
+            sobrecarregado
+              ? 'drop-shadow-[0_0_8px_rgba(239,68,68,0.28)] group-hover:drop-shadow-[0_0_10px_rgba(239,68,68,0.5)]'
+              : 'drop-shadow-[0_0_8px_rgba(34,197,94,0.16)] group-hover:drop-shadow-[0_0_10px_rgba(34,197,94,0.45)]'
+          }`}>
+            <div className={`chamfer-bar-outer p-[1.5px] transition-colors ${sobrecarregado ? 'bg-red-500' : 'bg-white'}`}>
+              <div className="chamfer-bar-inner flex h-10 items-center justify-center gap-0.5 bg-zinc-950 px-3 text-base font-black">
+                <input
+                  type="number"
+                  value={deslocamentoTotalM}
+                  onChange={(e) => {
+                    const totalM = Number(e.target.value);
+                    const m = totalM - bonusDeslocTotal;
+                    setDeslocM(m);
+                    setDeslocQ(Math.floor(m / 1.5));
+                  }}
+                  className={`w-8 bg-transparent text-center font-black outline-none transition-colors ${sobrecarregado ? 'text-red-400 focus:text-red-300' : 'text-white focus:text-green-400'}`}
+                />
+                <span className="text-xs font-bold text-zinc-500">m</span>
+                <span className="mx-1 text-xs font-bold text-zinc-600">/</span>
+                <input
+                  type="number"
+                  value={Math.max(0, deslocQ + Math.floor(bonusDeslocTotal / 1.5))}
+                  onChange={(e) => {
+                    const bonusDeslocQ = Math.floor(bonusDeslocTotal / 1.5);
+                    const totalQ = Number(e.target.value);
+                    const q = totalQ - bonusDeslocQ;
+                    setDeslocQ(q);
+                    setDeslocM(q * 1.5);
+                  }}
+                  className={`w-7 bg-transparent text-center font-black outline-none transition-colors ${sobrecarregado ? 'text-red-400 focus:text-red-300' : 'text-white focus:text-green-400'}`}
+                />
+                <span className="text-xs font-bold text-zinc-500">q</span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 

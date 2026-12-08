@@ -465,7 +465,7 @@ export const FichaScreen: React.FC = () => {
             {/* COLUNA ESQUERDA: Atributos + Status + Defesa + Proteções */}
             <div className="flex flex-1 md:flex-[0.92] xl:flex-[0.92] flex-col gap-3 pb-10 min-w-0">
               <AtributosFicha />
-              <div className="-mt-2">
+              <div className="mt-2">
                 <StatusPanel />
               </div>
               <DefesaPanel />

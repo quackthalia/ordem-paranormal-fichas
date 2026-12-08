@@ -338,39 +338,30 @@ export function sortPorElementoENome<T>(
 
 /** Cor da badge (Proteções/Resistências/Proficiências) */
 export function obterCorBadge(texto: string): string {
-  return obterEstiloBadge(texto).bg;
-}
-
-/** Fundo preenchido e borda da badge para texto branco com alto contraste */
-export function obterEstiloBadge(texto: string): { bg: string; border: string } {
   const txt = texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
-  if (txt.includes('sangue')) return { bg: '#B91C1C', border: '#EF4444' };
-  if (txt.includes('morte')) return { bg: '#18181B', border: '#52525B' };
-  if (txt.includes('conhecimento')) return { bg: '#B45309', border: '#F59E0B' };
-  if (txt.includes('energia')) return { bg: '#7E22CE', border: '#C084FC' };
-  if (txt.includes('medo')) return { bg: '#52525B', border: '#E4E4E7' };
-  if (txt.includes('balistico') || txt.includes('corte') || txt.includes('impacto') || txt.includes('perfuracao')) {
-    return { bg: '#4B5563', border: '#9CA3AF' };
-  }
-  if (txt.includes('calor') || (txt.includes('fogo') && !txt.includes('arma'))) {
-    return { bg: '#C2410C', border: '#FB923C' };
-  }
-  if (txt.includes('frio')) return { bg: '#0369A1', border: '#38BDF8' };
-  if (txt.includes('eletricidade')) return { bg: '#A16207', border: '#FACC15' };
-  if (txt.includes('quimico')) return { bg: '#15803D', border: '#4ADE80' };
-  if (txt.includes('mental') || txt.includes('mentais')) return { bg: '#1D4ED8', border: '#60A5FA' };
+  if (txt.includes('sangue')) return '#CD0000';
+  if (txt.includes('morte')) return '#363636';
+  if (txt.includes('conhecimento')) return '#C9961A';
+  if (txt.includes('energia')) return '#9E32D6';
+  if (txt.includes('medo')) return '#8C8C94';
+  if (txt.includes('balistico') || txt.includes('corte') || txt.includes('impacto') || txt.includes('perfuracao')) return '#7D7D82';
+  if (txt.includes('calor') || (txt.includes('fogo') && !txt.includes('arma'))) return '#E04000';
+  if (txt.includes('frio')) return '#4FA3B8';
+  if (txt.includes('eletricidade')) return '#B8A800';
+  if (txt.includes('quimico')) return '#22A822';
+  if (txt.includes('mental') || txt.includes('mentais')) return '#436EEE';
 
-  // Armas com variação bem perceptível entre Simples, Táticas e Pesadas
-  if (txt.includes('arma') && txt.includes('simples')) return { bg: '#0284C7', border: '#38BDF8' };
-  if (txt.includes('arma') && txt.includes('tatica')) return { bg: '#4338CA', border: '#818CF8' };
-  if (txt.includes('arma') && txt.includes('pesada')) return { bg: '#334155', border: '#94A3B8' };
+  // Mesma família azul-acinzentado das armas, com contraste mais perceptível entre Simples, Táticas e Pesadas
+  if (txt.includes('arma') && txt.includes('simples')) return '#7C9EC0';
+  if (txt.includes('arma') && txt.includes('tatica')) return '#4E6E8E';
+  if (txt.includes('arma') && txt.includes('pesada')) return '#2B3E52';
 
-  // Proteções Leves vs Pesadas
-  if (txt.includes('leve')) return { bg: '#15803D', border: '#4ADE80' };
-  if (txt.includes('pesada')) return { bg: '#115E59', border: '#2DD4BF' };
+  // Mesma família verde-musgo das proteções Leve e Pesada
+  if (txt.includes('leve')) return '#6E9B6E';
+  if (txt.includes('pesada')) return '#446344';
 
-  return { bg: '#3F3F46', border: '#71717A' };
+  return '#71717A';
 }
 
 /** Verifica se atende requisito de ritual (Ex: Requer 3º círculo, Afinidade com Morte) */

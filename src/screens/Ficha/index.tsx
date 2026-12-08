@@ -8,7 +8,7 @@ import { StatusPanel } from './StatusPanel';
 import { PericiasTable } from './PericiasTable';
 import { AbasPanel } from './AbasPanel';
 import { ModalPoderes } from '../../components/ModalPoderes';
-import { obterEstiloBadge } from '../../utils/rpgRules';
+import { obterCorBadge } from '../../utils/rpgRules';
 import { CharacterHeader } from './CharacterHeader';
 import { BonusCondicionaisPanel } from './BonusCondicionaisPanel';
 import { MatrixBackground } from './MatrixBackground';
@@ -1568,45 +1568,37 @@ function BadgeBlock({
         return (
           <div className="flex flex-wrap gap-2 pl-[154px]">
             <AnimatePresence mode="popLayout">
-              {todosItens.map(item => {
-                const { bg, border } = obterEstiloBadge(item.text);
-                return (
-                  <motion.div
-                    key={item.id}
-                    layout
-                    initial={{ opacity: 0, scale: 0.78, y: -4 }}
-                    animate={{ opacity: 1, scale: 1, y: 0 }}
-                    exit={{ opacity: 0, scale: 0.7, y: 4 }}
-                    transition={{ duration: 0.18, ease: 'easeOut' }}
-                    className="badge-chamfer-outer p-[1px] max-w-full shadow-sm"
-                    style={{ backgroundColor: border }}
-                    title={item.isExtra ? "Fornecido por uma Regra (não pode ser apagado)" : undefined}
-                  >
-                    <div
-                      className="badge-chamfer-inner flex items-center gap-1.5 px-2.5 py-1 text-xs font-bold tracking-wide text-white"
-                      style={{ backgroundColor: bg }}
+              {todosItens.map(item => (
+                <motion.div
+                  key={item.id}
+                  layout
+                  initial={{ opacity: 0, scale: 0.78, y: -4 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.7, y: 4 }}
+                  transition={{ duration: 0.18, ease: 'easeOut' }}
+                  className="badge-chamfer-inner flex items-center gap-1.5 px-2.5 py-1 text-xs font-bold tracking-wide text-white max-w-full"
+                  style={{ backgroundColor: obterCorBadge(item.text) }}
+                  title={item.isExtra ? "Fornecido por uma Regra (não pode ser apagado)" : undefined}
+                >
+                  <span className="break-all leading-tight">{item.text}</span>
+                  {!item.isExtra && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (item.indicesNormais && item.indicesNormais.length > 0) {
+                          setItens(itens.filter((_, j) => !item.indicesNormais!.includes(j)));
+                        } else if (item.originalIndex !== undefined) {
+                          setItens(itens.filter((_, j) => j !== item.originalIndex));
+                        }
+                      }}
+                      className="ml-0.5 leading-none text-white/75 transition-colors hover:text-white cursor-pointer"
+                      title="Remover"
                     >
-                      <span className="break-all leading-tight">{item.text}</span>
-                      {!item.isExtra && (
-                        <button
-                          type="button"
-                          onClick={() => {
-                            if (item.indicesNormais && item.indicesNormais.length > 0) {
-                              setItens(itens.filter((_, j) => !item.indicesNormais!.includes(j)));
-                            } else if (item.originalIndex !== undefined) {
-                              setItens(itens.filter((_, j) => j !== item.originalIndex));
-                            }
-                          }}
-                          className="ml-0.5 leading-none text-white/70 transition-colors hover:text-white cursor-pointer"
-                          title="Remover"
-                        >
-                          ✕
-                        </button>
-                      )}
-                    </div>
-                  </motion.div>
-                );
-              })}
+                      ✕
+                    </button>
+                  )}
+                </motion.div>
+              ))}
             </AnimatePresence>
           </div>
         );

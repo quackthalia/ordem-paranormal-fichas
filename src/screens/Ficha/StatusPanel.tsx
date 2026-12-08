@@ -207,8 +207,8 @@ export const StatusPanel: React.FC = React.memo(() => {
           className="group ml-auto flex flex-col items-start"
         >
           <div className="relative z-0 flex items-end pl-2.5">
-            <div className={`status-tab-rough-1 -mb-[6px] pl-3.5 pr-12 pt-1 pb-[6px] select-none flex items-center ${sobrecarregado ? 'bg-red-500' : 'bg-white'}`}>
-              <span className={`block text-[11px] font-black uppercase tracking-[0.12em] leading-tight ${sobrecarregado ? 'text-white' : 'text-zinc-950'}`}>
+            <div className={`status-tab-rough-1 -mb-[5px] pl-3 pr-8 pt-0.5 pb-[5px] select-none flex items-center ${sobrecarregado ? 'bg-red-500' : 'bg-white'}`}>
+              <span className={`block text-[10px] font-black uppercase tracking-wider leading-tight ${sobrecarregado ? 'text-white' : 'text-zinc-950'}`}>
                 Deslocamento
               </span>
             </div>

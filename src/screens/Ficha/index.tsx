@@ -951,7 +951,7 @@ const DefesaPanel = React.memo(function DefesaPanel() {
       {/* Linha separatória com brilho verde IRIS */}
       <div className="pointer-events-none absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-green-500/60 via-zinc-700/70 to-transparent shadow-[0_0_8px_rgba(34,197,94,0.35)]" />
 
-      <div className="flex items-center justify-between gap-4">
+      <div className="flex items-end justify-between gap-4">
       {/* DEFESA — ESCUDO + BLOCO CHANFRADO DA FÓRMULA + FAIXA BRANCA */}
       <div className="relative flex flex-1 min-w-0 items-end group">
         {/* Escudo sobreposto à esquerda alcançando do topo até o final do bloco */}
@@ -1044,7 +1044,7 @@ const DefesaPanel = React.memo(function DefesaPanel() {
       </div>
 
       {/* BLOQUEIO E ESQUIVA — BEM PRÓXIMOS ENTRE SI */}
-      <div className="flex shrink-0 items-center gap-1.5">
+      <div className="flex shrink-0 items-end gap-1.5">
         {/* BLOQUEIO — OCTÓGONO LIMPO */}
         <div className="flex flex-col items-center group">
           <div className="relative flex h-[60px] w-[60px] items-center justify-center drop-shadow-[0_0_8px_rgba(34,197,94,0.16)] transition-all duration-200 group-hover:drop-shadow-[0_0_10px_rgba(34,197,94,0.45)]">

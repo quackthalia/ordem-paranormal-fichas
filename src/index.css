@@ -34,24 +34,10 @@ body {
   @apply text-zinc-100 antialiased;
   background-color: #060a07;
   background-image:
-    radial-gradient(ellipse at 50% 0%, rgb(22 101 52 / 0.16), transparent 62%),
-    radial-gradient(ellipse at 50% 100%, rgb(16 64 34 / 0.10), transparent 55%);
+    radial-gradient(ellipse at 50% 0%, rgb(22 101 52 / 0.14), transparent 58%),
+    radial-gradient(ellipse at center, transparent 65%, rgb(2 6 3 / 0.45) 100%);
   background-attachment: fixed;
   overflow-x: hidden;
-}
-
-/* Vinheta sutil de monitor green phosphor */
-body::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 9999;
-  background: radial-gradient(
-    ellipse at center,
-    transparent 62%,
-    rgb(2 8 4 / 0.52) 100%
-  );
 }
 
 /* Esconde as setinhas dos inputs numéricos */
@@ -235,7 +221,7 @@ body:has(.fixed.inset-0) {
 /* Moldura de terminal I.R.I.S. com cantoneiras finas ┌ ┐ └ ┘ */
 .iris-frame {
   border: 1px solid rgb(34 62 43 / 0.55);
-  background-color: rgb(9 15 11 / 0.68);
+  background-color: rgb(10 14 11 / 0.84);
   border-radius: 4px;
   background-image:
     linear-gradient(to right, rgb(74 222 128 / 0.55), rgb(74 222 128 / 0.55)),
@@ -257,6 +243,17 @@ body:has(.fixed.inset-0) {
     12px 1.5px, 1.5px 12px,
     12px 1.5px, 1.5px 12px,
     12px 1.5px, 1.5px 12px;
+}
+
+/* Textos mais brancos e legíveis na coluna da direita */
+.iris-right-panel .text-zinc-300 {
+  color: #f4f4f5;
+}
+.iris-right-panel .text-zinc-400 {
+  color: #e4e4e7;
+}
+.iris-right-panel .text-zinc-500 {
+  color: #a1a1aa;
 }
 
 /* Abas brancas com recorte irregular/orgânico (estilo ficha Ordem Paranormal II) */

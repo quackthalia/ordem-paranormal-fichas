@@ -340,29 +340,29 @@ export function sortPorElementoENome<T>(
 export function obterCorBadge(texto: string): string {
   const txt = texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
-  if (txt.includes('sangue')) return '#CD0000';
-  if (txt.includes('morte')) return '#363636';
-  if (txt.includes('conhecimento')) return '#C9961A';
-  if (txt.includes('energia')) return '#9E32D6';
-  if (txt.includes('medo')) return '#8C8C94';
-  if (txt.includes('balistico') || txt.includes('corte') || txt.includes('impacto') || txt.includes('perfuracao')) return '#7D7D82';
-  if (txt.includes('calor') || (txt.includes('fogo') && !txt.includes('arma'))) return '#E04000';
-  if (txt.includes('frio')) return '#4FA3B8';
-  if (txt.includes('eletricidade')) return '#B8A800';
-  if (txt.includes('quimico')) return '#22A822';
-  if (txt.includes('mental') || txt.includes('mentais')) return '#436EEE';
+  if (txt.includes('sangue')) return '#E53935';
+  if (txt.includes('morte')) return '#787880';
+  if (txt.includes('conhecimento')) return '#F5B82E';
+  if (txt.includes('energia')) return '#C06BFF';
+  if (txt.includes('medo')) return '#E4E4E7';
+  if (txt.includes('balistico') || txt.includes('corte') || txt.includes('impacto') || txt.includes('perfuracao')) return '#B5B5B5';
+  if (txt.includes('calor') || (txt.includes('fogo') && !txt.includes('arma'))) return '#FF6B35';
+  if (txt.includes('frio')) return '#7CE8FF';
+  if (txt.includes('eletricidade')) return '#FDE047';
+  if (txt.includes('quimico')) return '#4ADE80';
+  if (txt.includes('mental') || txt.includes('mentais')) return '#60A5FA';
 
-  // Mesma família azul-acinzentado das armas, com contraste mais perceptível entre Simples/Leves, Táticas e Pesadas
-  if (txt.includes('arma') && (txt.includes('simples') || txt.includes('leve'))) return '#7C9EC0';
-  if (txt.includes('arma') && txt.includes('tatica')) return '#4E6E8E';
-  if (txt.includes('arma') && txt.includes('pesada')) return '#2B3E52';
-  if (txt.includes('arma')) return '#4E6E8E';
+  // Mesma família azul-acinzentado das armas, com contraste perceptível entre Simples/Leves, Táticas e Pesadas
+  if (txt.includes('arma') && (txt.includes('simples') || txt.includes('leve'))) return '#B8D4F0';
+  if (txt.includes('arma') && txt.includes('tatica')) return '#7398BE';
+  if (txt.includes('arma') && txt.includes('pesada')) return '#486888';
+  if (txt.includes('arma')) return '#7398BE';
 
   // Mesma família verde-musgo das proteções Leve e Pesada
-  if (txt.includes('leve')) return '#6E9B6E';
-  if (txt.includes('pesada')) return '#446344';
+  if (txt.includes('leve')) return '#94C494';
+  if (txt.includes('pesada')) return '#5E8A5E';
 
-  return '#71717A';
+  return '#a1a1aa';
 }
 
 /** Verifica se atende requisito de ritual (Ex: Requer 3º círculo, Afinidade com Morte) */

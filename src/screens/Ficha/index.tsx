@@ -1565,42 +1565,45 @@ function BadgeBlock({
         return (
           <div className="flex flex-wrap gap-2 pl-[154px]">
             <AnimatePresence mode="popLayout">
-              {todosItens.map(item => (
-                <motion.div
-                  key={item.id}
-                  layout
-                  initial={{ opacity: 0, scale: 0.78, y: -4 }}
-                  animate={{ opacity: 1, scale: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.7, y: 4 }}
-                  transition={{ duration: 0.18, ease: 'easeOut' }}
-                  className="badge-chamfer-outer p-[1px] max-w-full shadow-sm"
-                  style={{ backgroundColor: `color-mix(in srgb, ${obterCorBadge(item.text)} 68%, #ffffff)` }}
-                  title={item.isExtra ? "Fornecido por uma Regra (não pode ser apagado)" : undefined}
-                >
-                  <div
-                    className="badge-chamfer-inner flex items-center gap-1.5 px-2.5 py-1 text-xs font-bold tracking-wide text-white"
-                    style={{ backgroundColor: obterCorBadge(item.text) }}
+              {todosItens.map(item => {
+                const cor = obterCorBadge(item.text);
+                return (
+                  <motion.div
+                    key={item.id}
+                    layout
+                    initial={{ opacity: 0, scale: 0.78, y: -4 }}
+                    animate={{ opacity: 1, scale: 1, y: 0 }}
+                    exit={{ opacity: 0, scale: 0.7, y: 4 }}
+                    transition={{ duration: 0.18, ease: 'easeOut' }}
+                    className="badge-chamfer-outer p-[1px] max-w-full"
+                    style={{ backgroundColor: cor }}
+                    title={item.isExtra ? "Fornecido por uma Regra (não pode ser apagado)" : undefined}
                   >
-                    <span className="break-all leading-tight">{item.text}</span>
-                    {!item.isExtra && (
-                      <button
-                        type="button"
-                        onClick={() => {
-                          if (item.indicesNormais && item.indicesNormais.length > 0) {
-                            setItens(itens.filter((_, j) => !item.indicesNormais!.includes(j)));
-                          } else if (item.originalIndex !== undefined) {
-                            setItens(itens.filter((_, j) => j !== item.originalIndex));
-                          }
-                        }}
-                        className="ml-0.5 leading-none text-white/75 transition-colors hover:text-white cursor-pointer"
-                        title="Remover"
-                      >
-                        ✕
-                      </button>
-                    )}
-                  </div>
-                </motion.div>
-              ))}
+                    <div
+                      className="badge-chamfer-inner flex items-center gap-1.5 bg-[#060a07] px-2.5 py-1 text-xs font-bold tracking-wide"
+                      style={{ color: cor }}
+                    >
+                      <span className="break-all leading-tight">{item.text}</span>
+                      {!item.isExtra && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            if (item.indicesNormais && item.indicesNormais.length > 0) {
+                              setItens(itens.filter((_, j) => !item.indicesNormais!.includes(j)));
+                            } else if (item.originalIndex !== undefined) {
+                              setItens(itens.filter((_, j) => j !== item.originalIndex));
+                            }
+                          }}
+                          className="ml-0.5 leading-none opacity-65 transition-opacity hover:opacity-100 cursor-pointer"
+                          title="Remover"
+                        >
+                          ✕
+                        </button>
+                      )}
+                    </div>
+                  </motion.div>
+                );
+              })}
             </AnimatePresence>
           </div>
         );

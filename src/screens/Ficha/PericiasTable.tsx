@@ -2,8 +2,7 @@ import React from 'react';
 import { useRPG } from '../../context/RPGContext';
 import type { AtributoKey } from '../../types';
 import { CustomSelect } from '../../components/CustomSelect';
-import { Collapse } from '../../components/Collapse';
-import { BonusCondicionaisPanel } from './BonusCondicionaisPanel';
+import { BonusCondicionaisPanel, type ResumoDadoPericia } from './BonusCondicionaisPanel';
 import { motion, AnimatePresence } from 'framer-motion';
 
 // Cores por grau de treino: destreinado (0) → treinado (5) → veterano (10) → expert (15)
@@ -288,7 +287,7 @@ export const PericiasTable: React.FC = React.memo(() => {
   const { pericias, handleMudarPericia, limites, totais, profissoes, setProfissoes } = periciasHook;
 
   const [periciaAberta, setPericiaAberta] = React.useState<{ nome: string; descricao: string } | null>(null);
-  const [mostrarBonus, setMostrarBonus] = React.useState(false);
+  const [abaAtiva, setAbaAtiva] = React.useState<'pericias' | 'modificadores'>('pericias');
   const [mostrarOpcoes, setMostrarOpcoes] = React.useState(false);
   const [profissaoExpandida, setProfissaoExpandida] = React.useState(false);
   const opcoesRef = React.useRef<HTMLDivElement>(null);
@@ -330,24 +329,140 @@ export const PericiasTable: React.FC = React.memo(() => {
     return resultado;
   };
 
+  const { deltasDados, fontesDadosMap, resumoDadosPericias } = React.useMemo(() => {
+    const periciaBonusTrilha = trilhasHook.trilhaSelecionada && jaTinhaPericiaTrilha
+      ? (
+          trilhasHook.trilhaSelecionada.Codigo_Trilha === 16 && poderesExtras['agente_secreto_pericia']
+            ? poderesExtras['agente_secreto_pericia']
+            : (trilhasHook.trilhaSelecionada.nome_pericia || trilhasHook.nomePericia(trilhasHook.trilhaSelecionada.Perícia_Trilha))
+        )
+      : null;
+
+    const deltas: Record<string, number> = {};
+    const fontesMap: Record<string, string[]> = {};
+    const addDeltaDados = (periciaNome: string, delta: number, fonte: string) => {
+      if (!delta) return;
+      deltas[periciaNome] = (deltas[periciaNome] || 0) + delta;
+      if (!fontesMap[periciaNome]) fontesMap[periciaNome] = [];
+      fontesMap[periciaNome].push(`${delta > 0 ? `+${delta}` : delta} ${fonte}`);
+    };
+
+    if (periciaBonusTrilha) {
+      addDeltaDados(periciaBonusTrilha, 1, trilhasHook.trilhaSelecionada?.Nome_Trilha || 'Trilha');
+    }
+    if (trilhasHook.trilhaSelecionada && trilhasHook.trilhaSelecionada.Codigo_Trilha !== 21 && jaTinhaProfissaoTrilha && trilhasHook.trilhaSelecionada.Profissao_Pericia) {
+      addDeltaDados('Profissão', 1, trilhasHook.trilhaSelecionada.Nome_Trilha || 'Trilha');
+    }
+    if (regrasAutomaticasAtivas.has(33) && periciasHook.jaTinhaProfissao33) {
+      addDeltaDados('Profissão', 1, 'Faz-Tudo');
+    }
+    if (temExorcista40 && poderesExtras['exorcista_opcao_40'] === 'dados') {
+      addDeltaDados('Religião', 1, 'Exorcista 40%');
+    }
+    if (regrasAutomaticasAtivas.has(138)) {
+      addDeltaDados('Intimidação', 2, 'Pose Estóica');
+    }
+    Object.values(poderesHook.poderesEscolhidos).forEach(poder => {
+      if (poder.codigoRegra === 42 && poder.periciaEscolhidaNome) {
+        addDeltaDados(poder.periciaEscolhidaNome, 1, poder.nome || 'Foco em Perícia');
+      }
+    });
+    if (regrasAutomaticasAtivas.has(74)) {
+      addDeltaDados('Intimidação', 1, 'Monstruoso 40%');
+    }
+    if (regrasAutomaticasAtivas.has(9)) {
+      addDeltaDados('Diplomacia', -1, 'Mutação');
+    }
+    if (regrasAutomaticasAtivas.has(65)) {
+      addDeltaDados('Intimidação', 2, 'Mais Bela Infestação');
+      addDeltaDados('Diplomacia', -1, 'Mais Bela Infestação');
+    }
+    if (temMonstruoso10 && isMonstruosoAtivo10) {
+      const penMonst = (temMonstruoso40 && isMonstruosoAtivo40) ? -2 : -1;
+      const mapMonst: Record<string, [string, string]> = {
+        Sangue: ['Ciências', 'Intuição'],
+        Morte: ['Diplomacia', 'Enganação'],
+        Conhecimento: ['Atletismo', 'Acrobacia'],
+        Energia: ['Investigação', 'Percepção'],
+      };
+      const par = mapMonst[monstruosoElemento];
+      if (par) {
+        addDeltaDados(par[0], penMonst, 'Monstruoso');
+        addDeltaDados(par[1], penMonst, 'Monstruoso');
+      }
+    }
+
+    const resumo: ResumoDadoPericia[] = Object.entries(deltas)
+      .filter(([, delta]) => delta !== 0)
+      .sort(([a], [b]) => a.localeCompare(b, 'pt-BR'))
+      .map(([pericia, delta]) => ({
+        pericia,
+        delta,
+        fontes: fontesMap[pericia] || [],
+      }));
+
+    return { deltasDados: deltas, fontesDadosMap: fontesMap, resumoDadosPericias: resumo };
+  }, [
+    trilhasHook.trilhaSelecionada,
+    jaTinhaPericiaTrilha,
+    jaTinhaProfissaoTrilha,
+    poderesExtras,
+    regrasAutomaticasAtivas,
+    periciasHook.jaTinhaProfissao33,
+    temExorcista40,
+    poderesHook.poderesEscolhidos,
+    temMonstruoso10,
+    isMonstruosoAtivo10,
+    temMonstruoso40,
+    isMonstruosoAtivo40,
+    monstruosoElemento,
+  ]);
+
   return (
     <div className="relative iris-frame p-3.5 xl:p-4 2xl:p-6 flex flex-col h-full flex-1 min-w-0">
-      <div className="flex items-center justify-between mb-2 border-b border-green-950/80 pb-1">
-        <h3 className="font-display text-base 2xl:text-lg uppercase tracking-[0.2em] text-white ml-2 2xl:ml-4 flex-1 text-center">
-          Perícias
-        </h3>
+      {/* ABAS: PERÍCIAS | MODIFICADORES */}
+      <div className="mb-2.5 flex items-center border-b border-green-950/80 pb-1 shrink-0">
         <button
-          onClick={() => setMostrarBonus(!mostrarBonus)}
-          className={`rounded transition text-base 2xl:text-lg ${mostrarBonus ? 'bg-green-900/50 text-green-400 border-green-800/50 shadow-[0_0_10px_rgba(34,197,94,0.2)]' : 'bg-zinc-800/50 text-zinc-400 hover:text-zinc-200 hover:bg-zinc-700/50'} border border-zinc-700/50 flex items-center justify-center w-7 h-7 2xl:w-9 2xl:h-9 overflow-hidden shrink-0`}
-          title="Modificadores de Dados"
+          type="button"
+          onClick={() => setAbaAtiva('pericias')}
+          className={`flex-1 py-1.5 text-center font-display text-sm 2xl:text-base uppercase tracking-[0.18em] transition-colors cursor-pointer select-none ${
+            abaAtiva === 'pericias'
+              ? 'border-b-2 border-green-500 text-white phosphor-text'
+              : 'border-b-2 border-transparent text-zinc-400 hover:text-zinc-200'
+          }`}
         >
-          <img 
-            src="/dice-icon.png" 
-            alt="Modificadores" 
-            className={`w-full h-full object-contain scale-[1.15] mix-blend-screen transition-opacity duration-200 ${mostrarBonus ? 'opacity-100' : 'opacity-50 hover:opacity-80'}`}
-          />
+          Perícias
+        </button>
+        <button
+          type="button"
+          onClick={() => setAbaAtiva('modificadores')}
+          className={`flex-1 py-1.5 text-center font-display text-sm 2xl:text-base uppercase tracking-[0.18em] transition-colors cursor-pointer select-none flex items-center justify-center gap-1.5 ${
+            abaAtiva === 'modificadores'
+              ? 'border-b-2 border-green-500 text-white phosphor-text'
+              : 'border-b-2 border-transparent text-zinc-400 hover:text-zinc-200'
+          }`}
+        >
+          <span>Modificadores</span>
+          {resumoDadosPericias.length > 0 && (
+            <span className="font-sans text-[10px] font-bold text-green-400/90 tracking-normal">
+              ({resumoDadosPericias.length})
+            </span>
+          )}
         </button>
       </div>
+
+      {abaAtiva === 'modificadores' ? (
+        <motion.div
+          key="aba-modificadores"
+          initial={{ opacity: 0, y: 4 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.16, ease: 'easeOut' }}
+          className="flex flex-1 flex-col min-w-0"
+        >
+          <BonusCondicionaisPanel resumoDadosPericias={resumoDadosPericias} />
+        </motion.div>
+      ) : (
+        <>
       <div ref={opcoesRef} className="w-full h-7 mb-1.5 flex items-center justify-start gap-2.5 px-0.5">
         <button
           type="button"
@@ -414,12 +529,6 @@ export const PericiasTable: React.FC = React.memo(() => {
         </AnimatePresence>
       </div>
 
-      <Collapse isOpen={mostrarBonus}>
-        <div className="mb-4">
-          <BonusCondicionaisPanel />
-        </div>
-      </Collapse>
-
       {/* TABELA */}
       <div className="w-full flex-1 min-w-0">
         <table className="w-full border-collapse text-white">
@@ -434,70 +543,7 @@ export const PericiasTable: React.FC = React.memo(() => {
             </tr>
           </thead>
           <tbody>
-            {(() => {
-              const periciaBonusTrilha = trilhasHook.trilhaSelecionada && jaTinhaPericiaTrilha
-                ? (
-                    trilhasHook.trilhaSelecionada.Codigo_Trilha === 16 && poderesExtras['agente_secreto_pericia']
-                      ? poderesExtras['agente_secreto_pericia']
-                      : (trilhasHook.trilhaSelecionada.nome_pericia || trilhasHook.nomePericia(trilhasHook.trilhaSelecionada.Perícia_Trilha))
-                  )
-                : null;
-
-              const deltasDados: Record<string, number> = {};
-              const fontesDadosMap: Record<string, string[]> = {};
-              const addDeltaDados = (periciaNome: string, delta: number, fonte: string) => {
-                if (!delta) return;
-                deltasDados[periciaNome] = (deltasDados[periciaNome] || 0) + delta;
-                if (!fontesDadosMap[periciaNome]) fontesDadosMap[periciaNome] = [];
-                fontesDadosMap[periciaNome].push(`${delta > 0 ? `+${delta}` : delta} ${fonte}`);
-              };
-
-              if (periciaBonusTrilha) {
-                addDeltaDados(periciaBonusTrilha, 1, trilhasHook.trilhaSelecionada?.Nome_Trilha || 'Trilha');
-              }
-              if (trilhasHook.trilhaSelecionada && trilhasHook.trilhaSelecionada.Codigo_Trilha !== 21 && jaTinhaProfissaoTrilha && trilhasHook.trilhaSelecionada.Profissao_Pericia) {
-                addDeltaDados('Profissão', 1, trilhasHook.trilhaSelecionada.Nome_Trilha || 'Trilha');
-              }
-              if (regrasAutomaticasAtivas.has(33) && periciasHook.jaTinhaProfissao33) {
-                addDeltaDados('Profissão', 1, 'Faz-Tudo');
-              }
-              if (temExorcista40 && poderesExtras['exorcista_opcao_40'] === 'dados') {
-                addDeltaDados('Religião', 1, 'Exorcista 40%');
-              }
-              if (regrasAutomaticasAtivas.has(138)) {
-                addDeltaDados('Intimidação', 2, 'Pose Estóica');
-              }
-              Object.values(poderesHook.poderesEscolhidos).forEach(poder => {
-                if (poder.codigoRegra === 42 && poder.periciaEscolhidaNome) {
-                  addDeltaDados(poder.periciaEscolhidaNome, 1, poder.nome || 'Foco em Perícia');
-                }
-              });
-              if (regrasAutomaticasAtivas.has(74)) {
-                addDeltaDados('Intimidação', 1, 'Monstruoso 40%');
-              }
-              if (regrasAutomaticasAtivas.has(9)) {
-                addDeltaDados('Diplomacia', -1, 'Mutação');
-              }
-              if (regrasAutomaticasAtivas.has(65)) {
-                addDeltaDados('Intimidação', 2, 'Mais Bela Infestação');
-                addDeltaDados('Diplomacia', -1, 'Mais Bela Infestação');
-              }
-              if (temMonstruoso10 && isMonstruosoAtivo10) {
-                const penMonst = (temMonstruoso40 && isMonstruosoAtivo40) ? -2 : -1;
-                const mapMonst: Record<string, [string, string]> = {
-                  Sangue: ['Ciências', 'Intuição'],
-                  Morte: ['Diplomacia', 'Enganação'],
-                  Conhecimento: ['Atletismo', 'Acrobacia'],
-                  Energia: ['Investigação', 'Percepção'],
-                };
-                const par = mapMonst[monstruosoElemento];
-                if (par) {
-                  addDeltaDados(par[0], penMonst, 'Monstruoso');
-                  addDeltaDados(par[1], penMonst, 'Monstruoso');
-                }
-              }
-
-              return Object.entries(pericias)
+            {Object.entries(pericias)
                 .sort((a, b) => a[1].id - b[1].id)
                 .map(([nome, dadosPericia]) => {
               const deltaDados = deltasDados[nome] || 0;
@@ -725,11 +771,12 @@ export const PericiasTable: React.FC = React.memo(() => {
                   )}
                 </React.Fragment>
               );
-            });
-            })()}
+            })}
           </tbody>
         </table>
       </div>
+        </>
+      )}
 
       {/* MODAL DE DESCRIÇÃO DA PERÍCIA */}
       {periciaAberta && (

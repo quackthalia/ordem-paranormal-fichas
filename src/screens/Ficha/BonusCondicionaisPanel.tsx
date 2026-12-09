@@ -1,16 +1,23 @@
 ﻿import React from 'react';
 import { useRPG } from '../../context/RPGContext';
 
-export const BonusCondicionaisPanel: React.FC = () => {
+export interface ResumoDadoPericia {
+  pericia: string;
+  delta: number;
+  fontes: string[];
+}
+
+interface BonusCondicionaisPanelProps {
+  resumoDadosPericias?: ResumoDadoPericia[];
+}
+
+export const BonusCondicionaisPanel: React.FC<BonusCondicionaisPanelProps> = ({ resumoDadosPericias = [] }) => {
   const { 
     regrasAutomaticasAtivas,
     bonusDadosCondicionais, setBonusDadosCondicionais,
     bonusDadosAtivos, setBonusDadosAtivos,
     poderesHook,
     origensHook,
-
-
-
     trilhasHook,
     regras,
     nivel,
@@ -25,17 +32,19 @@ export const BonusCondicionaisPanel: React.FC = () => {
   } = useRPG();
 
   const temPerseverante40 = trilhasHook.trilhaSelecionada?.Codigo_Trilha === 20 && (regras['nex_experiencia'] ? nivel >= 8 : nex >= 40);
+  const condicionaisManuais = bonusDadosCondicionais.split('\n').filter(s => s.trim() !== '');
+  const ativosManuais = bonusDadosAtivos.split('\n').filter(s => s.trim() !== '');
 
   return (
-    <div className="flex flex-col rounded-md border border-zinc-700 bg-zinc-900 shadow-xl overflow-hidden ">
-      <h4 className="bg-zinc-950 px-4 py-2 text-center font-display tracking-widest text-zinc-300 uppercase border-b border-zinc-800">
-        Modificadores de Dados
-      </h4>
-      <div className="flex flex-col p-3 gap-3">
-        {/* CONDICIONAIS */}
+    <div className="flex flex-1 flex-col gap-5 pt-1">
+      {/* CONDICIONAIS */}
+      <div className="flex flex-col gap-2">
+        <div className="flex items-center justify-between border-b border-zinc-800/80 pb-1">
+          <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-zinc-200">
+            Condicionais
+          </span>
+        </div>
         <div className="flex flex-col gap-1.5">
-          <label className="text-[10px] uppercase tracking-widest text-zinc-500 font-bold ml-1 mb-1">Condicionais</label>
-          <div className="flex flex-col gap-1">
             {regrasAutomaticasAtivas.has(30) && (
               <div className="text-xs text-zinc-300 px-2 py-1.5 rounded border border-zinc-800/50 bg-zinc-950/30 flex gap-1.5 items-start leading-snug">
                 <span className="text-green-500 font-bold mt-[-1px]">•</span>
@@ -109,22 +118,22 @@ export const BonusCondicionaisPanel: React.FC = () => {
                 </div>
               </>
             )}
-            {bonusDadosCondicionais.split('\n').filter(s => s.trim() !== '').map((bonus, idx) => (
-              <div key={idx} className="text-xs text-zinc-300 px-2 py-1.5 rounded border border-zinc-800/50 bg-zinc-950/30 flex justify-between items-start group leading-snug">
+            {condicionaisManuais.map((bonus, idx) => (
+              <div key={idx} className="text-xs text-zinc-200 px-2.5 py-1.5 rounded border border-zinc-800/70 bg-zinc-950/50 flex justify-between items-start group leading-snug">
                 <div className="flex gap-1.5 items-start">
-                  <span className="text-zinc-500 font-bold mt-[-1px]">•</span>
+                  <span className="text-zinc-400 font-bold mt-[-1px]">•</span>
                   <span>{bonus}</span>
                 </div>
                 <button onClick={() => {
                   const lines = bonusDadosCondicionais.split('\n').filter(s => s.trim() !== '');
                   lines.splice(idx, 1);
                   setBonusDadosCondicionais(lines.join('\n'));
-                }} className="text-red-500 hover:text-red-400 opacity-0 group-hover:opacity-100 transition px-1">✕</button>
+                }} className="text-red-500 hover:text-red-400 opacity-0 group-hover:opacity-100 transition px-1 cursor-pointer">✕</button>
               </div>
             ))}
           </div>
           <input
-            className="w-full bg-transparent text-zinc-300 text-xs p-2 outline-none border border-zinc-800/50 focus:border-green-900 rounded placeholder-zinc-600 mt-1"
+            className="w-full bg-transparent text-zinc-100 text-xs py-1.5 px-1 outline-none border-b border-zinc-800 focus:border-green-500 placeholder:text-zinc-500 transition-colors"
             placeholder="Anotar bônus condicional e apertar Enter..."
             onKeyDown={(e) => {
               if (e.key === 'Enter') {
@@ -139,12 +148,14 @@ export const BonusCondicionaisPanel: React.FC = () => {
           />
         </div>
         
-        <hr className="border-zinc-800" />
-        
         {/* SEMPRE ATIVOS */}
-        <div className="flex flex-col gap-1.5">
-          <label className="text-[10px] uppercase tracking-widest text-zinc-500 font-bold ml-1 mb-1">Sempre Ativos</label>
-          <div className="flex flex-col gap-1">
+        <div className="flex flex-col gap-2">
+          <div className="flex items-center justify-between border-b border-zinc-800/80 pb-1">
+            <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-zinc-200">
+              Sempre Ativos
+            </span>
+          </div>
+          <div className="flex flex-col gap-1.5">
             {regrasAutomaticasAtivas.has(134) && (() => {
               const elemFerido = origensHook.origemSelecionada?.Codigo_Regra === 134
                 ? origensHook.origemSelecionada?.elemento_escolhido
@@ -185,22 +196,22 @@ export const BonusCondicionaisPanel: React.FC = () => {
               </div>
             )}
             
-            {bonusDadosAtivos.split('\n').filter(s => s.trim() !== '').map((bonus, idx) => (
-              <div key={idx} className="text-xs text-zinc-300 px-2 py-1.5 rounded border border-zinc-800/50 bg-zinc-950/30 flex justify-between items-start group leading-snug">
+            {ativosManuais.map((bonus, idx) => (
+              <div key={idx} className="text-xs text-zinc-200 px-2.5 py-1.5 rounded border border-zinc-800/70 bg-zinc-950/50 flex justify-between items-start group leading-snug">
                 <div className="flex gap-1.5 items-start">
-                  <span className="text-zinc-500 font-bold mt-[-1px]">•</span>
+                  <span className="text-zinc-400 font-bold mt-[-1px]">•</span>
                   <span>{bonus}</span>
                 </div>
                 <button onClick={() => {
                   const lines = bonusDadosAtivos.split('\n').filter(s => s.trim() !== '');
                   lines.splice(idx, 1);
                   setBonusDadosAtivos(lines.join('\n'));
-                }} className="text-red-500 hover:text-red-400 opacity-0 group-hover:opacity-100 transition px-1">✕</button>
+                }} className="text-red-500 hover:text-red-400 opacity-0 group-hover:opacity-100 transition px-1 cursor-pointer">✕</button>
               </div>
             ))}
           </div>
           <input
-            className="w-full bg-transparent text-zinc-300 text-xs p-2 outline-none border border-zinc-800/50 focus:border-green-900 rounded placeholder-zinc-600 mt-1"
+            className="w-full bg-transparent text-zinc-100 text-xs py-1.5 px-1 outline-none border-b border-zinc-800 focus:border-green-500 placeholder:text-zinc-500 transition-colors"
             placeholder="Anotar bônus ativo e apertar Enter..."
             onKeyDown={(e) => {
               if (e.key === 'Enter') {
@@ -214,7 +225,46 @@ export const BonusCondicionaisPanel: React.FC = () => {
             }}
           />
         </div>
-      </div>
+
+        {/* APLICADOS NAS PERÍCIAS */}
+        <div className="flex flex-col gap-2">
+          <div className="flex items-center justify-between border-b border-zinc-800/80 pb-1">
+            <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-zinc-200">
+              Aplicados nas Perícias
+            </span>
+            {resumoDadosPericias.length > 0 && (
+              <span className="text-[10px] font-bold text-green-400/90">
+                {resumoDadosPericias.length}
+              </span>
+            )}
+          </div>
+          {resumoDadosPericias.length > 0 ? (
+            <div className="flex flex-col gap-1.5">
+              {resumoDadosPericias.map(item => (
+                <div
+                  key={item.pericia}
+                  className="flex items-center justify-between gap-2 rounded border border-zinc-800/70 bg-zinc-950/50 px-2.5 py-1.5 text-xs"
+                >
+                  <div className="flex flex-col min-w-0">
+                    <span className="font-bold text-zinc-100 truncate">{item.pericia}</span>
+                    <span className="text-[10px] text-zinc-400 truncate">{item.fontes.join(' • ')}</span>
+                  </div>
+                  <span
+                    className={`shrink-0 font-black text-xs ${
+                      item.delta > 0 ? 'text-green-400' : 'text-red-400'
+                    }`}
+                  >
+                    {item.delta > 0 ? `+${item.delta}d20` : `${item.delta}d20`}
+                  </span>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <p className="text-xs text-zinc-500 italic px-1">
+              Nenhum modificador fixo de dados aplicado nas perícias.
+            </p>
+          )}
+        </div>
     </div>
   );
 };

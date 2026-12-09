@@ -509,7 +509,7 @@ interface StatusBarTheme {
   tempPreenchimento: string;
   tabClass: string;
   sigilosTexto: string;
-  sigilosInterno: string;
+  sigilosTopo: string;
 }
 
 const STATUS_BAR_THEMES: Record<string, StatusBarTheme> = {
@@ -518,35 +518,35 @@ const STATUS_BAR_THEMES: Record<string, StatusBarTheme> = {
     tempPreenchimento: 'bg-red-500/45',
     tabClass: 'status-tab-rough-1',
     sigilosTexto: 'o sangue pulsa na carne',
-    sigilosInterno: 'sangue carne vida',
+    sigilosTopo: 'sangue e vida',
   },
   Sanidade: {
     preenchimento: 'bg-zinc-400/55',
     tempPreenchimento: 'bg-zinc-300/35',
     tabClass: 'status-tab-rough-2',
     sigilosTexto: 'a mente resiste ao medo',
-    sigilosInterno: 'mente saber medo',
+    sigilosTopo: 'mente e medo',
   },
   Esforço: {
     preenchimento: 'bg-amber-600/80',
     tempPreenchimento: 'bg-amber-400/45',
     tabClass: 'status-tab-rough-3',
     sigilosTexto: 'a chama arde na alma',
-    sigilosInterno: 'energia pulso forca',
+    sigilosTopo: 'pulso e alma',
   },
   Possessão: {
     preenchimento: 'bg-teal-600/80',
     tempPreenchimento: 'bg-teal-400/45',
     tabClass: 'status-tab-rough-2',
     sigilosTexto: 'o outro lado desperta',
-    sigilosInterno: 'outro lado eco',
+    sigilosTopo: 'outro lado',
   },
   Determinação: {
     preenchimento: 'bg-purple-600/80',
     tempPreenchimento: 'bg-purple-400/45',
     tabClass: 'status-tab-rough-1',
     sigilosTexto: 'vontade alem do veu',
-    sigilosInterno: 'vontade mente veu',
+    sigilosTopo: 'alem do veu',
   },
 };
 
@@ -630,6 +630,14 @@ function BarraStatus({
               {titulo}
             </span>
           </div>
+          {!modoAjuste && !isMachucado && (
+            <span
+              aria-hidden="true"
+              className="font-sigilos mb-0.5 select-none pointer-events-none text-[12px] leading-none tracking-[0.2em] text-zinc-500/65"
+            >
+              {tema.sigilosTopo}
+            </span>
+          )}
           {isMachucado && !modoAjuste && (
             <span className="mb-1 text-[10px] font-bold uppercase tracking-widest text-red-400/90">
               • Machucado
@@ -766,16 +774,6 @@ function BarraStatus({
                 className={`pointer-events-none absolute inset-y-0 left-0 transition-all duration-300 ease-out ${tema.preenchimento}`}
                 style={{ width: `${percentual}%` }}
               />
-
-              {/* Sigilos gravados sutilmente no interior da barra */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none select-none absolute inset-0 flex items-center justify-center overflow-hidden px-12"
-              >
-                <span className="font-sigilos whitespace-nowrap text-[17px] tracking-[0.28em] text-white/[0.12]">
-                  {tema.sigilosInterno}
-                </span>
-              </div>
 
               <div className="relative z-10 flex items-center gap-0.5 shrink-0">
                 <button onClick={() => alterarStatus(-5)} className={btnSeta} title="-5">«</button>

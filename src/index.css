@@ -40,22 +40,7 @@ body {
   overflow-x: hidden;
 }
 
-/* Textura CRT green phosphor bem sutil (scanlines + vinheta de monitor) */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 9998;
-  background-image: repeating-linear-gradient(
-    to bottom,
-    rgb(74 222 128 / 0.026) 0px,
-    rgb(74 222 128 / 0.026) 1px,
-    transparent 1px,
-    transparent 3px
-  );
-}
-
+/* Vinheta sutil de monitor green phosphor */
 body::after {
   content: '';
   position: fixed;

@@ -1401,10 +1401,7 @@ const ProtecoesPanel = React.memo(function ProtecoesPanel() {
   }
 
   return (
-    <div className="relative mt-4 pt-6 flex w-full flex-col gap-5">
-      {/* Linha separatória com brilho verde IRIS */}
-      <div className="pointer-events-none absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-green-500/60 via-zinc-700/70 to-transparent shadow-[0_0_8px_rgba(34,197,94,0.35)]" />
-
+    <div className="mt-5 flex w-full flex-col gap-5">
       <BadgeBlock titulo="Proteção" itens={protecoes} setItens={setProtecoes} itensExtras={protecoesExtras} />
 
       <BadgeBlock titulo="Resistências" itens={resistencias} setItens={setResistencias} itensExtras={resistenciasExtras} />
@@ -1413,7 +1410,7 @@ const ProtecoesPanel = React.memo(function ProtecoesPanel() {
       <div className="flex flex-col">
         <button 
           onClick={() => setMostrarOutros(!mostrarOutros)}
-          className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-zinc-200 hover:text-white transition w-fit mt-1 cursor-pointer"
+          className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-zinc-200 hover:text-white transition w-fit mt-1 cursor-pointer"
         >
           <svg 
             width="12" 
@@ -1462,7 +1459,7 @@ function BadgeBlock({
   return (
     <div className="flex flex-col gap-2.5">
       <div className="flex items-center gap-2.5">
-        <span className="min-w-36 text-xs font-extrabold uppercase tracking-[0.1em] text-zinc-100">{titulo}</span>
+        <span className="min-w-36 text-xs font-semibold uppercase tracking-wider text-zinc-200">{titulo}</span>
         <input
           type="text"
           value={inputValue}

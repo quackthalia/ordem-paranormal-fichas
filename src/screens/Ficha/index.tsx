@@ -1407,10 +1407,10 @@ const ProtecoesPanel = React.memo(function ProtecoesPanel() {
       <BadgeBlock titulo="Resistências" itens={resistencias} setItens={setResistencias} itensExtras={resistenciasExtras} />
       <BadgeBlock titulo="Proficiências" itens={proficiencias} setItens={setProficiencias} itensExtras={proficienciasExtras} />
       
-      <div className="flex flex-col">
+      <div className="mt-3 flex flex-col">
         <button 
           onClick={() => setMostrarOutros(!mostrarOutros)}
-          className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-zinc-200 hover:text-white transition w-fit mt-1 cursor-pointer"
+          className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-zinc-200 hover:text-white transition w-fit cursor-pointer"
         >
           <svg 
             width="12" 

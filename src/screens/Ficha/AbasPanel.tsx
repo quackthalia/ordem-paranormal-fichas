@@ -4930,11 +4930,6 @@ return (
         dropZoneTarget === paneId ? '!border-green-500/80 ring-1 ring-green-500/40' : ''
       }`}
     >
-      <div className="mb-1 flex items-center justify-between select-none shrink-0">
-        <span className="font-mono text-[9px] uppercase tracking-[0.22em] text-green-500/45">
-          {paneId === 'top' ? 'IRIS.OS // DOSSIE' : 'IRIS.OS // PAINEL_02'}
-        </span>
-      </div>
       <div
         ref={paneId === 'top' ? topBarRef : bottomBarRef}
         className={`mb-3 flex flex-nowrap items-center overflow-x-auto gap-x-0 sm:gap-x-0.5 xl:gap-x-1 border-b border-green-950/80 custom-scrollbar pb-1 shrink-0 ${

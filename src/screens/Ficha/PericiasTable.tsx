@@ -320,11 +320,6 @@ export const PericiasTable: React.FC = React.memo(() => {
 
   return (
     <div className="relative iris-frame p-3.5 xl:p-4 2xl:p-6 flex flex-col h-full flex-1 min-w-0">
-      <div className="mb-1 flex items-center justify-between select-none">
-        <span className="font-mono text-[9px] uppercase tracking-[0.22em] text-green-500/45">
-          IRIS.OS // PERICIAS
-        </span>
-      </div>
       <div className="flex items-center justify-between mb-2 border-b border-green-950/80 pb-1">
         <h3 className="font-display text-base 2xl:text-lg uppercase tracking-[0.2em] text-white ml-2 2xl:ml-4 flex-1 text-center">
           Perícias

@@ -287,7 +287,7 @@ export const PericiasTable: React.FC = React.memo(() => {
   const { pericias, handleMudarPericia, limites, totais, profissoes, setProfissoes } = periciasHook;
 
   const [periciaAberta, setPericiaAberta] = React.useState<{ nome: string; descricao: string } | null>(null);
-  const [abaAtiva, setAbaAtiva] = React.useState<'pericias' | 'modificadores'>('pericias');
+  const [modalModificadoresAberto, setModalModificadoresAberto] = React.useState(false);
   const [mostrarOpcoes, setMostrarOpcoes] = React.useState(false);
   const [profissaoExpandida, setProfissaoExpandida] = React.useState(false);
   const opcoesRef = React.useRef<HTMLDivElement>(null);
@@ -302,6 +302,15 @@ export const PericiasTable: React.FC = React.memo(() => {
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, [mostrarOpcoes]);
+
+  React.useEffect(() => {
+    if (!modalModificadoresAberto) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setModalModificadoresAberto(false);
+    };
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [modalModificadoresAberto]);
 
   const [editingProfIndex, setEditingProfIndex] = React.useState<number | null>(null);
   
@@ -420,113 +429,106 @@ export const PericiasTable: React.FC = React.memo(() => {
 
   return (
     <div className="relative iris-frame p-3.5 xl:p-4 2xl:p-6 flex flex-col h-full flex-1 min-w-0">
-      {/* ABAS: PERÍCIAS | MODIFICADORES */}
-      <div className="mb-2.5 flex items-center border-b border-green-950/80 pb-1 shrink-0">
-        <button
-          type="button"
-          onClick={() => setAbaAtiva('pericias')}
-          className={`flex-1 py-1.5 text-center font-display text-sm 2xl:text-base uppercase tracking-[0.18em] transition-colors cursor-pointer select-none ${
-            abaAtiva === 'pericias'
-              ? 'border-b-2 border-green-500 text-white phosphor-text'
-              : 'border-b-2 border-transparent text-zinc-400 hover:text-zinc-200'
-          }`}
-        >
+      <div className="flex items-center justify-center mb-2 border-b border-green-950/80 pb-1.5">
+        <h3 className="font-display text-base 2xl:text-lg uppercase tracking-[0.2em] text-white text-center">
           Perícias
-        </button>
-        <button
-          type="button"
-          onClick={() => setAbaAtiva('modificadores')}
-          className={`flex-1 py-1.5 text-center font-display text-sm 2xl:text-base uppercase tracking-[0.18em] transition-colors cursor-pointer select-none flex items-center justify-center gap-1.5 ${
-            abaAtiva === 'modificadores'
-              ? 'border-b-2 border-green-500 text-white phosphor-text'
-              : 'border-b-2 border-transparent text-zinc-400 hover:text-zinc-200'
-          }`}
-        >
-          <span>Modificadores</span>
-          {resumoDadosPericias.length > 0 && (
-            <span className="font-sans text-[10px] font-bold text-green-400/90 tracking-normal">
-              ({resumoDadosPericias.length})
-            </span>
-          )}
-        </button>
+        </h3>
       </div>
 
-      {abaAtiva === 'modificadores' ? (
-        <motion.div
-          key="aba-modificadores"
-          initial={{ opacity: 0, y: 4 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.16, ease: 'easeOut' }}
-          className="flex flex-1 flex-col min-w-0"
-        >
-          <BonusCondicionaisPanel resumoDadosPericias={resumoDadosPericias} />
-        </motion.div>
-      ) : (
-        <>
-      <div ref={opcoesRef} className="w-full h-7 mb-1.5 flex items-center justify-start gap-2.5 px-0.5">
-        <button
-          type="button"
-          onClick={() => setMostrarOpcoes(!mostrarOpcoes)}
-          className={`relative p-1 bg-transparent border-none transition-colors cursor-pointer shrink-0 ${
-            mostrarOpcoes ? 'text-green-400' : 'text-zinc-500 hover:text-zinc-200'
-          }`}
-          title="Regras de Perícias"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="15"
-            height="15"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className={`transition-transform duration-300 ${mostrarOpcoes ? 'rotate-90' : ''}`}
+      <div ref={opcoesRef} className="w-full h-7 mb-1.5 flex items-center justify-between gap-2 px-0.5">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <button
+            type="button"
+            onClick={() => setMostrarOpcoes(!mostrarOpcoes)}
+            className={`relative p-1 bg-transparent border-none transition-colors cursor-pointer shrink-0 ${
+              mostrarOpcoes ? 'text-green-400' : 'text-zinc-500 hover:text-zinc-200'
+            }`}
+            title="Regras de Perícias"
           >
-            <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
-            <circle cx="12" cy="12" r="3" />
-          </svg>
-          {regrasAtivas && ((limites.maxTreinadas - totais.totalTreinadasUsadas) > 0 || (limites.maxUpgrades - totais.totalUpgradesGastos) > 0) && !mostrarOpcoes && (
-            <span
-              className="absolute top-0.5 right-0.5 h-1.5 w-1.5 rounded-full bg-green-500 shadow-[0_0_6px_rgba(34,197,94,0.9)]"
-              title="Há treinos ou upgrades disponíveis"
-            />
-          )}
-        </button>
-
-        <AnimatePresence>
-          {mostrarOpcoes && (
-            <motion.div
-              initial={{ opacity: 0, x: -10 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -10 }}
-              transition={{ duration: 0.18, ease: 'easeOut' }}
-              className="flex items-center gap-2.5 whitespace-nowrap overflow-x-auto custom-scrollbar"
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className={`transition-transform duration-300 ${mostrarOpcoes ? 'rotate-90' : ''}`}
             >
-              <label className="flex cursor-pointer items-center gap-1.5 text-[10px] uppercase tracking-wider text-zinc-300 font-bold hover:text-white transition-colors select-none">
-                <input
-                  type="checkbox"
-                  className="cursor-pointer accent-green-600"
-                  checked={regrasAtivas}
-                  onChange={(e) => setRegrasAtivas(e.target.checked)}
-                />
-                {regrasAtivas ? 'Regras Ativas' : 'Modo Livre'}
-              </label>
-              {regrasAtivas && (
-                <>
-                  <span className="h-3 w-[1px] bg-zinc-800" aria-hidden="true" />
-                  <span className={`text-[10px] uppercase tracking-wider font-bold select-none ${limites.maxTreinadas - totais.totalTreinadasUsadas < 0 ? 'text-red-400' : 'text-emerald-400'}`}>
-                    Treinar: {limites.maxTreinadas - totais.totalTreinadasUsadas}
-                  </span>
-                  <span className={`text-[10px] uppercase tracking-wider font-bold select-none ${limites.maxUpgrades - totais.totalUpgradesGastos < 0 ? 'text-red-400' : 'text-amber-400'}`}>
-                    Upgrades: {limites.maxUpgrades - totais.totalUpgradesGastos}
-                  </span>
-                </>
-              )}
-            </motion.div>
-          )}
-        </AnimatePresence>
+              <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+            {regrasAtivas && ((limites.maxTreinadas - totais.totalTreinadasUsadas) > 0 || (limites.maxUpgrades - totais.totalUpgradesGastos) > 0) && !mostrarOpcoes && (
+              <span
+                className="absolute top-0.5 right-0.5 h-1.5 w-1.5 rounded-full bg-green-500 shadow-[0_0_6px_rgba(34,197,94,0.9)]"
+                title="Há treinos ou upgrades disponíveis"
+              />
+            )}
+          </button>
+
+          <AnimatePresence>
+            {mostrarOpcoes && (
+              <motion.div
+                initial={{ opacity: 0, x: -10 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -10 }}
+                transition={{ duration: 0.18, ease: 'easeOut' }}
+                className="flex items-center gap-2.5 whitespace-nowrap overflow-x-auto custom-scrollbar"
+              >
+                <label className="flex cursor-pointer items-center gap-1.5 text-[10px] uppercase tracking-wider text-zinc-300 font-bold hover:text-white transition-colors select-none">
+                  <input
+                    type="checkbox"
+                    className="cursor-pointer accent-green-600"
+                    checked={regrasAtivas}
+                    onChange={(e) => setRegrasAtivas(e.target.checked)}
+                  />
+                  {regrasAtivas ? 'Regras Ativas' : 'Modo Livre'}
+                </label>
+                {regrasAtivas && (
+                  <>
+                    <span className="h-3 w-[1px] bg-zinc-800" aria-hidden="true" />
+                    <span className={`text-[10px] uppercase tracking-wider font-bold select-none ${limites.maxTreinadas - totais.totalTreinadasUsadas < 0 ? 'text-red-400' : 'text-emerald-400'}`}>
+                      Treinar: {limites.maxTreinadas - totais.totalTreinadasUsadas}
+                    </span>
+                    <span className={`text-[10px] uppercase tracking-wider font-bold select-none ${limites.maxUpgrades - totais.totalUpgradesGastos < 0 ? 'text-red-400' : 'text-amber-400'}`}>
+                      Upgrades: {limites.maxUpgrades - totais.totalUpgradesGastos}
+                    </span>
+                  </>
+                )}
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+
+        {!mostrarOpcoes && (
+          <button
+            type="button"
+            onClick={() => setModalModificadoresAberto(true)}
+            className="group inline-flex items-center gap-1.5 bg-transparent border-none p-0 text-[11px] font-semibold uppercase tracking-widest text-zinc-400 hover:text-zinc-100 transition-colors duration-200 select-none cursor-pointer shrink-0"
+            title="Abrir Modificadores de Dados"
+          >
+            <svg
+              className="h-3.5 w-3.5 text-zinc-500 transition-colors group-hover:text-green-400"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2" />
+              <circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none" />
+            </svg>
+            <span>Modificadores</span>
+            {resumoDadosPericias.length > 0 && (
+              <span className="text-[10px] font-bold text-green-400/90 tracking-normal">
+                ({resumoDadosPericias.length})
+              </span>
+            )}
+          </button>
+        )}
       </div>
 
       {/* TABELA */}
@@ -775,8 +777,46 @@ export const PericiasTable: React.FC = React.memo(() => {
           </tbody>
         </table>
       </div>
-        </>
-      )}
+
+      {/* MODAL FLUTUANTE DE MODIFICADORES DE DADOS */}
+      <AnimatePresence>
+        {modalModificadoresAberto && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.16 }}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4"
+            onClick={() => setModalModificadoresAberto(false)}
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: 8 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 8 }}
+              transition={{ duration: 0.18, ease: 'easeOut' }}
+              className="w-full max-w-md iris-frame bg-[#080d0a] p-5 shadow-2xl relative flex flex-col max-h-[82vh]"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="mb-4 flex items-center justify-between border-b border-green-950/80 pb-2">
+                <h4 className="font-display text-base uppercase tracking-[0.18em] text-white">
+                  Modificadores de Dados
+                </h4>
+                <button
+                  type="button"
+                  onClick={() => setModalModificadoresAberto(false)}
+                  className="text-zinc-400 hover:text-white transition cursor-pointer px-1"
+                  title="Fechar (Esc)"
+                >
+                  ✕
+                </button>
+              </div>
+              <div className="overflow-y-auto custom-scrollbar pr-1">
+                <BonusCondicionaisPanel resumoDadosPericias={resumoDadosPericias} />
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* MODAL DE DESCRIÇÃO DA PERÍCIA */}
       {periciaAberta && (

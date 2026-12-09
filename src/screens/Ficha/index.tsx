@@ -1441,6 +1441,37 @@ const ProtecoesPanel = React.memo(function ProtecoesPanel() {
 });
 
 // ============================================================
+// COMPONENTE INTERNO: ALTURA ANIMADA SUAVE (evita pulos secos)
+// ============================================================
+function AnimatedHeight({ children }: { children: React.ReactNode }) {
+  const innerRef = useRef<HTMLDivElement>(null);
+  const [height, setHeight] = React.useState<number | 'auto'>('auto');
+
+  useEffect(() => {
+    const el = innerRef.current;
+    if (!el) return;
+    setHeight(el.getBoundingClientRect().height);
+    const observer = new ResizeObserver(() => {
+      if (innerRef.current) {
+        setHeight(innerRef.current.getBoundingClientRect().height);
+      }
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <motion.div
+      animate={{ height }}
+      transition={{ duration: 0.2, ease: 'easeOut' }}
+      className="overflow-hidden"
+    >
+      <div ref={innerRef}>{children}</div>
+    </motion.div>
+  );
+}
+
+// ============================================================
 // COMPONENTE INTERNO: BADGE (para Proteções, Resistências, etc.)
 // ============================================================
 function BadgeBlock({
@@ -1456,8 +1487,94 @@ function BadgeBlock({
 }) {
   const [inputValue, setInputValue] = React.useState('');
 
+  const ordemCustomizada: Record<string, number> = {
+    'armas simples': 1,
+    'armas táticas': 2,
+    'armas táticas (de fogo)': 2,
+    'armas táticas (corpo a corpo e de disparo)': 2,
+    'armas pesadas': 3,
+    'proteções leves': 4,
+    'proteções pesadas': 5
+  };
+
+  const isResistencia = titulo.toLowerCase().includes('resistência');
+  let listaItens: { text: string; isExtra: boolean; originalIndex?: number; indicesNormais?: number[]; id: string }[] = [];
+
+  if (isResistencia) {
+    const map = new Map<string, { tipoDisplay: string; valorTotal: number; hasValor: boolean; indicesNormais: number[]; temExtra: boolean; id: string }>();
+
+    const processItem = (text: string, isExtra: boolean, originalIndex: number) => {
+      const trimmed = text.trim();
+      const match = trimmed.match(/^(.*?)(?:\s+(\d+))$/);
+      if (match) {
+        const tipo = match[1].trim();
+        const valor = parseInt(match[2], 10);
+        const key = tipo.toLowerCase();
+        if (!map.has(key)) {
+          map.set(key, {
+            tipoDisplay: tipo,
+            valorTotal: valor,
+            hasValor: true,
+            indicesNormais: isExtra ? [] : [originalIndex],
+            temExtra: isExtra,
+            id: `res-${key}`
+          });
+        } else {
+          const existing = map.get(key)!;
+          existing.valorTotal += valor;
+          if (!isExtra) existing.indicesNormais.push(originalIndex);
+          if (isExtra) existing.temExtra = true;
+        }
+      } else {
+        const key = trimmed.toLowerCase();
+        if (!map.has(key)) {
+          map.set(key, {
+            tipoDisplay: trimmed,
+            valorTotal: 0,
+            hasValor: false,
+            indicesNormais: isExtra ? [] : [originalIndex],
+            temExtra: isExtra,
+            id: `res-${key}`
+          });
+        } else {
+          const existing = map.get(key)!;
+          if (!isExtra) existing.indicesNormais.push(originalIndex);
+          if (isExtra) existing.temExtra = true;
+        }
+      }
+    };
+
+    itensExtras.forEach((text, i) => processItem(text, true, i));
+    itens.forEach((text, i) => processItem(text, false, i));
+
+    listaItens = Array.from(map.values()).map(entry => ({
+      text: entry.hasValor ? `${entry.tipoDisplay} ${entry.valorTotal}` : entry.tipoDisplay,
+      isExtra: entry.temExtra,
+      indicesNormais: entry.indicesNormais,
+      id: entry.id
+    }));
+  } else {
+    const contagemKeys: Record<string, number> = {};
+    const nextId = (prefix: string, text: string) => {
+      const k = `${prefix}-${text.trim().toLowerCase()}`;
+      contagemKeys[k] = (contagemKeys[k] || 0) + 1;
+      return `${k}-${contagemKeys[k]}`;
+    };
+    listaItens = [
+      ...itensExtras.map((text, i) => ({ text, isExtra: true, originalIndex: i, id: nextId('extra', text) })),
+      ...itens.map((text, i) => ({ text, isExtra: false, originalIndex: i, id: nextId('normal', text) }))
+    ];
+  }
+
+  const todosItens = listaItens.sort((a, b) => {
+    const pesoA = ordemCustomizada[a.text.toLowerCase()] || 99;
+    const pesoB = ordemCustomizada[b.text.toLowerCase()] || 99;
+    if (pesoA !== pesoB) return pesoA - pesoB;
+    return a.text.localeCompare(b.text);
+  });
+
   return (
-    <div className="flex flex-col gap-2.5">
+    <div className="flex flex-col">
       <div className="flex items-center gap-2.5">
         <span className="min-w-36 text-xs font-semibold uppercase tracking-wider text-zinc-200">{titulo}</span>
         <input
@@ -1474,140 +1591,51 @@ function BadgeBlock({
           className="flex-1 border-b border-zinc-700 bg-transparent py-1 text-sm text-zinc-100 outline-none placeholder:text-zinc-400 transition-colors focus:border-green-500"
         />
       </div>
-      {(itens.length > 0 || itensExtras.length > 0) && (() => {
-        const ordemCustomizada: Record<string, number> = {
-          'armas simples': 1,
-          'armas táticas': 2,
-          'armas táticas (de fogo)': 2,
-          'armas táticas (corpo a corpo e de disparo)': 2,
-          'armas pesadas': 3,
-          'proteções leves': 4,
-          'proteções pesadas': 5
-        };
-
-        const isResistencia = titulo.toLowerCase().includes('resistência');
-
-        let listaItens: { text: string; isExtra: boolean; originalIndex?: number; indicesNormais?: number[]; id: string }[] = [];
-
-        if (isResistencia) {
-          const map = new Map<string, { tipoDisplay: string; valorTotal: number; hasValor: boolean; indicesNormais: number[]; temExtra: boolean; id: string }>();
-
-          const processItem = (text: string, isExtra: boolean, originalIndex: number) => {
-            const trimmed = text.trim();
-            const match = trimmed.match(/^(.*?)(?:\s+(\d+))$/);
-            if (match) {
-              const tipo = match[1].trim();
-              const valor = parseInt(match[2], 10);
-              const key = tipo.toLowerCase();
-              if (!map.has(key)) {
-                map.set(key, {
-                  tipoDisplay: tipo,
-                  valorTotal: valor,
-                  hasValor: true,
-                  indicesNormais: isExtra ? [] : [originalIndex],
-                  temExtra: isExtra,
-                  id: `res-${key}`
-                });
-              } else {
-                const existing = map.get(key)!;
-                existing.valorTotal += valor;
-                if (!isExtra) existing.indicesNormais.push(originalIndex);
-                if (isExtra) existing.temExtra = true;
-              }
-            } else {
-              const key = trimmed.toLowerCase();
-              if (!map.has(key)) {
-                map.set(key, {
-                  tipoDisplay: trimmed,
-                  valorTotal: 0,
-                  hasValor: false,
-                  indicesNormais: isExtra ? [] : [originalIndex],
-                  temExtra: isExtra,
-                  id: `res-${key}`
-                });
-              } else {
-                const existing = map.get(key)!;
-                if (!isExtra) existing.indicesNormais.push(originalIndex);
-                if (isExtra) existing.temExtra = true;
-              }
-            }
-          };
-
-          itensExtras.forEach((text, i) => processItem(text, true, i));
-          itens.forEach((text, i) => processItem(text, false, i));
-
-          listaItens = Array.from(map.values()).map(entry => ({
-            text: entry.hasValor ? `${entry.tipoDisplay} ${entry.valorTotal}` : entry.tipoDisplay,
-            isExtra: entry.temExtra,
-            indicesNormais: entry.indicesNormais,
-            id: entry.id
-          }));
-        } else {
-          const contagemKeys: Record<string, number> = {};
-          const nextId = (prefix: string, text: string) => {
-            const k = `${prefix}-${text.trim().toLowerCase()}`;
-            contagemKeys[k] = (contagemKeys[k] || 0) + 1;
-            return `${k}-${contagemKeys[k]}`;
-          };
-          listaItens = [
-            ...itensExtras.map((text, i) => ({ text, isExtra: true, originalIndex: i, id: nextId('extra', text) })),
-            ...itens.map((text, i) => ({ text, isExtra: false, originalIndex: i, id: nextId('normal', text) }))
-          ];
-        }
-
-        const todosItens = listaItens.sort((a, b) => {
-          const pesoA = ordemCustomizada[a.text.toLowerCase()] || 99;
-          const pesoB = ordemCustomizada[b.text.toLowerCase()] || 99;
-          if (pesoA !== pesoB) return pesoA - pesoB;
-          return a.text.localeCompare(b.text);
-        });
-
-        return (
-          <div className="flex flex-wrap gap-2 pl-[154px]">
-            <AnimatePresence mode="popLayout">
-              {todosItens.map(item => {
-                const cor = obterCorBadge(item.text);
-                return (
-                  <motion.div
-                    key={item.id}
-                    layout
-                    initial={{ opacity: 0, scale: 0.78, y: -4 }}
-                    animate={{ opacity: 1, scale: 1, y: 0 }}
-                    exit={{ opacity: 0, scale: 0.7, y: 4 }}
-                    transition={{ duration: 0.18, ease: 'easeOut' }}
-                    className="badge-chamfer-outer p-[1px] max-w-full"
-                    style={{ backgroundColor: cor }}
-                    title={item.isExtra ? "Fornecido por uma Regra (não pode ser apagado)" : undefined}
+      <AnimatedHeight>
+        <div className={`flex flex-wrap gap-2 pl-[154px] transition-[padding] duration-200 ${todosItens.length > 0 ? 'pt-2.5' : 'pt-0'}`}>
+          <AnimatePresence mode="popLayout">
+            {todosItens.map(item => {
+              const cor = obterCorBadge(item.text);
+              return (
+                <motion.div
+                  key={item.id}
+                  layout
+                  initial={{ opacity: 0, scale: 0.78, y: -4 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.7, y: 4 }}
+                  transition={{ duration: 0.18, ease: 'easeOut' }}
+                  className="badge-chamfer-outer p-[1px] max-w-full"
+                  style={{ backgroundColor: cor }}
+                  title={item.isExtra ? "Fornecido por uma Regra (não pode ser apagado)" : undefined}
+                >
+                  <div
+                    className="badge-chamfer-inner flex items-center gap-1.5 bg-[#060a07] px-2.5 py-1 text-xs font-bold tracking-wide"
+                    style={{ color: cor }}
                   >
-                    <div
-                      className="badge-chamfer-inner flex items-center gap-1.5 bg-[#060a07] px-2.5 py-1 text-xs font-bold tracking-wide"
-                      style={{ color: cor }}
-                    >
-                      <span className="break-all leading-tight">{item.text}</span>
-                      {!item.isExtra && (
-                        <button
-                          type="button"
-                          onClick={() => {
-                            if (item.indicesNormais && item.indicesNormais.length > 0) {
-                              setItens(itens.filter((_, j) => !item.indicesNormais!.includes(j)));
-                            } else if (item.originalIndex !== undefined) {
-                              setItens(itens.filter((_, j) => j !== item.originalIndex));
-                            }
-                          }}
-                          className="ml-0.5 leading-none opacity-65 transition-opacity hover:opacity-100 cursor-pointer"
-                          title="Remover"
-                        >
-                          ✕
-                        </button>
-                      )}
-                    </div>
-                  </motion.div>
-                );
-              })}
-            </AnimatePresence>
-          </div>
-        );
-      })()}
+                    <span className="break-all leading-tight">{item.text}</span>
+                    {!item.isExtra && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (item.indicesNormais && item.indicesNormais.length > 0) {
+                            setItens(itens.filter((_, j) => !item.indicesNormais!.includes(j)));
+                          } else if (item.originalIndex !== undefined) {
+                            setItens(itens.filter((_, j) => j !== item.originalIndex));
+                          }
+                        }}
+                        className="ml-0.5 leading-none opacity-65 transition-opacity hover:opacity-100 cursor-pointer"
+                        title="Remover"
+                      >
+                        ✕
+                      </button>
+                    )}
+                  </div>
+                </motion.div>
+              );
+            })}
+          </AnimatePresence>
+        </div>
+      </AnimatedHeight>
     </div>
   );
 }

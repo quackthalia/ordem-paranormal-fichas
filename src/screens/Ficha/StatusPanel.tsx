@@ -508,7 +508,6 @@ interface StatusBarTheme {
   preenchimento: string;
   tempPreenchimento: string;
   tabClass: string;
-  sigilosTexto: string;
   sigilosTopo: string;
 }
 
@@ -517,35 +516,30 @@ const STATUS_BAR_THEMES: Record<string, StatusBarTheme> = {
     preenchimento: 'bg-red-700/80',
     tempPreenchimento: 'bg-red-500/45',
     tabClass: 'status-tab-rough-1',
-    sigilosTexto: 'o sangue pulsa na carne',
     sigilosTopo: 'sangue e vida',
   },
   Sanidade: {
     preenchimento: 'bg-zinc-400/55',
     tempPreenchimento: 'bg-zinc-300/35',
     tabClass: 'status-tab-rough-2',
-    sigilosTexto: 'a mente resiste ao medo',
     sigilosTopo: 'mente e medo',
   },
   Esforço: {
     preenchimento: 'bg-amber-600/80',
     tempPreenchimento: 'bg-amber-400/45',
     tabClass: 'status-tab-rough-3',
-    sigilosTexto: 'a chama arde na alma',
     sigilosTopo: 'pulso e alma',
   },
   Possessão: {
     preenchimento: 'bg-teal-600/80',
     tempPreenchimento: 'bg-teal-400/45',
     tabClass: 'status-tab-rough-2',
-    sigilosTexto: 'o outro lado desperta',
     sigilosTopo: 'outro lado',
   },
   Determinação: {
     preenchimento: 'bg-purple-600/80',
     tempPreenchimento: 'bg-purple-400/45',
     tabClass: 'status-tab-rough-1',
-    sigilosTexto: 'vontade alem do veu',
     sigilosTopo: 'alem do veu',
   },
 };
@@ -839,16 +833,6 @@ function BarraStatus({
             </div>
           </div>
         )}
-      </div>
-
-      {/* Inscrição discreta de sigilos do Outro Lado sob a barra */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none select-none absolute -bottom-3.5 right-3 overflow-hidden"
-      >
-        <span className="font-sigilos block text-[11px] leading-none tracking-[0.22em] text-zinc-500/65">
-          {tema.sigilosTexto}
-        </span>
       </div>
     </div>
   );

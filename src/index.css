@@ -31,10 +31,42 @@ html {
 }
 
 body {
-  @apply bg-zinc-950 text-zinc-100 antialiased;
-  background-image: radial-gradient(ellipse at top, rgb(39 39 42 / 0.35), transparent 60%);
+  @apply text-zinc-100 antialiased;
+  background-color: #060a07;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgb(22 101 52 / 0.16), transparent 62%),
+    radial-gradient(ellipse at 50% 100%, rgb(16 64 34 / 0.10), transparent 55%);
   background-attachment: fixed;
   overflow-x: hidden;
+}
+
+/* Textura CRT green phosphor bem sutil (scanlines + vinheta de monitor) */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9998;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgb(74 222 128 / 0.026) 0px,
+    rgb(74 222 128 / 0.026) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 62%,
+    rgb(2 8 4 / 0.52) 100%
+  );
 }
 
 /* Esconde as setinhas dos inputs numéricos */
@@ -69,7 +101,7 @@ button {
 /* Scrollbar discreta */
 * {
   scrollbar-width: thin;
-  scrollbar-color: #3f3f46 transparent;
+  scrollbar-color: #1e3325 transparent;
 }
 *::-webkit-scrollbar {
   width: 8px;

@@ -508,7 +508,6 @@ interface StatusBarTheme {
   preenchimento: string;
   tempPreenchimento: string;
   tabClass: string;
-  sigilosTopo: string;
 }
 
 const STATUS_BAR_THEMES: Record<string, StatusBarTheme> = {
@@ -516,31 +515,26 @@ const STATUS_BAR_THEMES: Record<string, StatusBarTheme> = {
     preenchimento: 'bg-red-700/80',
     tempPreenchimento: 'bg-red-500/45',
     tabClass: 'status-tab-rough-1',
-    sigilosTopo: 'sangue e vida',
   },
   Sanidade: {
     preenchimento: 'bg-zinc-400/55',
     tempPreenchimento: 'bg-zinc-300/35',
     tabClass: 'status-tab-rough-2',
-    sigilosTopo: 'mente e medo',
   },
   Esforço: {
     preenchimento: 'bg-amber-600/80',
     tempPreenchimento: 'bg-amber-400/45',
     tabClass: 'status-tab-rough-3',
-    sigilosTopo: 'pulso e alma',
   },
   Possessão: {
     preenchimento: 'bg-teal-600/80',
     tempPreenchimento: 'bg-teal-400/45',
     tabClass: 'status-tab-rough-2',
-    sigilosTopo: 'outro lado',
   },
   Determinação: {
     preenchimento: 'bg-purple-600/80',
     tempPreenchimento: 'bg-purple-400/45',
     tabClass: 'status-tab-rough-1',
-    sigilosTopo: 'alem do veu',
   },
 };
 
@@ -624,14 +618,6 @@ function BarraStatus({
               {titulo}
             </span>
           </div>
-          {!modoAjuste && !isMachucado && (
-            <span
-              aria-hidden="true"
-              className="font-sigilos mb-0.5 select-none pointer-events-none text-[12px] leading-none tracking-[0.2em] text-zinc-500/65"
-            >
-              {tema.sigilosTopo}
-            </span>
-          )}
           {isMachucado && !modoAjuste && (
             <span className="mb-1 text-[10px] font-bold uppercase tracking-widest text-red-400/90">
               • Machucado

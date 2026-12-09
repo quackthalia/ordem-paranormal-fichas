@@ -287,7 +287,7 @@ export const PericiasTable: React.FC = React.memo(() => {
   const { pericias, handleMudarPericia, limites, totais, profissoes, setProfissoes } = periciasHook;
 
   const [periciaAberta, setPericiaAberta] = React.useState<{ nome: string; descricao: string } | null>(null);
-  const [modalModificadoresAberto, setModalModificadoresAberto] = React.useState(false);
+  const [modificadoresAberto, setModificadoresAberto] = React.useState(false);
   const [mostrarOpcoes, setMostrarOpcoes] = React.useState(false);
   const [profissaoExpandida, setProfissaoExpandida] = React.useState(false);
   const opcoesRef = React.useRef<HTMLDivElement>(null);
@@ -302,15 +302,6 @@ export const PericiasTable: React.FC = React.memo(() => {
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, [mostrarOpcoes]);
-
-  React.useEffect(() => {
-    if (!modalModificadoresAberto) return;
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setModalModificadoresAberto(false);
-    };
-    document.addEventListener('keydown', handleKeyDown);
-    return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [modalModificadoresAberto]);
 
   const [editingProfIndex, setEditingProfIndex] = React.useState<number | null>(null);
   
@@ -428,14 +419,14 @@ export const PericiasTable: React.FC = React.memo(() => {
   ]);
 
   return (
-    <div className="relative iris-frame p-3.5 xl:p-4 2xl:p-6 flex flex-col h-full flex-1 min-w-0">
-      <div className="flex items-center justify-center mb-2 border-b border-green-950/80 pb-1.5">
+    <div className="relative iris-frame pt-2 pb-3.5 px-3.5 xl:pt-2.5 xl:pb-4 xl:px-4 2xl:pt-3.5 2xl:pb-6 2xl:px-6 flex flex-col h-full flex-1 min-w-0">
+      <div className="flex items-center justify-center mb-1 border-b border-green-950/80 pb-1">
         <h3 className="font-display text-base 2xl:text-lg uppercase tracking-[0.2em] text-white text-center">
           Perícias
         </h3>
       </div>
 
-      <div ref={opcoesRef} className="w-full h-7 mb-1.5 flex items-center justify-between gap-2 px-0.5">
+      <div ref={opcoesRef} className="w-full h-6 mb-3.5 2xl:mb-4 flex items-center justify-between gap-2 px-0.5">
         <div className="flex items-center gap-2.5 min-w-0">
           <button
             type="button"
@@ -505,12 +496,16 @@ export const PericiasTable: React.FC = React.memo(() => {
         {!mostrarOpcoes && (
           <button
             type="button"
-            onClick={() => setModalModificadoresAberto(true)}
-            className="group inline-flex items-center gap-1.5 bg-transparent border-none p-0 text-[11px] font-semibold uppercase tracking-widest text-zinc-400 hover:text-zinc-100 transition-colors duration-200 select-none cursor-pointer shrink-0"
-            title="Abrir Modificadores de Dados"
+            onClick={() => setModificadoresAberto(prev => !prev)}
+            className={`group inline-flex items-center gap-1.5 bg-transparent border-none p-0 text-[11px] font-semibold uppercase tracking-widest transition-colors duration-200 select-none cursor-pointer shrink-0 ${
+              modificadoresAberto ? 'text-green-400' : 'text-zinc-400 hover:text-zinc-100'
+            }`}
+            title="Mostrar/ocultar Modificadores de Dados"
           >
             <svg
-              className="h-3.5 w-3.5 text-zinc-500 transition-colors group-hover:text-green-400"
+              className={`h-3.5 w-3.5 transition-colors ${
+                modificadoresAberto ? 'text-green-400' : 'text-zinc-500 group-hover:text-green-400'
+              }`}
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -530,6 +525,23 @@ export const PericiasTable: React.FC = React.memo(() => {
           </button>
         )}
       </div>
+
+      {/* PAINEL INLINE DE MODIFICADORES DE DADOS */}
+      <AnimatePresence initial={false}>
+        {modificadoresAberto && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: 'auto', opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.22, ease: 'easeInOut' }}
+            className="overflow-hidden"
+          >
+            <div className="mb-3.5 rounded-sm border border-green-950/70 bg-[#050806]/65 px-2.5 py-2.5">
+              <BonusCondicionaisPanel resumoDadosPericias={resumoDadosPericias} />
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* TABELA */}
       <div className="w-full flex-1 min-w-0">
@@ -777,46 +789,6 @@ export const PericiasTable: React.FC = React.memo(() => {
           </tbody>
         </table>
       </div>
-
-      {/* MODAL FLUTUANTE DE MODIFICADORES DE DADOS */}
-      <AnimatePresence>
-        {modalModificadoresAberto && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.16 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4"
-            onClick={() => setModalModificadoresAberto(false)}
-          >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95, y: 8 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 8 }}
-              transition={{ duration: 0.18, ease: 'easeOut' }}
-              className="w-full max-w-md iris-frame bg-[#080d0a] p-5 shadow-2xl relative flex flex-col max-h-[82vh]"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="mb-4 flex items-center justify-between border-b border-green-950/80 pb-2">
-                <h4 className="font-display text-base uppercase tracking-[0.18em] text-white">
-                  Modificadores de Dados
-                </h4>
-                <button
-                  type="button"
-                  onClick={() => setModalModificadoresAberto(false)}
-                  className="text-zinc-400 hover:text-white transition cursor-pointer px-1"
-                  title="Fechar (Esc)"
-                >
-                  ✕
-                </button>
-              </div>
-              <div className="overflow-y-auto custom-scrollbar pr-1">
-                <BonusCondicionaisPanel resumoDadosPericias={resumoDadosPericias} />
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
 
       {/* MODAL DE DESCRIÇÃO DA PERÍCIA */}
       {periciaAberta && (

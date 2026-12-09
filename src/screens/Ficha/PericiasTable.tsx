@@ -291,6 +291,18 @@ export const PericiasTable: React.FC = React.memo(() => {
   const [mostrarBonus, setMostrarBonus] = React.useState(false);
   const [mostrarOpcoes, setMostrarOpcoes] = React.useState(false);
   const [profissaoExpandida, setProfissaoExpandida] = React.useState(false);
+  const opcoesRef = React.useRef<HTMLDivElement>(null);
+
+  React.useEffect(() => {
+    if (!mostrarOpcoes) return;
+    const handleClickOutside = (e: MouseEvent) => {
+      if (opcoesRef.current && !opcoesRef.current.contains(e.target as Node)) {
+        setMostrarOpcoes(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, [mostrarOpcoes]);
 
   const [editingProfIndex, setEditingProfIndex] = React.useState<number | null>(null);
   
@@ -336,42 +348,71 @@ export const PericiasTable: React.FC = React.memo(() => {
           />
         </button>
       </div>
-      <div className="flex justify-start mb-2">
-        <button 
+      <div ref={opcoesRef} className="w-full h-7 mb-1.5 flex items-center justify-start gap-2.5 px-0.5">
+        <button
+          type="button"
           onClick={() => setMostrarOpcoes(!mostrarOpcoes)}
-          className={`text-zinc-500 hover:text-zinc-300 transition-all flex items-center gap-1.5 bg-zinc-900/80 border border-zinc-800 px-3 py-1.5 rounded-lg shadow-lg shadow-black/20 ${mostrarOpcoes ? 'text-green-500' : ''}`}
-          title="Opções de Regras"
+          className={`relative p-1 bg-transparent border-none transition-colors cursor-pointer shrink-0 ${
+            mostrarOpcoes ? 'text-green-400' : 'text-zinc-500 hover:text-zinc-200'
+          }`}
+          title="Regras de Perícias"
         >
-          <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={`transition-transform duration-300 ${mostrarOpcoes ? 'rotate-90' : ''}`}><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg> 
-          <span className="text-[10px] font-bold uppercase tracking-wider">Regras</span>
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="15"
+            height="15"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className={`transition-transform duration-300 ${mostrarOpcoes ? 'rotate-90' : ''}`}
+          >
+            <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+          {regrasAtivas && ((limites.maxTreinadas - totais.totalTreinadasUsadas) > 0 || (limites.maxUpgrades - totais.totalUpgradesGastos) > 0) && !mostrarOpcoes && (
+            <span
+              className="absolute top-0.5 right-0.5 h-1.5 w-1.5 rounded-full bg-green-500 shadow-[0_0_6px_rgba(34,197,94,0.9)]"
+              title="Há treinos ou upgrades disponíveis"
+            />
+          )}
         </button>
-      </div>
 
-      <Collapse isOpen={mostrarOpcoes}>
-        <div className="mb-2 flex flex-col rounded border border-zinc-700/50 bg-zinc-900/95 px-3 py-2 text-xs shadow-lg shadow-black/80 animate-in fade-in slide-in-from-top-1 duration-200">
-          <div className="flex items-center justify-between">
-            <label className="flex cursor-pointer items-center gap-2 text-zinc-400 hover:text-zinc-200 transition-colors">
-              <input
-                type="checkbox"
-                className="cursor-pointer accent-green-600"
-                checked={regrasAtivas}
-                onChange={(e) => setRegrasAtivas(e.target.checked)}
-              />
-              {regrasAtivas ? 'Regras Ativas' : 'Modo Livre'}
-            </label>
-            {regrasAtivas && (
-              <div className="flex gap-4 font-bold">
-                <span className={limites.maxTreinadas - totais.totalTreinadasUsadas < 0 ? 'text-green-500' : 'text-emerald-400'}>
-                  Treinar: {limites.maxTreinadas - totais.totalTreinadasUsadas}
-                </span>
-                <span className={limites.maxUpgrades - totais.totalUpgradesGastos < 0 ? 'text-green-500' : 'text-amber-400'}>
-                  Upgrades: {limites.maxUpgrades - totais.totalUpgradesGastos}
-                </span>
-              </div>
-            )}
-          </div>
-        </div>
-      </Collapse>
+        <AnimatePresence>
+          {mostrarOpcoes && (
+            <motion.div
+              initial={{ opacity: 0, x: -10 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -10 }}
+              transition={{ duration: 0.18, ease: 'easeOut' }}
+              className="flex items-center gap-2.5 whitespace-nowrap overflow-x-auto custom-scrollbar"
+            >
+              <label className="flex cursor-pointer items-center gap-1.5 text-[10px] uppercase tracking-wider text-zinc-300 font-bold hover:text-white transition-colors select-none">
+                <input
+                  type="checkbox"
+                  className="cursor-pointer accent-green-600"
+                  checked={regrasAtivas}
+                  onChange={(e) => setRegrasAtivas(e.target.checked)}
+                />
+                {regrasAtivas ? 'Regras Ativas' : 'Modo Livre'}
+              </label>
+              {regrasAtivas && (
+                <>
+                  <span className="h-3 w-[1px] bg-zinc-800" aria-hidden="true" />
+                  <span className={`text-[10px] uppercase tracking-wider font-bold select-none ${limites.maxTreinadas - totais.totalTreinadasUsadas < 0 ? 'text-red-400' : 'text-emerald-400'}`}>
+                    Treinar: {limites.maxTreinadas - totais.totalTreinadasUsadas}
+                  </span>
+                  <span className={`text-[10px] uppercase tracking-wider font-bold select-none ${limites.maxUpgrades - totais.totalUpgradesGastos < 0 ? 'text-red-400' : 'text-amber-400'}`}>
+                    Upgrades: {limites.maxUpgrades - totais.totalUpgradesGastos}
+                  </span>
+                </>
+              )}
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
 
       <Collapse isOpen={mostrarBonus}>
         <div className="mb-4">

@@ -4926,13 +4926,18 @@ return (
   ) => (
     <div
       ref={paneId === 'top' ? topPaneRef : bottomPaneRef}
-      className={`flex flex-1 flex-col min-h-0 rounded-lg border bg-zinc-900/60 p-2.5 sm:p-3 xl:p-4 transition-colors ${
-        dropZoneTarget === paneId ? 'border-green-500/80 ring-1 ring-green-500/40' : 'border-zinc-800'
+      className={`relative iris-frame flex flex-1 flex-col min-h-0 p-2.5 sm:p-3 xl:p-4 transition-colors ${
+        dropZoneTarget === paneId ? '!border-green-500/80 ring-1 ring-green-500/40' : ''
       }`}
     >
+      <div className="mb-1 flex items-center justify-between select-none shrink-0">
+        <span className="font-mono text-[9px] uppercase tracking-[0.22em] text-green-500/45">
+          {paneId === 'top' ? 'IRIS.OS // DOSSIE' : 'IRIS.OS // PAINEL_02'}
+        </span>
+      </div>
       <div
         ref={paneId === 'top' ? topBarRef : bottomBarRef}
-        className={`mb-3 flex flex-nowrap items-center overflow-x-auto gap-x-0 sm:gap-x-0.5 xl:gap-x-1 border-b border-zinc-800 custom-scrollbar pb-1 shrink-0 ${
+        className={`mb-3 flex flex-nowrap items-center overflow-x-auto gap-x-0 sm:gap-x-0.5 xl:gap-x-1 border-b border-green-950/80 custom-scrollbar pb-1 shrink-0 ${
           dropZoneTarget === paneId ? 'bg-green-950/20 rounded-t' : ''
         }`}
       >
@@ -4944,7 +4949,7 @@ return (
             onPointerDown={(e) => iniciarArrasteAba(e, aba, onSelectTab)}
             title="Arraste para reordenar ou mover para outro painel"
             className={`shrink-0 px-0.5 xl:px-1 py-1.5 2xl:py-2 text-[9.5px] xl:text-[10.5px] 2xl:text-xs font-bold uppercase tracking-tighter xl:tracking-tight 2xl:tracking-normal transition-colors whitespace-nowrap flex-1 text-center cursor-grab active:cursor-grabbing select-none ${
-              activeTab === aba ? 'border-b-2 border-green-500 text-white' : 'border-b-2 border-transparent text-zinc-400 hover:text-white'
+              activeTab === aba ? 'border-b-2 border-green-500 text-green-100 phosphor-text' : 'border-b-2 border-transparent text-zinc-400 hover:text-green-200'
             } ${draggingTab === aba ? 'opacity-35' : ''} ${
               insertHover?.pane === paneId && insertHover.idx === idx && draggingTab !== aba ? 'bg-green-500/10 text-green-300 rounded-t' : ''
             }`}

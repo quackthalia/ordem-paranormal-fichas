@@ -319,8 +319,13 @@ export const PericiasTable: React.FC = React.memo(() => {
   };
 
   return (
-    <div className="rounded-lg border border-zinc-800 bg-zinc-900/60 p-3.5 xl:p-4 2xl:p-6 flex flex-col h-full flex-1 min-w-0">
-      <div className="flex items-center justify-between mb-2 border-b border-zinc-800 pb-1">
+    <div className="relative iris-frame p-3.5 xl:p-4 2xl:p-6 flex flex-col h-full flex-1 min-w-0">
+      <div className="mb-1 flex items-center justify-between select-none">
+        <span className="font-mono text-[9px] uppercase tracking-[0.22em] text-green-500/45">
+          IRIS.OS // PERICIAS
+        </span>
+      </div>
+      <div className="flex items-center justify-between mb-2 border-b border-green-950/80 pb-1">
         <h3 className="font-display text-base 2xl:text-lg uppercase tracking-[0.2em] text-white ml-2 2xl:ml-4 flex-1 text-center">
           Perícias
         </h3>
@@ -619,7 +624,7 @@ export const PericiasTable: React.FC = React.memo(() => {
                         const bonusInternosHook = (periciasHook.bonusRegra40?.[nome] || 0) + (periciasHook.bonusVestimentas?.[nome] || 0) + (periciasHook.bonusAtributoDinamico?.[nome] || 0);
                         handleMudarPericia(nome, 'outros', Math.max(0, Number(e.target.value) - bonusRegra8 - bonusRegra13 - bonusRegra14 - bonusRegra25 - bonusTrilha4 - bonusTrilha7 - bonusMonstruoso10 - bonusInternosHook));
                       }}
-                      className={`w-7 2xl:w-9 border-b bg-transparent text-center font-bold outline-none text-xs 2xl:text-sm ${corTexto} ${corBorda}`}
+                      className={`phosphor-focus w-7 2xl:w-9 border-b bg-transparent text-center font-bold outline-none text-xs 2xl:text-sm ${corTexto} ${corBorda}`}
                     />
                   </td>
                 </tr>

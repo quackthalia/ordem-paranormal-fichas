@@ -116,7 +116,7 @@ export const StatusPanel: React.FC = React.memo(() => {
                 strokeLinejoin="miter"
               />
             </svg>
-            <span className="relative z-10 text-xl font-black text-white select-none">
+            <span className="relative z-10 text-xl font-black text-white select-none transition-all duration-200 group-hover:text-green-200 group-hover:drop-shadow-[0_0_8px_rgba(74,222,128,0.6)]">
               {peTurno}
             </span>
           </div>
@@ -249,7 +249,7 @@ export const StatusPanel: React.FC = React.memo(() => {
                         setDeslocM(m);
                         setDeslocQ(Math.floor(m / 1.5));
                       }}
-                      className={`w-7 bg-transparent text-right text-lg font-black leading-none outline-none transition-colors ${sobrecarregado ? 'text-red-400 focus:text-red-300' : 'text-white focus:text-green-400'}`}
+                      className={`w-7 bg-transparent text-right text-lg font-black leading-none outline-none transition-colors ${sobrecarregado ? 'text-red-400 focus:text-red-300' : 'text-white phosphor-focus'}`}
                     />
                     <span className="ml-0.5 text-xs font-bold leading-none text-zinc-400">m</span>
                   </div>
@@ -265,7 +265,7 @@ export const StatusPanel: React.FC = React.memo(() => {
                         setDeslocQ(q);
                         setDeslocM(q * 1.5);
                       }}
-                      className={`w-6 bg-transparent text-right text-lg font-black leading-none outline-none transition-colors ${sobrecarregado ? 'text-red-400 focus:text-red-300' : 'text-white focus:text-green-400'}`}
+                      className={`w-6 bg-transparent text-right text-lg font-black leading-none outline-none transition-colors ${sobrecarregado ? 'text-red-400 focus:text-red-300' : 'text-white phosphor-focus'}`}
                     />
                     <span className="ml-0.5 text-xs font-bold leading-none text-zinc-400">q</span>
                   </div>
@@ -765,7 +765,7 @@ function BarraStatus({
                   onKeyDown={bloquearLetras}
                   value={valorAtual}
                   onChange={(e) => setValorAtual(Math.max(0, Math.min(valorMax, Number(e.target.value))))}
-                  className="w-9 bg-transparent text-center text-lg font-bold text-white outline-none"
+                  className="phosphor-focus w-9 bg-transparent text-center text-lg font-bold text-white outline-none"
                   title={`Editar ${titulo} Atual`}
                 />
                 <span className="text-lg text-white/90">/</span>
@@ -774,7 +774,7 @@ function BarraStatus({
                   onKeyDown={bloquearLetras}
                   value={valorMax}
                   onChange={(e) => setValorMax(Math.max(1, Number(e.target.value)))}
-                  className="w-11 bg-transparent text-center text-lg font-bold text-white outline-none"
+                  className="phosphor-focus w-11 bg-transparent text-center text-lg font-bold text-white outline-none"
                   title={`Editar ${titulo} Máxima`}
                 />
               </div>

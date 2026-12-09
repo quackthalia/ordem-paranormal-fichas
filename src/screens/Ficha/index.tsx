@@ -582,7 +582,7 @@ const AtributosFicha = React.memo(function AtributosFicha() {
             value={atributosFinais[nome] === 0 ? '' : atributosFinais[nome]}
             placeholder="0"
             onChange={(e) => handleMudarAtributo(nome, e.target.value)}
-            className={`relative z-0 w-16 bg-transparent text-center text-[2rem] font-black outline-none placeholder:text-zinc-600 ${isGreen ? 'text-green-500' : 'text-white'}`}
+            className={`phosphor-focus relative z-0 w-16 bg-transparent text-center text-[2rem] font-black outline-none placeholder:text-zinc-600 ${isGreen ? 'text-green-400 phosphor-text' : 'text-white'}`}
           />
       </div>
     );
@@ -969,7 +969,7 @@ const DefesaPanel = React.memo(function DefesaPanel() {
               strokeLinejoin="miter"
             />
           </svg>
-          <span className="relative z-10 -mt-1 text-2xl font-black text-white select-none">
+          <span className="relative z-10 -mt-1 text-2xl font-black text-white select-none transition-all duration-200 group-hover:text-green-200 group-hover:drop-shadow-[0_0_8px_rgba(74,222,128,0.6)]">
             {defesaTotal}
           </span>
         </div>
@@ -995,7 +995,7 @@ const DefesaPanel = React.memo(function DefesaPanel() {
                     placeholder="0"
                     title="Defesa de equipamento"
                     onChange={e => setDefEquip(Math.max(0, Number(e.target.value)))}
-                    className="w-7 border-b border-white/50 bg-transparent text-center font-bold text-white outline-none transition focus:border-green-400"
+                    className="phosphor-focus w-7 border-b border-white/50 bg-transparent text-center font-bold text-white outline-none transition focus:border-green-400"
                   />
                   <span className="absolute top-full text-[8px] uppercase tracking-wider text-zinc-400 mt-0.5">Equip.</span>
                 </div>
@@ -1033,7 +1033,7 @@ const DefesaPanel = React.memo(function DefesaPanel() {
                       const bonusVamp = defOutrosBonusVampiro || 0;
                       setDefOutros(Math.max(0, valDigitado - defOutrosBonusRegra - bonusRegra21 - bonusRegra25 - bonusTrilha5 - bonusDefesa34 - bonusVamp - totalDefesaProtecoes - (bonusVestimentas?.defesa || 0) - (bonusMaldicoes?.defesa || 0)));
                     }}
-                    className="w-7 border-b border-white/50 bg-transparent text-center font-bold text-white outline-none transition focus:border-green-400"
+                    className="phosphor-focus w-7 border-b border-white/50 bg-transparent text-center font-bold text-white outline-none transition focus:border-green-400"
                   />
                   <span className="absolute top-full text-[8px] uppercase tracking-wider text-zinc-400 mt-0.5">Outros</span>
                 </div>
@@ -1066,7 +1066,7 @@ const DefesaPanel = React.memo(function DefesaPanel() {
               value={bloqueio || ''}
               placeholder="0"
               onChange={e => { bloqueioOverride.current = true; setBloqueio(Math.max(0, Number(e.target.value))); }}
-              className="relative z-10 w-12 bg-transparent text-center text-xl font-black text-white outline-none focus:text-green-400 transition-colors"
+              className="phosphor-focus relative z-10 w-12 bg-transparent text-center text-xl font-black text-white outline-none"
             />
           </div>
           <div className="status-tab-rough-2 -mt-2.5 ml-1.5 relative z-20 bg-white pl-2 pr-4 py-[2px] select-none flex items-center">
@@ -1097,7 +1097,7 @@ const DefesaPanel = React.memo(function DefesaPanel() {
               value={esquiva || ''}
               placeholder="0"
               onChange={e => { esquivaOverride.current = true; setEsquiva(Math.max(0, Number(e.target.value))); }}
-              className="relative z-10 w-12 bg-transparent text-center text-xl font-black text-white outline-none focus:text-green-400 transition-colors"
+              className="phosphor-focus relative z-10 w-12 bg-transparent text-center text-xl font-black text-white outline-none"
             />
           </div>
           <div className="status-tab-rough-3 -mt-2.5 ml-1 relative z-20 bg-white pl-2 pr-4 py-[2px] select-none flex items-center">

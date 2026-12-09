@@ -232,6 +232,48 @@ body:has(.fixed.inset-0) {
   clip-path: polygon(5px 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%, 0 5px);
 }
 
+/* Brilho green phosphor em números/elementos interativos */
+.phosphor-text {
+  text-shadow: 0 0 8px rgb(74 222 128 / 0.45);
+}
+
+.phosphor-focus {
+  transition: color 180ms ease, text-shadow 180ms ease, border-color 180ms ease;
+}
+
+.phosphor-focus:hover,
+.phosphor-focus:focus {
+  color: #86efac;
+  text-shadow: 0 0 8px rgb(74 222 128 / 0.55);
+}
+
+/* Moldura de terminal I.R.I.S. com cantoneiras finas ┌ ┐ └ ┘ */
+.iris-frame {
+  border: 1px solid rgb(34 62 43 / 0.55);
+  background-color: rgb(9 15 11 / 0.68);
+  border-radius: 4px;
+  background-image:
+    linear-gradient(to right, rgb(74 222 128 / 0.55), rgb(74 222 128 / 0.55)),
+    linear-gradient(to bottom, rgb(74 222 128 / 0.55), rgb(74 222 128 / 0.55)),
+    linear-gradient(to left, rgb(74 222 128 / 0.55), rgb(74 222 128 / 0.55)),
+    linear-gradient(to bottom, rgb(74 222 128 / 0.55), rgb(74 222 128 / 0.55)),
+    linear-gradient(to right, rgb(74 222 128 / 0.55), rgb(74 222 128 / 0.55)),
+    linear-gradient(to top, rgb(74 222 128 / 0.55), rgb(74 222 128 / 0.55)),
+    linear-gradient(to left, rgb(74 222 128 / 0.55), rgb(74 222 128 / 0.55)),
+    linear-gradient(to top, rgb(74 222 128 / 0.55), rgb(74 222 128 / 0.55));
+  background-repeat: no-repeat;
+  background-position:
+    top left, top left,
+    top right, top right,
+    bottom left, bottom left,
+    bottom right, bottom right;
+  background-size:
+    12px 1.5px, 1.5px 12px,
+    12px 1.5px, 1.5px 12px,
+    12px 1.5px, 1.5px 12px,
+    12px 1.5px, 1.5px 12px;
+}
+
 /* Abas brancas com recorte irregular/orgânico (estilo ficha Ordem Paranormal II) */
 .status-tab-rough-1 {
   clip-path: polygon(

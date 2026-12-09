@@ -1401,7 +1401,7 @@ const ProtecoesPanel = React.memo(function ProtecoesPanel() {
   }
 
   return (
-    <div className="mt-5 flex w-full flex-col gap-5 iris-corners p-3.5">
+    <div className="mt-5 flex w-full flex-col gap-5 iris-corners px-3.5 pt-3.5 pb-6">
       <BadgeBlock titulo="Proteção" itens={protecoes} setItens={setProtecoes} itensExtras={protecoesExtras} />
 
       <BadgeBlock titulo="Resistências" itens={resistencias} setItens={setResistencias} itensExtras={resistenciasExtras} />

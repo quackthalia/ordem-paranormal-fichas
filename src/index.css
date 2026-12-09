@@ -9,6 +9,18 @@
   --font-display: 'Special Elite', 'Courier New', monospace;
 }
 
+@font-face {
+  font-family: 'SigilosDoOutroLado';
+  src: url('/fonts/SigilosDoOutroLado-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+.font-sigilos {
+  font-family: 'SigilosDoOutroLado', serif;
+}
+
 html {
   scrollbar-gutter: stable;
   overflow-x: hidden;

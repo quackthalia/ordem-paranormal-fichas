@@ -508,6 +508,8 @@ interface StatusBarTheme {
   preenchimento: string;
   tempPreenchimento: string;
   tabClass: string;
+  sigilosTexto: string;
+  sigilosInterno: string;
 }
 
 const STATUS_BAR_THEMES: Record<string, StatusBarTheme> = {
@@ -515,26 +517,36 @@ const STATUS_BAR_THEMES: Record<string, StatusBarTheme> = {
     preenchimento: 'bg-red-700/80',
     tempPreenchimento: 'bg-red-500/45',
     tabClass: 'status-tab-rough-1',
+    sigilosTexto: 'o sangue pulsa na carne',
+    sigilosInterno: 'sangue carne vida',
   },
   Sanidade: {
     preenchimento: 'bg-zinc-400/55',
     tempPreenchimento: 'bg-zinc-300/35',
     tabClass: 'status-tab-rough-2',
+    sigilosTexto: 'a mente resiste ao medo',
+    sigilosInterno: 'mente saber medo',
   },
   Esforço: {
     preenchimento: 'bg-amber-600/80',
     tempPreenchimento: 'bg-amber-400/45',
     tabClass: 'status-tab-rough-3',
+    sigilosTexto: 'a chama arde na alma',
+    sigilosInterno: 'energia pulso forca',
   },
   Possessão: {
     preenchimento: 'bg-teal-600/80',
     tempPreenchimento: 'bg-teal-400/45',
     tabClass: 'status-tab-rough-2',
+    sigilosTexto: 'o outro lado desperta',
+    sigilosInterno: 'outro lado eco',
   },
   Determinação: {
     preenchimento: 'bg-purple-600/80',
     tempPreenchimento: 'bg-purple-400/45',
     tabClass: 'status-tab-rough-1',
+    sigilosTexto: 'vontade alem do veu',
+    sigilosInterno: 'vontade mente veu',
   },
 };
 
@@ -755,6 +767,16 @@ function BarraStatus({
                 style={{ width: `${percentual}%` }}
               />
 
+              {/* Sigilos gravados sutilmente no interior da barra */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none select-none absolute inset-0 flex items-center justify-center overflow-hidden px-12"
+              >
+                <span className="font-sigilos whitespace-nowrap text-[17px] tracking-[0.28em] text-white/[0.12]">
+                  {tema.sigilosInterno}
+                </span>
+              </div>
+
               <div className="relative z-10 flex items-center gap-0.5 shrink-0">
                 <button onClick={() => alterarStatus(-5)} className={btnSeta} title="-5">«</button>
                 <button onClick={() => alterarStatus(-1)} className={btnSeta} title="-1">‹</button>
@@ -819,6 +841,16 @@ function BarraStatus({
             </div>
           </div>
         )}
+      </div>
+
+      {/* Inscrição discreta de sigilos do Outro Lado sob a barra */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none select-none absolute -bottom-3.5 right-3 overflow-hidden"
+      >
+        <span className="font-sigilos block text-[11px] leading-none tracking-[0.22em] text-zinc-500/65">
+          {tema.sigilosTexto}
+        </span>
       </div>
     </div>
   );

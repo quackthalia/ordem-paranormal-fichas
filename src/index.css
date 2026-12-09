@@ -245,6 +245,30 @@ body:has(.fixed.inset-0) {
     12px 1.5px, 1.5px 12px;
 }
 
+/* Apenas as 4 cantoneiras ┌ ┐ └ ┘ sem caixa fechada nem fundo */
+.iris-corners {
+  background-image:
+    linear-gradient(to right, rgb(74 222 128 / 0.5), rgb(74 222 128 / 0.5)),
+    linear-gradient(to bottom, rgb(74 222 128 / 0.5), rgb(74 222 128 / 0.5)),
+    linear-gradient(to left, rgb(74 222 128 / 0.5), rgb(74 222 128 / 0.5)),
+    linear-gradient(to bottom, rgb(74 222 128 / 0.5), rgb(74 222 128 / 0.5)),
+    linear-gradient(to right, rgb(74 222 128 / 0.5), rgb(74 222 128 / 0.5)),
+    linear-gradient(to top, rgb(74 222 128 / 0.5), rgb(74 222 128 / 0.5)),
+    linear-gradient(to left, rgb(74 222 128 / 0.5), rgb(74 222 128 / 0.5)),
+    linear-gradient(to top, rgb(74 222 128 / 0.5), rgb(74 222 128 / 0.5));
+  background-repeat: no-repeat;
+  background-position:
+    top left, top left,
+    top right, top right,
+    bottom left, bottom left,
+    bottom right, bottom right;
+  background-size:
+    11px 1.5px, 1.5px 11px,
+    11px 1.5px, 1.5px 11px,
+    11px 1.5px, 1.5px 11px,
+    11px 1.5px, 1.5px 11px;
+}
+
 /* Textos mais brancos e legíveis na coluna da direita */
 .iris-right-panel .text-zinc-300 {
   color: #f4f4f5;

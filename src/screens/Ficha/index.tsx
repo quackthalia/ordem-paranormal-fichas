@@ -464,15 +464,13 @@ export const FichaScreen: React.FC = () => {
           
           <div className="flex flex-col md:flex-row w-full justify-between gap-4 xl:gap-5 2xl:gap-7 min-w-0">
             {/* COLUNA ESQUERDA: Atributos + Status + Defesa + Proteções */}
-            <div className="flex flex-1 md:flex-[0.92] xl:flex-[0.92] flex-col pb-10 min-w-0">
-              <div className="relative iris-frame flex flex-1 flex-col gap-3 p-3.5 xl:p-4 2xl:p-5 min-w-0">
-                <AtributosFicha />
-                <div className="mt-2">
-                  <StatusPanel />
-                </div>
-                <DefesaPanel />
-                <ProtecoesPanel />
+            <div className="flex flex-1 md:flex-[0.92] xl:flex-[0.92] flex-col gap-3 pb-10 min-w-0">
+              <AtributosFicha />
+              <div className="mt-2">
+                <StatusPanel />
               </div>
+              <DefesaPanel />
+              <ProtecoesPanel />
             </div>
 
             {/* COLUNA MEIO: Perícias */}
@@ -591,7 +589,7 @@ const AtributosFicha = React.memo(function AtributosFicha() {
   };
 
   return (
-    <div className="mb-0 mt-1 flex flex-col items-center w-full relative">
+    <div className="mb-0 mt-1 flex flex-col items-center w-full relative iris-corners px-3 pt-2 pb-3">
       <div ref={opcoesRef} className="w-full h-7 mb-2 flex justify-end items-center gap-2.5 z-50 px-1">
         <AnimatePresence>
           {opcoesAbertas && (
@@ -1403,7 +1401,7 @@ const ProtecoesPanel = React.memo(function ProtecoesPanel() {
   }
 
   return (
-    <div className="mt-5 flex w-full flex-col gap-5">
+    <div className="mt-5 flex w-full flex-col gap-5 iris-corners p-3.5">
       <BadgeBlock titulo="Proteção" itens={protecoes} setItens={setProtecoes} itensExtras={protecoesExtras} />
 
       <BadgeBlock titulo="Resistências" itens={resistencias} setItens={setResistencias} itensExtras={resistenciasExtras} />

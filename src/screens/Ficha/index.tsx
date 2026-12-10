@@ -1069,11 +1069,12 @@ const DefesaPanel = React.memo(function DefesaPanel() {
           <div className="relative flex h-[60px] w-[66px] items-center justify-center drop-shadow-[0_0_8px_rgba(34,197,94,0.16)] transition-all duration-200 group-hover:drop-shadow-[0_0_10px_rgba(34,197,94,0.45)]">
             <svg
               viewBox="0 0 54 48"
+              preserveAspectRatio="none"
               className="pointer-events-none absolute inset-0 h-full w-full"
               fill="none"
             >
               <polygon
-                points="14,3 52,3 40,45 2,45"
+                points="11,2 53,2 43,46 1,46"
                 fill="#09090b"
                 stroke="white"
                 strokeWidth="2"
@@ -1088,7 +1089,7 @@ const DefesaPanel = React.memo(function DefesaPanel() {
               className="phosphor-focus relative z-10 w-12 bg-transparent text-center text-xl font-black text-white outline-none"
             />
           </div>
-          <div className="status-tab-rough-3 -mt-2.5 -ml-2.5 relative z-20 bg-white pl-2.5 pr-3.5 py-[2px] select-none flex items-center">
+          <div className="status-tab-rough-3 -mt-2.5 -translate-x-1 relative z-20 bg-white pl-2.5 pr-4 py-[2px] select-none flex items-center">
             <span className="block translate-y-[2px] font-display text-[11px] font-bold uppercase tracking-wider text-zinc-950 leading-tight">
               Esquiva
             </span>

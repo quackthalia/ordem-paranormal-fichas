@@ -1,4 +1,5 @@
 import React, { useCallback, useState, useRef, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useRPG } from '../../context/RPGContext';
 import { NEX_OPTIONS, CORES_ELEMENTOS, obterElementoOpressor } from '../../utils/rpgRules';
@@ -621,13 +622,14 @@ function BarraStatus({
           <AnimatePresence>
             {isMachucado && !modoAjuste && (
               <motion.div
-                initial={{ opacity: 0, scale: 1.35, rotate: -8 }}
-                animate={{ opacity: 1, scale: 1, rotate: -3 }}
-                exit={{ opacity: 0, scale: 0.9, rotate: -3 }}
+                initial={{ opacity: 0, x: -8, scale: 0.94 }}
+                animate={{ opacity: 1, x: 0, scale: 1 }}
+                exit={{ opacity: 0, x: -8, scale: 0.94 }}
                 transition={{ duration: 0.2, ease: 'easeOut' }}
-                className="mb-1 -ml-1 select-none border-[1.5px] border-red-500/85 bg-red-950/35 px-2 py-[2px] shadow-[0_0_8px_rgba(239,68,68,0.28)]"
+                className="status-tab-rough-2 -ml-3.5 -mb-[6px] bg-red-600 pl-3 pr-5 pt-0.5 pb-[6px] select-none flex items-center gap-1.5 drop-shadow-[0_0_8px_rgba(239,68,68,0.55)]"
               >
-                <span className="block translate-y-[1px] font-display text-[10px] font-bold uppercase tracking-[0.18em] text-red-400 leading-tight">
+                <span className="h-1.5 w-1.5 rounded-full bg-white animate-pulse shrink-0" aria-hidden="true" />
+                <span className="block translate-y-[1.5px] font-display text-[10px] font-bold uppercase tracking-[0.14em] text-white leading-tight">
                   Machucado
                 </span>
               </motion.div>
@@ -756,22 +758,34 @@ function BarraStatus({
           </div>
         ) : (
           <div
-            className={`chamfer-bar-outer p-[1.5px] transition-all duration-300 ease-out ${isMachucado ? 'bg-red-600' : 'bg-white'} ${hasTemp ? 'w-[71.5%]' : 'w-full'}`}
+            className={`chamfer-bar-outer p-[1.5px] transition-all duration-300 ease-out ${isMachucado ? 'bg-red-500' : 'bg-white'} ${hasTemp ? 'w-[71.5%]' : 'w-full'}`}
           >
             <div className="chamfer-bar-inner relative flex items-center justify-between overflow-hidden bg-zinc-900 p-2.5">
-              {/* Listras diagonais sutis na parte vazia quando Machucado */}
-              {isMachucado && (
-                <div
-                  className="pointer-events-none absolute inset-0 machucado-hazard-stripes"
-                  aria-hidden="true"
-                />
-              )}
-
               {/* Preenchimento sólido proporcional (a parte vazia fica cinza) */}
               <div
                 className={`pointer-events-none absolute inset-y-0 left-0 transition-all duration-300 ease-out ${tema.preenchimento}`}
                 style={{ width: `${percentual}%` }}
               />
+
+              {/* Linha de ECG (batimento cardíaco) discreta quando Machucado */}
+              {isMachucado && (
+                <svg
+                  viewBox="0 0 320 40"
+                  preserveAspectRatio="none"
+                  className="pointer-events-none absolute inset-0 h-full w-full z-[2]"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M 0 22 L 58 22 L 66 22 L 72 17 L 78 24 L 84 6 L 91 34 L 97 19 L 103 22 L 178 22 L 186 22 L 192 17 L 198 24 L 204 6 L 211 34 L 217 19 L 223 22 L 320 22"
+                    fill="none"
+                    stroke="rgba(248, 113, 113, 0.55)"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="machucado-ecg-line"
+                  />
+                </svg>
+              )}
 
               <div className="relative z-10 flex items-center gap-0.5 shrink-0">
                 <button onClick={() => alterarStatus(-5)} className={btnSeta} title="-5">«</button>
@@ -838,6 +852,27 @@ function BarraStatus({
           </div>
         )}
       </div>
+      {/* VINHETA VERMELHA SUTIL NAS BORDAS DA TELA (MACHUCADO / MORRENDO) */}
+      {titulo === 'Vida' && typeof document !== 'undefined' && createPortal(
+        <AnimatePresence>
+          {(isMachucado || isMorrendo) && (
+            <motion.div
+              key="vida-vignette"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.45, ease: 'easeInOut' }}
+              className="pointer-events-none fixed inset-0 z-40"
+              aria-hidden="true"
+            >
+              <div
+                className={`h-full w-full ${isMorrendo ? 'morrendo-screen-vignette' : 'machucado-screen-vignette'}`}
+              />
+            </motion.div>
+          )}
+        </AnimatePresence>,
+        document.body
+      )}
     </div>
   );
 }

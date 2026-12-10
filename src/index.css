@@ -380,12 +380,42 @@ body:has(.fixed.inset-0) {
   animation: ecg-trace 2.2s linear infinite;
 }
 
-.machucado-hazard-stripes {
-  background-image: repeating-linear-gradient(
-    -45deg,
-    rgba(220, 38, 38, 0.18) 0px,
-    rgba(220, 38, 38, 0.18) 5px,
-    transparent 5px,
-    transparent 13px
+@keyframes machucado-vignette-pulse {
+  0%, 100% {
+    opacity: 0.45;
+  }
+  14% {
+    opacity: 0.92;
+  }
+  26% {
+    opacity: 0.52;
+  }
+  38% {
+    opacity: 0.8;
+  }
+  58% {
+    opacity: 0.45;
+  }
+}
+
+.machucado-screen-vignette {
+  background: radial-gradient(
+    ellipse at center,
+    transparent 58%,
+    rgba(153, 27, 27, 0.16) 82%,
+    rgba(127, 29, 29, 0.36) 100%
   );
+  box-shadow: inset 0 0 85px rgba(185, 28, 28, 0.32);
+  animation: machucado-vignette-pulse 2.2s ease-in-out infinite;
+}
+
+.morrendo-screen-vignette {
+  background: radial-gradient(
+    ellipse at center,
+    transparent 50%,
+    rgba(153, 27, 27, 0.24) 78%,
+    rgba(127, 29, 29, 0.5) 100%
+  );
+  box-shadow: inset 0 0 110px rgba(185, 28, 28, 0.48);
+  animation: machucado-vignette-pulse 1.6s ease-in-out infinite;
 }

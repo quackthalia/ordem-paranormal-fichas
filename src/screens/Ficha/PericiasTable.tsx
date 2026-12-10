@@ -2,7 +2,7 @@ import React from 'react';
 import { useRPG } from '../../context/RPGContext';
 import type { AtributoKey } from '../../types';
 import { CustomSelect } from '../../components/CustomSelect';
-import { BonusCondicionaisPanel, type ResumoDadoPericia } from './BonusCondicionaisPanel';
+import { BonusCondicionaisPanel } from './BonusCondicionaisPanel';
 import { motion, AnimatePresence } from 'framer-motion';
 
 // Cores por grau de treino: destreinado (0) → treinado (5) → veterano (10) → expert (15)
@@ -329,7 +329,7 @@ export const PericiasTable: React.FC = React.memo(() => {
     return resultado;
   };
 
-  const { deltasDados, fontesDadosMap, resumoDadosPericias } = React.useMemo(() => {
+  const { deltasDados, fontesDadosMap } = React.useMemo(() => {
     const periciaBonusTrilha = trilhasHook.trilhaSelecionada && jaTinhaPericiaTrilha
       ? (
           trilhasHook.trilhaSelecionada.Codigo_Trilha === 16 && poderesExtras['agente_secreto_pericia']
@@ -392,16 +392,7 @@ export const PericiasTable: React.FC = React.memo(() => {
       }
     }
 
-    const resumo: ResumoDadoPericia[] = Object.entries(deltas)
-      .filter(([, delta]) => delta !== 0)
-      .sort(([a], [b]) => a.localeCompare(b, 'pt-BR'))
-      .map(([pericia, delta]) => ({
-        pericia,
-        delta,
-        fontes: fontesMap[pericia] || [],
-      }));
-
-    return { deltasDados: deltas, fontesDadosMap: fontesMap, resumoDadosPericias: resumo };
+    return { deltasDados: deltas, fontesDadosMap: fontesMap };
   }, [
     trilhasHook.trilhaSelecionada,
     jaTinhaPericiaTrilha,
@@ -517,31 +508,24 @@ export const PericiasTable: React.FC = React.memo(() => {
               <circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none" />
             </svg>
             <span>Modificadores</span>
-            {resumoDadosPericias.length > 0 && (
-              <span className="text-[10px] font-bold text-green-400/90 tracking-normal">
-                ({resumoDadosPericias.length})
-              </span>
-            )}
           </button>
         )}
       </div>
 
       {/* PAINEL INLINE DE MODIFICADORES DE DADOS */}
-      <AnimatePresence initial={false}>
-        {modificadoresAberto && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden"
-          >
-            <div className="mb-3.5 rounded-sm border border-green-950/70 bg-[#050806]/65 px-2.5 py-2.5">
-              <BonusCondicionaisPanel resumoDadosPericias={resumoDadosPericias} />
+      <div
+        className={`grid transition-[grid-template-rows,opacity] duration-[600ms] ease-in-out ${
+          modificadoresAberto ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0 pointer-events-none'
+        }`}
+      >
+        <div className="overflow-hidden">
+          <div className="pb-3.5">
+            <div className="rounded-sm border border-green-950/70 bg-[#050806]/65 px-2.5 py-2.5">
+              <BonusCondicionaisPanel />
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          </div>
+        </div>
+      </div>
 
       {/* TABELA */}
       <div className="w-full flex-1 min-w-0">

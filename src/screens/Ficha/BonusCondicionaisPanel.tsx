@@ -1,17 +1,7 @@
 ﻿import React from 'react';
 import { useRPG } from '../../context/RPGContext';
 
-export interface ResumoDadoPericia {
-  pericia: string;
-  delta: number;
-  fontes: string[];
-}
-
-interface BonusCondicionaisPanelProps {
-  resumoDadosPericias?: ResumoDadoPericia[];
-}
-
-export const BonusCondicionaisPanel: React.FC<BonusCondicionaisPanelProps> = ({ resumoDadosPericias = [] }) => {
+export const BonusCondicionaisPanel: React.FC = () => {
   const { 
     regrasAutomaticasAtivas,
     bonusDadosCondicionais, setBonusDadosCondicionais,
@@ -224,46 +214,6 @@ export const BonusCondicionaisPanel: React.FC<BonusCondicionaisPanelProps> = ({ 
               }
             }}
           />
-        </div>
-
-        {/* APLICADOS NAS PERÍCIAS */}
-        <div className="flex flex-col gap-2">
-          <div className="flex items-center justify-between border-b border-zinc-800/80 pb-1">
-            <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-zinc-200">
-              Aplicados nas Perícias
-            </span>
-            {resumoDadosPericias.length > 0 && (
-              <span className="text-[10px] font-bold text-green-400/90">
-                {resumoDadosPericias.length}
-              </span>
-            )}
-          </div>
-          {resumoDadosPericias.length > 0 ? (
-            <div className="flex flex-col gap-1.5">
-              {resumoDadosPericias.map(item => (
-                <div
-                  key={item.pericia}
-                  className="flex items-center justify-between gap-2 rounded border border-zinc-800/70 bg-zinc-950/50 px-2.5 py-1.5 text-xs"
-                >
-                  <div className="flex flex-col min-w-0">
-                    <span className="font-bold text-zinc-100 truncate">{item.pericia}</span>
-                    <span className="text-[10px] text-zinc-400 truncate">{item.fontes.join(' • ')}</span>
-                  </div>
-                  <span
-                    className={`shrink-0 font-black text-xs ${
-                      item.delta > 0 ? 'text-green-400' : 'text-red-400'
-                    }`}
-                  >
-                    {item.delta > 0 ? `+${item.delta}d20` : `${item.delta}d20`}
-                  </span>
-                </div>
-              ))}
-            </div>
-          ) : (
-            <p className="text-xs text-zinc-500 italic px-1">
-              Nenhum modificador fixo de dados aplicado nas perícias.
-            </p>
-          )}
         </div>
     </div>
   );

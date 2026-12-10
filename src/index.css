@@ -379,3 +379,13 @@ body:has(.fixed.inset-0) {
   stroke-dasharray: 170 210;
   animation: ecg-trace 2.2s linear infinite;
 }
+
+.machucado-hazard-stripes {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(220, 38, 38, 0.18) 0px,
+    rgba(220, 38, 38, 0.18) 5px,
+    transparent 5px,
+    transparent 13px
+  );
+}

@@ -966,7 +966,7 @@ const DefesaPanel = React.memo(function DefesaPanel() {
         <div className="relative -ml-9 flex flex-1 min-w-0 flex-col">
           <div className="relative z-0 flex items-end">
             <div className="status-tab-rough-1 -mb-[6px] bg-white pl-12 pr-8 pt-1 pb-[6px] select-none flex items-center">
-              <span className="block font-display text-[13px] uppercase tracking-[0.15em] text-zinc-950 leading-tight">
+              <span className="block font-display text-[13px] font-bold uppercase tracking-[0.15em] text-zinc-950 leading-tight">
                 Defesa
               </span>
             </div>
@@ -1058,7 +1058,7 @@ const DefesaPanel = React.memo(function DefesaPanel() {
             />
           </div>
           <div className="status-tab-rough-2 -mt-2.5 ml-1.5 relative z-20 bg-white pl-2 pr-4 py-[2px] select-none flex items-center">
-            <span className="block font-display text-[11px] uppercase tracking-wider text-zinc-950 leading-tight">
+            <span className="block font-display text-[11px] font-bold uppercase tracking-wider text-zinc-950 leading-tight">
               Bloqueio
             </span>
           </div>
@@ -1089,7 +1089,7 @@ const DefesaPanel = React.memo(function DefesaPanel() {
             />
           </div>
           <div className="status-tab-rough-3 -mt-2.5 ml-1 relative z-20 bg-white pl-2 pr-4 py-[2px] select-none flex items-center">
-            <span className="block font-display text-[11px] uppercase tracking-wider text-zinc-950 leading-tight">
+            <span className="block font-display text-[11px] font-bold uppercase tracking-wider text-zinc-950 leading-tight">
               Esquiva
             </span>
           </div>

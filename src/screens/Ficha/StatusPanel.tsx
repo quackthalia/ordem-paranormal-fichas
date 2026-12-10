@@ -121,7 +121,7 @@ export const StatusPanel: React.FC = React.memo(() => {
             </span>
           </div>
           <div className="status-tab-rough-2 -mt-2.5 ml-1.5 relative z-20 bg-white pl-2.5 pr-4 py-[2px] select-none flex items-center">
-            <span className="block font-display text-[11px] uppercase tracking-wider text-zinc-950 leading-tight">
+            <span className="block font-display text-[11px] font-bold uppercase tracking-wider text-zinc-950 leading-tight">
               PE/Turno
             </span>
           </div>
@@ -148,7 +148,7 @@ export const StatusPanel: React.FC = React.memo(() => {
               </span>
             </div>
             <div className="status-tab-rough-3 -mt-2.5 ml-1.5 relative z-20 bg-white pl-2.5 pr-4 py-[2px] select-none flex items-center">
-              <span className="block font-display text-[11px] uppercase tracking-wider text-teal-800 leading-tight">
+              <span className="block font-display text-[11px] font-bold uppercase tracking-wider text-teal-800 leading-tight">
                 PP/Turno
               </span>
             </div>
@@ -208,7 +208,7 @@ export const StatusPanel: React.FC = React.memo(() => {
         >
           <div className="relative z-0 flex w-full items-end justify-center pl-3">
             <div className={`status-tab-rough-1 -mb-[5px] pl-4 pr-6 pt-0.5 pb-[5px] select-none flex items-center justify-center ${sobrecarregado ? 'bg-red-500' : 'bg-white'}`}>
-              <span className={`block font-display text-[11px] uppercase tracking-wider leading-tight ${sobrecarregado ? 'text-white' : 'text-zinc-950'}`}>
+              <span className={`block font-display text-[11px] font-bold uppercase tracking-wider leading-tight ${sobrecarregado ? 'text-white' : 'text-zinc-950'}`}>
                 Deslocamento
               </span>
             </div>
@@ -614,7 +614,7 @@ function BarraStatus({
       <div className="relative z-0 flex h-8 items-end justify-between">
         <div className="flex items-end gap-2">
           <div className={`${tema.tabClass} -ml-2.5 -mb-[6px] bg-white pl-3 pr-7 pt-1 pb-[6px] select-none flex items-center`}>
-            <span className="block font-display text-[13px] uppercase tracking-[0.12em] text-zinc-950 leading-tight">
+            <span className="block font-display text-[13px] font-bold uppercase tracking-[0.12em] text-zinc-950 leading-tight">
               {titulo}
             </span>
           </div>

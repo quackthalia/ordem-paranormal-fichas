@@ -3,7 +3,6 @@ import { useRPG } from '../../context/RPGContext';
 import type { AtributoKey } from '../../types';
 import { CustomSelect } from '../../components/CustomSelect';
 import { BonusCondicionaisPanel } from './BonusCondicionaisPanel';
-import { motion, AnimatePresence } from 'framer-motion';
 
 // Cores por grau de treino: destreinado (0) → treinado (5) → veterano (10) → expert (15)
 const COR_TREINO: Record<number, string> = {
@@ -417,8 +416,8 @@ export const PericiasTable: React.FC = React.memo(() => {
         </h3>
       </div>
 
-      <div ref={opcoesRef} className="w-full h-6 mb-3.5 2xl:mb-4 flex items-center justify-between gap-2 px-0.5">
-        <div className="flex items-center gap-2.5 min-w-0">
+      <div ref={opcoesRef} className="w-full mb-3.5 2xl:mb-4 px-0.5">
+        <div className="w-full h-6 flex items-center justify-between gap-2">
           <button
             type="button"
             onClick={() => setMostrarOpcoes(!mostrarOpcoes)}
@@ -450,41 +449,6 @@ export const PericiasTable: React.FC = React.memo(() => {
             )}
           </button>
 
-          <AnimatePresence>
-            {mostrarOpcoes && (
-              <motion.div
-                initial={{ opacity: 0, x: -10 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -10 }}
-                transition={{ duration: 0.18, ease: 'easeOut' }}
-                className="flex items-center gap-2.5 whitespace-nowrap overflow-x-auto custom-scrollbar"
-              >
-                <label className="flex cursor-pointer items-center gap-1.5 text-[10px] uppercase tracking-wider text-zinc-300 font-bold hover:text-white transition-colors select-none">
-                  <input
-                    type="checkbox"
-                    className="cursor-pointer accent-green-600"
-                    checked={regrasAtivas}
-                    onChange={(e) => setRegrasAtivas(e.target.checked)}
-                  />
-                  {regrasAtivas ? 'Regras Ativas' : 'Modo Livre'}
-                </label>
-                {regrasAtivas && (
-                  <>
-                    <span className="h-3 w-[1px] bg-zinc-800" aria-hidden="true" />
-                    <span className={`text-[10px] uppercase tracking-wider font-bold select-none ${limites.maxTreinadas - totais.totalTreinadasUsadas < 0 ? 'text-red-400' : 'text-emerald-400'}`}>
-                      Treinar: {limites.maxTreinadas - totais.totalTreinadasUsadas}
-                    </span>
-                    <span className={`text-[10px] uppercase tracking-wider font-bold select-none ${limites.maxUpgrades - totais.totalUpgradesGastos < 0 ? 'text-red-400' : 'text-amber-400'}`}>
-                      Upgrades: {limites.maxUpgrades - totais.totalUpgradesGastos}
-                    </span>
-                  </>
-                )}
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
-
-        {!mostrarOpcoes && (
           <button
             type="button"
             onClick={() => setModificadoresAberto(prev => !prev)}
@@ -509,7 +473,39 @@ export const PericiasTable: React.FC = React.memo(() => {
             </svg>
             <span>Modificadores</span>
           </button>
-        )}
+        </div>
+
+        {/* SUB-LINHA DE REGRAS (EXPANDIDA PELA ENGRENAGEM) */}
+        <div
+          className={`grid transition-[grid-template-rows,opacity] duration-300 ease-in-out ${
+            mostrarOpcoes ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0 pointer-events-none'
+          }`}
+        >
+          <div className="overflow-hidden">
+            <div className="pt-2 pb-0.5 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-green-950/60 mt-1.5">
+              <label className="flex cursor-pointer items-center gap-1.5 text-[10px] uppercase tracking-wider text-zinc-300 font-bold hover:text-white transition-colors select-none">
+                <input
+                  type="checkbox"
+                  className="cursor-pointer accent-green-600"
+                  checked={regrasAtivas}
+                  onChange={(e) => setRegrasAtivas(e.target.checked)}
+                />
+                {regrasAtivas ? 'Regras Ativas' : 'Modo Livre'}
+              </label>
+              {regrasAtivas && (
+                <>
+                  <span className="h-3 w-[1px] bg-zinc-800" aria-hidden="true" />
+                  <span className={`text-[10px] uppercase tracking-wider font-bold select-none ${limites.maxTreinadas - totais.totalTreinadasUsadas < 0 ? 'text-red-400' : 'text-emerald-400'}`}>
+                    Treinar: {limites.maxTreinadas - totais.totalTreinadasUsadas}
+                  </span>
+                  <span className={`text-[10px] uppercase tracking-wider font-bold select-none ${limites.maxUpgrades - totais.totalUpgradesGastos < 0 ? 'text-red-400' : 'text-cyan-400'}`}>
+                    Upgrades: {limites.maxUpgrades - totais.totalUpgradesGastos}
+                  </span>
+                </>
+              )}
+            </div>
+          </div>
+        </div>
       </div>
 
       {/* PAINEL INLINE DE MODIFICADORES DE DADOS */}

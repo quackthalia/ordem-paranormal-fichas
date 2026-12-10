@@ -3,6 +3,7 @@ import { useRPG } from '../../context/RPGContext';
 import type { AtributoKey } from '../../types';
 import { CustomSelect } from '../../components/CustomSelect';
 import { BonusCondicionaisPanel } from './BonusCondicionaisPanel';
+import { motion, AnimatePresence } from 'framer-motion';
 
 // Cores por grau de treino: destreinado (0) → treinado (5) → veterano (10) → expert (15)
 const COR_TREINO: Record<number, string> = {
@@ -416,8 +417,8 @@ export const PericiasTable: React.FC = React.memo(() => {
         </h3>
       </div>
 
-      <div ref={opcoesRef} className="w-full mb-3.5 2xl:mb-4 px-0.5">
-        <div className="w-full h-6 flex items-center justify-between gap-2">
+      <div ref={opcoesRef} className="w-full h-6 mb-3.5 2xl:mb-4 flex items-center justify-between gap-2 px-0.5">
+        <div className="flex items-center gap-1.5 2xl:gap-2 min-w-0">
           <button
             type="button"
             onClick={() => setMostrarOpcoes(!mostrarOpcoes)}
@@ -449,63 +450,64 @@ export const PericiasTable: React.FC = React.memo(() => {
             )}
           </button>
 
-          <button
-            type="button"
-            onClick={() => setModificadoresAberto(prev => !prev)}
-            className={`group inline-flex items-center gap-1.5 bg-transparent border-none p-0 text-[11px] font-semibold uppercase tracking-widest transition-colors duration-200 select-none cursor-pointer shrink-0 ${
-              modificadoresAberto ? 'text-green-400' : 'text-zinc-400 hover:text-zinc-100'
-            }`}
-            title="Mostrar/ocultar Modificadores de Dados"
-          >
-            <svg
-              className={`h-3.5 w-3.5 transition-colors ${
-                modificadoresAberto ? 'text-green-400' : 'text-zinc-500 group-hover:text-green-400'
-              }`}
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2" />
-              <circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none" />
-            </svg>
-            <span>Modificadores</span>
-          </button>
+          <AnimatePresence>
+            {mostrarOpcoes && (
+              <motion.div
+                initial={{ opacity: 0, x: -10 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -10 }}
+                transition={{ duration: 0.18, ease: 'easeOut' }}
+                className="flex items-center gap-1.5 2xl:gap-2 whitespace-nowrap overflow-x-auto custom-scrollbar"
+              >
+                <label className="flex cursor-pointer items-center gap-1 text-[9.5px] 2xl:text-[10px] uppercase tracking-wide 2xl:tracking-wider text-zinc-300 font-bold hover:text-white transition-colors select-none">
+                  <input
+                    type="checkbox"
+                    className="cursor-pointer accent-green-600"
+                    checked={regrasAtivas}
+                    onChange={(e) => setRegrasAtivas(e.target.checked)}
+                  />
+                  {regrasAtivas ? 'Regras' : 'Livre'}
+                </label>
+                {regrasAtivas && (
+                  <>
+                    <span className="h-3 w-[1px] bg-zinc-800" aria-hidden="true" />
+                    <span className={`text-[9.5px] 2xl:text-[10px] uppercase tracking-wide 2xl:tracking-wider font-bold select-none ${limites.maxTreinadas - totais.totalTreinadasUsadas < 0 ? 'text-red-400' : 'text-emerald-400'}`}>
+                      Treinar: {limites.maxTreinadas - totais.totalTreinadasUsadas}
+                    </span>
+                    <span className={`text-[9.5px] 2xl:text-[10px] uppercase tracking-wide 2xl:tracking-wider font-bold select-none ${limites.maxUpgrades - totais.totalUpgradesGastos < 0 ? 'text-red-400' : 'text-cyan-400'}`}>
+                      Upgrades: {limites.maxUpgrades - totais.totalUpgradesGastos}
+                    </span>
+                  </>
+                )}
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
 
-        {/* SUB-LINHA DE REGRAS (EXPANDIDA PELA ENGRENAGEM) */}
-        <div
-          className={`grid transition-[grid-template-rows,opacity] duration-300 ease-in-out ${
-            mostrarOpcoes ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0 pointer-events-none'
+        <button
+          type="button"
+          onClick={() => setModificadoresAberto(prev => !prev)}
+          className={`group inline-flex items-center gap-1.5 bg-transparent border-none p-0 text-[10px] 2xl:text-[11px] font-semibold uppercase tracking-wider 2xl:tracking-widest transition-colors duration-200 select-none cursor-pointer shrink-0 ${
+            modificadoresAberto ? 'text-green-400' : 'text-zinc-400 hover:text-zinc-100'
           }`}
+          title="Mostrar/ocultar Modificadores de Dados"
         >
-          <div className="overflow-hidden">
-            <div className="pt-2 pb-0.5 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-green-950/60 mt-1.5">
-              <label className="flex cursor-pointer items-center gap-1.5 text-[10px] uppercase tracking-wider text-zinc-300 font-bold hover:text-white transition-colors select-none">
-                <input
-                  type="checkbox"
-                  className="cursor-pointer accent-green-600"
-                  checked={regrasAtivas}
-                  onChange={(e) => setRegrasAtivas(e.target.checked)}
-                />
-                {regrasAtivas ? 'Regras Ativas' : 'Modo Livre'}
-              </label>
-              {regrasAtivas && (
-                <>
-                  <span className="h-3 w-[1px] bg-zinc-800" aria-hidden="true" />
-                  <span className={`text-[10px] uppercase tracking-wider font-bold select-none ${limites.maxTreinadas - totais.totalTreinadasUsadas < 0 ? 'text-red-400' : 'text-emerald-400'}`}>
-                    Treinar: {limites.maxTreinadas - totais.totalTreinadasUsadas}
-                  </span>
-                  <span className={`text-[10px] uppercase tracking-wider font-bold select-none ${limites.maxUpgrades - totais.totalUpgradesGastos < 0 ? 'text-red-400' : 'text-cyan-400'}`}>
-                    Upgrades: {limites.maxUpgrades - totais.totalUpgradesGastos}
-                  </span>
-                </>
-              )}
-            </div>
-          </div>
-        </div>
+          <svg
+            className={`h-3.5 w-3.5 transition-colors ${
+              modificadoresAberto ? 'text-green-400' : 'text-zinc-500 group-hover:text-green-400'
+            }`}
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2" />
+            <circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none" />
+          </svg>
+          <span>Modificadores</span>
+        </button>
       </div>
 
       {/* PAINEL INLINE DE MODIFICADORES DE DADOS */}

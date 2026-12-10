@@ -290,18 +290,6 @@ export const PericiasTable: React.FC = React.memo(() => {
   const [modificadoresAberto, setModificadoresAberto] = React.useState(false);
   const [mostrarOpcoes, setMostrarOpcoes] = React.useState(false);
   const [profissaoExpandida, setProfissaoExpandida] = React.useState(false);
-  const opcoesRef = React.useRef<HTMLDivElement>(null);
-
-  React.useEffect(() => {
-    if (!mostrarOpcoes) return;
-    const handleClickOutside = (e: MouseEvent) => {
-      if (opcoesRef.current && !opcoesRef.current.contains(e.target as Node)) {
-        setMostrarOpcoes(false);
-      }
-    };
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, [mostrarOpcoes]);
 
   const [editingProfIndex, setEditingProfIndex] = React.useState<number | null>(null);
   
@@ -417,7 +405,7 @@ export const PericiasTable: React.FC = React.memo(() => {
         </h3>
       </div>
 
-      <div ref={opcoesRef} className="w-full h-6 mb-3.5 2xl:mb-4 flex items-center justify-between gap-2 px-0.5">
+      <div className="w-full h-6 mb-3.5 2xl:mb-4 flex items-center justify-between gap-2 px-0.5">
         <div className="flex items-center gap-1.5 2xl:gap-2 min-w-0">
           <button
             type="button"

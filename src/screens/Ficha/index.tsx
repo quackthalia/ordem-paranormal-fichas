@@ -502,18 +502,6 @@ const NIVEL_OPTIONS = Array.from({ length: 20 }, (_, i) => i + 1);
 const AtributosFicha = React.memo(function AtributosFicha() {
   const [opcoesAbertas, setOpcoesAbertas] = React.useState(false);
   const [nexDraft, setNexDraft] = React.useState<string | null>(null);
-  const opcoesRef = React.useRef<HTMLDivElement>(null);
-
-  React.useEffect(() => {
-    if (!opcoesAbertas) return;
-    const handleClickOutside = (e: MouseEvent) => {
-      if (opcoesRef.current && !opcoesRef.current.contains(e.target as Node)) {
-        setOpcoesAbertas(false);
-      }
-    };
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, [opcoesAbertas]);
   const { 
     atributos, setAtributos, bonusAtributos, setBonusAtributos, bloquearLetras, atributosFinais, 
     nex, setNex, regras, regrasAtivasAtributos, setRegrasAtivasAtributos, pontosRestantes, alterarAtributo, nivel, setNivel,
@@ -590,7 +578,7 @@ const AtributosFicha = React.memo(function AtributosFicha() {
 
   return (
     <div className="mb-0 mt-1 flex flex-col items-center w-full relative iris-corners px-3 pt-2 pb-3">
-      <div ref={opcoesRef} className="w-full h-7 mb-2 flex justify-end items-center gap-2.5 z-50 px-1">
+      <div className="w-full h-7 mb-2 flex justify-end items-center gap-2.5 z-50 px-1">
         <AnimatePresence>
           {opcoesAbertas && (
             <motion.div

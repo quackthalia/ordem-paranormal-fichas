@@ -514,7 +514,7 @@ export const PericiasTable: React.FC = React.memo(() => {
 
       {/* PAINEL INLINE DE MODIFICADORES DE DADOS */}
       <div
-        className={`grid transition-[grid-template-rows,opacity] duration-[600ms] ease-in-out ${
+        className={`grid transition-[grid-template-rows,opacity] duration-[350ms] ease-in-out ${
           modificadoresAberto ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0 pointer-events-none'
         }`}
       >

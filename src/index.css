@@ -420,8 +420,19 @@ body:has(.fixed.inset-0) {
   background: radial-gradient(
     ellipse at center,
     transparent 50%,
-    rgba(153, 27, 27, 0.22) 78%,
-    rgba(127, 29, 29, 0.45) 100%
+    rgba(153, 27, 27, 0.24) 78%,
+    rgba(127, 29, 29, 0.48) 100%
   );
-  box-shadow: inset 0 0 105px rgba(185, 28, 28, 0.42);
+  box-shadow: inset 0 0 105px rgba(185, 28, 28, 0.45);
+  animation: machucado-vignette-pulse 3s ease-in-out infinite;
+}
+
+.morto-screen-vignette {
+  background: radial-gradient(
+    ellipse at center,
+    transparent 46%,
+    rgba(69, 10, 10, 0.34) 76%,
+    rgba(24, 6, 6, 0.68) 100%
+  );
+  box-shadow: inset 0 0 120px rgba(127, 29, 29, 0.52);
 }

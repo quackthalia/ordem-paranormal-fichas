@@ -852,24 +852,39 @@ function BarraStatus({
           </div>
         )}
       </div>
-      {/* VINHETA VERMELHA SUTIL NAS BORDAS DA TELA (MACHUCADO / MORRENDO) */}
+      {/* VINHETA VERMELHA SUTIL NAS BORDAS DA TELA (MACHUCADO / MORRENDO / MORTO) */}
       {titulo === 'Vida' && typeof document !== 'undefined' && createPortal(
         <AnimatePresence>
-          {(isMachucado || isMorrendo) && (
-            <motion.div
-              key="vida-vignette"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.45, ease: 'easeInOut' }}
-              className="machucado-vignette-overlay"
-              aria-hidden="true"
-            >
-              <div
-                className={`h-full w-full ${isMorrendo ? 'morrendo-screen-vignette' : 'machucado-screen-vignette'}`}
-              />
-            </motion.div>
-          )}
+          {(isMachucado || isMorrendo) && (() => {
+            const isMorto = Boolean(isMorrendo && morrendoCount >= maxMorrendo);
+            const duracaoMorrendo = 3.0 + (morrendoCount / Math.max(1, maxMorrendo - 1)) * 2.8;
+            return (
+              <motion.div
+                key="vida-vignette"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.45, ease: 'easeInOut' }}
+                className="machucado-vignette-overlay"
+                aria-hidden="true"
+              >
+                <div
+                  className={`h-full w-full ${
+                    isMorto
+                      ? 'morto-screen-vignette'
+                      : isMorrendo
+                      ? 'morrendo-screen-vignette'
+                      : 'machucado-screen-vignette'
+                  }`}
+                  style={
+                    isMorrendo && !isMorto
+                      ? { animationDuration: `${duracaoMorrendo.toFixed(2)}s` }
+                      : undefined
+                  }
+                />
+              </motion.div>
+            );
+          })()}
         </AnimatePresence>,
         document.body
       )}

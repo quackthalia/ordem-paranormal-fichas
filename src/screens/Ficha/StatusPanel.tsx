@@ -206,8 +206,8 @@ export const StatusPanel: React.FC = React.memo(() => {
           title={sobrecarregado ? 'Sobrecarregado: –3m de deslocamento' : undefined}
           className="group ml-auto flex flex-col items-start"
         >
-          <div className="relative z-20 flex w-full items-end justify-center pl-3">
-            <div className={`status-tab-rough-1 -mb-[2px] pl-4 pr-6 pt-1 pb-[3px] select-none flex items-center justify-center ${sobrecarregado ? 'bg-red-500' : 'bg-white'}`}>
+          <div className="relative z-20 flex w-full items-end justify-center pl-0.5">
+            <div className={`status-tab-rough-1 -mb-[2px] pl-5 pr-6 pt-1 pb-[3px] select-none flex items-center justify-center ${sobrecarregado ? 'bg-red-500' : 'bg-white'}`}>
               <span className={`block translate-y-[1px] font-display text-[11px] font-bold uppercase tracking-wider leading-tight ${sobrecarregado ? 'text-white' : 'text-zinc-950'}`}>
                 Deslocamento
               </span>

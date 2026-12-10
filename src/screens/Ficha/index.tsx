@@ -1088,7 +1088,7 @@ const DefesaPanel = React.memo(function DefesaPanel() {
               className="phosphor-focus relative z-10 w-12 bg-transparent text-center text-xl font-black text-white outline-none"
             />
           </div>
-          <div className="status-tab-rough-3 -mt-2.5 ml-1 relative z-20 bg-white pl-2 pr-4 py-[2px] select-none flex items-center">
+          <div className="status-tab-rough-3 -mt-2.5 -ml-2.5 relative z-20 bg-white pl-2.5 pr-3.5 py-[2px] select-none flex items-center">
             <span className="block translate-y-[2px] font-display text-[11px] font-bold uppercase tracking-wider text-zinc-950 leading-tight">
               Esquiva
             </span>

@@ -420,9 +420,8 @@ body:has(.fixed.inset-0) {
   background: radial-gradient(
     ellipse at center,
     transparent 50%,
-    rgba(153, 27, 27, 0.24) 78%,
-    rgba(127, 29, 29, 0.5) 100%
+    rgba(153, 27, 27, 0.22) 78%,
+    rgba(127, 29, 29, 0.45) 100%
   );
-  box-shadow: inset 0 0 110px rgba(185, 28, 28, 0.48);
-  animation: machucado-vignette-pulse 1.6s ease-in-out infinite;
+  box-shadow: inset 0 0 105px rgba(185, 28, 28, 0.42);
 }

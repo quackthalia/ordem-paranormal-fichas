@@ -334,3 +334,48 @@ body:has(.fixed.inset-0) {
     0px 36%
   );
 }
+
+/* Alerta visual de estado Machucado (Monitor I.R.I.S.) */
+@keyframes machucado-heartbeat {
+  0%, 100% {
+    filter: drop-shadow(0 0 6px rgba(239, 68, 68, 0.25));
+  }
+  14% {
+    filter: drop-shadow(0 0 13px rgba(239, 68, 68, 0.72));
+  }
+  26% {
+    filter: drop-shadow(0 0 6px rgba(239, 68, 68, 0.3));
+  }
+  38% {
+    filter: drop-shadow(0 0 11px rgba(239, 68, 68, 0.58));
+  }
+  58% {
+    filter: drop-shadow(0 0 6px rgba(239, 68, 68, 0.25));
+  }
+}
+
+.machucado-bar-glow {
+  animation: machucado-heartbeat 2.2s ease-in-out infinite;
+}
+
+@keyframes ecg-trace {
+  0% {
+    stroke-dashoffset: 380;
+    opacity: 0.25;
+  }
+  15% {
+    opacity: 0.75;
+  }
+  80% {
+    opacity: 0.75;
+  }
+  100% {
+    stroke-dashoffset: -380;
+    opacity: 0.15;
+  }
+}
+
+.machucado-ecg-line {
+  stroke-dasharray: 170 210;
+  animation: ecg-trace 2.2s linear infinite;
+}

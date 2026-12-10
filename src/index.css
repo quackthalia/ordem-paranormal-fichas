@@ -398,6 +398,13 @@ body:has(.fixed.inset-0) {
   }
 }
 
+.machucado-vignette-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+}
+
 .machucado-screen-vignette {
   background: radial-gradient(
     ellipse at center,

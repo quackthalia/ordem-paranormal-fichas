@@ -862,7 +862,7 @@ function BarraStatus({
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.45, ease: 'easeInOut' }}
-              className="pointer-events-none fixed inset-0 z-40"
+              className="machucado-vignette-overlay"
               aria-hidden="true"
             >
               <div

@@ -3059,7 +3059,7 @@ return (
                                     {hab.elemento}
                                   </span>
                                 )}
-                                <span className="status-tab-rough-2 inline-flex items-center bg-white pl-2 pr-3.5 py-[2px] select-none">
+                                <span className="status-tag-rough inline-flex items-center bg-white pl-2 pr-3 py-[2px] select-none">
                                   <span className="block translate-y-[1px] font-display text-[9.5px] font-bold uppercase tracking-wider text-zinc-950 leading-tight">
                                     {hab.tipo}
                                   </span>

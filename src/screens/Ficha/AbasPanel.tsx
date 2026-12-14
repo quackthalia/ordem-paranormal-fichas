@@ -1497,8 +1497,8 @@ const AbasPanelInner: React.FC = () => {
                   minDropdownWidth={140}
                   className={`!rounded-none border px-3 py-1.5 text-xs font-bold transition ${
                     filtroTipoHabilidade !== 'todas'
-                      ? 'border-green-500/75 bg-green-950/40 text-green-300'
-                      : 'border-zinc-700/90 bg-[#090a0b] text-zinc-200 hover:border-green-600/70'
+                      ? 'border-green-500/80 bg-green-950/40 text-green-300'
+                      : 'border-green-900/80 bg-[#090a0b] text-zinc-200 hover:border-green-500/80'
                   }`}
                   options={[
                     { value: 'todas', label: 'Todos' },
@@ -1512,7 +1512,7 @@ const AbasPanelInner: React.FC = () => {
                   ]}
                 />
               </div>
-              <button onClick={() => setModalExtraAberto(true)} className="whitespace-nowrap border border-zinc-700/90 bg-[#090a0b] px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-zinc-200 transition hover:border-green-500/80 hover:text-green-300">+ Adicionar</button>
+              <button onClick={() => setModalExtraAberto(true)} className="whitespace-nowrap border border-green-800/85 bg-[#090a0b] px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-zinc-200 transition hover:border-green-500 hover:text-green-300">+ Adicionar</button>
             </div>
 
             <div className="flex flex-1 flex-col gap-0 overflow-y-auto pr-1 min-h-0 custom-scrollbar">
@@ -1545,8 +1545,8 @@ const AbasPanelInner: React.FC = () => {
 
                 return (
                   <div key={categoria} className="mb-5">
-                    <div className="mb-2.5 flex items-center gap-2.5">
-                      <span className="h-1.5 w-1.5 rotate-45 bg-green-500 shrink-0" aria-hidden="true" />
+                    <div className="mb-2.5 flex items-center gap-2">
+                      <span className="font-mono text-xs font-bold text-green-400 leading-none select-none shrink-0" aria-hidden="true">&gt;</span>
                       <span className="font-display text-[11.5px] uppercase tracking-[0.16em] text-white translate-y-[1px] shrink-0">
                         {rotuloCategoria[categoria]}
                       </span>
@@ -1612,7 +1612,7 @@ const AbasPanelInner: React.FC = () => {
                                   setNexModalAberto(hab.nexDoSlot ?? (extrairKeyDoId(hab.id) as number));
                                 }
                               }}
-                              className="group flex w-full cursor-pointer flex-col overflow-hidden border border-dashed border-zinc-700 border-l-[3px] border-l-green-500/85 bg-[#090a0b]/80 transition hover:border-green-500/80 hover:bg-zinc-900/80"
+                              className="group flex w-full cursor-pointer flex-col overflow-hidden border border-dashed border-green-900/75 border-l-[3px] border-l-green-500/85 bg-[#090a0b]/80 transition hover:border-green-500/85 hover:bg-zinc-900/80"
                               style={{ borderLeftStyle: 'solid' }}
                             >
                               <div className="flex items-center justify-between gap-3 bg-zinc-900/60 px-4 py-3 transition group-hover:bg-zinc-800/60">
@@ -1654,7 +1654,7 @@ const AbasPanelInner: React.FC = () => {
                           const isSemi = rawAuto === 'semi';
 
                           return (
-                            <div key={hab.id} className="mb-2 overflow-hidden border border-zinc-800/90 border-l-[3px] border-l-green-500/85 bg-[#090a0b]/90">
+                            <div key={hab.id} className="mb-2 overflow-hidden border border-green-900/65 border-l-[3px] border-l-green-500/85 bg-[#090a0b]/90 transition-colors hover:border-green-700/75">
                               <div
                                 onClick={() => setHabilidadesExpandidas(prev => 
                                   prev.includes(`dominar_card_${slotKey}`) 
@@ -1993,7 +1993,7 @@ const AbasPanelInner: React.FC = () => {
                           const nexLevels = isVersatilidade ? [10] : [10, 40, 65, 99];
                           
                           return (
-                            <div key={hab.id} className="mb-2 overflow-hidden border border-zinc-800/90 border-l-[3px] border-l-green-500/85 bg-[#090a0b]/90">
+                            <div key={hab.id} className="mb-2 overflow-hidden border border-green-900/65 border-l-[3px] border-l-green-500/85 bg-[#090a0b]/90 transition-colors hover:border-green-700/75">
                               <div
                                 onClick={() => trilhasHook.toggleTrilhaExpandida(isVersatilidade ? t.Codigo_Trilha + 10000 : t.Codigo_Trilha)}
                                 className="flex cursor-pointer flex-col bg-zinc-900/65 px-4 py-3 transition hover:bg-zinc-800/65"
@@ -3034,7 +3034,7 @@ return (
 
                         return (
                           <div key={hab.id}
-                            className={`semi-card overflow-hidden border border-zinc-800/90 border-l-[3px] bg-[#090a0b]/90 transition-colors ${estaExpandida ? 'border-zinc-700/90' : ''} ${corBordaLeft}`}
+                            className={`semi-card overflow-hidden border border-l-[3px] bg-[#090a0b]/90 transition-colors ${estaExpandida ? 'border-green-600/75' : 'border-green-900/60 hover:border-green-700/70'} ${corBordaLeft}`}
                           >
                             <div onClick={() => {
                               setHabilidadesExpandidas(prev =>
@@ -3344,8 +3344,8 @@ return (
 
                           return sortedKeys.map(el => (
                             <div key={el} className="flex flex-col gap-2.5">
-                              <div className={`flex items-center gap-2.5 ${el !== sortedKeys[0] ? 'mt-3 mb-1' : 'mb-1'}`}>
-                                <span className="h-1.5 w-1.5 rotate-45 shrink-0" style={{ background: el === 'Sem Elemento' || el === 'Disponível' ? '#71717a' : obterCorBadge(el) }}></span>
+                              <div className={`flex items-center gap-2 ${el !== sortedKeys[0] ? 'mt-3 mb-1' : 'mb-1'}`}>
+                                <span className="font-mono text-[11px] font-bold leading-none select-none shrink-0" style={{ color: el === 'Sem Elemento' || el === 'Disponível' ? '#71717a' : obterCorBadge(el) }}>&gt;</span>
                                 <span className="text-[10px] font-bold uppercase tracking-[0.15em] text-zinc-400">{el}</span>
                                 <div className="flex-1 border-t border-zinc-800/70" />
                               </div>

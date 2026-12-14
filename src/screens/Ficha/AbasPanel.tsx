@@ -1497,8 +1497,8 @@ const AbasPanelInner: React.FC = () => {
                   minDropdownWidth={140}
                   className={`!rounded-none border px-3 py-1.5 text-xs font-bold transition ${
                     filtroTipoHabilidade !== 'todas'
-                      ? 'border-green-500/80 bg-green-950/40 text-green-300'
-                      : 'border-green-900/80 bg-[#090a0b] text-zinc-200 hover:border-green-500/80'
+                      ? 'border-green-400 bg-green-950/40 text-green-300'
+                      : 'border-green-500/80 bg-[#090a0b] text-zinc-200 hover:border-green-400'
                   }`}
                   options={[
                     { value: 'todas', label: 'Todos' },

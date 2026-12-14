@@ -178,7 +178,12 @@ const ArmaCombateCard: React.FC<ArmaCombateCardProps> = React.memo(({ armaInv, e
 
   const isAcrobacia = armaInv.id === 'golpe-desarmado-acrobacia-virtual' || arma.Nome_Item?.toLowerCase().includes('acrobata') || arma.Nome_Item?.toLowerCase().includes('acrobacia');
   const isPontaria = ['arremesso', 'disparo', 'fogo'].some(t => arma.Tipo_Arma?.toLowerCase().includes(t));
-  const pericia = isAcrobacia ? 'Acrobacia' : (isPontaria ? 'Pontaria' : 'Luta');
+  const defaultPericia = isAcrobacia ? 'Acrobacia' : (isPontaria ? 'Pontaria' : 'Luta');
+  const [pericia, setPericia] = React.useState(defaultPericia);
+  const periciasOptions = React.useMemo(
+    () => Object.keys(periciasHook?.pericias || {}).sort((a, b) => a.localeCompare(b, 'pt-BR')).map(nome => ({ label: nome, value: nome })),
+    [periciasHook?.pericias]
+  );
   const isAgil = arma['Agil?'] || isPontaria || isAcrobacia;
   const effectiveNivel = regras['nex_experiencia'] ? nivel : Math.floor(nex / 5);
   const temMiraElite = (trilhasHook.trilhaSelecionada?.Codigo_Trilha === 6 && (regras['nex_experiencia'] ? effectiveNivel >= 2 : effectiveNex >= 10)) || (trilhasHook.versatilidadeSelecionada?.Codigo_Trilha === 6 && (regras['nex_experiencia'] ? effectiveNivel >= 10 : effectiveNex >= 50));
@@ -520,20 +525,18 @@ const ArmaCombateCard: React.FC<ArmaCombateCardProps> = React.memo(({ armaInv, e
     }
   });
 
-  const headerParts: string[] = [];
+  const danoHeaderSegments: { texto: string; tipo: string }[] = [];
   dadosPorTipo.forEach((d, i) => {
-    let v = d.valor;
+    let v = d.valor.replace(/\[.*?\]/g, '');
     if (i > 0 && !v.startsWith('+') && !v.startsWith('-')) v = '+' + v;
-    headerParts.push(v);
+    danoHeaderSegments.push({ texto: v, tipo: d.tipo });
   });
   Object.entries(flatPorTipo).forEach(([tipo, total]) => {
     if (total !== 0) {
       const sign = total > 0 ? '+' : '';
-      headerParts.push(`${sign}${total}`);
+      danoHeaderSegments.push({ texto: `${sign}${total}`, tipo });
     }
   });
-
-  const danoHeader = headerParts.join('');
 
   const danoStrComMovimento = (isAcrobacia && (danoDeMovimento || 0) > 0) ? `${danoStrFull}+${danoDeMovimento}` : danoStrFull;
   const danoMedioPrincipal = arma.Nome_Item === 'Arcabuz dos Moretti' ? { normal: 'Veja Texto', critico: 'Veja Texto' } as any : calcularDanoMedio(danoStrComMovimento, multCrit);
@@ -625,6 +628,17 @@ const ArmaCombateCard: React.FC<ArmaCombateCardProps> = React.memo(({ armaInv, e
     if (e.includes('medo')) return 'text-white';
     if (e.includes('varia') || e.includes('lista')) return 'text-blue-500';
     return 'text-zinc-400';
+  };
+
+  const getCorDanoHeader = (el: string) => {
+    const e = el?.toLowerCase() || '';
+    if (e.includes('sangue')) return 'text-red-500';
+    if (e.includes('morte')) return 'text-zinc-400';
+    if (e.includes('energia')) return 'text-purple-400';
+    if (e.includes('conhec')) return 'text-yellow-400';
+    if (e.includes('medo')) return 'text-white';
+    if (e.includes('varia') || e.includes('lista')) return 'text-blue-400';
+    return 'text-zinc-100';
   };
 
   const getCorElementoBorda = (el: string) => {
@@ -740,7 +754,16 @@ const ArmaCombateCard: React.FC<ArmaCombateCardProps> = React.memo(({ armaInv, e
             </span>
             <span className="mx-2 text-zinc-500">|</span>
             <span>
-              <span className="font-bold text-green-400">Dano:</span> <span className="font-semibold text-zinc-100">{danoHeader.replace(/\[.*?\]/g, '') || '-'}</span>
+              <span className="font-bold text-green-400">Dano:</span>{' '}
+              <span className="font-semibold">
+                {danoHeaderSegments.length > 0
+                  ? danoHeaderSegments.map((seg, idx) => (
+                      <span key={idx} className={getCorDanoHeader(seg.tipo)}>
+                        {seg.texto}
+                      </span>
+                    ))
+                  : <span className="text-zinc-100">-</span>}
+              </span>
             </span>
             <span className="mx-2 text-zinc-500">|</span>
             {isLancadorGranadas ? (
@@ -877,7 +900,18 @@ const ArmaCombateCard: React.FC<ArmaCombateCardProps> = React.memo(({ armaInv, e
 
             <div className="px-2 flex flex-col gap-0.5 min-w-0">
               <span className="text-[9px] font-bold uppercase tracking-[0.14em] text-zinc-500">Perícia</span>
-              <span className="text-xs font-bold text-zinc-100 truncate">{pericia}</span>
+              <div className="flex items-center min-w-0">
+                <CustomSelect
+                  value={pericia}
+                  onChange={setPericia}
+                  options={periciasOptions.length > 0 ? periciasOptions : [{ label: pericia, value: pericia }]}
+                  align="left"
+                  minDropdownWidth={145}
+                  className="!p-0 !min-h-0 !border-b !border-dashed !border-green-600/70 !border-t-0 !border-x-0 !rounded-none !bg-transparent text-xs text-green-400 font-bold hover:!text-green-300 transition-colors"
+                  wrapperClassName="w-fit max-w-full"
+                  hideIcon={true}
+                />
+              </div>
             </div>
 
             <div className="px-2 flex flex-col gap-0.5 min-w-0">

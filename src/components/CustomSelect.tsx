@@ -43,34 +43,39 @@ export function CustomSelect({ value, onChange, options, className = '', wrapper
     };
   }, [isOpen]);
 
-  // Posicionamento do dropdown em modo portal (abre para cima se não couber embaixo)
+  const calcularPos = React.useCallback(() => {
+    const rect = containerRef.current?.getBoundingClientRect();
+    if (!rect) return null;
+    const alturaMax = 240 + 8;
+    const espacoAbaixo = window.innerHeight - rect.bottom;
+    const openUp = espacoAbaixo < alturaMax && rect.top > espacoAbaixo;
+
+    const minW = minDropdownWidth ?? (isCentered ? 64 : 0);
+    const finalWidth = Math.max(rect.width, minW);
+
+    let left = rect.left;
+    if (isCentered && finalWidth > rect.width) {
+      left = rect.left - (finalWidth - rect.width) / 2;
+    } else if (isRight && finalWidth > rect.width) {
+      left = rect.right - finalWidth;
+    }
+    left = Math.max(8, Math.min(left, window.innerWidth - finalWidth - 8));
+
+    return {
+      top: openUp ? undefined : rect.bottom + 4,
+      bottom: openUp ? window.innerHeight - rect.top + 4 : undefined,
+      left,
+      width: finalWidth,
+      openUp,
+    };
+  }, [isCentered, isRight, minDropdownWidth]);
+
+  // Posicionamento do dropdown em modo portal (atualiza em scroll/resize)
   useLayoutEffect(() => {
     if (!portal || !isOpen) return;
     const atualizar = () => {
-      const rect = containerRef.current?.getBoundingClientRect();
-      if (!rect) return;
-      const alturaMax = 240 + 8;
-      const espacoAbaixo = window.innerHeight - rect.bottom;
-      const openUp = espacoAbaixo < alturaMax && rect.top > espacoAbaixo;
-
-      const minW = minDropdownWidth ?? (isCentered ? 64 : 0);
-      const finalWidth = Math.max(rect.width, minW);
-
-      let left = rect.left;
-      if (isCentered && finalWidth > rect.width) {
-        left = rect.left - (finalWidth - rect.width) / 2;
-      } else if (isRight && finalWidth > rect.width) {
-        left = rect.right - finalWidth;
-      }
-      left = Math.max(8, Math.min(left, window.innerWidth - finalWidth - 8));
-
-      setPos({
-        top: openUp ? undefined : rect.bottom + 4,
-        bottom: openUp ? window.innerHeight - rect.top + 4 : undefined,
-        left,
-        width: finalWidth,
-        openUp,
-      });
+      const next = calcularPos();
+      if (next) setPos(next);
     };
     atualizar();
     window.addEventListener('scroll', atualizar, true);
@@ -79,7 +84,7 @@ export function CustomSelect({ value, onChange, options, className = '', wrapper
       window.removeEventListener('scroll', atualizar, true);
       window.removeEventListener('resize', atualizar);
     };
-  }, [portal, isOpen, isCentered, isRight, minDropdownWidth]);
+  }, [portal, isOpen, calcularPos]);
 
   // Normaliza as opções para o formato {value, label}
   const normalizedOptions = options.map(opt => 
@@ -141,7 +146,14 @@ export function CustomSelect({ value, onChange, options, className = '', wrapper
     <div className={`relative ${textAlignment} ${wrapperClassName}`} ref={containerRef}>
       <button
         type="button"
-        onClick={() => setIsOpen(!isOpen)}
+        onClick={(e) => {
+          e.stopPropagation();
+          if (!isOpen && portal) {
+            const next = calcularPos();
+            if (next) setPos(next);
+          }
+          setIsOpen(!isOpen);
+        }}
         className={unstyled 
           ? `flex w-full items-center ${hideIcon ? 'justify-center' : 'justify-between'} ${textAlignment} text-sm text-zinc-100 outline-none transition ${className}`
           : `flex w-full items-center ${hideIcon ? 'justify-center' : 'justify-between'} ${textAlignment} rounded border border-zinc-700 bg-zinc-900 px-3 py-1.5 text-sm text-zinc-100 outline-none hover:border-zinc-500 focus:border-green-600 transition ${className}`
@@ -167,19 +179,17 @@ export function CustomSelect({ value, onChange, options, className = '', wrapper
               <motion.div
                 key="custom-select-portal-menu"
                 ref={dropdownRef}
-                initial={{ opacity: 0, y: pos.openUp ? 6 : -6, scale: 0.98 }}
+                initial={{ opacity: 0, y: pos.openUp ? 4 : -4 }}
                 animate={{
                   opacity: 1,
                   y: 0,
-                  scale: 1,
-                  transition: { duration: 0.18, ease: [0.16, 1, 0.3, 1] },
+                  transition: { duration: 0.14, ease: 'easeOut' },
                 }}
                 exit={{
                   opacity: 0,
-                  y: pos.openUp ? 4 : -4,
-                  scale: 0.98,
+                  y: pos.openUp ? 3 : -3,
                   pointerEvents: 'none',
-                  transition: { duration: 0.14, ease: 'easeIn' },
+                  transition: { duration: 0.1, ease: 'easeIn' },
                 }}
                 style={{
                   position: 'fixed',
@@ -187,9 +197,8 @@ export function CustomSelect({ value, onChange, options, className = '', wrapper
                   top: pos.top,
                   bottom: pos.bottom,
                   width: pos.width,
-                  transformOrigin: pos.openUp ? 'bottom center' : 'top center',
                 }}
-                className="z-[1000] overflow-hidden rounded-lg border border-zinc-700/80 bg-zinc-900/95 backdrop-blur-md shadow-2xl shadow-black"
+                className="z-[1000] overflow-hidden rounded-sm border border-zinc-700/90 bg-zinc-950/95 backdrop-blur-md shadow-2xl shadow-black"
               >
                 {lista}
               </motion.div>

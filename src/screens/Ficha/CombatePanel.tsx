@@ -1,5 +1,5 @@
 import React from 'react';
-import { TriangleAlert, Plus } from 'lucide-react';
+import { TriangleAlert, Plus, Zap } from 'lucide-react';
 import { useRPG } from '../../context/RPGContext';
 import type { ArmaInventario } from '../../types';
 import { Collapse } from '../../components/Collapse';
@@ -672,7 +672,7 @@ const ArmaCombateCard: React.FC<ArmaCombateCardProps> = React.memo(({ armaInv, e
               )}
               {arma['Agil?'] && (
               <span className="relative group/agil cursor-help">
-                <span className="text-sm text-yellow-400">⚡</span>
+                <Zap color="#facc15" className="h-3.5 w-3.5 text-yellow-400 inline-block align-middle shrink-0" strokeWidth={2.2} />
                 <span className="absolute left-full top-0 -mt-1 ml-2 opacity-0 invisible group-hover/agil:opacity-100 group-hover/agil:visible transition-all duration-300 group-hover/agil:delay-500 delay-0 w-52 p-2 bg-[#080d0a] border border-green-900/80 text-xs text-zinc-200 z-50 text-center shadow-lg pointer-events-none">
                   Permite que você aplique sua Agilidade em vez de sua Força em testes de ataque e rolagens de dano.
                 </span>

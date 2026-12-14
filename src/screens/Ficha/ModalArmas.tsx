@@ -1,5 +1,5 @@
 import React from 'react';
-import { TriangleAlert } from 'lucide-react';
+import { TriangleAlert, Zap } from 'lucide-react';
 import { useState, useMemo , useRef, useEffect} from 'react';
 import { useRPG } from '../../context/RPGContext';
 import type { Arma } from '../../types';
@@ -314,7 +314,7 @@ export function ModalArmas({ isEmbedded, aberto, onFechar }: ModalArmasProps) {
                       <div className="flex items-center gap-2 flex-shrink-0">
                         {arma['Agil?'] && (
                           <span className="relative group/agil cursor-help">
-                            <span className="text-sm text-yellow-400">⚡</span>
+                            <Zap color="#facc15" className="h-3.5 w-3.5 text-yellow-400 inline-block align-middle shrink-0" strokeWidth={2.2} />
                             <span className="absolute right-0 top-full mt-1 opacity-0 invisible group-hover/agil:opacity-100 group-hover/agil:visible transition-all duration-300 group-hover/agil:delay-500 delay-0 w-48 p-2 bg-zinc-800 border border-zinc-700 text-xs text-zinc-300 rounded z-50 text-center shadow-lg pointer-events-none">
                               Permite que você aplique sua Agilidade em vez de sua Força em testes de ataque e rolagens de dano.
                             </span>
@@ -420,7 +420,7 @@ export function ModalArmas({ isEmbedded, aberto, onFechar }: ModalArmasProps) {
                       <div className="flex items-center gap-2 flex-shrink-0">
                         {arma['Agil?'] && (
                           <span className="relative group/agil cursor-help">
-                            <span className="text-sm text-yellow-400">⚡</span>
+                            <Zap color="#facc15" className="h-3.5 w-3.5 text-yellow-400 inline-block align-middle shrink-0" strokeWidth={2.2} />
                             <span className="absolute right-0 top-full mt-1 opacity-0 invisible group-hover/agil:opacity-100 group-hover/agil:visible transition-all duration-300 group-hover/agil:delay-500 delay-0 w-48 p-2 bg-zinc-800 border border-zinc-700 text-xs text-zinc-300 rounded z-50 text-center shadow-lg pointer-events-none">
                               Permite que você aplique sua Agilidade em vez de sua Força em testes de ataque e rolagens de dano.
                             </span>

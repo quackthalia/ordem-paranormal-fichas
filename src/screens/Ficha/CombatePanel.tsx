@@ -612,7 +612,7 @@ const ArmaCombateCard: React.FC<ArmaCombateCardProps> = React.memo(({ armaInv, e
             )}
             {!hasProficiencia && (
               <span className="relative group/prof cursor-help">
-                <TriangleAlert className="h-3.5 w-3.5 text-amber-400 inline-block align-middle shrink-0" strokeWidth={2.2} />
+                <TriangleAlert color="#facc15" className="h-3.5 w-3.5 text-yellow-400 inline-block align-middle shrink-0" strokeWidth={2.2} />
                 <span className="absolute left-full top-0 -mt-1 ml-2 opacity-0 invisible group-hover/prof:opacity-100 group-hover/prof:visible transition-all duration-300 group-hover/prof:delay-500 delay-0 w-52 p-2 bg-[#080d0a] border border-green-900/80 text-xs text-zinc-200 z-50 text-center shadow-lg pointer-events-none">
                   Você não possui proficiência com esta arma, recebendo -2d20 em testes de ataque com ela.
                 </span>
@@ -935,16 +935,20 @@ export const CombatePanel: React.FC = React.memo(() => {
     );
   }
 
-  const renderWeaponList = (lista: ArmaInventario[], titulo: string) => {
+  const renderWeaponList = (lista: ArmaInventario[], titulo: string, tabVariant: 'status-tab-rough-1' | 'status-tab-rough-2') => {
     if (lista.length === 0) return null;
     return (
       <div className="flex flex-col gap-2.5">
-        <div className="flex items-center gap-2 px-0.5 mt-1 mb-0.5">
-          <span className="h-1.5 w-1.5 rotate-45 bg-green-500/85 shrink-0" aria-hidden="true" />
-          <h3 className="font-display text-xs font-bold text-zinc-200 uppercase tracking-[0.18em] shrink-0 translate-y-[1px]">
-            {titulo}
-          </h3>
-          <span className="h-[1.5px] flex-1 bg-gradient-to-r from-green-500/45 via-green-900/35 to-transparent" aria-hidden="true" />
+        <div className="flex items-end mt-1 mb-0.5">
+          <div className={`${tabVariant} relative z-10 bg-white pl-3 pr-6 pt-1 pb-[3px] select-none flex items-center shrink-0`}>
+            <h3 className="block translate-y-[1.5px] font-display text-[11px] font-bold text-zinc-950 uppercase tracking-[0.14em] leading-tight">
+              {titulo}
+            </h3>
+          </div>
+          <span
+            className="-ml-2 mb-[1px] h-[2px] flex-1 bg-gradient-to-r from-green-500/75 via-green-800/40 to-transparent"
+            aria-hidden="true"
+          />
         </div>
         {lista.map((armaInv: ArmaInventario) => (
           <ArmaCombateCard 
@@ -979,8 +983,8 @@ export const CombatePanel: React.FC = React.memo(() => {
 
   return (
     <div className="flex flex-1 flex-col gap-6 p-2">
-      {renderWeaponList(armasCorpoACorpo, 'Ataques Corpo a Corpo')}
-      {renderWeaponList(armasFogo, 'Ataques à Distância')}
+      {renderWeaponList(armasCorpoACorpo, 'Ataques Corpo a Corpo', 'status-tab-rough-1')}
+      {renderWeaponList(armasFogo, 'Ataques à Distância', 'status-tab-rough-2')}
       {modalMunicoesAberto && (
         <ModalMunicoes
           onFechar={() => setModalMunicoesAberto(false)}

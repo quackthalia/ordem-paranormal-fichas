@@ -1518,7 +1518,7 @@ const AbasPanelInner: React.FC = () => {
             <div className="flex flex-1 flex-col gap-0 overflow-y-auto pr-1 min-h-0 custom-scrollbar">
               {ordemCategorias
                 .filter(cat => filtroTipoHabilidade === 'todas' || cat === filtroTipoHabilidade)
-                .map(categoria => {
+                .map((categoria, catIdx) => {
                 const itensDaCategoria = habilidadesFiltradas.filter(h => h.categoria === categoria);
                 if (itensDaCategoria.length === 0) return null;
 
@@ -1543,14 +1543,21 @@ const AbasPanelInner: React.FC = () => {
                   });
                 }
 
+                const tabVariants = ['status-tab-rough-1', 'status-tab-rough-2', 'status-tab-rough-3'] as const;
+                const tabVariant = tabVariants[catIdx % tabVariants.length];
+
                 return (
                   <div key={categoria} className="mb-5">
-                    <div className="mb-2.5 flex items-center gap-2.5">
-                      <span className="h-1.5 w-1.5 rotate-45 bg-green-500/85 shrink-0" aria-hidden="true" />
-                      <span className="font-display text-[11px] font-bold uppercase tracking-[0.16em] text-zinc-200 translate-y-[1px] shrink-0">
-                        {rotuloCategoria[categoria]}
-                      </span>
-                      <div className="h-[1px] flex-1 bg-gradient-to-r from-green-500/45 via-zinc-800/80 to-transparent" />
+                    <div className="mb-2.5 flex items-end">
+                      <div className={`${tabVariant} relative z-10 bg-white pl-3 pr-6 pt-1 pb-[3px] select-none flex items-center shrink-0`}>
+                        <span className="block translate-y-[1.5px] font-display text-[11px] font-bold uppercase tracking-[0.14em] text-zinc-950 leading-tight">
+                          {rotuloCategoria[categoria]}
+                        </span>
+                      </div>
+                      <span
+                        className="ml-2.5 mb-[2px] h-[2px] flex-1 bg-gradient-to-r from-green-500/75 via-green-800/40 to-transparent"
+                        aria-hidden="true"
+                      />
                     </div>
 
                     <div className="flex flex-col gap-2.5">

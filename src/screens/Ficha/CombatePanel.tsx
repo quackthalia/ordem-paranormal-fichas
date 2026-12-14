@@ -558,15 +558,15 @@ const ArmaCombateCard: React.FC<ArmaCombateCardProps> = React.memo(({ armaInv, e
         aria-hidden="true"
         className={`pointer-events-none absolute inset-0 combat-card-outer p-[1px] transition-colors duration-200 ${
           estaExpandida
-            ? 'bg-zinc-600/90'
-            : 'bg-zinc-800/90 group-hover/card:bg-zinc-700'
+            ? 'bg-green-500/80'
+            : 'bg-green-800/75 group-hover/card:bg-green-500/70'
         }`}
       >
         <div
           className={`h-full w-full combat-card-inner border-l-[3px] transition-colors duration-200 ${
             estaExpandida
-              ? 'bg-zinc-900/85 border-l-green-500/85'
-              : 'bg-zinc-950/85 border-l-zinc-700 group-hover/card:bg-zinc-900/75 group-hover/card:border-l-green-600/80'
+              ? 'bg-zinc-900/85 border-l-green-400'
+              : 'bg-zinc-950/90 border-l-green-600/85 group-hover/card:bg-zinc-900/80 group-hover/card:border-l-green-400'
           }`}
         />
       </div>

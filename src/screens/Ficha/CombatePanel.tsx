@@ -629,13 +629,13 @@ const ArmaCombateCard: React.FC<ArmaCombateCardProps> = React.memo(({ armaInv, e
 
   const getCorElementoBorda = (el: string) => {
     const e = el?.toLowerCase() || '';
-    if (e.includes('sangue')) return 'border-l-red-500/85 bg-red-950/15';
-    if (e.includes('morte')) return 'border-l-zinc-400/85 bg-zinc-900/80';
-    if (e.includes('energia')) return 'border-l-purple-500/85 bg-purple-950/15';
-    if (e.includes('conhec')) return 'border-l-yellow-500/85 bg-yellow-950/15';
-    if (e.includes('medo')) return 'border-l-white/85 bg-zinc-900/70';
-    if (e.includes('varia') || e.includes('lista')) return 'border-l-blue-500/85 bg-blue-950/15';
-    return 'border-l-green-500/75 bg-[#0a0f0c]';
+    if (e.includes('sangue')) return 'bg-red-500/70';
+    if (e.includes('morte')) return 'bg-zinc-400/70';
+    if (e.includes('energia')) return 'bg-purple-500/70';
+    if (e.includes('conhec')) return 'bg-yellow-500/70';
+    if (e.includes('medo')) return 'bg-white/75';
+    if (e.includes('varia') || e.includes('lista')) return 'bg-blue-500/70';
+    return 'bg-zinc-700/90';
   };
 
   return (
@@ -797,7 +797,7 @@ const ArmaCombateCard: React.FC<ArmaCombateCardProps> = React.memo(({ armaInv, e
 
           {/* MUNIÇÃO / RITUAL ACOPLADO */}
           {(((arma.Tipo_Arma?.toLowerCase() !== 'corpo a corpo' && arma.Tipo_Arma?.toLowerCase() !== 'corpo-a-corpo') || arma.Nome_Item?.trim().toLowerCase() === 'a antena' || arma.Nome_Item?.trim().toLowerCase() === 'a antena\r') && arma.Tipo_Arma && armaInv.id !== 'arma-energetica-esguia-virtual' && !(arma.Nome_Item?.toLowerCase().includes('arcabuz dos moretti') || arma.Nome_Item?.toLowerCase().includes('fuzil alheio'))) && (
-            <div className="flex flex-col gap-1.5 border border-zinc-800/90 border-l-2 border-l-green-500/80 bg-[#0b0f0d] px-2.5 py-1.5">
+            <div className="flex flex-col gap-1.5 border-b border-zinc-800/90 pb-2">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2 min-w-0">
                   <span className="text-[9px] font-bold uppercase tracking-[0.14em] text-green-400 shrink-0">
@@ -864,24 +864,24 @@ const ArmaCombateCard: React.FC<ArmaCombateCardProps> = React.memo(({ armaInv, e
             </div>
           )}
 
-          {/* GRADE DE CÉLULAS TÁTICAS */}
-          <div className={`grid gap-1.5 ${
+          {/* FAIXA DE ATRIBUTOS DA ARMA (GRADE ABERTA ESTILO DOSSIÊ) */}
+          <div className={`grid border-y border-zinc-800/90 divide-x divide-zinc-800/80 py-1.5 ${
             arma.Alcance_Item && arma.Alcance_Item.trim() !== '-'
               ? 'grid-cols-2 sm:grid-cols-4'
               : 'grid-cols-3'
           }`}>
-            <div className="border border-zinc-800/90 border-t-2 border-t-green-600/75 bg-[#0b0e0c] px-2 py-1.5 flex flex-col gap-0.5 min-w-0">
-              <span className="text-[9px] font-bold uppercase tracking-[0.14em] text-zinc-400">Ataque</span>
+            <div className="px-2 first:pl-0.5 flex flex-col gap-0.5 min-w-0">
+              <span className="text-[9px] font-bold uppercase tracking-[0.14em] text-zinc-500">Ataque</span>
               <span className={`text-xs font-bold tabular-nums ${bonusAtaque > 0 ? 'text-green-400' : 'text-zinc-100'}`}>{bonusAtaqueStr}</span>
             </div>
 
-            <div className="border border-zinc-800/90 border-t-2 border-t-zinc-600/80 bg-[#0c0d0e] px-2 py-1.5 flex flex-col gap-0.5 min-w-0">
-              <span className="text-[9px] font-bold uppercase tracking-[0.14em] text-zinc-400">Perícia</span>
+            <div className="px-2 flex flex-col gap-0.5 min-w-0">
+              <span className="text-[9px] font-bold uppercase tracking-[0.14em] text-zinc-500">Perícia</span>
               <span className="text-xs font-bold text-zinc-100 truncate">{pericia}</span>
             </div>
 
-            <div className="border border-zinc-800/90 border-t-2 border-t-green-600/75 bg-[#0b0e0c] px-2 py-1.5 flex flex-col gap-0.5 min-w-0">
-              <span className="text-[9px] font-bold uppercase tracking-[0.14em] text-zinc-400">Atributo</span>
+            <div className="px-2 flex flex-col gap-0.5 min-w-0">
+              <span className="text-[9px] font-bold uppercase tracking-[0.14em] text-zinc-500">Atributo</span>
               <div className="flex items-center">
                 <CustomSelect
                   value={atributoDano}
@@ -895,42 +895,44 @@ const ArmaCombateCard: React.FC<ArmaCombateCardProps> = React.memo(({ armaInv, e
             </div>
 
             {arma.Alcance_Item && arma.Alcance_Item.trim() !== '-' && (
-              <div className="border border-zinc-800/90 border-t-2 border-t-zinc-600/80 bg-[#0c0d0e] px-2 py-1.5 flex flex-col gap-0.5 min-w-0">
-                <span className="text-[9px] font-bold uppercase tracking-[0.14em] text-zinc-400">Alcance</span>
+              <div className="px-2 flex flex-col gap-0.5 min-w-0">
+                <span className="text-[9px] font-bold uppercase tracking-[0.14em] text-zinc-500">Alcance</span>
                 <span className="text-xs font-bold text-zinc-100 truncate">{alcance}</span>
-              </div>
-            )}
-
-            {isAcrobacia && (
-              <div className="col-span-full border border-zinc-800/90 border-l-2 border-l-green-500/80 bg-[#0b0e0c] px-2.5 py-1.5 flex items-center justify-between">
-                <span className="text-[9px] font-bold uppercase tracking-[0.14em] text-zinc-400">Dano de Movimento</span>
-                <span className="text-xs font-bold text-green-400">+{danoDeMovimento}</span>
               </div>
             )}
           </div>
 
-          {/* COMPOSIÇÃO DE DANO (CÉLULAS COM ACENTO POR TIPO/ELEMENTO) */}
+          {isAcrobacia && (
+            <div className="flex items-center justify-between border-b border-zinc-800/80 pb-1.5 px-0.5">
+              <span className="text-[9px] font-bold uppercase tracking-[0.14em] text-zinc-400">Dano de Movimento</span>
+              <span className="text-xs font-bold text-green-400">+{danoDeMovimento}</span>
+            </div>
+          )}
+
+          {/* COMPOSIÇÃO DE DANO (BADGES CHANFRADAS NO PADRÃO DA FICHA) */}
           {parsedDano.length > 0 && (
             <div className="mt-1 flex flex-col gap-2">
               <div className="flex items-center gap-2">
                 <span className="text-[9px] font-bold uppercase tracking-[0.16em] text-zinc-400 shrink-0">
                   Composição de Dano
                 </span>
-                <span className="h-[1px] flex-1 bg-zinc-800/90" aria-hidden="true" />
+                <span className="h-[1px] flex-1 bg-zinc-800/80" aria-hidden="true" />
               </div>
-              <div className="flex flex-wrap gap-1.5">
+              <div className="flex flex-wrap gap-2">
                 {parsedDano.map((pd, index) => (
                   <div
                     key={index}
-                    className={`border border-zinc-800/90 border-l-2 px-2.5 py-1.5 flex flex-col gap-0.5 min-w-[78px] ${getCorElementoBorda(pd.tipo)}`}
+                    className={`badge-chamfer-outer p-[1px] ${getCorElementoBorda(pd.tipo)}`}
                     title={pd.label}
                   >
-                    <span className={`text-[9px] font-bold uppercase tracking-[0.12em] leading-tight ${getCorElementoTexto(pd.tipo)}`}>
-                      {pd.tipo}
-                    </span>
-                    <span className="text-xs font-bold text-zinc-50 tabular-nums">
-                      {pd.valor}
-                    </span>
+                    <div className="badge-chamfer-inner bg-[#060a07] px-2.5 py-1.5 flex flex-col gap-0.5 min-w-[78px]">
+                      <span className={`text-[9px] font-bold uppercase tracking-[0.12em] leading-tight ${getCorElementoTexto(pd.tipo)}`}>
+                        {pd.tipo}
+                      </span>
+                      <span className="text-xs font-bold text-zinc-50 tabular-nums">
+                        {pd.valor}
+                      </span>
+                    </div>
                   </div>
                 ))}
               </div>
@@ -980,30 +982,30 @@ const ArmaCombateCard: React.FC<ArmaCombateCardProps> = React.memo(({ armaInv, e
 
               {regras['media_dano'] && (
                 <Collapse isOpen={mostrarDanoMedio}>
-                  <div className="grid grid-cols-2 gap-1.5">
-                    <div className="border border-zinc-800/90 border-l-2 border-l-zinc-600/80 bg-[#0c0d0e] px-2.5 py-1.5 flex flex-col gap-0.5">
-                      <span className="text-[9px] font-bold uppercase tracking-[0.12em] text-zinc-400">Normal (x1 / x2 / x3)</span>
+                  <div className="grid grid-cols-2 border-y border-zinc-800/80 divide-x divide-zinc-800/80 py-1.5">
+                    <div className="px-2 first:pl-0.5 flex flex-col gap-0.5">
+                      <span className="text-[9px] font-bold uppercase tracking-[0.12em] text-zinc-500">Normal (x1 / x2 / x3)</span>
                       <span className="text-xs font-bold text-zinc-100 tabular-nums">
                         {danoMedioPrincipal.normal} / {danoMedioPrincipal.normal * 2} / {danoMedioPrincipal.normal * 3}
                       </span>
                     </div>
                     {!isLancadorGranadas && (
-                      <div className="border border-zinc-800/90 border-l-2 border-l-green-500/80 bg-[#0b0e0c] px-2.5 py-1.5 flex flex-col gap-0.5">
-                        <span className="text-[9px] font-bold uppercase tracking-[0.12em] text-zinc-400">Média Crítica</span>
+                      <div className="px-2 flex flex-col gap-0.5">
+                        <span className="text-[9px] font-bold uppercase tracking-[0.12em] text-zinc-500">Média Crítica</span>
                         <span className="text-xs font-bold text-green-400 tabular-nums">{danoMedioPrincipal.critico}</span>
                       </div>
                     )}
                     {danoMedioSecundario && (
                       <>
-                        <div className="border border-zinc-800/90 border-l-2 border-l-zinc-600/80 bg-[#0c0d0e] px-2.5 py-1.5 flex flex-col gap-0.5">
-                          <span className="text-[9px] font-bold uppercase tracking-[0.12em] text-zinc-400">Sec. (x1 / x2 / x3)</span>
+                        <div className="px-2 pt-1.5 mt-1.5 border-t border-zinc-800/70 flex flex-col gap-0.5">
+                          <span className="text-[9px] font-bold uppercase tracking-[0.12em] text-zinc-500">Sec. (x1 / x2 / x3)</span>
                           <span className="text-xs font-bold text-zinc-100 tabular-nums">
                             {danoMedioSecundario.normal} / {danoMedioSecundario.normal * 2} / {danoMedioSecundario.normal * 3}
                           </span>
                         </div>
                         {!isLancadorGranadas && (
-                          <div className="border border-zinc-800/90 border-l-2 border-l-green-500/80 bg-[#0b0e0c] px-2.5 py-1.5 flex flex-col gap-0.5">
-                            <span className="text-[9px] font-bold uppercase tracking-[0.12em] text-zinc-400">Sec. Crítica</span>
+                          <div className="px-2 pt-1.5 mt-1.5 border-t border-zinc-800/70 flex flex-col gap-0.5">
+                            <span className="text-[9px] font-bold uppercase tracking-[0.12em] text-zinc-500">Sec. Crítica</span>
                             <span className="text-xs font-bold text-green-400 tabular-nums">{danoMedioSecundario.critico}</span>
                           </div>
                         )}
@@ -1015,16 +1017,16 @@ const ArmaCombateCard: React.FC<ArmaCombateCardProps> = React.memo(({ armaInv, e
 
               {temGrupoStats && (
                 <Collapse isOpen={mostrarStatsGrupo}>
-                  <div className="grid grid-cols-2 gap-1.5">
+                  <div className="grid grid-cols-2 border-y border-zinc-800/80 divide-x divide-zinc-800/80 py-1.5">
                     {finalRD != null && (
-                      <div className="border border-zinc-800/90 border-l-2 border-l-zinc-600/80 bg-[#0c0d0e] px-2.5 py-1.5 flex flex-col gap-0.5">
-                        <span className="text-[9px] font-bold uppercase tracking-[0.12em] text-zinc-400">RD da Arma</span>
+                      <div className="px-2 first:pl-0.5 flex flex-col gap-0.5">
+                        <span className="text-[9px] font-bold uppercase tracking-[0.12em] text-zinc-500">RD da Arma</span>
                         <span className="text-xs font-bold text-zinc-100 tabular-nums">{finalRD}</span>
                       </div>
                     )}
                     {finalPV != null && (
-                      <div className="border border-zinc-800/90 border-l-2 border-l-zinc-600/80 bg-[#0c0d0e] px-2.5 py-1.5 flex flex-col gap-0.5">
-                        <span className="text-[9px] font-bold uppercase tracking-[0.12em] text-zinc-400">PV da Arma</span>
+                      <div className="px-2 flex flex-col gap-0.5">
+                        <span className="text-[9px] font-bold uppercase tracking-[0.12em] text-zinc-500">PV da Arma</span>
                         <span className="text-xs font-bold text-zinc-100 tabular-nums">{finalPV}</span>
                       </div>
                     )}

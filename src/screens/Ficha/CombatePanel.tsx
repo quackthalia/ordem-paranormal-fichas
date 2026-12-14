@@ -741,33 +741,33 @@ const ArmaCombateCard: React.FC<ArmaCombateCardProps> = React.memo(({ armaInv, e
                 tooltip={tooltipDadosAtaque}
               />
             </span>
-            <span className="mx-2 text-zinc-500">|</span>
+            <span className="mx-2 text-zinc-700">|</span>
             <span>
-              <span className="font-bold text-green-400">Dano:</span>{' '}
-              <span className="font-semibold text-zinc-100">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">Dano</span>{' '}
+              <span className="font-bold text-zinc-100">
                 {danoHeaderSegments.length > 0
                   ? danoHeaderSegments.map(seg => seg.texto).join('')
                   : '-'}
               </span>
             </span>
-            <span className="mx-2 text-zinc-500">|</span>
+            <span className="mx-2 text-zinc-700">|</span>
             {isLancadorGranadas ? (
-                <span><span className="font-bold text-green-400">DT:</span> <span className="font-semibold text-zinc-100">{dtGranada}</span></span>
+                <span><span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">DT</span> <span className="font-bold text-zinc-100">{dtGranada}</span></span>
               ) : (
                 <>
-                  <span><span className="font-bold text-green-400">Crítico:</span> <span className="font-semibold text-zinc-100">{critico}/x{multCrit}</span></span>
+                  <span><span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">Crítico</span> <span className="font-bold text-zinc-100">{critico}/x{multCrit}</span></span>
                   
                   {armaInv.id === 'mordida-virtual' && arma.Especial_Arma && (
                     <>
-                      <span className="mx-2 text-zinc-500">|</span>
-                      <span><span className="font-bold text-green-400">Custo:</span> <span className="text-zinc-200 font-semibold">{arma.Especial_Arma}</span></span>
+                      <span className="mx-2 text-zinc-700">|</span>
+                      <span><span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">Custo</span> <span className="text-zinc-100 font-bold">{arma.Especial_Arma}</span></span>
                     </>
                   )}
 
                   {arma.Resistencia_Item && String(arma.Resistencia_Item).trim() !== '-' && (
                     <>
-                      <span className="mx-2 text-zinc-500">|</span>
-                      <span><span className="font-bold text-zinc-400">Resistência:</span> {arma.Resistencia_Item}</span>
+                      <span className="mx-2 text-zinc-700">|</span>
+                      <span><span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">Resistência</span> <span className="font-bold text-zinc-100">{arma.Resistencia_Item}</span></span>
                     </>
                   )}
                 </>

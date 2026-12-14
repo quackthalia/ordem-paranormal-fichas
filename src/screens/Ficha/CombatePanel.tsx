@@ -743,7 +743,7 @@ const ArmaCombateCard: React.FC<ArmaCombateCardProps> = React.memo(({ armaInv, e
             </span>
             <span className="mx-2 text-zinc-700">|</span>
             <span className="inline-flex items-baseline gap-1.5">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">Dano</span>
+              <span className="text-[10px] font-bold uppercase tracking-wider text-green-400">Dano</span>
               <span className="inline-flex items-baseline font-bold text-zinc-100 tabular-nums">
                 {danoHeaderSegments.length > 0
                   ? danoHeaderSegments.map((seg, idx) => {
@@ -756,7 +756,7 @@ const ArmaCombateCard: React.FC<ArmaCombateCardProps> = React.memo(({ armaInv, e
                       return (
                         <React.Fragment key={idx}>
                           {sign && (
-                            <span className="mx-1 font-normal text-zinc-500">{sign}</span>
+                            <span className="mx-1 font-semibold text-zinc-300">{sign}</span>
                           )}
                           <span>
                             {cleanBody}
@@ -770,15 +770,15 @@ const ArmaCombateCard: React.FC<ArmaCombateCardProps> = React.memo(({ armaInv, e
             </span>
             <span className="mx-2 text-zinc-700">|</span>
             {isLancadorGranadas ? (
-                <span><span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">DT</span> <span className="font-bold text-zinc-100">{dtGranada}</span></span>
+                <span><span className="text-[10px] font-bold uppercase tracking-wider text-green-400">DT</span> <span className="font-bold text-zinc-100">{dtGranada}</span></span>
               ) : (
                 <>
-                  <span><span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">Crítico</span> <span className="font-bold text-zinc-100">{critico}/x{multCrit}</span></span>
+                  <span><span className="text-[10px] font-bold uppercase tracking-wider text-green-400">Crítico</span> <span className="font-bold text-zinc-100">{critico}/x{multCrit}</span></span>
                   
                   {armaInv.id === 'mordida-virtual' && arma.Especial_Arma && (
                     <>
                       <span className="mx-2 text-zinc-700">|</span>
-                      <span><span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">Custo</span> <span className="text-zinc-100 font-bold">{arma.Especial_Arma}</span></span>
+                      <span><span className="text-[10px] font-bold uppercase tracking-wider text-green-400">Custo</span> <span className="text-zinc-100 font-bold">{arma.Especial_Arma}</span></span>
                     </>
                   )}
 

@@ -212,6 +212,15 @@ body:has(.fixed.inset-0) {
   clip-path: polygon(5px 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%, 0 5px);
 }
 
+/* Cards chanfrados da aba de Combate */
+.combat-card-outer {
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+}
+
+.combat-card-inner {
+  clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 9px 100%, 0 calc(100% - 9px));
+}
+
 /* Brilho green phosphor em números/elementos interativos */
 .phosphor-text {
   text-shadow: 0 0 8px rgb(50 235 116 / 0.48);

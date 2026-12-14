@@ -551,20 +551,44 @@ const ArmaCombateCard: React.FC<ArmaCombateCardProps> = React.memo(({ armaInv, e
   };
 
   return (
-    <div className="bg-zinc-950/60 border border-zinc-800 border-l-4 border-l-green-700 rounded p-3 hover:bg-zinc-900/60 hover:border-zinc-700 hover:border-l-green-600 transition-all flex flex-col">
+    <div className="group/card relative flex flex-col">
+      {/* Fundo e borda chanfrados em camada separada para não cortar tooltips/dropdowns */}
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-0 combat-card-outer p-[1px] transition-colors duration-200 ${
+          estaExpandida
+            ? 'bg-green-500/60'
+            : 'bg-green-950/90 group-hover/card:bg-green-600/55'
+        }`}
+      >
+        <div
+          className={`h-full w-full combat-card-inner border-l-[3px] transition-colors duration-200 ${
+            estaExpandida
+              ? 'bg-[#0a120d]/95 border-l-green-400'
+              : 'bg-[#070c09]/90 border-l-green-600/85 group-hover/card:bg-[#0a120d]/95 group-hover/card:border-l-green-400'
+          }`}
+        />
+      </div>
+
+      <div className="relative z-10 p-3 pl-3.5 flex flex-col">
       {/* CABEÇALHO */}
       <div 
         className="flex items-start justify-between cursor-pointer select-none"
         onClick={toggleExpandir}
       >
         <div className="flex flex-col gap-1 w-full min-w-0 pr-3">
-          <div className="flex items-center gap-1 min-w-0">
-            <span className="font-bold text-sm text-zinc-100 truncate">{arma.Nome_Item}{isArmaFavorita ? ' (Arma Favorita)' : ''}</span>
+          <div className="flex items-center gap-1.5 min-w-0">
+            <span className="font-bold text-sm text-zinc-50 tracking-wide truncate">{arma.Nome_Item}</span>
+            {isArmaFavorita && (
+              <span className="shrink-0 border border-green-500/50 bg-green-950/60 px-1.5 py-[1px] text-[9px] font-bold uppercase tracking-wider text-green-300">
+                Favorita
+              </span>
+            )}
             
             {(arma['Improvisada?'] || modsAtivas.some((m: any) => m?.Nome_Modif?.trim().toLowerCase() === 'apocalíptica' || m?.Nome_Modif?.trim().toLowerCase() === 'apocaliptica')) && (
                 <span className="relative group/imp cursor-help">
                   <span className="text-sm text-orange-400">🔨</span>
-                  <span className="absolute left-full top-0 -mt-1 ml-2 opacity-0 invisible group-hover/imp:opacity-100 group-hover/imp:visible transition-all duration-300 group-hover/imp:delay-500 delay-0 w-52 p-2 bg-zinc-800 border border-zinc-700 text-xs text-zinc-300 rounded z-50 text-center shadow-lg pointer-events-none">
+                  <span className="absolute left-full top-0 -mt-1 ml-2 opacity-0 invisible group-hover/imp:opacity-100 group-hover/imp:visible transition-all duration-300 group-hover/imp:delay-500 delay-0 w-52 p-2 bg-[#080d0a] border border-green-900/80 text-xs text-zinc-200 z-50 text-center shadow-lg pointer-events-none">
                     Arma improvisada: Sofre -1d20 em testes de ataque com essa arma.
                   </span>
                 </span>
@@ -572,7 +596,7 @@ const ArmaCombateCard: React.FC<ArmaCombateCardProps> = React.memo(({ armaInv, e
               {arma['Agil?'] && (
               <span className="relative group/agil cursor-help">
                 <span className="text-sm text-yellow-400">⚡</span>
-                <span className="absolute left-full top-0 -mt-1 ml-2 opacity-0 invisible group-hover/agil:opacity-100 group-hover/agil:visible transition-all duration-300 group-hover/agil:delay-500 delay-0 w-52 p-2 bg-zinc-800 border border-zinc-700 text-xs text-zinc-300 rounded z-50 text-center shadow-lg pointer-events-none">
+                <span className="absolute left-full top-0 -mt-1 ml-2 opacity-0 invisible group-hover/agil:opacity-100 group-hover/agil:visible transition-all duration-300 group-hover/agil:delay-500 delay-0 w-52 p-2 bg-[#080d0a] border border-green-900/80 text-xs text-zinc-200 z-50 text-center shadow-lg pointer-events-none">
                   Permite que você aplique sua Agilidade em vez de sua Força em testes de ataque e rolagens de dano.
                 </span>
               </span>
@@ -580,7 +604,7 @@ const ArmaCombateCard: React.FC<ArmaCombateCardProps> = React.memo(({ armaInv, e
             {automatica && (
               <span className="relative group/auto cursor-help">
                 <span className="text-sm text-blue-400">🔄</span>
-                <span className="absolute left-full top-0 -mt-1 ml-2 opacity-0 invisible group-hover/auto:opacity-100 group-hover/auto:visible transition-all duration-300 group-hover/auto:delay-500 delay-0 w-52 p-2 bg-zinc-800 border border-zinc-700 text-xs text-zinc-300 rounded z-50 text-center shadow-lg pointer-events-none">
+                <span className="absolute left-full top-0 -mt-1 ml-2 opacity-0 invisible group-hover/auto:opacity-100 group-hover/auto:visible transition-all duration-300 group-hover/auto:delay-500 delay-0 w-52 p-2 bg-[#080d0a] border border-green-900/80 text-xs text-zinc-200 z-50 text-center shadow-lg pointer-events-none">
                   Pode disparar rajadas. Quando dispara uma rajada, você sofre -1d20 no teste de ataque, mas causa 1 dado de dano adicional do mesmo tipo.
                 </span>
               </span>
@@ -588,7 +612,7 @@ const ArmaCombateCard: React.FC<ArmaCombateCardProps> = React.memo(({ armaInv, e
             {!hasProficiencia && (
               <span className="relative group/prof cursor-help">
                 <span className="text-sm text-red-500">⚠️</span>
-                <span className="absolute left-full top-0 -mt-1 ml-2 opacity-0 invisible group-hover/prof:opacity-100 group-hover/prof:visible transition-all duration-300 group-hover/prof:delay-500 delay-0 w-52 p-2 bg-zinc-800 border border-zinc-700 text-xs text-zinc-300 rounded z-50 text-center shadow-lg pointer-events-none">
+                <span className="absolute left-full top-0 -mt-1 ml-2 opacity-0 invisible group-hover/prof:opacity-100 group-hover/prof:visible transition-all duration-300 group-hover/prof:delay-500 delay-0 w-52 p-2 bg-[#080d0a] border border-green-900/80 text-xs text-zinc-200 z-50 text-center shadow-lg pointer-events-none">
                   Você não possui proficiência com esta arma, recebendo -2d20 em testes de ataque com ela.
                 </span>
               </span>
@@ -617,25 +641,25 @@ const ArmaCombateCard: React.FC<ArmaCombateCardProps> = React.memo(({ armaInv, e
               </div>
             )}
           </div>
-          <span className="text-xs text-zinc-400">
-            <span className="font-bold text-green-400">Dano:</span> {danoHeader.replace(/\[.*?\]/g, '') || '-'} 
-            <span className="mx-2 text-zinc-700">|</span>
+          <span className="text-xs text-zinc-200">
+            <span className="font-bold text-green-400">Dano:</span> <span className="font-semibold text-zinc-100">{danoHeader.replace(/\[.*?\]/g, '') || '-'}</span>
+            <span className="mx-2 text-green-900">|</span>
             {isLancadorGranadas ? (
-                <><span className="font-bold text-green-400">DT:</span> {dtGranada}</>
+                <><span className="font-bold text-green-400">DT:</span> <span className="font-semibold text-zinc-100">{dtGranada}</span></>
               ) : (
                 <>
-                  <span className="font-bold text-green-400">Crítico:</span> {critico}/x{multCrit}
+                  <span className="font-bold text-green-400">Crítico:</span> <span className="font-semibold text-zinc-100">{critico}/x{multCrit}</span>
                   
                   {armaInv.id === 'mordida-virtual' && arma.Especial_Arma && (
                     <>
-                      <span className="mx-2 text-zinc-700">|</span>
-                      <span className="font-bold text-green-400">Custo:</span> <span className="text-zinc-300 font-semibold">{arma.Especial_Arma}</span>
+                      <span className="mx-2 text-green-900">|</span>
+                      <span className="font-bold text-green-400">Custo:</span> <span className="text-zinc-200 font-semibold">{arma.Especial_Arma}</span>
                     </>
                   )}
 
                   {arma.Resistencia_Item && String(arma.Resistencia_Item).trim() !== '-' && (
                     <>
-                      <span className="mx-2 text-zinc-700">|</span>
+                      <span className="mx-2 text-green-900">|</span>
                       <span className="font-bold text-zinc-400">Resistência:</span> {arma.Resistencia_Item}
                     </>
                   )}
@@ -666,22 +690,22 @@ const ArmaCombateCard: React.FC<ArmaCombateCardProps> = React.memo(({ armaInv, e
             </div>
           )}
         </div>
-        <span className={`text-xs text-zinc-600 transition-transform mt-0.5 flex-shrink-0 ${estaExpandida ? 'rotate-180' : ''}`}>▼</span>
+        <span className={`text-[10px] transition-all mt-1 flex-shrink-0 ${estaExpandida ? 'rotate-180 text-green-400' : 'text-zinc-500 group-hover/card:text-green-400/80'}`}>▼</span>
       </div>
 
       <Collapse isOpen={estaExpandida}>
-        <div className="mt-3 pt-3 border-t border-zinc-800/50 flex flex-col gap-2 relative z-10 text-xs">
+        <div className="mt-3 pt-2.5 border-t border-green-950/80 flex flex-col gap-2 relative z-10 text-xs">
           
           {/* MUNIÇÃO ACOPLADA */}
           {(((arma.Tipo_Arma?.toLowerCase() !== 'corpo a corpo' && arma.Tipo_Arma?.toLowerCase() !== 'corpo-a-corpo') || arma.Nome_Item?.trim().toLowerCase() === 'a antena' || arma.Nome_Item?.trim().toLowerCase() === 'a antena\r') && arma.Tipo_Arma && armaInv.id !== 'arma-energetica-esguia-virtual' && !(arma.Nome_Item?.toLowerCase().includes('arcabuz dos moretti') || arma.Nome_Item?.toLowerCase().includes('fuzil alheio'))) && (
             <div className="flex items-center gap-x-2 gap-y-1 mb-1 flex-wrap">
-              <span className="text-zinc-300">
+              <span className="text-zinc-200">
                 <span className="font-bold text-green-400">{municoesAcopladasList[0]?.isRitual ? 'Ritual:' : 'Munição:'}</span>{' '}
                 {municoesAcopladasList.length > 0 ? (
-                  <span className={`${municoesAcopladasList[0].isRitual ? getCorElementoMunicao(municoesAcopladasList[0].elemento) : 'text-zinc-300'} inline-flex items-center`}>
+                  <span className={`${municoesAcopladasList[0].isRitual ? getCorElementoMunicao(municoesAcopladasList[0].elemento) : 'text-zinc-200'} inline-flex items-center`}>
                       {municoesAcopladasList[0].municao.Nome_Item}
                     {municoesAcopladasList.length > 1 && (
-                      <span className="ml-1 text-zinc-400 font-bold bg-zinc-800/80 px-1 rounded-sm text-[9px]">
+                      <span className="ml-1.5 text-green-300 font-bold bg-green-950/70 border border-green-900/80 px-1 text-[9px]">
                         +{municoesAcopladasList.length - 1}
                       </span>
                     )}
@@ -691,7 +715,7 @@ const ArmaCombateCard: React.FC<ArmaCombateCardProps> = React.memo(({ armaInv, e
                         armasHook?.desacoplarMunicao(armaInv.id, municoesAcopladasList[0].id); 
                         municoesHook?.removerMunicao(municoesAcopladasList[0].id); 
                       }} 
-                      className="text-zinc-500 hover:text-zinc-300 ml-1.5 px-0.5 rounded transition-colors text-[10px]" 
+                      className="text-zinc-500 hover:text-red-400 ml-1.5 px-0.5 transition-colors text-[10px]" 
                       title="Remover Munição Atual"
                     >✕</button>
                   </span>
@@ -714,14 +738,14 @@ const ArmaCombateCard: React.FC<ArmaCombateCardProps> = React.memo(({ armaInv, e
                     }
                   }
                 }}
-                className="ml-1 w-4 h-4 inline-flex items-center justify-center rounded bg-zinc-900 border border-zinc-700 text-zinc-400 hover:text-green-400 hover:border-green-700 transition-colors"
+                className="ml-1 w-4 h-4 inline-flex items-center justify-center bg-[#060a07] border border-green-900/80 text-zinc-300 hover:text-green-400 hover:border-green-400 transition-colors"
                 title="Acoplar Munição/Granada"
               >
                 +
               </button>
             
                 {activeAmmo?.municao?.granada_dano && (
-                  <span className="text-zinc-300 w-full">
+                  <span className="text-zinc-200 w-full">
                     <span className="font-bold text-green-400">Explosivo:</span> {activeAmmo.municao.granada_dano} (DT {activeAmmo.municao.granada_dt || '-'})
                   </span>
                 )}
@@ -733,40 +757,40 @@ const ArmaCombateCard: React.FC<ArmaCombateCardProps> = React.memo(({ armaInv, e
           {parsedDano.length > 0 && (
             <div className="flex flex-wrap gap-x-4 gap-y-1 mb-1">
               {parsedDano.map((pd, index) => (
-                <span key={index} className="text-zinc-300">
-                  <span className="font-bold text-green-400 capitalize">{pd.label.toLowerCase()}:</span> {pd.valor} <span className="text-zinc-500 text-[10px] ml-1">({pd.tipo})</span>
+                <span key={index} className="text-zinc-200">
+                  <span className="font-bold text-green-400 capitalize">{pd.label.toLowerCase()}:</span> {pd.valor} <span className="text-zinc-400 text-[10px] ml-1">({pd.tipo})</span>
                 </span>
               ))}
             </div>
           )}
 
           {/* 2. STATS DA ARMA ESPALHADAS (GRID) */}
-          <div className="grid grid-cols-2 gap-x-2 gap-y-1 pt-2 mt-1 border-t border-zinc-800/50">
-            <span className="text-zinc-300"><span className="font-bold text-green-400">Ataque Bônus:</span> {bonusAtaqueStr}</span>
-            <span className="text-zinc-300"><span className="font-bold text-green-400">Perícia:</span> {pericia}</span>
+          <div className="grid grid-cols-2 gap-x-2 gap-y-1 pt-2 mt-1 border-t border-green-950/80">
+            <span className="text-zinc-200"><span className="font-bold text-green-400">Ataque Bônus:</span> {bonusAtaqueStr}</span>
+            <span className="text-zinc-200"><span className="font-bold text-green-400">Perícia:</span> {pericia}</span>
             {arma.Alcance_Item && arma.Alcance_Item.trim() !== '-' && (
-              <span className="text-zinc-300"><span className="font-bold text-green-400">Alcance:</span> {alcance}</span>
+              <span className="text-zinc-200"><span className="font-bold text-green-400">Alcance:</span> {alcance}</span>
             )}
-            <div className="flex items-center gap-1 text-zinc-300">
+            <div className="flex items-center gap-1 text-zinc-200">
               <span className="font-bold text-green-400">Atributo:</span>
               <CustomSelect
                 value={atributoDano}
                 onChange={setAtributoDano}
                 options={ATRIBUTO_OPTIONS}
-                className="!p-0 !min-h-0 !border-transparent !bg-transparent text-xs text-zinc-300 font-bold hover:!text-white transition-colors"
+                className="!p-0 !min-h-0 !border-transparent !bg-transparent text-xs text-zinc-200 font-bold hover:!text-green-300 transition-colors"
                 wrapperClassName="w-fit"
                 hideIcon={true}
               />
             </div>
             {isAcrobacia && (
-              <span className="text-zinc-300">
+              <span className="text-zinc-200">
                 <span className="font-bold text-green-400">Dano de Movimento:</span> +{danoDeMovimento}
               </span>
             )}
           </div>
 
           {(armaInv.id === 'mordida-virtual' || armaInv.id === 'arma-energetica-robusta-virtual' || armaInv.id === 'arma-energetica-esguia-virtual') && armaInv.arma.Descricao_Item && (
-            <div className="mt-2 pt-2 border-t border-zinc-800/50 text-xs text-zinc-300 leading-relaxed whitespace-pre-line">
+            <div className="mt-2 pt-2 border-t border-green-950/80 text-xs text-zinc-200 leading-relaxed whitespace-pre-line">
               <span className="font-bold text-green-400">
                 Efeito:
               </span>
@@ -783,21 +807,21 @@ const ArmaCombateCard: React.FC<ArmaCombateCardProps> = React.memo(({ armaInv, e
             <>
             <button
               onClick={() => setMostrarDanoMedio(!mostrarDanoMedio)}
-              className="mt-2 pt-2 border-t border-zinc-800/50 flex w-fit items-center gap-1 text-[0.65rem] font-bold uppercase tracking-wider text-zinc-500 hover:text-zinc-300 transition-colors"
+              className="mt-2 pt-2 border-t border-green-950/80 flex w-fit items-center gap-1 text-[0.65rem] font-bold uppercase tracking-wider text-zinc-400 hover:text-green-300 transition-colors"
             >
-              <span className={`transition-transform ${mostrarDanoMedio ? 'rotate-180' : ''}`}>▼</span>
+              <span className={`transition-transform ${mostrarDanoMedio ? 'rotate-180 text-green-400' : ''}`}>▼</span>
               Média de Dano
             </button>
             
             <Collapse isOpen={mostrarDanoMedio}>
               <div className="grid grid-cols-2 gap-x-2 gap-y-1 mt-1">
-                <span className="text-zinc-300"><span className="font-bold text-green-400">Normal (x1/x2/x3):</span> {danoMedioPrincipal.normal} / {danoMedioPrincipal.normal * 2} / {danoMedioPrincipal.normal * 3}</span>
-                {!isLancadorGranadas && (<span className="text-zinc-300"><span className="font-bold text-green-400">Média Crítica:</span> <span className="font-bold">{danoMedioPrincipal.critico}</span></span>)}
+                <span className="text-zinc-200"><span className="font-bold text-green-400">Normal (x1/x2/x3):</span> {danoMedioPrincipal.normal} / {danoMedioPrincipal.normal * 2} / {danoMedioPrincipal.normal * 3}</span>
+                {!isLancadorGranadas && (<span className="text-zinc-200"><span className="font-bold text-green-400">Média Crítica:</span> <span className="font-bold">{danoMedioPrincipal.critico}</span></span>)}
                 
                 {danoMedioSecundario && (
                   <>
-                    <span className="text-zinc-300 mt-1"><span className="font-bold text-green-400">Sec. (x1/x2/x3):</span> {danoMedioSecundario.normal} / {danoMedioSecundario.normal * 2} / {danoMedioSecundario.normal * 3}</span>
-                    {!isLancadorGranadas && (<span className="text-zinc-300 mt-1"><span className="font-bold text-green-400">Sec. Crítica:</span> <span className="font-bold">{danoMedioSecundario.critico}</span></span>)}
+                    <span className="text-zinc-200 mt-1"><span className="font-bold text-green-400">Sec. (x1/x2/x3):</span> {danoMedioSecundario.normal} / {danoMedioSecundario.normal * 2} / {danoMedioSecundario.normal * 3}</span>
+                    {!isLancadorGranadas && (<span className="text-zinc-200 mt-1"><span className="font-bold text-green-400">Sec. Crítica:</span> <span className="font-bold">{danoMedioSecundario.critico}</span></span>)}
                   </>
                 )}
               </div>
@@ -809,15 +833,15 @@ const ArmaCombateCard: React.FC<ArmaCombateCardProps> = React.memo(({ armaInv, e
               <>
                 <button
                   onClick={() => setMostrarStatsGrupo(!mostrarStatsGrupo)}
-                  className="mt-2 pt-2 border-t border-zinc-800/50 flex w-fit items-center gap-1 text-[0.65rem] font-bold uppercase tracking-wider text-zinc-500 hover:text-zinc-300 transition-colors"
+                  className="mt-2 pt-2 border-t border-green-950/80 flex w-fit items-center gap-1 text-[0.65rem] font-bold uppercase tracking-wider text-zinc-400 hover:text-green-300 transition-colors"
                 >
-                  <span className={`transition-transform ${mostrarStatsGrupo ? 'rotate-180' : ''}`}>▼</span>
+                  <span className={`transition-transform ${mostrarStatsGrupo ? 'rotate-180 text-green-400' : ''}`}>▼</span>
                   Estatísticas
                 </button>
                 <Collapse isOpen={mostrarStatsGrupo}>
                   <div className="flex items-center gap-4 mt-1">
-                    {finalRD != null && <span className="text-zinc-300"><span className="font-bold text-green-400">RD:</span> {finalRD}</span>}
-                    {finalPV != null && <span className="text-zinc-300"><span className="font-bold text-green-400">PV:</span> {finalPV}</span>}
+                    {finalRD != null && <span className="text-zinc-200"><span className="font-bold text-green-400">RD:</span> {finalRD}</span>}
+                    {finalPV != null && <span className="text-zinc-200"><span className="font-bold text-green-400">PV:</span> {finalPV}</span>}
                   </div>
                 </Collapse>
               </>
@@ -826,6 +850,7 @@ const ArmaCombateCard: React.FC<ArmaCombateCardProps> = React.memo(({ armaInv, e
           </div>
         </Collapse>
       </div>
+      </div>
     );
   });
 
@@ -833,10 +858,10 @@ const getCorElementoMunicao = (elemento?: string) => {
   if (!elemento) return 'text-zinc-300';
   const e = elemento.trim().toLowerCase();
   if (e === 'sangue') return 'text-red-500';
-  if (e === 'morte') return 'text-zinc-100 bg-black/60 px-1 rounded';
+  if (e === 'morte') return 'text-zinc-100 bg-black/60 px-1';
   if (e === 'conhecimento') return 'text-yellow-500';
   if (e === 'energia') return 'text-purple-500';
-  if (e === 'medo') return 'text-zinc-950 bg-zinc-200/90 px-1 rounded';
+  if (e === 'medo') return 'text-zinc-950 bg-zinc-200/90 px-1';
   return 'text-zinc-300';
 };
 
@@ -899,12 +924,12 @@ export const CombatePanel: React.FC = React.memo(() => {
 
   if (armas.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center p-8 text-center text-zinc-500">
-        <svg className="mb-3 h-10 w-10 opacity-50" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+      <div className="iris-corners m-2 flex flex-col items-center justify-center p-8 text-center text-zinc-400">
+        <svg className="mb-3 h-9 w-9 text-green-500/45" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75">
           <path d="M14.5 17.5L3 6m0 0l2-2 11.5 11.5m-11.5-11.5l2 2m9.5 9.5l2 2m-2-2l2-2" strokeLinecap="round" strokeLinejoin="round"/>
         </svg>
-        <p>Seu inventário de armas está vazio.</p>
-        <p className="text-xs">Adicione armas no inventário para ver seus atributos de combate aqui.</p>
+        <p className="font-display text-sm uppercase tracking-wider text-zinc-200">Seu inventário de armas está vazio.</p>
+        <p className="mt-1 text-xs text-zinc-400">Adicione armas no inventário para ver seus atributos de combate aqui.</p>
       </div>
     );
   }
@@ -912,8 +937,14 @@ export const CombatePanel: React.FC = React.memo(() => {
   const renderWeaponList = (lista: ArmaInventario[], titulo: string) => {
     if (lista.length === 0) return null;
     return (
-      <div className="flex flex-col gap-2">
-        <h3 className="text-[10px] font-bold text-zinc-500 uppercase tracking-widest px-1 mt-2 mb-1 border-b border-zinc-800/50 pb-1">{titulo}</h3>
+      <div className="flex flex-col gap-2.5">
+        <div className="flex items-center gap-2 px-0.5 mt-1 mb-0.5">
+          <span className="h-1.5 w-1.5 rotate-45 bg-green-500/85 shrink-0" aria-hidden="true" />
+          <h3 className="font-display text-xs font-bold text-zinc-200 uppercase tracking-[0.18em] shrink-0 translate-y-[1px]">
+            {titulo}
+          </h3>
+          <span className="h-[1.5px] flex-1 bg-gradient-to-r from-green-500/45 via-green-900/35 to-transparent" aria-hidden="true" />
+        </div>
         {lista.map((armaInv: ArmaInventario) => (
           <ArmaCombateCard 
             key={armaInv.id} 

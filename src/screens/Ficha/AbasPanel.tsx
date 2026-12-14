@@ -1486,19 +1486,19 @@ const AbasPanelInner: React.FC = () => {
             <div className="mb-5 flex flex-wrap items-center gap-3">
               <InputOtimizado value={filtroHabilidades} onChange={setFiltroHabilidades}
                 placeholder="Filtrar habilidades..."
-                className="flex-1 min-w-[140px] border-b border-zinc-700 bg-transparent py-2 text-zinc-100 outline-none placeholder:text-zinc-600 focus:border-green-700"
+                className="flex-1 min-w-[140px] border-b border-zinc-700/90 bg-transparent py-2 text-zinc-100 outline-none placeholder:text-zinc-500 transition-colors focus:border-green-500"
               />
               <div className="flex items-center gap-1.5 shrink-0">
-                <span className="text-[0.65rem] font-bold uppercase tracking-wider text-zinc-500">Tipo:</span>
+                <span className="text-[0.65rem] font-bold uppercase tracking-wider text-zinc-400">Tipo:</span>
                 <CustomSelect
                   value={filtroTipoHabilidade}
                   onChange={setFiltroTipoHabilidade}
                   wrapperClassName="w-auto shrink-0"
                   minDropdownWidth={140}
-                  className={`rounded border px-3 py-2 text-xs font-bold transition ${
+                  className={`!rounded-none border px-3 py-1.5 text-xs font-bold transition ${
                     filtroTipoHabilidade !== 'todas'
-                      ? 'border-green-700/70 bg-green-950/40 text-green-300'
-                      : 'border-zinc-700 bg-zinc-800 text-zinc-200 hover:border-zinc-600'
+                      ? 'border-green-500/75 bg-green-950/40 text-green-300'
+                      : 'border-zinc-700/90 bg-[#090a0b] text-zinc-200 hover:border-green-600/70'
                   }`}
                   options={[
                     { value: 'todas', label: 'Todos' },
@@ -1512,7 +1512,7 @@ const AbasPanelInner: React.FC = () => {
                   ]}
                 />
               </div>
-              <button onClick={() => setModalExtraAberto(true)} className="whitespace-nowrap rounded border border-zinc-700 bg-zinc-800 px-3 py-2 text-xs font-bold text-zinc-200 transition hover:border-green-800 hover:bg-green-950/40">+ Adicionar</button>
+              <button onClick={() => setModalExtraAberto(true)} className="whitespace-nowrap border border-zinc-700/90 bg-[#090a0b] px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-zinc-200 transition hover:border-green-500/80 hover:text-green-300">+ Adicionar</button>
             </div>
 
             <div className="flex flex-1 flex-col gap-0 overflow-y-auto pr-1 min-h-0 custom-scrollbar">
@@ -1544,10 +1544,13 @@ const AbasPanelInner: React.FC = () => {
                 }
 
                 return (
-                  <div key={categoria} className="mb-4">
-                    <div className="mb-2 flex items-center gap-3">
-                      <span className="text-[0.6rem] font-bold uppercase tracking-[0.15em] text-zinc-600">{rotuloCategoria[categoria]}</span>
-                      <div className="flex-1 border-t border-zinc-800" />
+                  <div key={categoria} className="mb-5">
+                    <div className="mb-2.5 flex items-center gap-2.5">
+                      <span className="h-1.5 w-1.5 rotate-45 bg-green-500/85 shrink-0" aria-hidden="true" />
+                      <span className="font-display text-[11px] font-bold uppercase tracking-[0.16em] text-zinc-200 translate-y-[1px] shrink-0">
+                        {rotuloCategoria[categoria]}
+                      </span>
+                      <div className="h-[1px] flex-1 bg-gradient-to-r from-green-500/45 via-zinc-800/80 to-transparent" />
                     </div>
 
                     <div className="flex flex-col gap-2.5">
@@ -1609,17 +1612,17 @@ const AbasPanelInner: React.FC = () => {
                                   setNexModalAberto(hab.nexDoSlot ?? (extrairKeyDoId(hab.id) as number));
                                 }
                               }}
-                              className="group flex w-full cursor-pointer flex-col overflow-hidden rounded border-2 border-dashed border-zinc-700 border-l-zinc-600 border-l-4 bg-zinc-900/40 transition hover:border-green-800 hover:bg-zinc-900/80"
+                              className="group flex w-full cursor-pointer flex-col overflow-hidden border border-dashed border-zinc-700 border-l-[3px] border-l-green-600/80 bg-[#090a0b]/80 transition hover:border-green-500/75 hover:bg-zinc-900/80"
                               style={{ borderLeftStyle: 'solid' }}
                             >
-                              <div className="flex items-center justify-between gap-3 bg-zinc-800/40 px-4 py-3 transition group-hover:bg-zinc-800/60">
+                              <div className="flex items-center justify-between gap-3 bg-zinc-900/60 px-4 py-3 transition group-hover:bg-zinc-800/60">
                                 <div className="flex flex-col items-start gap-0.5 text-left">
-                                  <span className="text-sm font-bold text-zinc-400 group-hover:text-zinc-300">{hab.nome}</span>
+                                  <span className="text-sm font-bold text-zinc-300 group-hover:text-zinc-100">{hab.nome}</span>
                                   <span className="text-[0.65rem] font-bold uppercase tracking-wider text-zinc-500 group-hover:text-zinc-400">{hab.tipo}</span>
                                 </div>
-                                <span className="whitespace-nowrap rounded bg-green-900/40 px-2.5 py-1 text-[0.65rem] font-bold uppercase tracking-wider text-green-400 transition group-hover:bg-green-900/60 group-hover:text-green-300">+ Adicionar</span>
+                                <span className="whitespace-nowrap border border-green-700/75 bg-green-950/40 px-2.5 py-1 text-[0.65rem] font-bold uppercase tracking-wider text-green-400 transition group-hover:border-green-500 group-hover:text-green-300">+ Adicionar</span>
                               </div>
-                              <div className="border-t border-zinc-800/50 px-4 py-3 text-left text-xs leading-relaxed text-zinc-500 transition group-hover:text-zinc-400">
+                              <div className="border-t border-zinc-800/70 px-4 py-3 text-left text-xs leading-relaxed text-zinc-400 transition group-hover:text-zinc-300">
                                 {hab.descricao}
                               </div>
                             </div>
@@ -1651,14 +1654,14 @@ const AbasPanelInner: React.FC = () => {
                           const isSemi = rawAuto === 'semi';
 
                           return (
-                            <div key={hab.id} className="mb-2 overflow-hidden rounded-r border-l-4 border-green-800 bg-zinc-900/50">
+                            <div key={hab.id} className="mb-2 overflow-hidden border border-zinc-800/90 border-l-[3px] border-l-green-600/85 bg-[#090a0b]/90">
                               <div
                                 onClick={() => setHabilidadesExpandidas(prev => 
                                   prev.includes(`dominar_card_${slotKey}`) 
                                     ? prev.filter(x => x !== `dominar_card_${slotKey}`) 
                                     : [...prev, `dominar_card_${slotKey}`]
                                 )}
-                                className="flex cursor-pointer flex-col bg-zinc-800/40 px-4 py-3 transition hover:bg-zinc-700/50"
+                                className="flex cursor-pointer flex-col bg-zinc-900/65 px-4 py-3 transition hover:bg-zinc-800/65"
                               >
                                 <div className="flex items-center justify-between">
                                   <div className="flex flex-col">
@@ -1990,27 +1993,27 @@ const AbasPanelInner: React.FC = () => {
                           const nexLevels = isVersatilidade ? [10] : [10, 40, 65, 99];
                           
                           return (
-                            <div key={hab.id} className="mb-2 overflow-hidden rounded-r border-l-4 border-green-800 bg-zinc-900/50">
+                            <div key={hab.id} className="mb-2 overflow-hidden border border-zinc-800/90 border-l-[3px] border-l-green-600/85 bg-[#090a0b]/90">
                               <div
                                 onClick={() => trilhasHook.toggleTrilhaExpandida(isVersatilidade ? t.Codigo_Trilha + 10000 : t.Codigo_Trilha)}
-                                className="flex cursor-pointer flex-col bg-zinc-800/40 px-4 py-3 transition hover:bg-zinc-700/50"
+                                className="flex cursor-pointer flex-col bg-zinc-900/65 px-4 py-3 transition hover:bg-zinc-800/65"
                               >
                                 <div className="flex items-center justify-between">
                                   <div className="flex flex-col">
-                                    <span className="text-[0.65rem] font-bold uppercase tracking-widest text-zinc-500">
+                                    <span className="text-[0.65rem] font-bold uppercase tracking-widest text-zinc-400">
                                       {hab.tipo}
                                     </span>
                                     <div className="flex items-center gap-2">
-                                      <span className="font-bold text-zinc-200">{t.Nome_Trilha}</span>
+                                      <span className="font-bold text-zinc-100">{t.Nome_Trilha}</span>
                                       {!isVersatilidade && (
-                                        <span className="text-[10px] uppercase text-zinc-500">
+                                        <span className="text-[10px] uppercase text-zinc-400">
                                           ({t.nome_pericia})
                                         </span>
                                       )}
                                     </div>
                                   </div>
-                                  <span className="text-xs text-zinc-600">
-                                    {trilhasHook.trilhasExpandidas.includes(isVersatilidade ? t.Codigo_Trilha + 10000 : t.Codigo_Trilha) ? '▲' : '▼'}
+                                  <span className={`text-[10px] transition-transform ${trilhasHook.trilhasExpandidas.includes(isVersatilidade ? t.Codigo_Trilha + 10000 : t.Codigo_Trilha) ? 'rotate-180 text-green-400' : 'text-zinc-500'}`}>
+                                    ▼
                                   </span>
                                 </div>
                               </div>
@@ -3018,27 +3021,27 @@ return (
                           );
                         }
 
-                        let corBordaLeft = 'border-l-green-800';
+                        let corBordaLeft = 'border-l-green-600/85';
                         if (hab.categoria === 'paranormais' && hab.elemento) {
                           const elStr = hab.elemento.toLowerCase();
                           corBordaLeft = elStr.includes('medo') ? 'border-l-zinc-200' :
                                          elStr.includes('sangue') ? 'border-l-red-600' :
-                                         elStr.includes('morte') ? 'border-l-black' :
-                                         elStr.includes('conhecimento') ? 'border-l-yellow-600' :
-                                         elStr.includes('energia') ? 'border-l-purple-600' : 
-                                         (elStr.includes('varia') || elStr.includes('vária')) ? 'border-l-green-600' : 'border-l-zinc-600';
+                                         elStr.includes('morte') ? 'border-l-zinc-500' :
+                                         elStr.includes('conhecimento') ? 'border-l-yellow-500' :
+                                         elStr.includes('energia') ? 'border-l-purple-500' : 
+                                         (elStr.includes('varia') || elStr.includes('vária')) ? 'border-l-green-500' : 'border-l-zinc-600';
                         }
 
                         return (
                           <div key={hab.id}
-                            className={`semi-card overflow-hidden rounded-r border-l-4 bg-zinc-900/50 ${corBordaLeft}`}
+                            className={`semi-card overflow-hidden border border-zinc-800/90 border-l-[3px] bg-[#090a0b]/90 transition-colors ${estaExpandida ? 'border-zinc-700/90' : ''} ${corBordaLeft}`}
                           >
                             <div onClick={() => {
                               setHabilidadesExpandidas(prev =>
                                 prev.includes(hab.id) ? prev.filter(id => id !== hab.id) : [...prev, hab.id]
                               );
                             }}
-                              className="flex cursor-pointer justify-between gap-3 relative bg-zinc-800/40 px-4 py-3 transition hover:bg-zinc-700/50"
+                              className="flex cursor-pointer items-center justify-between gap-3 relative bg-zinc-900/65 px-4 py-3 transition hover:bg-zinc-800/65"
                             >
                               <div className="flex items-center gap-3 min-w-0 flex-1">
                                 <span className="text-sm font-bold truncate text-zinc-100">{hab.nome}</span>
@@ -3050,14 +3053,14 @@ return (
                                 )}
                                 
                               </div>
-                              <div className="flex items-center gap-2.5">
+                              <div className="flex items-center gap-2 shrink-0">
                                 {hab.elemento && (
-                                  <span className={`rounded px-1.5 py-0.5 text-[0.65rem] font-bold uppercase tracking-wider ${getBadgeElemento(hab.elemento)}`}>
+                                  <span className={`px-1.5 py-0.5 text-[0.65rem] font-bold uppercase tracking-wider ${getBadgeElemento(hab.elemento)}`}>
                                     {hab.elemento}
                                   </span>
                                 )}
-                                <span className="rounded border border-zinc-800 bg-zinc-950 px-2 py-0.5 text-[0.65rem] uppercase tracking-wider text-zinc-500">{hab.tipo}</span>
-                                <span className="text-xs text-zinc-600">{estaExpandida ? '▲' : '▼'}</span>
+                                <span className="border border-zinc-700/80 bg-[#060a07] px-2 py-0.5 text-[0.65rem] uppercase tracking-wider text-zinc-300">{hab.tipo}</span>
+                                <span className={`text-[10px] transition-transform ${estaExpandida ? 'rotate-180 text-green-400' : 'text-zinc-500'}`}>▼</span>
                               </div>
                             </div>
 
@@ -3337,10 +3340,10 @@ return (
 
                           return sortedKeys.map(el => (
                             <div key={el} className="flex flex-col gap-2.5">
-                              <div className={`flex items-center gap-3 ${el !== sortedKeys[0] ? 'mt-3 mb-1' : 'mb-1'}`}>
-                                <span className="h-2 w-2 rounded-full" style={{ background: el === 'Sem Elemento' || el === 'Disponível' ? '#52525b' : obterCorBadge(el) }}></span>
-                                <span className="text-[0.6rem] font-bold uppercase tracking-[0.15em] text-zinc-500">{el}</span>
-                                <div className="flex-1 border-t border-zinc-800/50" />
+                              <div className={`flex items-center gap-2.5 ${el !== sortedKeys[0] ? 'mt-3 mb-1' : 'mb-1'}`}>
+                                <span className="h-1.5 w-1.5 rotate-45 shrink-0" style={{ background: el === 'Sem Elemento' || el === 'Disponível' ? '#71717a' : obterCorBadge(el) }}></span>
+                                <span className="text-[10px] font-bold uppercase tracking-[0.15em] text-zinc-400">{el}</span>
+                                <div className="flex-1 border-t border-zinc-800/70" />
                               </div>
                               {grouped[el].map(hab => renderHab(hab))}
                             </div>

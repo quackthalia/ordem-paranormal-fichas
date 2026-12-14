@@ -7,6 +7,7 @@ import { ModalMunicoes } from './ModalMunicoes';
 import { ModalGranadas } from './ModalGranadas';
 import { ModalAntena } from './ModalAntena';
 import { CustomSelect } from '../../components/CustomSelect';
+import { D20HexBadge, COR_TREINO, KIT_TREINO } from './PericiasTable';
 
 const ATRIBUTO_OPTIONS = [
   { label: 'FOR', value: 'FOR' },
@@ -126,7 +127,13 @@ interface ArmaCombateCardProps {
 }
 
 const ArmaCombateCard: React.FC<ArmaCombateCardProps> = React.memo(({ armaInv, estaExpandida, toggleExpandir, modificacoesHook, maldicoesHook, onAddMunicao, municoesHook, itensHook, armasHook }) => {
-  const { atributosFinais, proficienciasTotais, regrasAutomaticasAtivas, status, regras, trilhasHook, poderesExtras, nivel, nex, danoDeMovimento, bonusMaldicoes, bonusVestimentas, devorarIntCount, temDobroPerito, protecoesHook } = useRPG();
+  const {
+    atributosFinais, proficienciasTotais, regrasAutomaticasAtivas, status, regras,
+    trilhasHook, poderesExtras, nivel, nex, danoDeMovimento, bonusMaldicoes,
+    bonusVestimentas, devorarIntCount, temDobroPerito, protecoesHook,
+    periciasHook, poderesHook, jaTinhaPericiaTrilha,
+    temMonstruoso10, isMonstruosoAtivo10, temMonstruoso40, isMonstruosoAtivo40, monstruosoElemento,
+  } = useRPG();
   const effectiveNex = regras['nex_experiencia'] ? (nivel * 5) : nex;
   const isAniquilador = trilhasHook.trilhaSelecionada?.Codigo_Trilha === 1;
   const armaFavId = isAniquilador ? poderesExtras["aniquilador_arma_favorita"] : null;
@@ -176,7 +183,18 @@ const ArmaCombateCard: React.FC<ArmaCombateCardProps> = React.memo(({ armaInv, e
   const effectiveNivel = regras['nex_experiencia'] ? nivel : Math.floor(nex / 5);
   const temMiraElite = (trilhasHook.trilhaSelecionada?.Codigo_Trilha === 6 && (regras['nex_experiencia'] ? effectiveNivel >= 2 : effectiveNex >= 10)) || (trilhasHook.versatilidadeSelecionada?.Codigo_Trilha === 6 && (regras['nex_experiencia'] ? effectiveNivel >= 10 : effectiveNex >= 50));
   const usaBalaLonga = arma.Nome_Item?.toLowerCase().includes('fuzil') || (arma.Nome_Item?.toLowerCase().includes('metralhadora') && !arma.Nome_Item?.toLowerCase().includes('sub')) || arma.Nome_Item?.toLowerCase().includes('sniper');
-  const hasProficiencia = proficienciasTotais.includes(arma.Proficiencia) || (temMiraElite && usaBalaLonga);
+  const proficienciasNorm = proficienciasTotais.map(p => p.trim().toLowerCase());
+  const profArmaNorm = (arma.Proficiencia || '').trim().toLowerCase();
+  const tipoArmaNorm = (arma.Tipo_Arma || '').trim().toLowerCase();
+  const hasProficiencia =
+    proficienciasNorm.includes(profArmaNorm) ||
+    (profArmaNorm === 'armas táticas' && tipoArmaNorm.includes('fogo') && proficienciasNorm.includes('armas táticas (de fogo)')) ||
+    (profArmaNorm === 'armas táticas' && !tipoArmaNorm.includes('fogo') && proficienciasNorm.includes('armas táticas (corpo a corpo e de disparo)')) ||
+    Boolean(temMiraElite && usaBalaLonga);
+  const isImprovisada = Boolean(
+    arma['Improvisada?'] ||
+    modsAtivas.some((m: any) => m?.Nome_Modif?.trim().toLowerCase() === 'apocalíptica' || m?.Nome_Modif?.trim().toLowerCase() === 'apocaliptica')
+  );
   let automatica = false;
   modsAtivas.forEach(m => {
     if (!m) return;
@@ -540,6 +558,64 @@ const ArmaCombateCard: React.FC<ArmaCombateCardProps> = React.memo(({ armaInv, e
   
   const bonusAtaqueStr = bonusAtaque >= 0 ? `+${bonusAtaque}` : `${bonusAtaque}`;
 
+  // Cálculo dos dados (d20) para o teste de ataque da arma
+  const { qtdDadosAtaque, isDadosAtaqueNegativo, tooltipDadosAtaque, treinoPericiaAtaque } = (() => {
+    let deltaDados = 0;
+    const fontes: string[] = [];
+    const addDelta = (delta: number, fonte: string) => {
+      if (!delta) return;
+      deltaDados += delta;
+      fontes.push(`${delta > 0 ? `+${delta}` : delta} ${fonte}`);
+    };
+
+    const periciaBonusTrilha = trilhasHook.trilhaSelecionada && jaTinhaPericiaTrilha
+      ? (
+          trilhasHook.trilhaSelecionada.Codigo_Trilha === 16 && poderesExtras['agente_secreto_pericia']
+            ? poderesExtras['agente_secreto_pericia']
+            : (trilhasHook.trilhaSelecionada.nome_pericia || trilhasHook.nomePericia(trilhasHook.trilhaSelecionada.Perícia_Trilha))
+        )
+      : null;
+
+    if (periciaBonusTrilha === pericia) {
+      addDelta(1, trilhasHook.trilhaSelecionada?.Nome_Trilha || 'Trilha');
+    }
+
+    Object.values(poderesHook?.poderesEscolhidos || {}).forEach((poder: any) => {
+      if (poder?.codigoRegra === 42 && poder?.periciaEscolhidaNome === pericia) {
+        addDelta(1, poder.nome || 'Foco em Perícia');
+      }
+    });
+
+    if (pericia === 'Acrobacia' && temMonstruoso10 && isMonstruosoAtivo10 && monstruosoElemento === 'Conhecimento') {
+      const penMonst = (temMonstruoso40 && isMonstruosoAtivo40) ? -2 : -1;
+      addDelta(penMonst, 'Monstruoso');
+    }
+
+    if (!hasProficiencia) {
+      addDelta(-2, 'Sem proficiência');
+    }
+
+    if (isImprovisada) {
+      addDelta(-1, 'Arma improvisada');
+    }
+
+    const qtdBase = atributosFinais[atributoDano as keyof typeof atributosFinais] ?? 0;
+    const basePos = qtdBase <= 0 ? -1 : qtdBase - 1;
+    const finalPos = basePos + deltaDados;
+    const qtdTotal = finalPos >= 0 ? finalPos + 1 : finalPos;
+    const isNeg = qtdTotal < 0;
+    const treino = periciasHook?.pericias?.[pericia]?.treino ?? 0;
+    const resumoLabel = isNeg ? `${Math.abs(qtdTotal) + 1}d20 (menor)` : `${qtdTotal}d20`;
+    const tooltip = `${resumoLabel} — ${pericia} (${qtdBase} ${atributoDano}${fontes.length > 0 ? `, ${fontes.join(', ')}` : ''})`;
+
+    return {
+      qtdDadosAtaque: qtdTotal,
+      isDadosAtaqueNegativo: isNeg,
+      tooltipDadosAtaque: tooltip,
+      treinoPericiaAtaque: treino,
+    };
+  })();
+
   const getCorElementoTexto = (el: string) => {
     const e = el?.toLowerCase() || '';
     if (e.includes('sangue')) return 'text-red-500';
@@ -642,32 +718,43 @@ const ArmaCombateCard: React.FC<ArmaCombateCardProps> = React.memo(({ armaInv, e
               </div>
             )}
           </div>
-          <span className="text-xs text-zinc-200">
-            <span className="font-bold text-green-400">Dano:</span> <span className="font-semibold text-zinc-100">{danoHeader.replace(/\[.*?\]/g, '') || '-'}</span>
+          <div className="flex flex-wrap items-center gap-y-0.5 text-xs text-zinc-200">
+            <span className="inline-flex items-center" onClick={(e) => e.stopPropagation()}>
+              <D20HexBadge
+                qtd={qtdDadosAtaque}
+                tintClass={isDadosAtaqueNegativo ? 'bg-red-400' : KIT_TREINO[treinoPericiaAtaque]}
+                corTexto={isDadosAtaqueNegativo ? '!text-red-400' : (COR_TREINO[treinoPericiaAtaque] ?? 'text-white')}
+                tooltip={tooltipDadosAtaque}
+              />
+            </span>
+            <span className="mx-2 text-zinc-500">|</span>
+            <span>
+              <span className="font-bold text-green-400">Dano:</span> <span className="font-semibold text-zinc-100">{danoHeader.replace(/\[.*?\]/g, '') || '-'}</span>
+            </span>
             <span className="mx-2 text-zinc-500">|</span>
             {isLancadorGranadas ? (
-                <><span className="font-bold text-green-400">DT:</span> <span className="font-semibold text-zinc-100">{dtGranada}</span></>
+                <span><span className="font-bold text-green-400">DT:</span> <span className="font-semibold text-zinc-100">{dtGranada}</span></span>
               ) : (
                 <>
-                  <span className="font-bold text-green-400">Crítico:</span> <span className="font-semibold text-zinc-100">{critico}/x{multCrit}</span>
+                  <span><span className="font-bold text-green-400">Crítico:</span> <span className="font-semibold text-zinc-100">{critico}/x{multCrit}</span></span>
                   
                   {armaInv.id === 'mordida-virtual' && arma.Especial_Arma && (
                     <>
                       <span className="mx-2 text-zinc-500">|</span>
-                      <span className="font-bold text-green-400">Custo:</span> <span className="text-zinc-200 font-semibold">{arma.Especial_Arma}</span>
+                      <span><span className="font-bold text-green-400">Custo:</span> <span className="text-zinc-200 font-semibold">{arma.Especial_Arma}</span></span>
                     </>
                   )}
 
                   {arma.Resistencia_Item && String(arma.Resistencia_Item).trim() !== '-' && (
                     <>
                       <span className="mx-2 text-zinc-500">|</span>
-                      <span className="font-bold text-zinc-400">Resistência:</span> {arma.Resistencia_Item}
+                      <span><span className="font-bold text-zinc-400">Resistência:</span> {arma.Resistencia_Item}</span>
                     </>
                   )}
                 </>
               )}
               
-            </span>
+          </div>
           {(modsAtivas.length > 0 || maldicoesAtivas.length > 0) && (
             <div className="flex items-center mt-0.5 min-w-0">
               <span className="text-[11px] text-zinc-400 truncate italic">

@@ -6,7 +6,7 @@ import { BonusCondicionaisPanel } from './BonusCondicionaisPanel';
 import { motion, AnimatePresence } from 'framer-motion';
 
 // Cores por grau de treino: destreinado (0) → treinado (5) → veterano (10) → expert (15)
-const COR_TREINO: Record<number, string> = {
+export const COR_TREINO: Record<number, string> = {
   0: '!text-white',
   5: '!text-emerald-400',
   10: '!text-sky-400',
@@ -20,14 +20,14 @@ const BORDA_TREINO: Record<number, string> = {
   15: 'border-amber-400',
 };
 
-const KIT_TREINO: Record<number, string> = {
+export const KIT_TREINO: Record<number, string> = {
   5: 'bg-emerald-400',
   10: 'bg-sky-400',
   15: 'bg-amber-400',
 };
 
 /** Ícone indicador de quantidade de d20 (ex: 2[20]) antes de cada perícia, colorido conforme o grau de treino. */
-function D20HexBadge({
+export function D20HexBadge({
   qtd,
   tintClass,
   corTexto,

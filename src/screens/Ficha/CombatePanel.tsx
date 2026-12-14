@@ -64,8 +64,8 @@ function calcularDanoMedio(danoStr: string, multCritico: number): { normal: numb
 function parseDanoString(danoStr: string, tipoDanoBase: string, tipoSecundario?: string) {
   if (!danoStr || danoStr.trim() === '-' || danoStr.trim() === '') return [];
   
-  // Separa por + ou - mantendo o sinal. Ex: 1d8+*+1d8[Sangue]+2
-  const regex = /(\*?[+-]?\s*\*?\d+d\d+\*?(?:\[.*?\])?)|([+-]?\s*\d+(?:\[.*?\])?)/gi;
+  // Separa por + ou - mantendo o sinal. Ex: 1d8+*1d8[Sangue]+2 ou 1d8*+1d8[Sangue]+2
+  const regex = /(\*?[+-]?\s*\*?\d+d\d+(?:\*(?![+-]))?(?:\[.*?\])?)|([+-]?\s*\d+(?:\[.*?\])?)/gi;
   const matches = danoStr.match(regex);
   if (!matches) return [{ label: 'Dado', valor: danoStr, tipo: tipoDanoBase }];
 
@@ -259,7 +259,7 @@ const ArmaCombateCard: React.FC<ArmaCombateCardProps> = React.memo(({ armaInv, e
     if (nomeM === 'erosiva') {
       extrasStr += `+1d8[Morte]`;
     } else if (nomeM === 'lancinante') {
-      extrasStr += `*+1d8[Sangue]`;
+      extrasStr += `+*1d8[Sangue]`;
     }
   });
 
@@ -523,7 +523,8 @@ const ArmaCombateCard: React.FC<ArmaCombateCardProps> = React.memo(({ armaInv, e
   const headerParts: string[] = [];
   dadosPorTipo.forEach((d, i) => {
     let v = d.valor;
-    if (i > 0 && !v.startsWith('+') && !v.startsWith('-') && !v.startsWith('*')) v = '+' + v;
+    if (i > 0 && v.startsWith('*')) v = ' ' + v;
+    else if (i > 0 && !v.startsWith('+') && !v.startsWith('-')) v = '+' + v;
     headerParts.push(v);
   });
   Object.entries(flatPorTipo).forEach(([tipo, total]) => {

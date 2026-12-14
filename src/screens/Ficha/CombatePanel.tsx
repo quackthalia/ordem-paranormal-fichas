@@ -91,11 +91,11 @@ function parseDanoString(danoStr: string, tipoDanoBase: string, tipoSecundario?:
       val = val.replace(/\[.*?\]/, '');
     }
 
-    // Normaliza +*1d8 ou *1d8 para *+1d8
-    if (val.startsWith('+*') || (val.startsWith('*') && !val.startsWith('*+') && !val.startsWith('*-'))) {
-      val = '*+' + val.replace(/^\+?\*/, '');
-    }
-    const valorFinal = (i > 0 && !val.startsWith('+') && !val.startsWith('-') && !val.startsWith('*')) ? `+${val}` : val;
+    // Normaliza qualquer posição do asterisco (*+1d8, +*1d8, *1d8) para +1d8*
+    const temAsterisco = val.includes('*');
+    val = val.replace(/\*/g, '');
+    const valorBase = (i > 0 && !val.startsWith('+') && !val.startsWith('-')) ? `+${val}` : val;
+    const valorFinal = temAsterisco ? `${valorBase}*` : valorBase;
 
     if (valorFinal.toLowerCase().includes('d')) {
       if (i === 0) parsed.push({ label: 'Dado', valor: valorFinal, tipo });
@@ -523,8 +523,7 @@ const ArmaCombateCard: React.FC<ArmaCombateCardProps> = React.memo(({ armaInv, e
   const headerParts: string[] = [];
   dadosPorTipo.forEach((d, i) => {
     let v = d.valor;
-    if (i > 0 && v.startsWith('*')) v = ' ' + v;
-    else if (i > 0 && !v.startsWith('+') && !v.startsWith('-')) v = '+' + v;
+    if (i > 0 && !v.startsWith('+') && !v.startsWith('-')) v = '+' + v;
     headerParts.push(v);
   });
   Object.entries(flatPorTipo).forEach(([tipo, total]) => {

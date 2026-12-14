@@ -630,17 +630,6 @@ const ArmaCombateCard: React.FC<ArmaCombateCardProps> = React.memo(({ armaInv, e
     return 'text-zinc-400';
   };
 
-  const getCorDanoHeader = (el: string) => {
-    const e = el?.toLowerCase() || '';
-    if (e.includes('sangue')) return 'text-red-500';
-    if (e.includes('morte')) return 'text-zinc-400';
-    if (e.includes('energia')) return 'text-purple-400';
-    if (e.includes('conhec')) return 'text-yellow-400';
-    if (e.includes('medo')) return 'text-white';
-    if (e.includes('varia') || e.includes('lista')) return 'text-blue-400';
-    return 'text-zinc-100';
-  };
-
   const getCorElementoBorda = (el: string) => {
     const e = el?.toLowerCase() || '';
     if (e.includes('sangue')) return 'bg-red-500/70';
@@ -755,14 +744,10 @@ const ArmaCombateCard: React.FC<ArmaCombateCardProps> = React.memo(({ armaInv, e
             <span className="mx-2 text-zinc-500">|</span>
             <span>
               <span className="font-bold text-green-400">Dano:</span>{' '}
-              <span className="font-semibold">
+              <span className="font-semibold text-zinc-100">
                 {danoHeaderSegments.length > 0
-                  ? danoHeaderSegments.map((seg, idx) => (
-                      <span key={idx} className={getCorDanoHeader(seg.tipo)}>
-                        {seg.texto}
-                      </span>
-                    ))
-                  : <span className="text-zinc-100">-</span>}
+                  ? danoHeaderSegments.map(seg => seg.texto).join('')
+                  : '-'}
               </span>
             </span>
             <span className="mx-2 text-zinc-500">|</span>
@@ -790,7 +775,7 @@ const ArmaCombateCard: React.FC<ArmaCombateCardProps> = React.memo(({ armaInv, e
               
           </div>
           {(modsAtivas.length > 0 || maldicoesAtivas.length > 0) && (
-            <div className="flex items-center mt-0.5 min-w-0">
+            <div className="flex items-center mt-1.5 min-w-0">
               <span className="text-[11px] text-zinc-400 truncate italic">
                 {modsAtivas.length > 0 && modsAtivas.map((m: any) => m!.Nome_Modif).join(' • ')}
                 {modsAtivas.length > 0 && maldicoesAtivas.length > 0 && <span> • </span>}
@@ -816,7 +801,7 @@ const ArmaCombateCard: React.FC<ArmaCombateCardProps> = React.memo(({ armaInv, e
       </div>
 
       <Collapse isOpen={estaExpandida}>
-        <div className="mt-3 pt-3 border-t border-zinc-700/80 flex flex-col gap-2.5 relative z-10 text-xs">
+        <div className="mt-2.5 pt-2.5 border-t border-zinc-700/80 flex flex-col gap-2.5 relative z-10 text-xs">
 
           {/* MUNIÇÃO / RITUAL ACOPLADO */}
           {(((arma.Tipo_Arma?.toLowerCase() !== 'corpo a corpo' && arma.Tipo_Arma?.toLowerCase() !== 'corpo-a-corpo') || arma.Nome_Item?.trim().toLowerCase() === 'a antena' || arma.Nome_Item?.trim().toLowerCase() === 'a antena\r') && arma.Tipo_Arma && armaInv.id !== 'arma-energetica-esguia-virtual' && !(arma.Nome_Item?.toLowerCase().includes('arcabuz dos moretti') || arma.Nome_Item?.toLowerCase().includes('fuzil alheio'))) && (

@@ -1546,11 +1546,11 @@ const AbasPanelInner: React.FC = () => {
                 return (
                   <div key={categoria} className="mb-5">
                     <div className="mb-2.5 flex items-center gap-2.5">
-                      <span className="h-1.5 w-1.5 rotate-45 bg-green-500/85 shrink-0" aria-hidden="true" />
+                      <span className="h-1.5 w-1.5 rotate-45 bg-green-500 shrink-0" aria-hidden="true" />
                       <span className="font-display text-[13.5px] uppercase tracking-[0.16em] text-white translate-y-[1px] shrink-0">
                         {rotuloCategoria[categoria]}
                       </span>
-                      <div className="h-[1px] flex-1 bg-gradient-to-r from-green-500/45 via-zinc-800/80 to-transparent" />
+                      <div className="h-[2px] flex-1 bg-gradient-to-r from-green-500/75 via-green-800/40 to-transparent" />
                     </div>
 
                     <div className="flex flex-col gap-2.5">
@@ -1612,7 +1612,7 @@ const AbasPanelInner: React.FC = () => {
                                   setNexModalAberto(hab.nexDoSlot ?? (extrairKeyDoId(hab.id) as number));
                                 }
                               }}
-                              className="group flex w-full cursor-pointer flex-col overflow-hidden border border-dashed border-zinc-700 border-l-[3px] border-l-green-600/80 bg-[#090a0b]/80 transition hover:border-green-500/75 hover:bg-zinc-900/80"
+                              className="group flex w-full cursor-pointer flex-col overflow-hidden border border-dashed border-zinc-700 border-l-[3px] border-l-green-500/85 bg-[#090a0b]/80 transition hover:border-green-500/80 hover:bg-zinc-900/80"
                               style={{ borderLeftStyle: 'solid' }}
                             >
                               <div className="flex items-center justify-between gap-3 bg-zinc-900/60 px-4 py-3 transition group-hover:bg-zinc-800/60">
@@ -1654,7 +1654,7 @@ const AbasPanelInner: React.FC = () => {
                           const isSemi = rawAuto === 'semi';
 
                           return (
-                            <div key={hab.id} className="mb-2 overflow-hidden border border-zinc-800/90 border-l-[3px] border-l-green-600/85 bg-[#090a0b]/90">
+                            <div key={hab.id} className="mb-2 overflow-hidden border border-zinc-800/90 border-l-[3px] border-l-green-500/85 bg-[#090a0b]/90">
                               <div
                                 onClick={() => setHabilidadesExpandidas(prev => 
                                   prev.includes(`dominar_card_${slotKey}`) 
@@ -1993,7 +1993,7 @@ const AbasPanelInner: React.FC = () => {
                           const nexLevels = isVersatilidade ? [10] : [10, 40, 65, 99];
                           
                           return (
-                            <div key={hab.id} className="mb-2 overflow-hidden border border-zinc-800/90 border-l-[3px] border-l-green-600/85 bg-[#090a0b]/90">
+                            <div key={hab.id} className="mb-2 overflow-hidden border border-zinc-800/90 border-l-[3px] border-l-green-500/85 bg-[#090a0b]/90">
                               <div
                                 onClick={() => trilhasHook.toggleTrilhaExpandida(isVersatilidade ? t.Codigo_Trilha + 10000 : t.Codigo_Trilha)}
                                 className="flex cursor-pointer flex-col bg-zinc-900/65 px-4 py-3 transition hover:bg-zinc-800/65"
@@ -3021,7 +3021,7 @@ return (
                           );
                         }
 
-                        let corBordaLeft = 'border-l-green-600/85';
+                        let corBordaLeft = 'border-l-green-500/85';
                         if (hab.categoria === 'paranormais' && hab.elemento) {
                           const elStr = hab.elemento.toLowerCase();
                           corBordaLeft = elStr.includes('medo') ? 'border-l-zinc-200' :

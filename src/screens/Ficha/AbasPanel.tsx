@@ -1944,8 +1944,8 @@ const AbasPanelInner: React.FC = () => {
                                   </div>
 
                                   {hab.fonte && (
-                                    <div className="mt-2 flex justify-end">
-                                      <span className="text-[10px] font-semibold uppercase tracking-wider text-green-400/90">Fonte: {hab.fonte}</span>
+                                    <div className="mt-3 flex justify-start">
+                                      <span className="text-[0.6rem] font-semibold uppercase tracking-wider text-green-400/90">Fonte: {hab.fonte}</span>
                                     </div>
                                   )}
 
@@ -2843,8 +2843,8 @@ return (
                                     );
                                   })}
                                   {t.Fonte_Trilha && (
-                                     <div className="mt-3 flex justify-end">
-                                       <span className="text-[10px] font-semibold uppercase tracking-wider text-green-400/90">Fonte: {t.Fonte_Trilha}</span>
+                                     <div className="mt-3 flex justify-start">
+                                       <span className="text-[0.6rem] font-semibold uppercase tracking-wider text-green-400/90">Fonte: {t.Fonte_Trilha}</span>
                                      </div>
                                   )}
 

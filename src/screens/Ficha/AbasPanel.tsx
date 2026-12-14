@@ -1547,7 +1547,7 @@ const AbasPanelInner: React.FC = () => {
                   <div key={categoria} className="mb-5">
                     <div className="mb-2.5 flex items-center gap-2.5">
                       <span className="h-1.5 w-1.5 rotate-45 bg-green-500 shrink-0" aria-hidden="true" />
-                      <span className="font-display text-[13.5px] uppercase tracking-[0.16em] text-white translate-y-[1px] shrink-0">
+                      <span className="font-display text-[11.5px] uppercase tracking-[0.16em] text-white translate-y-[1px] shrink-0">
                         {rotuloCategoria[categoria]}
                       </span>
                       <div className="h-[2px] flex-1 bg-gradient-to-r from-green-500/75 via-green-800/40 to-transparent" />
@@ -3060,7 +3060,7 @@ return (
                                   </span>
                                 )}
                                 <span className="status-tag-rough inline-flex items-center bg-white pl-2 pr-3 py-[2px] select-none">
-                                  <span className="block translate-y-[1px] font-display text-[9.5px] font-bold uppercase tracking-wider text-zinc-950 leading-tight">
+                                  <span className="block translate-y-[2px] font-display text-[9.5px] font-bold uppercase tracking-wider text-zinc-950 leading-tight">
                                     {hab.tipo}
                                   </span>
                                 </span>

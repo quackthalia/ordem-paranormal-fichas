@@ -127,6 +127,7 @@ export function ModalArmas({ isEmbedded, aberto, onFechar }: ModalArmasProps) {
   };
 
   const armasFiltradas = armasHook.armas.filter((arma: Arma) => {
+    if (arma.Nome_Item?.trim().toLowerCase() === 'coronhada') return false;
     const hasProficiencia = temProficienciaArma(arma);
     if (!mostrarSemProficiencia && !hasProficiencia) return false;
     // 1. Filtro Proficiência (Simples, Táticas, Pesadas)

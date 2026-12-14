@@ -374,9 +374,9 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
                       ativo
                         ? (() => {
                             const elStr = elem.toLowerCase();
-                            if (elStr.includes('medo')) return 'border-zinc-500 bg-zinc-200/80 text-zinc-950 px-3';
+                            if (elStr.includes('medo')) return 'border-zinc-500 bg-zinc-200/80 text-zinc-950';
                             if (elStr.includes('sangue')) return 'border-red-900 bg-red-950/20 text-red-500';
-                            if (elStr.includes('morte')) return 'border-zinc-700 bg-black/50 text-white px-3';
+                            if (elStr.includes('morte')) return 'border-zinc-700 bg-black/50 text-white';
                             if (elStr.includes('conhecimento')) return 'border-yellow-900 bg-yellow-950/20 text-yellow-500';
                             if (elStr.includes('energia')) return 'border-purple-900 bg-purple-950/20 text-purple-500';
                             return 'border-zinc-600 text-zinc-100';

@@ -34,7 +34,7 @@ export function ModalArmas({ isEmbedded, aberto, onFechar }: ModalArmasProps) {
     setFiltroTipo('Todos');
     setFiltroEmpunhadura('Todas');
     setFiltroAlcance('Todos');
-      setMostrarSemProficiencia(false);
+    setMostrarSemProficiencia(true);
     setMostrarFiltrosAvançados(false);
     return () => { document.body.style.overflow = 'unset'; };
   }, [aberto]);
@@ -47,7 +47,7 @@ export function ModalArmas({ isEmbedded, aberto, onFechar }: ModalArmasProps) {
   const [filtroTipo, setFiltroTipo] = useState<string>('Todos');
   const [filtroEmpunhadura, setFiltroEmpunhadura] = useState<string>('Todas');
   const [filtroAlcance, setFiltroAlcance] = useState<string>('Todos');
-    const [mostrarSemProficiencia, setMostrarSemProficiencia] = useState(false);
+  const [mostrarSemProficiencia, setMostrarSemProficiencia] = useState(true);
   
   const [expandidos, setExpandidos] = useState<number[]>([]);
 
@@ -98,14 +98,36 @@ export function ModalArmas({ isEmbedded, aberto, onFechar }: ModalArmasProps) {
     { label: 'Pesadas', valor: 'Armas Pesadas' },
   ];
 
+  const proficienciasNorm = useMemo(
+    () => proficienciasTotais.map(p => p.trim().toLowerCase()),
+    [proficienciasTotais]
+  );
+
+  const temProficienciaArma = (arma: Arma): boolean => {
+    const effectiveNex = regras['nex_experiencia'] ? nivel * 5 : nex;
+    const effectiveNivel = regras['nex_experiencia'] ? nivel : Math.floor(nex / 5);
+    const temMiraElite =
+      (trilhasHook.trilhaSelecionada?.Codigo_Trilha === 6 && (regras['nex_experiencia'] ? effectiveNivel >= 2 : effectiveNex >= 10)) ||
+      (trilhasHook.versatilidadeSelecionada?.Codigo_Trilha === 6 && (regras['nex_experiencia'] ? effectiveNivel >= 10 : effectiveNex >= 50));
+    const usaBalaLonga =
+      arma.Nome_Item?.toLowerCase().includes('fuzil') ||
+      (arma.Nome_Item?.toLowerCase().includes('metralhadora') && !arma.Nome_Item?.toLowerCase().includes('sub')) ||
+      arma.Nome_Item?.toLowerCase().includes('sniper');
+
+    const profArma = (arma.Proficiencia || '').trim().toLowerCase();
+    const tipoArma = (arma.Tipo_Arma || '').trim().toLowerCase();
+
+    if (proficienciasNorm.includes(profArma)) return true;
+    if (profArma === 'armas táticas') {
+      if (tipoArma.includes('fogo') && proficienciasNorm.includes('armas táticas (de fogo)')) return true;
+      if (!tipoArma.includes('fogo') && proficienciasNorm.includes('armas táticas (corpo a corpo e de disparo)')) return true;
+    }
+    return Boolean(temMiraElite && usaBalaLonga);
+  };
+
   const armasFiltradas = armasHook.armas.filter((arma: Arma) => {
-      const effectiveNex = regras['nex_experiencia'] ? nivel * 5 : nex;
-      const effectiveNivel = regras['nex_experiencia'] ? nivel : Math.floor(nex / 5);
-      const temMiraElite = (trilhasHook.trilhaSelecionada?.Codigo_Trilha === 6 && (regras['nex_experiencia'] ? effectiveNivel >= 2 : effectiveNex >= 10)) || (trilhasHook.versatilidadeSelecionada?.Codigo_Trilha === 6 && (regras['nex_experiencia'] ? effectiveNivel >= 10 : effectiveNex >= 50));
-      const usaBalaLonga = arma.Nome_Item?.toLowerCase().includes('fuzil') || (arma.Nome_Item?.toLowerCase().includes('metralhadora') && !arma.Nome_Item?.toLowerCase().includes('sub')) || arma.Nome_Item?.toLowerCase().includes('sniper');
-      const hasProficiencia = proficienciasTotais.includes(arma.Proficiencia) || (temMiraElite && usaBalaLonga);
-      
-      if (!mostrarSemProficiencia && !hasProficiencia) return false;
+    const hasProficiencia = temProficienciaArma(arma);
+    if (!mostrarSemProficiencia && !hasProficiencia) return false;
     // 1. Filtro Proficiência (Simples, Táticas, Pesadas)
     if (filtro !== 'Todas' && arma.Proficiencia !== filtro) return false;
     
@@ -273,11 +295,7 @@ export function ModalArmas({ isEmbedded, aberto, onFechar }: ModalArmasProps) {
                   if (danoPrint.toLowerCase().includes('veja') || danoPrint.toLowerCase().includes('texto')) {
                     danoPrint = '-';
                   }
-                const effectiveNex = regras['nex_experiencia'] ? nivel * 5 : nex;
-                const effectiveNivel = regras['nex_experiencia'] ? nivel : Math.floor(nex / 5);
-                const temMiraElite = (trilhasHook.trilhaSelecionada?.Codigo_Trilha === 6 && (regras['nex_experiencia'] ? effectiveNivel >= 2 : effectiveNex >= 10)) || (trilhasHook.versatilidadeSelecionada?.Codigo_Trilha === 6 && (regras['nex_experiencia'] ? effectiveNivel >= 10 : effectiveNex >= 50));
-                const usaBalaLonga = arma.Nome_Item?.toLowerCase().includes('fuzil') || (arma.Nome_Item?.toLowerCase().includes('metralhadora') && !arma.Nome_Item?.toLowerCase().includes('sub')) || arma.Nome_Item?.toLowerCase().includes('sniper');
-      const hasProficiencia = proficienciasTotais.includes(arma.Proficiencia) || (temMiraElite && usaBalaLonga);
+                const hasProficiencia = temProficienciaArma(arma);
       
                 return (
                   <div key={arma.Codigo_Arma} onClick={() => toggleExpandir(arma.Codigo_Arma)} className={`bg-zinc-900/40 border border-zinc-800/80 rounded p-2 hover:border-green-500/50 hover:bg-zinc-900/80 group flex flex-col  overflow-hidden transition-all duration-300 ease-in-out cursor-pointer  cursor-pointer`}
@@ -383,11 +401,7 @@ export function ModalArmas({ isEmbedded, aberto, onFechar }: ModalArmasProps) {
                   if (danoPrint.toLowerCase().includes('veja') || danoPrint.toLowerCase().includes('texto')) {
                     danoPrint = '-';
                   }
-                const effectiveNex = regras['nex_experiencia'] ? nivel * 5 : nex;
-                const effectiveNivel = regras['nex_experiencia'] ? nivel : Math.floor(nex / 5);
-                const temMiraElite = (trilhasHook.trilhaSelecionada?.Codigo_Trilha === 6 && (regras['nex_experiencia'] ? effectiveNivel >= 2 : effectiveNex >= 10)) || (trilhasHook.versatilidadeSelecionada?.Codigo_Trilha === 6 && (regras['nex_experiencia'] ? effectiveNivel >= 10 : effectiveNex >= 50));
-                const usaBalaLonga = arma.Nome_Item?.toLowerCase().includes('fuzil') || (arma.Nome_Item?.toLowerCase().includes('metralhadora') && !arma.Nome_Item?.toLowerCase().includes('sub')) || arma.Nome_Item?.toLowerCase().includes('sniper');
-      const hasProficiencia = proficienciasTotais.includes(arma.Proficiencia) || (temMiraElite && usaBalaLonga);
+                const hasProficiencia = temProficienciaArma(arma);
       
                 return (
                   <div key={arma.Codigo_Arma} onClick={() => toggleExpandir(arma.Codigo_Arma)} className={`bg-zinc-900/40 border border-zinc-800/80 rounded p-2 hover:border-green-500/50 hover:bg-zinc-900/80 group flex flex-col  overflow-hidden transition-all duration-300 ease-in-out cursor-pointer  cursor-pointer`}
@@ -485,10 +499,27 @@ export function ModalArmas({ isEmbedded, aberto, onFechar }: ModalArmasProps) {
               })}
             </div>
           </div>
-          {armasFiltradas.length === 0 && (
-            <p className="text-center text-zinc-600 text-sm py-8 mt-4 border border-dashed border-zinc-800 rounded">
-              Nenhuma arma encontrada.
+          {armasHook.loading ? (
+            <p className="text-center text-zinc-400 text-sm py-8 mt-4">
+              Carregando armas...
             </p>
+          ) : armasHook.error ? (
+            <p className="text-center text-red-400 text-sm py-8 mt-4 border border-dashed border-red-900/60 rounded">
+              Erro ao carregar armas: {armasHook.error}
+            </p>
+          ) : armasFiltradas.length === 0 && (
+            <div className="text-center text-zinc-500 text-sm py-8 mt-4 border border-dashed border-zinc-800 rounded flex flex-col items-center gap-2">
+              <p>Nenhuma arma encontrada.</p>
+              {!mostrarSemProficiencia && armasHook.armas.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setMostrarSemProficiencia(true)}
+                  className="text-xs text-green-400 hover:text-green-300 underline cursor-pointer"
+                >
+                  Mostrar também armas sem proficiência
+                </button>
+              )}
+            </div>
           )}
         </div>
           </div>

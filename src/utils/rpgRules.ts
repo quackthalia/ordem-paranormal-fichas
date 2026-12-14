@@ -301,6 +301,7 @@ export function proficienciasIniciais(classe: ClasseRPG): string[] {
   if (classe === 'Combatente') return ['Armas Simples', 'Armas Táticas', 'Proteções Leves'];
   if (classe === 'Especialista') return ['Armas Simples', 'Proteções Leves'];
   if (classe === 'Ocultista') return ['Armas Simples'];
+  if (classe === 'Sobrevivente') return ['Armas Simples'];
   return [];
 }
 

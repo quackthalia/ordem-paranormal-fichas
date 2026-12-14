@@ -1033,7 +1033,7 @@ export const CombatePanel: React.FC = React.memo(() => {
             </h3>
           </div>
           <span
-            className="-ml-2 mb-[1px] h-[2px] flex-1 bg-gradient-to-r from-green-500/75 via-green-800/40 to-transparent"
+            className="ml-2.5 mb-[2px] h-[2px] flex-1 bg-gradient-to-r from-green-500/75 via-green-800/40 to-transparent"
             aria-hidden="true"
           />
         </div>

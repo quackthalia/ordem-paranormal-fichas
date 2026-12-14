@@ -782,161 +782,243 @@ const ArmaCombateCard: React.FC<ArmaCombateCardProps> = React.memo(({ armaInv, e
       </div>
 
       <Collapse isOpen={estaExpandida}>
-        <div className="mt-3 pt-2.5 border-t border-zinc-700/80 flex flex-col gap-2 relative z-10 text-xs">
-          
-          {/* MUNIÇÃO ACOPLADA */}
+        <div className="mt-3 pt-3 border-t border-zinc-700/80 flex flex-col gap-2.5 relative z-10 text-xs">
+
+          {/* MUNIÇÃO / RITUAL ACOPLADO */}
           {(((arma.Tipo_Arma?.toLowerCase() !== 'corpo a corpo' && arma.Tipo_Arma?.toLowerCase() !== 'corpo-a-corpo') || arma.Nome_Item?.trim().toLowerCase() === 'a antena' || arma.Nome_Item?.trim().toLowerCase() === 'a antena\r') && arma.Tipo_Arma && armaInv.id !== 'arma-energetica-esguia-virtual' && !(arma.Nome_Item?.toLowerCase().includes('arcabuz dos moretti') || arma.Nome_Item?.toLowerCase().includes('fuzil alheio'))) && (
-            <div className="flex items-center gap-x-2 gap-y-1 mb-1 flex-wrap">
-              <span className="text-zinc-200">
-                <span className="font-bold text-green-400">{municoesAcopladasList[0]?.isRitual ? 'Ritual:' : 'Munição:'}</span>{' '}
-                {municoesAcopladasList.length > 0 ? (
-                  <span className={`${municoesAcopladasList[0].isRitual ? getCorElementoMunicao(municoesAcopladasList[0].elemento) : 'text-zinc-200'} inline-flex items-center`}>
-                      {municoesAcopladasList[0].municao.Nome_Item}
-                    {municoesAcopladasList.length > 1 && (
-                      <span className="ml-1.5 text-green-300 font-bold bg-green-950/70 border border-green-900/80 px-1 text-[9px]">
-                        +{municoesAcopladasList.length - 1}
-                      </span>
-                    )}
-                    <button 
-                      onClick={(e) => { 
-                        e.stopPropagation(); 
-                        armasHook?.desacoplarMunicao(armaInv.id, municoesAcopladasList[0].id); 
-                        municoesHook?.removerMunicao(municoesAcopladasList[0].id); 
-                      }} 
-                      className="text-zinc-500 hover:text-red-400 ml-1.5 px-0.5 transition-colors text-[10px]" 
+            <div className="flex flex-col gap-1.5 border border-zinc-800 bg-zinc-900/60 px-2.5 py-1.5">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2 min-w-0">
+                  <span className="text-[9px] font-bold uppercase tracking-[0.14em] text-green-400 shrink-0">
+                    {municoesAcopladasList[0]?.isRitual ? 'Ritual' : 'Munição'}
+                  </span>
+                  <span className="h-3 w-[1px] bg-zinc-700 shrink-0" aria-hidden="true" />
+                  {municoesAcopladasList.length > 0 ? (
+                    <span className={`${municoesAcopladasList[0].isRitual ? getCorElementoMunicao(municoesAcopladasList[0].elemento) : 'text-zinc-100 font-semibold'} truncate text-xs inline-flex items-center gap-1.5`}>
+                      <span className="truncate">{municoesAcopladasList[0].municao.Nome_Item}</span>
+                      {municoesAcopladasList.length > 1 && (
+                        <span className="shrink-0 text-green-300 font-bold bg-green-950/70 border border-green-900/80 px-1 text-[9px]">
+                          +{municoesAcopladasList.length - 1}
+                        </span>
+                      )}
+                    </span>
+                  ) : (
+                    <span className="text-zinc-500 italic text-[11px]">Nenhuma acoplada</span>
+                  )}
+                </div>
+
+                <div className="flex items-center gap-1.5 shrink-0">
+                  {municoesAcopladasList.length > 0 && (
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        armasHook?.desacoplarMunicao(armaInv.id, municoesAcopladasList[0].id);
+                        municoesHook?.removerMunicao(municoesAcopladasList[0].id);
+                      }}
+                      className="h-4 w-4 inline-flex items-center justify-center border border-zinc-700 bg-[#060a07] text-zinc-400 hover:text-red-400 hover:border-red-500/70 transition-colors text-[9px] leading-none"
                       title="Remover Munição Atual"
-                    >✕</button>
-                  </span>
-                ) : (
-                  <span className="text-zinc-500">-</span>
-                )}
-              </span>
-              <button
-                onClick={(e) => {
-                  e.stopPropagation();
-                  if (arma.Nome_Item?.trim().toLowerCase() === 'a antena' || arma.Nome_Item?.toLowerCase().includes('lançador de granadas') || arma.Nome_Item?.toLowerCase().includes('lancador de granadas')) {
-                    onAddMunicao?.();
-                  } else {
-                    const compativeis = municoesHook?.getMunicoesCompativeis?.(arma.Nome_Item, arma.Categoria_Item) || [];
-                    if (compativeis.length === 1) {
-                      const idM = municoesHook?.adicionarMunicao(compativeis[0]);
-                      if (idM) armasHook?.acoplarMunicao(armaInv.id, idM);
-                    } else if (onAddMunicao) {
-                      onAddMunicao();
-                    }
-                  }
-                }}
-                className="ml-1 w-4 h-4 inline-flex items-center justify-center leading-none bg-[#060a07] border border-green-900/80 text-zinc-300 hover:text-green-400 hover:border-green-400 transition-colors"
-                title="Acoplar Munição/Granada"
-              >
-                <Plus className="h-2.5 w-2.5" strokeWidth={2.6} />
-              </button>
-            
-                {activeAmmo?.municao?.granada_dano && (
-                  <span className="text-zinc-200 w-full">
-                    <span className="font-bold text-green-400">Explosivo:</span> {activeAmmo.municao.granada_dano} (DT {activeAmmo.municao.granada_dt || '-'})
-                  </span>
-                )}
+                    >
+                      ✕
+                    </button>
+                  )}
+                  <button
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      if (arma.Nome_Item?.trim().toLowerCase() === 'a antena' || arma.Nome_Item?.toLowerCase().includes('lançador de granadas') || arma.Nome_Item?.toLowerCase().includes('lancador de granadas')) {
+                        onAddMunicao?.();
+                      } else {
+                        const compativeis = municoesHook?.getMunicoesCompativeis?.(arma.Nome_Item, arma.Categoria_Item) || [];
+                        if (compativeis.length === 1) {
+                          const idM = municoesHook?.adicionarMunicao(compativeis[0]);
+                          if (idM) armasHook?.acoplarMunicao(armaInv.id, idM);
+                        } else if (onAddMunicao) {
+                          onAddMunicao();
+                        }
+                      }
+                    }}
+                    className="h-4 w-4 inline-flex items-center justify-center leading-none bg-[#060a07] border border-green-900/80 text-zinc-300 hover:text-green-400 hover:border-green-400 transition-colors"
+                    title="Acoplar Munição/Granada"
+                  >
+                    <Plus className="h-2.5 w-2.5" strokeWidth={2.6} />
+                  </button>
+                </div>
               </div>
-          )}
 
-          
-          {/* 1. DANO EXPLICADO NO TOPO */}
-          {parsedDano.length > 0 && (
-            <div className="flex flex-wrap gap-x-4 gap-y-1 mb-1">
-              {parsedDano.map((pd, index) => (
-                <span key={index} className="text-zinc-200">
-                  <span className="font-bold text-green-400 capitalize">{pd.label.toLowerCase()}:</span> {pd.valor} <span className="text-zinc-400 text-[10px] ml-1">({pd.tipo})</span>
-                </span>
-              ))}
+              {activeAmmo?.municao?.granada_dano && (
+                <div className="pt-1 border-t border-zinc-800/80 text-[11px] text-zinc-200">
+                  <span className="font-bold text-green-400 uppercase text-[9px] tracking-wider mr-1.5">Explosivo</span>
+                  {activeAmmo.municao.granada_dano} <span className="text-zinc-400">(DT {activeAmmo.municao.granada_dt || '-'})</span>
+                </div>
+              )}
             </div>
           )}
 
-          {/* 2. STATS DA ARMA ESPALHADAS (GRID) */}
-          <div className="grid grid-cols-2 gap-x-2 gap-y-1 pt-2 mt-1 border-t border-zinc-700/80">
-            <span className="text-zinc-200"><span className="font-bold text-green-400">Ataque Bônus:</span> {bonusAtaqueStr}</span>
-            <span className="text-zinc-200"><span className="font-bold text-green-400">Perícia:</span> {pericia}</span>
+          {/* GRADE DE CÉLULAS TÁTICAS */}
+          <div className={`grid gap-1.5 ${
+            arma.Alcance_Item && arma.Alcance_Item.trim() !== '-'
+              ? 'grid-cols-2 sm:grid-cols-4'
+              : 'grid-cols-3'
+          }`}>
+            <div className="border border-zinc-800 bg-zinc-900/60 px-2 py-1.5 flex flex-col gap-0.5 min-w-0">
+              <span className="text-[9px] font-bold uppercase tracking-[0.14em] text-zinc-400">Ataque</span>
+              <span className="text-xs font-bold text-zinc-100 tabular-nums">{bonusAtaqueStr}</span>
+            </div>
+
+            <div className="border border-zinc-800 bg-zinc-900/60 px-2 py-1.5 flex flex-col gap-0.5 min-w-0">
+              <span className="text-[9px] font-bold uppercase tracking-[0.14em] text-zinc-400">Perícia</span>
+              <span className="text-xs font-bold text-zinc-100 truncate">{pericia}</span>
+            </div>
+
+            <div className="border border-zinc-800 bg-zinc-900/60 px-2 py-1.5 flex flex-col gap-0.5 min-w-0">
+              <span className="text-[9px] font-bold uppercase tracking-[0.14em] text-zinc-400">Atributo</span>
+              <div className="flex items-center">
+                <CustomSelect
+                  value={atributoDano}
+                  onChange={setAtributoDano}
+                  options={ATRIBUTO_OPTIONS}
+                  className="!p-0 !min-h-0 !border-b !border-dashed !border-green-700/70 !border-t-0 !border-x-0 !rounded-none !bg-transparent text-xs text-green-400 font-bold hover:!text-green-300 transition-colors"
+                  wrapperClassName="w-fit"
+                  hideIcon={true}
+                />
+              </div>
+            </div>
+
             {arma.Alcance_Item && arma.Alcance_Item.trim() !== '-' && (
-              <span className="text-zinc-200"><span className="font-bold text-green-400">Alcance:</span> {alcance}</span>
+              <div className="border border-zinc-800 bg-zinc-900/60 px-2 py-1.5 flex flex-col gap-0.5 min-w-0">
+                <span className="text-[9px] font-bold uppercase tracking-[0.14em] text-zinc-400">Alcance</span>
+                <span className="text-xs font-bold text-zinc-100 truncate">{alcance}</span>
+              </div>
             )}
-            <div className="flex items-center gap-1 text-zinc-200">
-              <span className="font-bold text-green-400">Atributo:</span>
-              <CustomSelect
-                value={atributoDano}
-                onChange={setAtributoDano}
-                options={ATRIBUTO_OPTIONS}
-                className="!p-0 !min-h-0 !border-transparent !bg-transparent text-xs text-zinc-200 font-bold hover:!text-green-300 transition-colors"
-                wrapperClassName="w-fit"
-                hideIcon={true}
-              />
-            </div>
+
             {isAcrobacia && (
-              <span className="text-zinc-200">
-                <span className="font-bold text-green-400">Dano de Movimento:</span> +{danoDeMovimento}
-              </span>
+              <div className="col-span-full border border-zinc-800 bg-zinc-900/60 px-2 py-1.5 flex items-center justify-between">
+                <span className="text-[9px] font-bold uppercase tracking-[0.14em] text-zinc-400">Dano de Movimento</span>
+                <span className="text-xs font-bold text-green-400">+{danoDeMovimento}</span>
+              </div>
             )}
           </div>
 
-          {(armaInv.id === 'mordida-virtual' || armaInv.id === 'arma-energetica-robusta-virtual' || armaInv.id === 'arma-energetica-esguia-virtual') && armaInv.arma.Descricao_Item && (
-            <div className="mt-2 pt-2 border-t border-zinc-700/80 text-xs text-zinc-200 leading-relaxed whitespace-pre-line">
-              <span className="font-bold text-green-400">
-                Efeito:
+          {/* COMPOSIÇÃO DE DANO (TAGS RETAS) */}
+          {parsedDano.length > 0 && (
+            <div className="flex flex-col gap-1">
+              <span className="text-[9px] font-bold uppercase tracking-[0.14em] text-zinc-400">
+                Composição de Dano
               </span>
-              <div className="mt-1 flex flex-col gap-1 text-zinc-300">
+              <div className="flex flex-wrap gap-1.5">
+                {parsedDano.map((pd, index) => (
+                  <span
+                    key={index}
+                    className="inline-flex items-center gap-1.5 border border-zinc-800 bg-zinc-900/70 px-2 py-1 text-[11px]"
+                    title={pd.label}
+                  >
+                    <span className="font-bold text-zinc-100 tabular-nums">{pd.valor}</span>
+                    <span className="text-zinc-600" aria-hidden="true">·</span>
+                    <span className={`font-semibold text-[10px] ${getCorElementoTexto(pd.tipo)}`}>{pd.tipo}</span>
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* EFEITO (ARMAS VIRTUAIS COM DESCRIÇÃO) */}
+          {(armaInv.id === 'mordida-virtual' || armaInv.id === 'arma-energetica-robusta-virtual' || armaInv.id === 'arma-energetica-esguia-virtual') && armaInv.arma.Descricao_Item && (
+            <div className="border-l-2 border-l-green-600/80 bg-zinc-900/50 px-2.5 py-2 text-xs text-zinc-200 leading-relaxed whitespace-pre-line">
+              <span className="block text-[9px] font-bold uppercase tracking-[0.14em] text-green-400 mb-1">
+                Efeito
+              </span>
+              <div className="flex flex-col gap-1 text-zinc-300">
                 {armaInv.arma.Descricao_Item}
               </div>
             </div>
           )}
 
+          {/* RODAPÉ COMPACTO: MÉDIA DE DANO & ESTATÍSTICAS */}
+          {(regras['media_dano'] || temGrupoStats) && (
+            <div className="flex flex-col gap-2 pt-2 border-t border-zinc-700/80">
+              <div className="flex flex-wrap items-center gap-4">
+                {regras['media_dano'] && (
+                  <button
+                    onClick={() => setMostrarDanoMedio(!mostrarDanoMedio)}
+                    className={`flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider transition-colors ${
+                      mostrarDanoMedio ? 'text-green-400' : 'text-zinc-400 hover:text-zinc-200'
+                    }`}
+                  >
+                    <span className={`text-[8px] transition-transform ${mostrarDanoMedio ? 'rotate-180' : ''}`}>▼</span>
+                    Média de Dano
+                  </button>
+                )}
 
-
-          {/* 4. MÉDIA DE DANO ESCONDIDA */}
-          {regras['media_dano'] && (
-            <>
-            <button
-              onClick={() => setMostrarDanoMedio(!mostrarDanoMedio)}
-              className="mt-2 pt-2 border-t border-zinc-700/80 flex w-fit items-center gap-1 text-[0.65rem] font-bold uppercase tracking-wider text-zinc-400 hover:text-green-300 transition-colors"
-            >
-              <span className={`transition-transform ${mostrarDanoMedio ? 'rotate-180 text-green-400' : ''}`}>▼</span>
-              Média de Dano
-            </button>
-            
-            <Collapse isOpen={mostrarDanoMedio}>
-              <div className="grid grid-cols-2 gap-x-2 gap-y-1 mt-1">
-                <span className="text-zinc-200"><span className="font-bold text-green-400">Normal (x1/x2/x3):</span> {danoMedioPrincipal.normal} / {danoMedioPrincipal.normal * 2} / {danoMedioPrincipal.normal * 3}</span>
-                {!isLancadorGranadas && (<span className="text-zinc-200"><span className="font-bold text-green-400">Média Crítica:</span> <span className="font-bold">{danoMedioPrincipal.critico}</span></span>)}
-                
-                {danoMedioSecundario && (
-                  <>
-                    <span className="text-zinc-200 mt-1"><span className="font-bold text-green-400">Sec. (x1/x2/x3):</span> {danoMedioSecundario.normal} / {danoMedioSecundario.normal * 2} / {danoMedioSecundario.normal * 3}</span>
-                    {!isLancadorGranadas && (<span className="text-zinc-200 mt-1"><span className="font-bold text-green-400">Sec. Crítica:</span> <span className="font-bold">{danoMedioSecundario.critico}</span></span>)}
-                  </>
+                {temGrupoStats && (
+                  <button
+                    onClick={() => setMostrarStatsGrupo(!mostrarStatsGrupo)}
+                    className={`flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider transition-colors ${
+                      mostrarStatsGrupo ? 'text-green-400' : 'text-zinc-400 hover:text-zinc-200'
+                    }`}
+                  >
+                    <span className={`text-[8px] transition-transform ${mostrarStatsGrupo ? 'rotate-180' : ''}`}>▼</span>
+                    Estatísticas
+                  </button>
                 )}
               </div>
-            </Collapse>
-            </>
-          )}
 
-            {temGrupoStats && (
-              <>
-                <button
-                  onClick={() => setMostrarStatsGrupo(!mostrarStatsGrupo)}
-                  className="mt-2 pt-2 border-t border-zinc-700/80 flex w-fit items-center gap-1 text-[0.65rem] font-bold uppercase tracking-wider text-zinc-400 hover:text-green-300 transition-colors"
-                >
-                  <span className={`transition-transform ${mostrarStatsGrupo ? 'rotate-180 text-green-400' : ''}`}>▼</span>
-                  Estatísticas
-                </button>
-                <Collapse isOpen={mostrarStatsGrupo}>
-                  <div className="flex items-center gap-4 mt-1">
-                    {finalRD != null && <span className="text-zinc-200"><span className="font-bold text-green-400">RD:</span> {finalRD}</span>}
-                    {finalPV != null && <span className="text-zinc-200"><span className="font-bold text-green-400">PV:</span> {finalPV}</span>}
+              {regras['media_dano'] && (
+                <Collapse isOpen={mostrarDanoMedio}>
+                  <div className="grid grid-cols-2 gap-1.5">
+                    <div className="border border-zinc-800 bg-zinc-900/60 px-2 py-1.5 flex flex-col gap-0.5">
+                      <span className="text-[9px] font-bold uppercase tracking-[0.12em] text-zinc-400">Normal (x1 / x2 / x3)</span>
+                      <span className="text-xs font-bold text-zinc-100 tabular-nums">
+                        {danoMedioPrincipal.normal} / {danoMedioPrincipal.normal * 2} / {danoMedioPrincipal.normal * 3}
+                      </span>
+                    </div>
+                    {!isLancadorGranadas && (
+                      <div className="border border-zinc-800 bg-zinc-900/60 px-2 py-1.5 flex flex-col gap-0.5">
+                        <span className="text-[9px] font-bold uppercase tracking-[0.12em] text-zinc-400">Média Crítica</span>
+                        <span className="text-xs font-bold text-green-400 tabular-nums">{danoMedioPrincipal.critico}</span>
+                      </div>
+                    )}
+                    {danoMedioSecundario && (
+                      <>
+                        <div className="border border-zinc-800 bg-zinc-900/60 px-2 py-1.5 flex flex-col gap-0.5">
+                          <span className="text-[9px] font-bold uppercase tracking-[0.12em] text-zinc-400">Sec. (x1 / x2 / x3)</span>
+                          <span className="text-xs font-bold text-zinc-100 tabular-nums">
+                            {danoMedioSecundario.normal} / {danoMedioSecundario.normal * 2} / {danoMedioSecundario.normal * 3}
+                          </span>
+                        </div>
+                        {!isLancadorGranadas && (
+                          <div className="border border-zinc-800 bg-zinc-900/60 px-2 py-1.5 flex flex-col gap-0.5">
+                            <span className="text-[9px] font-bold uppercase tracking-[0.12em] text-zinc-400">Sec. Crítica</span>
+                            <span className="text-xs font-bold text-green-400 tabular-nums">{danoMedioSecundario.critico}</span>
+                          </div>
+                        )}
+                      </>
+                    )}
                   </div>
                 </Collapse>
-              </>
-            )}
-  
-          </div>
-        </Collapse>
+              )}
+
+              {temGrupoStats && (
+                <Collapse isOpen={mostrarStatsGrupo}>
+                  <div className="grid grid-cols-2 gap-1.5">
+                    {finalRD != null && (
+                      <div className="border border-zinc-800 bg-zinc-900/60 px-2 py-1.5 flex flex-col gap-0.5">
+                        <span className="text-[9px] font-bold uppercase tracking-[0.12em] text-zinc-400">RD da Arma</span>
+                        <span className="text-xs font-bold text-zinc-100 tabular-nums">{finalRD}</span>
+                      </div>
+                    )}
+                    {finalPV != null && (
+                      <div className="border border-zinc-800 bg-zinc-900/60 px-2 py-1.5 flex flex-col gap-0.5">
+                        <span className="text-[9px] font-bold uppercase tracking-[0.12em] text-zinc-400">PV da Arma</span>
+                        <span className="text-xs font-bold text-zinc-100 tabular-nums">{finalPV}</span>
+                      </div>
+                    )}
+                  </div>
+                </Collapse>
+              )}
+            </div>
+          )}
+
+        </div>
+      </Collapse>
       </div>
       </div>
     );

@@ -939,11 +939,11 @@ export const CombatePanel: React.FC = React.memo(() => {
     return (
       <div className="flex flex-col gap-2.5">
         <div className="flex items-center gap-2 px-0.5 mt-1 mb-0.5">
-          <span className="h-1.5 w-1.5 rotate-45 bg-zinc-500 shrink-0" aria-hidden="true" />
-          <h3 className="font-display text-xs font-bold text-zinc-300 uppercase tracking-[0.18em] shrink-0 translate-y-[1px]">
+          <span className="h-1.5 w-1.5 rotate-45 bg-green-500/85 shrink-0" aria-hidden="true" />
+          <h3 className="font-display text-xs font-bold text-zinc-200 uppercase tracking-[0.18em] shrink-0 translate-y-[1px]">
             {titulo}
           </h3>
-          <span className="h-[1px] flex-1 bg-gradient-to-r from-zinc-700/80 via-zinc-800/40 to-transparent" aria-hidden="true" />
+          <span className="h-[1.5px] flex-1 bg-gradient-to-r from-green-500/45 via-green-900/35 to-transparent" aria-hidden="true" />
         </div>
         {lista.map((armaInv: ArmaInventario) => (
           <ArmaCombateCard 

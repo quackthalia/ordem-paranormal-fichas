@@ -742,11 +742,29 @@ const ArmaCombateCard: React.FC<ArmaCombateCardProps> = React.memo(({ armaInv, e
               />
             </span>
             <span className="mx-2 text-zinc-700">|</span>
-            <span>
-              <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">Dano</span>{' '}
-              <span className="font-bold text-zinc-100">
+            <span className="inline-flex items-baseline gap-1.5">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">Dano</span>
+              <span className="inline-flex items-baseline font-bold text-zinc-100 tabular-nums">
                 {danoHeaderSegments.length > 0
-                  ? danoHeaderSegments.map(seg => seg.texto).join('')
+                  ? danoHeaderSegments.map((seg, idx) => {
+                      const raw = seg.texto.trim();
+                      const hasSign = raw.startsWith('+') || raw.startsWith('-');
+                      const sign = hasSign ? raw[0] : (idx > 0 ? '+' : '');
+                      const body = hasSign ? raw.slice(1) : raw;
+                      const hasStar = body.endsWith('*');
+                      const cleanBody = hasStar ? body.slice(0, -1) : body;
+                      return (
+                        <React.Fragment key={idx}>
+                          {sign && (
+                            <span className="mx-1 font-normal text-zinc-500">{sign}</span>
+                          )}
+                          <span>
+                            {cleanBody}
+                            {hasStar && <span className="text-green-400 ml-[1px]">*</span>}
+                          </span>
+                        </React.Fragment>
+                      );
+                    })
                   : '-'}
               </span>
             </span>

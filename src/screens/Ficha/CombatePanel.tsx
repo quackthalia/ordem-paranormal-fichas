@@ -672,7 +672,7 @@ const ArmaCombateCard: React.FC<ArmaCombateCardProps> = React.memo(({ armaInv, e
               )}
               {arma['Agil?'] && (
               <span className="relative group/agil cursor-help">
-                <Zap color="#facc15" className="h-3.5 w-3.5 text-yellow-400 inline-block align-middle shrink-0" strokeWidth={2.2} />
+                <Zap color="#facc15" className="h-3.5 w-3.5 text-yellow-400 inline-block align-middle -translate-y-[1.5px] shrink-0" strokeWidth={2.2} />
                 <span className="absolute left-full top-0 -mt-1 ml-2 opacity-0 invisible group-hover/agil:opacity-100 group-hover/agil:visible transition-all duration-300 group-hover/agil:delay-500 delay-0 w-52 p-2 bg-[#080d0a] border border-green-900/80 text-xs text-zinc-200 z-50 text-center shadow-lg pointer-events-none">
                   Permite que você aplique sua Agilidade em vez de sua Força em testes de ataque e rolagens de dano.
                 </span>
@@ -688,7 +688,7 @@ const ArmaCombateCard: React.FC<ArmaCombateCardProps> = React.memo(({ armaInv, e
             )}
             {!hasProficiencia && (
               <span className="relative group/prof cursor-help">
-                <TriangleAlert color="#facc15" className="h-3.5 w-3.5 text-yellow-400 inline-block align-middle shrink-0" strokeWidth={2.2} />
+                <TriangleAlert color="#facc15" className="h-3.5 w-3.5 text-yellow-400 inline-block align-middle -translate-y-[1.5px] shrink-0" strokeWidth={2.2} />
                 <span className="absolute left-full top-0 -mt-1 ml-2 opacity-0 invisible group-hover/prof:opacity-100 group-hover/prof:visible transition-all duration-300 group-hover/prof:delay-500 delay-0 w-52 p-2 bg-[#080d0a] border border-green-900/80 text-xs text-zinc-200 z-50 text-center shadow-lg pointer-events-none">
                   Você não possui proficiência com esta arma, recebendo -2d20 em testes de ataque com ela.
                 </span>

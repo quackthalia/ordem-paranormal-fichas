@@ -188,7 +188,7 @@ export function ModalProtecoes({ isEmbedded, aberto, onFechar }: ModalProtecoesP
                       <div className="flex items-center gap-2 flex-shrink-0">
                         {!hasProficiencia && (
                           <span className="relative group/prof cursor-help">
-                            <TriangleAlert color="#facc15" className="h-3.5 w-3.5 text-yellow-400 inline-block align-middle shrink-0" strokeWidth={2.2} />
+                            <TriangleAlert color="#facc15" className="h-3.5 w-3.5 text-yellow-400 inline-block align-middle -translate-y-[1.5px] shrink-0" strokeWidth={2.2} />
                             <span className="absolute right-0 top-full mt-1 opacity-0 invisible group-hover/prof:opacity-100 group-hover/prof:visible transition-all duration-300 group-hover/prof:delay-500 delay-0 w-48 p-2 bg-zinc-800 border border-green-700/50 text-xs text-green-200 rounded z-50 text-center shadow-lg pointer-events-none">
                               Se você usar uma proteção com a qual não seja proficiente, sofre -2d20 em testes baseados em Força ou Agilidade.
                             </span>
@@ -256,7 +256,7 @@ export function ModalProtecoes({ isEmbedded, aberto, onFechar }: ModalProtecoesP
                       <div className="flex items-center gap-2 flex-shrink-0">
                         {!hasProficiencia && (
                           <span className="relative group/prof cursor-help">
-                            <TriangleAlert color="#facc15" className="h-3.5 w-3.5 text-yellow-400 inline-block align-middle shrink-0" strokeWidth={2.2} />
+                            <TriangleAlert color="#facc15" className="h-3.5 w-3.5 text-yellow-400 inline-block align-middle -translate-y-[1.5px] shrink-0" strokeWidth={2.2} />
                             <span className="absolute right-0 top-full mt-1 opacity-0 invisible group-hover/prof:opacity-100 group-hover/prof:visible transition-all duration-300 group-hover/prof:delay-500 delay-0 w-48 p-2 bg-zinc-800 border border-green-700/50 text-xs text-green-200 rounded z-50 text-center shadow-lg pointer-events-none">
                               Se você usar uma proteção com a qual não seja proficiente, sofre -2d20 em testes baseados em Força ou Agilidade.
                             </span>

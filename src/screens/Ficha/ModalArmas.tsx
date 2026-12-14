@@ -34,7 +34,7 @@ export function ModalArmas({ isEmbedded, aberto, onFechar }: ModalArmasProps) {
     setFiltroTipo('Todos');
     setFiltroEmpunhadura('Todas');
     setFiltroAlcance('Todos');
-    setMostrarSemProficiencia(true);
+    setMostrarSemProficiencia(false);
     setMostrarFiltrosAvançados(false);
     return () => { document.body.style.overflow = 'unset'; };
   }, [aberto]);
@@ -47,7 +47,7 @@ export function ModalArmas({ isEmbedded, aberto, onFechar }: ModalArmasProps) {
   const [filtroTipo, setFiltroTipo] = useState<string>('Todos');
   const [filtroEmpunhadura, setFiltroEmpunhadura] = useState<string>('Todas');
   const [filtroAlcance, setFiltroAlcance] = useState<string>('Todos');
-  const [mostrarSemProficiencia, setMostrarSemProficiencia] = useState(true);
+  const [mostrarSemProficiencia, setMostrarSemProficiencia] = useState(false);
   
   const [expandidos, setExpandidos] = useState<number[]>([]);
 

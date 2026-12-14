@@ -1,5 +1,5 @@
 import React from 'react';
-import { TriangleAlert } from 'lucide-react';
+import { TriangleAlert, Plus } from 'lucide-react';
 import { useRPG } from '../../context/RPGContext';
 import type { ArmaInventario } from '../../types';
 import { Collapse } from '../../components/Collapse';
@@ -826,10 +826,10 @@ const ArmaCombateCard: React.FC<ArmaCombateCardProps> = React.memo(({ armaInv, e
                     }
                   }
                 }}
-                className="ml-1 w-4 h-4 inline-flex items-center justify-center bg-[#060a07] border border-green-900/80 text-zinc-300 hover:text-green-400 hover:border-green-400 transition-colors"
+                className="ml-1 w-4 h-4 inline-flex items-center justify-center leading-none bg-[#060a07] border border-green-900/80 text-zinc-300 hover:text-green-400 hover:border-green-400 transition-colors"
                 title="Acoplar Munição/Granada"
               >
-                +
+                <Plus className="h-2.5 w-2.5" strokeWidth={2.6} />
               </button>
             
                 {activeAmmo?.municao?.granada_dano && (

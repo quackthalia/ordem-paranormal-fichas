@@ -1945,7 +1945,7 @@ const AbasPanelInner: React.FC = () => {
 
                                   {hab.fonte && (
                                     <div className="mt-2 flex justify-end">
-                                      <span className="text-[10px] uppercase tracking-wider text-zinc-600">Fonte: {hab.fonte}</span>
+                                      <span className="text-[10px] font-semibold uppercase tracking-wider text-green-400/90">Fonte: {hab.fonte}</span>
                                     </div>
                                   )}
 
@@ -2844,7 +2844,7 @@ return (
                                   })}
                                   {t.Fonte_Trilha && (
                                      <div className="mt-3 flex justify-end">
-                                       <span className="text-[10px] uppercase tracking-wider text-zinc-600">Fonte: {t.Fonte_Trilha}</span>
+                                       <span className="text-[10px] font-semibold uppercase tracking-wider text-green-400/90">Fonte: {t.Fonte_Trilha}</span>
                                      </div>
                                   )}
 
@@ -3233,7 +3233,7 @@ return (
                                   </div>
                                 )}
 
-                                <div className="mt-3 text-[0.6rem] uppercase tracking-wider text-zinc-600">Fonte: {hab.fonte || 'NÃO DEFINIDA'}</div>
+                                <div className="mt-3 text-[0.6rem] font-semibold uppercase tracking-wider text-green-400/90">Fonte: {hab.fonte || 'NÃO DEFINIDA'}</div>
 
                                 {hab.subPoder && (
                                   <div className="mt-4 rounded-r border-l-2 border-amber-500 bg-zinc-900/80 p-3">
@@ -4778,7 +4778,7 @@ return (
                                   })()}
                                 </div>
 
-                                <div className="mt-3 text-[0.6rem] uppercase tracking-wider text-zinc-600">Fonte: {ritual.Fonte || 'NÃO DEFINIDA'}</div>
+                                <div className="mt-3 text-[0.6rem] font-semibold uppercase tracking-wider text-green-400/90">Fonte: {ritual.Fonte || 'NÃO DEFINIDA'}</div>
 
                                 {Number(ritual.Codigo_Ritual) === 70 && temIlusionista10 && (
                                   <div className="mt-3 rounded border border-green-900/40 bg-green-950/20 p-2.5 text-xs leading-relaxed text-zinc-300">

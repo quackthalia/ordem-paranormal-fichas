@@ -321,18 +321,16 @@ export function ModalTrilhas({
   if (escolhendoArmaTrilha1) {
     const armasFiltradas = armasHook.armasInventario.filter(a => (!a.arma.Nome_Item?.includes('Ataque Desarmado') && !a.arma.Nome_Item?.includes('Coronhada')));
     return (
-      <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/90 p-4 font-sans backdrop-blur-sm">
-        <div className="w-full max-w-2xl rounded-2xl border border-zinc-800 bg-[#0a0a0a] shadow-2xl relative overflow-hidden flex flex-col max-h-[90vh]">
-          <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-green-500/50 to-transparent" />
-          
-          <div className="flex items-start justify-between border-b border-zinc-800/80 p-5 bg-zinc-900/20">
+      <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/85 p-4 font-sans backdrop-blur-sm">
+        <div className="iris-frame w-full max-w-2xl bg-[#080b09] shadow-2xl relative overflow-hidden flex flex-col max-h-[90vh]">
+          <div className="flex items-start justify-between border-b border-green-900/70 p-5 bg-[#0a0f0c]">
             <div>
-              <h2 className="font-display text-lg font-bold uppercase tracking-wider text-zinc-100 flex items-center gap-2">
-                <span className="text-green-500">❖</span> Arma Favorita
+              <h2 className="font-display text-lg uppercase tracking-[0.14em] text-white flex items-center gap-2">
+                <span className="font-mono text-green-400 font-bold">&gt;</span> Arma Favorita
               </h2>
               <p className="mt-1 text-xs text-zinc-400">Selecione uma arma do seu inventário.</p>
             </div>
-            <button onClick={() => setEscolhendoArmaTrilha1(null)} className="text-zinc-500 hover:text-white transition">✕</button>
+            <button onClick={() => setEscolhendoArmaTrilha1(null)} className="text-zinc-500 hover:text-green-400 transition text-lg">✕</button>
           </div>
 
           <div className="flex-1 overflow-y-auto p-5 custom-scrollbar flex flex-col gap-3">
@@ -340,7 +338,7 @@ export function ModalTrilhas({
               <div 
                 key={a.id} 
                 onClick={() => prosseguirEscolha(escolhendoArmaTrilha1, a.id)}
-                className="cursor-pointer rounded border border-zinc-800 bg-zinc-950/60 hover:bg-zinc-900/60 p-3 transition flex items-center justify-between group"
+                className="cursor-pointer border border-green-900/60 border-l-[3px] border-l-green-500/85 bg-[#090a0b]/90 hover:border-green-600/80 hover:bg-zinc-900/75 p-3 transition flex items-center justify-between group"
               >
                 <div className="flex flex-col gap-1 min-w-0 justify-center">
                   <span className="font-bold text-sm text-zinc-100 truncate leading-none mt-0.5 flex items-center gap-2">
@@ -385,15 +383,16 @@ export function ModalTrilhas({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 font-sans" onClick={onClose}>
       <div
-        className="w-full max-w-4xl bg-zinc-950 border border-zinc-800 rounded-lg shadow-2xl overflow-hidden flex flex-col h-[90vh]"
+        className="iris-frame w-full max-w-4xl bg-[#080b09] shadow-2xl overflow-hidden flex flex-col h-[90vh]"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex flex-col border-b border-zinc-800 p-5 pb-4 bg-zinc-900/50">
+        <div className="flex flex-col border-b border-green-900/70 p-5 pb-4 bg-[#0a0f0c]">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h2 className="font-display text-lg uppercase tracking-wide text-zinc-100">
-                {tituloCustom || (modoVersatilidade ? 'SELECIONAR VERSATILIDADE' : 'SELECIONAR TRILHA')} 
-                <span className="text-green-500 ml-2">
+              <h2 className="font-display text-lg uppercase tracking-[0.14em] text-white flex items-center gap-2 flex-wrap">
+                <span className="font-mono text-green-400 font-bold">&gt;</span>
+                <span>{tituloCustom || (modoVersatilidade ? 'Selecionar Versatilidade' : 'Selecionar Trilha')}</span>
+                <span className="text-green-400 text-sm font-sans font-bold">
                   {subtituloCustom || (modoVersatilidade ? (regras['nex_experiencia'] ? '(Nível 10)' : '(NEX 50%)') : (regras['nex_experiencia'] ? '(Nível 2)' : '(NEX 10%)'))}
                 </span>
               </h2>
@@ -401,7 +400,7 @@ export function ModalTrilhas({
             </div>
             <button
               onClick={onClose}
-              className="border-none bg-transparent text-2xl text-zinc-500 transition hover:text-zinc-100"
+              className="border-none bg-transparent text-2xl text-zinc-500 transition hover:text-green-400"
             >
               &times;
             </button>
@@ -412,23 +411,23 @@ export function ModalTrilhas({
               value={busca}
               onChange={(e) => setBusca(e.target.value)}
               placeholder="Buscar trilha..."
-              className="flex-1 rounded border border-zinc-700 bg-zinc-950 px-3 py-1.5 text-sm text-zinc-100 outline-none placeholder:text-zinc-600 focus:border-green-700"
+              className="flex-1 border border-green-900/80 bg-[#090a0b] px-3 py-1.5 text-sm text-zinc-100 outline-none placeholder:text-zinc-500 transition-colors focus:border-green-500"
             />
             <button
               onClick={() => setMostrarFiltrosAvancados(!mostrarFiltrosAvancados)}
-              className={`rounded border px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider transition ${
+              className={`border px-3 py-1 text-[11px] font-bold uppercase tracking-wider transition ${
                 mostrarFiltrosAvancados || filtroFonte !== 'Todas'
-                  ? 'border-green-800 bg-green-900/40 text-green-300'
-                  : 'border-zinc-700 bg-zinc-900 text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800'
+                  ? 'border-green-500 bg-green-950/50 text-green-300'
+                  : 'border-green-900/80 bg-[#090a0b] text-zinc-300 hover:border-green-500/80 hover:text-green-300'
               }`}
             >
               Filtros
             </button>
           </div>
           <Collapse isOpen={mostrarFiltrosAvancados} className="z-50">
-            <div className="flex flex-wrap items-center gap-3 pt-3 border-t border-zinc-800/80 mt-3">
+            <div className="flex flex-wrap items-center gap-3 pt-3 border-t border-green-950/80 mt-3">
               <div className="flex flex-col gap-1 w-full sm:w-auto flex-1 min-w-[120px]">
-                <label className="text-[10px] font-bold uppercase tracking-wider text-zinc-500">Fonte</label>
+                <label className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">Fonte</label>
                 <CustomSelect
                   value={filtroFonte}
                   onChange={setFiltroFonte}
@@ -440,6 +439,7 @@ export function ModalTrilhas({
                     { value: 'Homebrew', label: 'Homebrew' }
                   ]}
                   wrapperClassName="w-full"
+                  className="!rounded-none !border-green-900/80 !bg-[#090a0b]"
                 />
               </div>
             </div>
@@ -447,23 +447,23 @@ export function ModalTrilhas({
         </div>
 
         {/* Abas */}
-        <div className="flex flex-wrap gap-1 border-b border-zinc-800 bg-zinc-900/50 px-4 pt-3">
+        <div className="flex flex-wrap border-b border-green-900/60 bg-[#070a08]">
           <button
             onClick={() => setAbaAtual('classe')}
-            className={`min-w-[70px] flex-1 rounded-t px-1 py-2.5 text-xs font-bold uppercase tracking-wider transition ${
+            className={`min-w-[70px] flex-1 px-1 py-2.5 text-xs font-bold uppercase tracking-[0.14em] transition border-b-2 ${
               abaAtual === 'classe'
-                ? 'border border-b-0 border-green-900 bg-zinc-900 text-zinc-100'
-                : 'border border-transparent text-zinc-500 hover:bg-zinc-900 hover:text-zinc-300'
+                ? 'border-green-500 bg-green-950/25 text-white'
+                : 'border-transparent text-zinc-500 hover:bg-zinc-900/60 hover:text-zinc-300'
             }`}
           >
             Trilhas da Classe ({classe})
           </button>
           <button
             onClick={() => setAbaAtual('gerais')}
-            className={`min-w-[70px] flex-1 rounded-t px-1 py-2.5 text-xs font-bold uppercase tracking-wider transition ${
+            className={`min-w-[70px] flex-1 px-1 py-2.5 text-xs font-bold uppercase tracking-[0.14em] transition border-b-2 ${
               abaAtual === 'gerais'
-                ? 'border border-b-0 border-green-900 bg-zinc-900 text-zinc-100'
-                : 'border border-transparent text-zinc-500 hover:bg-zinc-900 hover:text-zinc-300'
+                ? 'border-green-500 bg-green-950/25 text-white'
+                : 'border-transparent text-zinc-500 hover:bg-zinc-900/60 hover:text-zinc-300'
             }`}
           >
             Trilhas Gerais
@@ -486,7 +486,7 @@ export function ModalTrilhas({
                 const nexLevels = [10, 40, 65, 99];
 
                 return (
-                  <div key={trilha.Codigo_Trilha} className="bg-zinc-900/40 border border-zinc-800/80 rounded p-3 hover:border-green-500/50 hover:bg-zinc-900/80 group flex flex-col overflow-hidden transition-colors duration-200 cursor-pointer min-h-[170px]">
+                  <div key={trilha.Codigo_Trilha} className={`bg-[#090a0b]/90 border border-l-[3px] border-l-green-500/85 p-3 hover:border-green-600/80 hover:bg-zinc-900/75 group flex flex-col overflow-hidden transition-colors duration-200 cursor-pointer min-h-[170px] ${estaExpandida ? 'border-green-600/75' : 'border-green-900/60'}`}>
                     <div className="flex justify-between items-start mb-2 cursor-pointer" onClick={() => setTrilhasModalExpandidas(prev => prev.includes(trilha.Codigo_Trilha) ? prev.filter(i => i !== trilha.Codigo_Trilha) : [...prev, trilha.Codigo_Trilha])}>
                       <div className="flex flex-col gap-1">
                         <span className="font-bold text-zinc-200 group-hover:text-green-400 transition uppercase tracking-wider text-sm">{trilha.Nome_Trilha}</span>
@@ -524,7 +524,7 @@ export function ModalTrilhas({
                           const isHabExpanded = habilidadesExpandidas.includes(uniqueHabId);
 
                           return (
-                            <div key={nexLvl} className="semi-card rounded border border-zinc-800 bg-zinc-950/50 overflow-hidden transition">
+                            <div key={nexLvl} className="semi-card border border-zinc-800 bg-[#060a07]/80 overflow-hidden transition">
                               <div
                                 onClick={(e) => { e.stopPropagation(); toggleHabilidade(uniqueHabId); }}
                                 className="flex cursor-pointer justify-between items-center p-2 hover:bg-zinc-800/50 transition"
@@ -552,8 +552,8 @@ export function ModalTrilhas({
                           );
                         })}
                         {trilha.Fonte_Trilha && (
-                           <div className="mt-2 flex justify-end">
-                             <span className="text-[10px] text-zinc-600">Fonte: {trilha.Fonte_Trilha}</span>
+                           <div className="mt-2 flex justify-start">
+                             <span className="text-[0.6rem] font-semibold uppercase tracking-wider text-green-400/90">Fonte: {trilha.Fonte_Trilha}</span>
                            </div>
                         )}
                       </div>
@@ -643,8 +643,8 @@ export function ModalTrilhas({
                               title={erroReq || undefined}
                             onClick={(e) => { e.stopPropagation(); if (!erroReq) handleEscolher(trilha); }}
                             className={erroReq 
-                              ? "ml-auto shrink-0 px-3 py-1 bg-zinc-800 text-zinc-500 rounded font-bold text-[10px] uppercase tracking-wider cursor-not-allowed border border-zinc-700/50"
-                              : "ml-auto shrink-0 px-3 py-1 bg-green-700 hover:bg-green-600 text-white rounded font-bold text-[10px] uppercase tracking-wider transition-colors active:scale-95"
+                              ? "ml-auto shrink-0 px-3 py-1 bg-zinc-900 text-zinc-600 font-bold text-[10px] uppercase tracking-wider cursor-not-allowed border border-zinc-800"
+                              : "ml-auto shrink-0 px-3 py-1 border border-green-500 bg-green-950/60 text-green-300 hover:bg-green-500 hover:text-zinc-950 font-bold text-[10px] uppercase tracking-wider transition-colors active:scale-95"
                             }
                           >
                             Escolher
@@ -663,7 +663,7 @@ export function ModalTrilhas({
                 const nexLevels = [10, 40, 65, 99];
 
                 return (
-                  <div key={trilha.Codigo_Trilha} className="bg-zinc-900/40 border border-zinc-800/80 rounded p-3 hover:border-green-500/50 hover:bg-zinc-900/80 group flex flex-col overflow-hidden transition-colors duration-200 cursor-pointer min-h-[170px]">
+                  <div key={trilha.Codigo_Trilha} className={`bg-[#090a0b]/90 border border-l-[3px] border-l-green-500/85 p-3 hover:border-green-600/80 hover:bg-zinc-900/75 group flex flex-col overflow-hidden transition-colors duration-200 cursor-pointer min-h-[170px] ${estaExpandida ? 'border-green-600/75' : 'border-green-900/60'}`}>
                     <div className="flex justify-between items-start mb-2 cursor-pointer" onClick={() => setTrilhasModalExpandidas(prev => prev.includes(trilha.Codigo_Trilha) ? prev.filter(i => i !== trilha.Codigo_Trilha) : [...prev, trilha.Codigo_Trilha])}>
                       <div className="flex flex-col gap-1">
                         <span className="font-bold text-zinc-200 group-hover:text-green-400 transition uppercase tracking-wider text-sm">{trilha.Nome_Trilha}</span>
@@ -701,7 +701,7 @@ export function ModalTrilhas({
                           const isHabExpanded = habilidadesExpandidas.includes(uniqueHabId);
 
                           return (
-                            <div key={nexLvl} className="semi-card rounded border border-zinc-800 bg-zinc-950/50 overflow-hidden transition">
+                            <div key={nexLvl} className="semi-card border border-zinc-800 bg-[#060a07]/80 overflow-hidden transition">
                               <div
                                 onClick={() => toggleHabilidade(uniqueHabId)}
                                 className="flex cursor-pointer justify-between items-center p-2 hover:bg-zinc-800/50 transition"
@@ -729,8 +729,8 @@ export function ModalTrilhas({
                           );
                         })}
                         {trilha.Fonte_Trilha && (
-                           <div className="mt-2 flex justify-end">
-                             <span className="text-[10px] text-zinc-600">Fonte: {trilha.Fonte_Trilha}</span>
+                           <div className="mt-2 flex justify-start">
+                             <span className="text-[0.6rem] font-semibold uppercase tracking-wider text-green-400/90">Fonte: {trilha.Fonte_Trilha}</span>
                            </div>
                         )}
                       </div>
@@ -820,8 +820,8 @@ export function ModalTrilhas({
                               title={erroReq || undefined}
                             onClick={(e) => { e.stopPropagation(); if (!erroReq) handleEscolher(trilha); }}
                             className={erroReq 
-                              ? "ml-auto shrink-0 px-3 py-1 bg-zinc-800 text-zinc-500 rounded font-bold text-[10px] uppercase tracking-wider cursor-not-allowed border border-zinc-700/50"
-                              : "ml-auto shrink-0 px-3 py-1 bg-green-700 hover:bg-green-600 text-white rounded font-bold text-[10px] uppercase tracking-wider transition-colors active:scale-95"
+                              ? "ml-auto shrink-0 px-3 py-1 bg-zinc-900 text-zinc-600 font-bold text-[10px] uppercase tracking-wider cursor-not-allowed border border-zinc-800"
+                              : "ml-auto shrink-0 px-3 py-1 border border-green-500 bg-green-950/60 text-green-300 hover:bg-green-500 hover:text-zinc-950 font-bold text-[10px] uppercase tracking-wider transition-colors active:scale-95"
                             }
                           >
                             Escolher

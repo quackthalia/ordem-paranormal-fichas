@@ -264,15 +264,16 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 font-sans" onClick={onClose}>
-      <div className="w-full max-w-4xl bg-zinc-950 border border-zinc-800 rounded-lg shadow-2xl overflow-hidden flex flex-col h-[90vh]" onClick={e => e.stopPropagation()}>
+      <div className="w-full max-w-4xl iris-frame bg-[#080b09] shadow-2xl overflow-hidden flex flex-col h-[90vh]" onClick={e => e.stopPropagation()}>
         
         {/* Header */}
-        <div className="flex flex-col border-b border-zinc-800 p-5 pb-4 bg-zinc-900/50">
+        <div className="flex flex-col border-b border-green-900/70 p-5 pb-4 bg-[#0a0f0c]">
           <div className="flex items-center justify-between mb-4">
-            <h3 className="font-display text-lg uppercase tracking-wide text-zinc-100">
-              ESCOLHER PODER EXTRA
+            <h3 className="flex items-center gap-2 font-display text-lg uppercase tracking-[0.14em] text-white m-0">
+              <span className="font-mono text-green-400 font-bold">&gt;</span>
+              <span>ESCOLHER PODER EXTRA</span>
             </h3>
-            <button onClick={onClose} className="border-none bg-transparent text-2xl text-zinc-500 transition hover:text-zinc-100">&times;</button>
+            <button onClick={onClose} className="border-none bg-transparent text-2xl text-zinc-500 transition hover:text-green-400 leading-none h-6 cursor-pointer">&times;</button>
           </div>
           <div className="flex items-stretch gap-2">
             <input
@@ -280,23 +281,23 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
               value={busca}
               onChange={(e) => setBusca(e.target.value)}
               placeholder="Buscar poder..."
-              className="flex-1 rounded border border-zinc-700 bg-zinc-950 px-3 py-1.5 text-sm text-zinc-100 outline-none placeholder:text-zinc-600 focus:border-green-700"
+              className="flex-1 rounded-none border border-green-900/80 bg-[#090a0b] px-3 py-1.5 text-sm text-zinc-100 outline-none placeholder:text-zinc-600 focus:border-green-500"
             />
             <button
               onClick={() => setMostrarFiltrosAvancados(!mostrarFiltrosAvancados)}
-              className={`rounded border px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider transition ${
+              className={`rounded-none border px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider transition cursor-pointer ${
                 mostrarFiltrosAvancados || filtroFonte !== 'Todas'
-                  ? 'border-green-800 bg-green-900/40 text-green-300'
-                  : 'border-zinc-700 bg-zinc-900 text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800'
+                  ? 'border-green-500 bg-green-950/60 text-green-300'
+                  : 'border-green-900/70 bg-[#090a0b] text-zinc-400 hover:border-green-600 hover:text-green-300'
               }`}
             >
               Filtros
             </button>
           </div>
           <Collapse isOpen={mostrarFiltrosAvancados} className="z-50">
-            <div className="flex flex-wrap items-center gap-3 pt-3 border-t border-zinc-800/80 mt-3">
+            <div className="flex flex-wrap items-center gap-3 pt-3 border-t border-green-900/50 mt-3">
               <div className="flex flex-col gap-1 w-full sm:w-auto flex-1 min-w-[120px]">
-                <label className="text-[10px] font-bold uppercase tracking-wider text-zinc-500">Fonte</label>
+                <label className="text-[10px] font-bold uppercase tracking-wider text-green-400/90">Fonte</label>
                 <CustomSelect
                   value={filtroFonte}
                   onChange={setFiltroFonte}
@@ -308,6 +309,7 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
                     { value: 'Homebrew', label: 'Homebrew' }
                   ]}
                   wrapperClassName="w-full"
+                  className="!rounded-none bg-[#090a0b] border border-green-900/80"
                 />
               </div>
             </div>
@@ -315,15 +317,15 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
         </div>
 
         {/* Abas */}
-        <div className="flex border-b border-zinc-800 bg-zinc-950">
+        <div className="flex border-b border-green-900/70 bg-[#070a08]">
           {abas.map(aba => (
             <button
               key={aba.id}
               onClick={() => setAbaPrincipal(aba.id)}
-              className={`min-w-[70px] flex-1 rounded-t px-1 py-2.5 text-xs font-bold uppercase tracking-wider transition ${
+              className={`min-w-[70px] flex-1 px-1 py-2.5 text-xs font-bold uppercase tracking-wider transition cursor-pointer ${
                 abaPrincipal === aba.id
-                  ? 'border border-b-0 border-green-900 bg-zinc-900 text-zinc-100'
-                  : 'border border-transparent text-zinc-500 hover:bg-zinc-900 hover:text-zinc-300'
+                  ? 'border-b-2 border-green-500 bg-green-950/25 text-white'
+                  : 'border-b-2 border-transparent text-zinc-500 hover:bg-[#0c120e] hover:text-zinc-300'
               }`}
             >
               {aba.label}
@@ -333,15 +335,15 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
 
           {/* Sub Abas */}
           {(abaPrincipal === 'utilidade' || abaPrincipal === 'combate' || abaPrincipal === 'trilhas') && (
-            <div className="flex flex-wrap items-center gap-3 border-b border-zinc-800 bg-zinc-900/90 px-4 py-3">
+            <div className="flex flex-wrap items-center gap-2 border-b border-green-900/60 bg-[#0a0f0c] px-4 py-3">
               {subAbasClasses.map(sub => (
                 <button
                   key={sub.id}
                   onClick={() => setSubAbaClasse(sub.id)}
-                  className={`rounded px-2.5 py-1 text-[0.55rem] font-bold uppercase tracking-wider transition ${
+                  className={`rounded-none px-2.5 py-1 text-[0.55rem] font-bold uppercase tracking-wider transition cursor-pointer border ${
                     subAbaClasse === sub.id
-                      ? 'bg-green-900/40 text-green-300 border border-green-800'
-                      : 'bg-zinc-800/60 text-zinc-500 border border-zinc-700 hover:text-zinc-300'
+                      ? 'bg-green-950/60 text-green-300 border-green-500'
+                      : 'bg-[#090a0b] text-zinc-500 border-green-900/60 hover:border-green-700 hover:text-zinc-300'
                   }`}
                 >
                   {sub.label}
@@ -351,13 +353,13 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
           )}
 
           {abaPrincipal === 'paranormais' && (
-            <div className="flex flex-wrap items-center gap-3 border-b border-zinc-800 bg-zinc-900/90 px-4 py-3">
+            <div className="flex flex-wrap items-center gap-2 border-b border-green-900/60 bg-[#0a0f0c] px-4 py-3">
               <button
                 onClick={() => setSubAbaElemento(null)}
-                className={`rounded px-2.5 py-1 text-[0.55rem] font-bold uppercase tracking-wider transition ${
+                className={`rounded-none px-2.5 py-1 text-[0.55rem] font-bold uppercase tracking-wider transition cursor-pointer border ${
                   subAbaElemento === null
-                    ? 'bg-green-900/40 text-green-300 border border-green-800'
-                    : 'bg-zinc-800/60 text-zinc-500 border border-zinc-700 hover:text-zinc-300'
+                    ? 'bg-green-950/60 text-green-300 border-green-500'
+                    : 'bg-[#090a0b] text-zinc-500 border-green-900/60 hover:border-green-700 hover:text-zinc-300'
                 }`}
               >
                 Todos
@@ -368,7 +370,7 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
                   <button
                     key={elem}
                     onClick={() => setSubAbaElemento(elem)}
-                    className={`rounded px-2.5 py-1 text-[0.55rem] font-bold uppercase tracking-wider transition border ${
+                    className={`rounded-none px-2.5 py-1 text-[0.55rem] font-bold uppercase tracking-wider transition border cursor-pointer ${
                       ativo
                         ? (() => {
                             const elStr = elem.toLowerCase();
@@ -379,7 +381,7 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
                             if (elStr.includes('energia')) return 'border-purple-900 bg-purple-950/20 text-purple-500';
                             return 'border-zinc-600 text-zinc-100';
                           })()
-                        : 'border-zinc-700 text-zinc-500 hover:text-zinc-300'
+                        : 'border-green-900/60 bg-[#090a0b] text-zinc-500 hover:border-green-700 hover:text-zinc-300'
                     }`}
                   >
                     {elem}
@@ -396,24 +398,24 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
             const codigo = trilha.Codigo_Trilha;
             const estaExpandido = poderesExpandidos.includes(codigo);
             return (
-              <div key={codigo} className={`bg-zinc-900/40 border border-zinc-800/80 rounded p-3 hover:border-green-500/50 hover:bg-zinc-900/80 transition group flex flex-col `}>
+              <div key={codigo} className={`bg-[#090a0b]/90 border border-l-[3px] border-l-green-500/85 p-3 hover:border-green-600/80 hover:bg-[#0c110e] transition group flex flex-col ${estaExpandido ? 'border-green-600/75' : 'border-green-900/60'}`}>
                 <div
                   onClick={() => toggleExpandir(codigo)}
                   className="flex cursor-pointer items-center justify-between gap-3 transition"
                 >
-                  <div className="flex flex-col items-start gap-1">
-                    <span className="font-bold text-zinc-200 group-hover:text-green-400 transition">{trilha.Nome_Trilha}</span>
-                    <span className="inline-block rounded bg-zinc-800 px-1.5 py-px text-[9px] font-bold uppercase tracking-wider leading-tight text-zinc-400">
+                  <div className="flex flex-col items-start gap-1.5">
+                    <span className="font-bold text-zinc-100 group-hover:text-green-400 transition">{trilha.Nome_Trilha}</span>
+                    <span className="status-tag-rough inline-flex items-center pl-2 pr-3 pt-[4px] pb-[2px] font-display text-[9px] font-bold uppercase tracking-wider leading-none text-zinc-950">
                       {trilha.Classe_Trilha}
                     </span>
                   </div>
                   <div className="flex items-center gap-3">
-                    <span className="text-zinc-500 text-xs">
-                      {estaExpandido ? '▲' : '▼'}
+                    <span className={`text-[10px] transition-transform duration-300 ${estaExpandido ? 'rotate-180 text-green-400' : 'text-zinc-500 group-hover:text-green-400'}`}>
+                      ▼
                     </span>
                   </div>
                 </div>
-                <div className="flex flex-nowrap items-center gap-2 mt-auto overflow-hidden text-[11px] border-t border-zinc-800/50 pt-2 mt-3">
+                <div className="flex flex-nowrap items-center gap-2 mt-auto overflow-hidden text-[11px] border-t border-green-900/40 pt-2 mt-3">
                   <div className="flex flex-wrap items-center justify-end gap-3 w-full">
                     <button
                       onClick={(e) => {
@@ -431,7 +433,7 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
                         });
                         onClose();
                       }}
-                      className="ml-auto shrink-0 px-3 py-1 bg-green-700 hover:bg-green-600 text-white rounded font-bold text-[10px] uppercase tracking-wider transition-colors active:scale-95"
+                      className="ml-auto shrink-0 px-3 py-1 border border-green-500 bg-green-950/60 text-green-300 hover:bg-green-500 hover:text-zinc-950 font-bold text-[10px] uppercase tracking-wider transition-colors active:scale-95 cursor-pointer"
                     >
                       Escolher Trilha Completa
                     </button>
@@ -439,7 +441,7 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
                 </div>
 
                 <Collapse isOpen={estaExpandido}>
-                  <div className="border-t border-zinc-800 px-5 py-4 text-left">
+                  <div className="border-t border-green-900/40 px-4 py-3 mt-2 text-left">
                     <div className="mb-4 text-sm leading-relaxed text-zinc-400" dangerouslySetInnerHTML={{ __html: formatarDescricao(trilha.Descricao_Trilha) }} />
                     
                     {[10, 40, 65, 99].map(nexLvl => {
@@ -451,10 +453,10 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
                       if (!nomeHab) return null;
 
                       return (
-                        <div key={nexLvl} className="mb-2 rounded border border-zinc-800 bg-zinc-900/40 p-3">
-                          <div className="mb-2 flex items-center justify-between">
-                            <span className="text-sm font-bold text-zinc-300">
-                              {regras['nex_experiencia'] ? `Nível ${calcularNivel(nexLvl)}` : `NEX ${nexLvl}%`} - <span className="text-zinc-400">{nomeHab}</span>
+                        <div key={nexLvl} className="mb-2 border border-green-900/50 bg-[#060907] p-3">
+                          <div className="mb-2 flex items-center justify-between gap-2">
+                            <span className="text-sm font-bold text-zinc-200">
+                              <span className="text-green-400">{regras['nex_experiencia'] ? `Nível ${calcularNivel(nexLvl)}` : `NEX ${nexLvl}%`}</span> - <span className="text-zinc-300">{nomeHab}</span>
                             </span>
                             <button
                               onClick={(e) => {
@@ -469,24 +471,24 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
                                 } as Poder);
                                 onClose();
                               }}
-                              className="rounded bg-green-900/60 px-2 py-1 text-[0.65rem] font-bold uppercase tracking-wider text-green-200 transition hover:bg-green-800/80"
+                              className="shrink-0 border border-green-500 bg-green-950/60 px-2 py-1 text-[0.65rem] font-bold uppercase tracking-wider text-green-300 transition hover:bg-green-500 hover:text-zinc-950 cursor-pointer"
                             >
                               Escolher
                             </button>
                           </div>
-                          <div className="text-xs leading-relaxed text-zinc-500" dangerouslySetInnerHTML={{ __html: formatarDescricao(descHab) }} />
+                          <div className="text-xs leading-relaxed text-zinc-400" dangerouslySetInnerHTML={{ __html: formatarDescricao(descHab) }} />
                         </div>
                       );
                     })}
 
                     {trilha.Especial_Trilha && (
-                      <div className="mt-3 inline-block rounded bg-purple-400/5 px-3 py-2 text-xs italic text-purple-400">
+                      <div className="mt-3 inline-block border border-purple-500/25 bg-purple-400/5 px-3 py-2 text-xs italic text-purple-400">
                         <strong>Especial:</strong> {trilha.Especial_Trilha}
                       </div>
                     )}
 
                     {trilha.Fonte_Trilha && (
-                      <div className="mt-2 text-[0.6rem] uppercase tracking-wider text-zinc-600">
+                      <div className="mt-2 text-[0.6rem] font-semibold uppercase tracking-wider text-green-400/90">
                         Fonte: {trilha.Fonte_Trilha}
                       </div>
                     )}
@@ -517,24 +519,24 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
             }
 
             return (
-              <div key={codigo} onClick={() => toggleExpandir(codigo as number)} className={`bg-zinc-900/40 border border-zinc-800/80 rounded p-3 hover:border-green-500/50 hover:bg-zinc-900/80 group flex flex-col overflow-hidden transition-all duration-300 ease-in-out ${estaExpandido ? 'min-h-[170px] max-h-[3000px]' : 'min-h-[170px] max-h-[170px]'} cursor-pointer`}>
+              <div key={codigo} onClick={() => toggleExpandir(codigo as number)} className={`bg-[#090a0b]/90 border border-l-[3px] border-l-green-500/85 p-3 hover:border-green-600/80 hover:bg-[#0c110e] group flex flex-col overflow-hidden transition-all duration-300 ease-in-out ${estaExpandido ? 'border-green-600/75 min-h-[170px] max-h-[3000px]' : 'border-green-900/60 min-h-[170px] max-h-[170px]'} cursor-pointer`}>
                 <div
                   className="flex items-start justify-between gap-3 mb-2"
                 >
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-bold text-zinc-200 group-hover:text-green-400 transition select-none truncate">{poder.Nome}</span>
+                    <span className="font-bold text-zinc-100 group-hover:text-green-400 transition select-none truncate">{poder.Nome}</span>
                     <AutoBadge value={automaticoVal} />
                     {ehParanormal && 'Elemento' in poder && poder.Elemento && (
                       <span
-                        className={`inline-block rounded px-1.5 py-px text-[9px] font-bold uppercase tracking-wider leading-tight ${
+                        className={`inline-block px-1.5 py-px text-[9px] font-bold uppercase tracking-wider leading-tight border ${
                           (() => {
                             const elStr = poder.Elemento!.toLowerCase();
-                            if (elStr.includes('medo')) return 'bg-zinc-200/80 text-zinc-950 px-2';
-                            if (elStr.includes('sangue')) return 'text-red-500';
-                            if (elStr.includes('morte')) return 'bg-black/50 text-white px-2';
-                            if (elStr.includes('conhecimento')) return 'text-yellow-500';
-                            if (elStr.includes('energia')) return 'text-purple-500';
-                            return 'text-zinc-400';
+                            if (elStr.includes('medo')) return 'border-zinc-400 bg-zinc-200/90 text-zinc-950 px-2';
+                            if (elStr.includes('sangue')) return 'border-red-900/70 bg-red-950/30 text-red-400';
+                            if (elStr.includes('morte')) return 'border-zinc-700 bg-black/70 text-white px-2';
+                            if (elStr.includes('conhecimento')) return 'border-yellow-900/70 bg-yellow-950/30 text-yellow-400';
+                            if (elStr.includes('energia')) return 'border-purple-900/70 bg-purple-950/30 text-purple-400';
+                            return 'border-zinc-700 text-zinc-400';
                           })()
                         }`}
                       >
@@ -542,12 +544,12 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
                       </span>
                     )}
                     {!ehParanormal && 'Classe' in poder && poder.Classe && (
-                      <span className="inline-block rounded bg-zinc-800 px-1.5 py-px text-[9px] font-bold uppercase tracking-wider leading-tight text-zinc-400">
+                      <span className="status-tag-rough inline-flex items-center pl-2 pr-3 pt-[4px] pb-[2px] font-display text-[9px] font-bold uppercase tracking-wider leading-none text-zinc-950">
                         {poder.Classe}
                       </span>
                     )}
                   </div>
-                  <span className="w-5 text-center text-zinc-500 text-xs flex-shrink-0 mt-0.5">{estaExpandido ? '▲' : '▼'}</span>
+                  <span className={`w-5 text-center text-[10px] flex-shrink-0 mt-0.5 transition-transform duration-300 ${estaExpandido ? 'rotate-180 text-green-400' : 'text-zinc-500 group-hover:text-green-400'}`}>▼</span>
                 </div>
 
                 <div className="flex-1 flex flex-col">
@@ -559,7 +561,7 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
                   </Collapse>
 
                   <Collapse isOpen={estaExpandido}>
-                    <div className="mt-2 text-left border-t border-zinc-800/50 pt-2 flex flex-col gap-2">
+                    <div className="mt-2 text-left border-t border-green-900/40 pt-2 flex flex-col gap-2">
                       {ehParanormal && 'Afinidade' in poder && poder.Afinidade && (
                         <p className="text-xs leading-relaxed text-zinc-300">
                           <strong className="text-green-400 font-bold">Afinidade:</strong> {poder.Afinidade}
@@ -567,13 +569,13 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
                       )}
 
                       {poder.PreRequisitos && (
-                        <div className="inline-block rounded bg-amber-400/5 px-3 py-2 text-xs italic text-amber-400 border border-amber-500/20">
+                        <div className="inline-block bg-amber-400/5 px-3 py-2 text-xs italic text-amber-400 border border-amber-500/25">
                           <strong>Pré-requisitos:</strong> {formatarTextoPreRequisitos(poder.PreRequisitos, contextoPrereq.nomesPericias)}
                         </div>
                       )}
 
                       {ehParanormal && 'PreRequisitosAfinidade' in poder && poder.PreRequisitosAfinidade && (
-                        <div className="inline-block rounded bg-purple-400/5 px-3 py-2 text-xs italic text-purple-400 border border-purple-500/20">
+                        <div className="inline-block bg-purple-400/5 px-3 py-2 text-xs italic text-purple-400 border border-purple-500/25">
                           <strong>Pré-requisitos da Afinidade:</strong> {poder.PreRequisitosAfinidade}
                         </div>
                       )}
@@ -581,7 +583,7 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
                       
 
                       {poder.Fonte && (
-                        <div className="text-[0.6rem] uppercase tracking-wider text-zinc-600">
+                        <div className="text-[0.6rem] font-semibold uppercase tracking-wider text-green-400/90">
                           Fonte: {poder.Fonte}
                         </div>
                       )}
@@ -589,11 +591,11 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
                   </Collapse>
                 </div>
 
-                <div className="flex flex-nowrap items-center gap-2 mt-auto text-[11px] border-t border-zinc-800/50 pt-2 shrink-0">
+                <div className="flex flex-nowrap items-center gap-2 mt-auto text-[11px] border-t border-green-900/40 pt-2 shrink-0">
                   <div className="flex flex-wrap items-center justify-end gap-3 w-full">
                     {escolhendoElementoId != null && escolhendoElementoId === codigo ? (
-                      <div className="flex flex-wrap gap-1 items-center bg-zinc-950 p-1.5 rounded border border-zinc-800">
-                        <span className="text-[0.55rem] text-zinc-500 uppercase font-bold px-1 hidden sm:inline">Elemento:</span>
+                      <div className="flex flex-wrap gap-1 items-center bg-[#060907] p-1.5 border border-green-900/70">
+                        <span className="text-[0.55rem] text-green-400/80 uppercase font-bold px-1 hidden sm:inline">Elemento:</span>
                         {['Sangue', 'Morte', 'Conhecimento', 'Energia'].map(elem => {
                           const valElem = verificarPreRequisitos(poder as Poder, contextoPrereq, elem);
                           return (
@@ -607,7 +609,7 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
                                 onEscolher(poder, elem); 
                                 onClose(); 
                               }}
-                              className={`rounded px-1.5 py-0.5 text-[0.55rem] font-bold uppercase transition border ${
+                              className={`px-1.5 py-0.5 text-[0.55rem] font-bold uppercase transition border ${
                                 !valElem.atende 
                                   ? 'border-green-500 hover:scale-105 opacity-80' 
                                   : 'border-zinc-700 hover:scale-105'
@@ -629,14 +631,14 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
                         })}
                         <button
                           onClick={(e) => { e.stopPropagation(); setEscolhendoElementoId(null); }}
-                          className="ml-1 rounded px-1 py-0.5 text-[0.6rem] font-bold text-zinc-500 hover:text-zinc-100 hover:bg-zinc-800 transition"
+                          className="ml-1 px-1 py-0.5 text-[0.6rem] font-bold text-zinc-500 hover:text-green-400 transition"
                         >
                           ✕
                         </button>
                       </div>
                     ) : escolhendoPericiaId != null && escolhendoPericiaId === codigo ? (
-                      <div className="flex flex-wrap gap-1 items-center bg-zinc-950 p-1.5 rounded border border-zinc-800" onClick={e => e.stopPropagation()}>
-                        <span className="text-[0.55rem] text-zinc-500 uppercase font-bold px-1 hidden sm:inline">Perícia:</span>
+                      <div className="flex flex-wrap gap-1 items-center bg-[#060907] p-1.5 border border-green-900/70" onClick={e => e.stopPropagation()}>
+                        <span className="text-[0.55rem] text-green-400/80 uppercase font-bold px-1 hidden sm:inline">Perícia:</span>
                         <CustomSelect
   value=""
   onChange={(val) => {
@@ -666,11 +668,11 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
     })
   ]}
   wrapperClassName="max-w-[120px]"
-  className="bg-zinc-900 border border-zinc-700 text-xs text-zinc-300 rounded px-1 py-1"
+  className="!rounded-none bg-[#090a0b] border border-green-900/80 text-xs text-zinc-200 px-1.5 py-1"
 />
                         <button
                           onClick={(e) => { e.stopPropagation(); setEscolhendoPericiaId(null); }}
-                          className="ml-1 rounded px-1 py-0.5 text-[0.6rem] font-bold text-zinc-500 hover:text-zinc-100 hover:bg-zinc-800 transition"
+                          className="ml-1 px-1 py-0.5 text-[0.6rem] font-bold text-zinc-500 hover:text-green-400 transition"
                         >
                           ✕
                         </button>
@@ -694,7 +696,7 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
                             onClose();
                           }
                         }}
-                        className="ml-auto shrink-0 px-3 py-1 bg-green-700 hover:bg-green-600 text-white rounded font-bold text-[10px] uppercase tracking-wider transition-colors active:scale-95"
+                        className="ml-auto shrink-0 px-3 py-1 border border-green-500 bg-green-950/60 text-green-300 hover:bg-green-500 hover:text-zinc-950 font-bold text-[10px] uppercase tracking-wider transition-colors active:scale-95 cursor-pointer"
                       >
                         Escolher
                       </button>

@@ -116,24 +116,24 @@ function PoderCard({
   const periciasDisponiveis = contextoPrereq ? Object.entries(contextoPrereq.nomesPericias).map(([id, nome]) => ({ id: Number(id), nome })).sort((a,b) => a.nome.localeCompare(b.nome)) : [];
 
   return (
-    <div onClick={onToggle} className={`bg-zinc-900/40 border border-zinc-800/80 rounded p-3 hover:border-green-500/50 hover:bg-zinc-900/80 group flex flex-col overflow-hidden transition-all duration-300 ease-in-out ${estaExpandido ? 'min-h-[170px] max-h-[3000px]' : 'min-h-[170px] max-h-[170px]'} cursor-pointer`}>
+    <div onClick={onToggle} className={`bg-[#090a0b]/90 border border-l-[3px] border-l-green-500/85 p-3 hover:border-green-600/80 hover:bg-[#0c110e] group flex flex-col overflow-hidden transition-all duration-300 ease-in-out ${estaExpandido ? 'border-green-600/75 min-h-[170px] max-h-[3000px]' : 'border-green-900/60 min-h-[170px] max-h-[170px]'} cursor-pointer`}>
       <div
         className="flex items-start justify-between gap-3 mb-2"
       >
         <div className="flex flex-wrap items-center gap-2">
-          <span className="font-bold text-zinc-200 group-hover:text-green-400 transition select-none truncate">{poder.Nome}</span>
+          <span className="font-bold text-zinc-100 group-hover:text-green-400 transition select-none truncate">{poder.Nome}</span>
           <AutoBadge value={automaticoVal} />
           {ehParanormal && paranormalData?.Elemento && (
             <span
-              className={`inline-block rounded px-1.5 py-px text-[9px] font-bold uppercase tracking-wider leading-tight ${
+              className={`inline-block px-1.5 py-px text-[9px] font-bold uppercase tracking-wider leading-tight border ${
                 (() => {
                   const elStr = paranormalData.Elemento!.toLowerCase();
-                  if (elStr.includes('medo')) return 'bg-zinc-200/80 text-zinc-950 px-2';
-                  if (elStr.includes('sangue')) return 'text-red-500';
-                  if (elStr.includes('morte')) return 'bg-black/50 text-white px-2';
-                  if (elStr.includes('conhecimento')) return 'text-yellow-500';
-                  if (elStr.includes('energia')) return 'text-purple-500';
-                  return 'text-zinc-400';
+                  if (elStr.includes('medo')) return 'border-zinc-400 bg-zinc-200/90 text-zinc-950 px-2';
+                  if (elStr.includes('sangue')) return 'border-red-900/70 bg-red-950/30 text-red-400';
+                  if (elStr.includes('morte')) return 'border-zinc-700 bg-black/70 text-white px-2';
+                  if (elStr.includes('conhecimento')) return 'border-yellow-900/70 bg-yellow-950/30 text-yellow-400';
+                  if (elStr.includes('energia')) return 'border-purple-900/70 bg-purple-950/30 text-purple-400';
+                  return 'border-zinc-700 text-zinc-400';
                 })()
               }`}
             >
@@ -141,7 +141,7 @@ function PoderCard({
             </span>
           )}
         </div>
-        <span className="w-5 text-center text-zinc-500 text-xs flex-shrink-0 mt-0.5">{estaExpandido ? '▲' : '▼'}</span>
+        <span className={`w-5 text-center text-[10px] flex-shrink-0 mt-0.5 transition-transform duration-300 ${estaExpandido ? 'rotate-180 text-green-400' : 'text-zinc-500 group-hover:text-green-400'}`}>▼</span>
       </div>
 
       <div className="flex-1 flex flex-col">
@@ -153,7 +153,7 @@ function PoderCard({
         </Collapse>
 
         <Collapse isOpen={estaExpandido}>
-          <div className="mt-2 text-left border-t border-zinc-800/50 pt-2 flex flex-col gap-2">
+          <div className="mt-2 text-left border-t border-green-900/40 pt-2 flex flex-col gap-2">
             {ehParanormal && paranormalData?.Afinidade && (
               <p className="text-xs leading-relaxed text-zinc-300">
                 <strong className="text-green-400 font-bold">Afinidade:</strong> {paranormalData.Afinidade}
@@ -161,19 +161,19 @@ function PoderCard({
             )}
 
             {poder.PreRequisitos && (
-              <div className="inline-block rounded bg-amber-400/5 px-3 py-2 text-xs italic text-amber-400 border border-amber-500/20">
+              <div className="inline-block bg-amber-400/5 px-3 py-2 text-xs italic text-amber-400 border border-amber-500/25">
                 <strong>Pré-requisitos:</strong> {contextoPrereq ? formatarTextoPreRequisitos(poder.PreRequisitos, contextoPrereq.nomesPericias) : poder.PreRequisitos}
               </div>
             )}
 
             {ehParanormal && paranormalData?.PreRequisitosAfinidade && (
-              <div className="inline-block rounded bg-purple-400/5 px-3 py-2 text-xs italic text-purple-400 border border-purple-500/20">
+              <div className="inline-block bg-purple-400/5 px-3 py-2 text-xs italic text-purple-400 border border-purple-500/25">
                 <strong>Pré-requisitos da Afinidade:</strong> {paranormalData.PreRequisitosAfinidade}
               </div>
             )}
 
             {poder.Fonte && (
-              <div className="text-[0.6rem] uppercase tracking-wider text-zinc-600">
+              <div className="text-[0.6rem] font-semibold uppercase tracking-wider text-green-400/90">
                 Fonte: {poder.Fonte}
               </div>
             )}
@@ -181,11 +181,11 @@ function PoderCard({
         </Collapse>
       </div>
 
-      <div className="flex flex-nowrap items-center gap-2 mt-auto text-[11px] border-t border-zinc-800/50 pt-2 shrink-0">
+      <div className="flex flex-nowrap items-center gap-2 mt-auto text-[11px] border-t border-green-900/40 pt-2 shrink-0">
         <div className="ml-auto flex items-center gap-2">
           {escolhendoElemento ? (
-            <div className="flex flex-wrap gap-1 items-center bg-zinc-950 p-1.5 rounded border border-zinc-800">
-              <span className="text-[0.55rem] text-zinc-500 uppercase font-bold px-1 hidden sm:inline">Elemento:</span>
+            <div className="flex flex-wrap gap-1 items-center bg-[#060907] p-1.5 border border-green-900/70">
+              <span className="text-[0.55rem] text-green-400/80 uppercase font-bold px-1 hidden sm:inline">Elemento:</span>
               {['Sangue', 'Morte', 'Conhecimento', 'Energia'].map(elem => {
                 const valElem = contextoPrereq ? verificarPreRequisitos(poder as Poder, contextoPrereq, elem) : { atende: true };
                 return (
@@ -194,7 +194,7 @@ function PoderCard({
                     disabled={!valElem.atende}
                     title={valElem.motivo || ''}
                     onClick={(e) => { e.stopPropagation(); setEscolhendoElemento(false); onEscolher(elem); }}
-                    className={`rounded px-1.5 py-0.5 text-[0.55rem] font-bold uppercase transition border ${
+                    className={`px-1.5 py-0.5 text-[0.55rem] font-bold uppercase transition border ${
                       !valElem.atende 
                         ? 'bg-zinc-900 border-zinc-800 text-zinc-600 cursor-not-allowed opacity-50'
                         : 'border-zinc-700 hover:scale-105'
@@ -216,14 +216,14 @@ function PoderCard({
               })}
               <button
                 onClick={(e) => { e.stopPropagation(); setEscolhendoElemento(false); }}
-                className="ml-1 rounded px-1 py-0.5 text-[0.6rem] font-bold text-zinc-500 hover:text-zinc-100 hover:bg-zinc-800 transition"
+                className="ml-1 px-1 py-0.5 text-[0.6rem] font-bold text-zinc-500 hover:text-green-400 transition"
               >
                 ✕
               </button>
             </div>
           ) : escolhendoPericia ? (
-            <div className="flex flex-wrap gap-1 items-center bg-zinc-950 p-1.5 rounded border border-zinc-800" onClick={e => e.stopPropagation()}>
-              <span className="text-[0.55rem] text-zinc-500 uppercase font-bold px-1 hidden sm:inline">Perícia:</span>
+            <div className="flex flex-wrap gap-1 items-center bg-[#060907] p-1.5 border border-green-900/70" onClick={e => e.stopPropagation()}>
+              <span className="text-[0.55rem] text-green-400/80 uppercase font-bold px-1 hidden sm:inline">Perícia:</span>
               <CustomSelect
   value=""
   onChange={(val) => {
@@ -252,11 +252,11 @@ function PoderCard({
     })
   ]}
   wrapperClassName="max-w-[120px]"
-  className="bg-zinc-900 border border-zinc-700 text-xs text-zinc-300 rounded px-1 py-1"
+  className="!rounded-none bg-[#090a0b] border border-green-900/80 text-xs text-zinc-200 px-1.5 py-1"
 />
               <button
                 onClick={(e) => { e.stopPropagation(); setEscolhendoPericia(false); }}
-                className="ml-1 rounded px-1 py-0.5 text-[0.6rem] font-bold text-zinc-500 hover:text-zinc-100 hover:bg-zinc-800 transition"
+                className="ml-1 px-1 py-0.5 text-[0.6rem] font-bold text-zinc-500 hover:text-green-400 transition"
               >
                 ✕
               </button>
@@ -275,7 +275,7 @@ function PoderCard({
                   onEscolher(); 
                 }
               }}
-              className={`px-3 py-1 rounded font-bold text-[10px] uppercase tracking-wider transition-colors ${bloqueado ? 'bg-zinc-800 text-zinc-600 cursor-not-allowed' : 'bg-green-700 hover:bg-green-600 text-white active:scale-95'}`}
+              className={`px-3 py-1 font-bold text-[10px] uppercase tracking-wider transition-colors border ${bloqueado ? 'border-zinc-800 bg-zinc-900/60 text-zinc-600 cursor-not-allowed' : 'border-green-500 bg-green-950/60 text-green-300 hover:bg-green-500 hover:text-zinc-950 active:scale-95'}`}
             >
               Escolher
             </button>
@@ -525,27 +525,26 @@ export const ModalPoderes: React.FC = () => {
       const ehParanormalEditando = (poderesParanormais || []).some(p => p.Nome.toLowerCase() === poderSendoEditadoNome.toLowerCase());
     return (
       <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
-        <div className="absolute inset-0 backdrop-blur-sm bg-black/60 transition-opacity" onClick={() => setNexPoderEditando(null)} />
+        <div className="absolute inset-0 backdrop-blur-sm bg-black/75 transition-opacity" onClick={() => setNexPoderEditando(null)} />
         <div 
-          className="relative w-full max-w-4xl overflow-hidden rounded-2xl border border-zinc-800 bg-[#0a0a0a] shadow-[0_0_40px_rgba(0,0,0,0.8)] ring-1 ring-white/5 flex flex-col max-h-[90vh]" 
+          className="relative w-full max-w-4xl iris-frame bg-[#080b09] shadow-2xl overflow-hidden flex flex-col max-h-[90vh]" 
           onClick={e => e.stopPropagation()}
         >
-          <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-green-500/50 to-transparent" />
-
-          <div className="flex flex-shrink-0 items-center justify-between border-b border-white/5 bg-zinc-900/40 px-6 py-5">
+          <div className="flex flex-shrink-0 items-center justify-between border-b border-green-900/70 bg-[#0a0f0c] px-6 py-4">
             <div className="flex items-center gap-4">
               <div>
-                <h2 className="font-display text-xl uppercase tracking-wider text-zinc-100 drop-shadow-md">
-                  EDITAR PODER
+                <h2 className="flex items-center gap-2 font-display text-lg uppercase tracking-[0.14em] text-white">
+                  <span className="font-mono text-green-400 font-bold">&gt;</span>
+                  <span>EDITAR PODER</span>
                 </h2>
-                <p className="text-[11px] text-zinc-500 mt-1 uppercase tracking-widest font-semibold">
+                <p className="text-[11px] text-green-400/80 mt-1 uppercase tracking-widest font-semibold">
                   {typeof nexPoderEditando === 'number' ? (regras['nex_experiencia'] ? `NÍVEL ${calcularNivel(nexPoderEditando)}` : `NEX ${nexPoderEditando}%`) : 'PODER EXTRA'}
                 </p>
               </div>
             </div>
             <button
               onClick={() => setNexPoderEditando(null)}
-              className="flex h-8 w-8 items-center justify-center rounded-full text-zinc-500 hover:bg-zinc-800 hover:text-zinc-100 transition-colors"
+              className="flex h-8 w-8 items-center justify-center text-zinc-500 hover:text-green-400 transition-colors cursor-pointer"
             >
               ✕
             </button>
@@ -553,18 +552,18 @@ export const ModalPoderes: React.FC = () => {
 
           <div className="flex-1 overflow-y-auto p-5 custom-scrollbar flex flex-col gap-5">
             
-            <section className="flex flex-col gap-3">
-              <h4 className="text-[10px] font-bold uppercase tracking-widest text-zinc-500">Nome do Poder</h4>
+            <section className="flex flex-col gap-2">
+              <h4 className="text-[10px] font-bold uppercase tracking-widest text-green-400/90">Nome do Poder</h4>
               <InputOtimizado
                 value={nomeEditando}
                 onChange={setNomeEditando}
-                className="w-full rounded bg-zinc-900/50 border border-zinc-800 px-3 py-2 text-sm text-zinc-100 placeholder-zinc-600 outline-none transition-all focus:border-green-500 focus:bg-zinc-900 focus:ring-1 focus:ring-green-500/50 hover:border-zinc-700"
+                className="w-full rounded-none bg-[#090a0b] border border-green-900/80 px-3 py-2 text-sm text-zinc-100 placeholder-zinc-600 outline-none transition-all focus:border-green-500 hover:border-green-700"
               />
             </section>
 
-            <section className="flex flex-col gap-3">
-              <h4 className="text-[10px] font-bold uppercase tracking-widest text-zinc-500">Descrição</h4>
-              <div className="overflow-hidden rounded border border-zinc-800/80 bg-zinc-900/30 focus-within:border-green-500/50 focus-within:ring-1 focus-within:ring-green-500/50 transition-all">
+            <section className="flex flex-col gap-2">
+              <h4 className="text-[10px] font-bold uppercase tracking-widest text-green-400/90">Descrição</h4>
+              <div className="overflow-hidden border border-green-900/80 bg-[#090a0b] focus-within:border-green-500 transition-all">
                 <ToolbarFormato editorRef={editorRef as any} />
                 <div
                   ref={(el) => {
@@ -581,9 +580,9 @@ export const ModalPoderes: React.FC = () => {
             </section>
 
             {ehParanormalEditando && (
-            <section className="flex flex-col gap-3">
-              <h4 className="text-[10px] font-bold uppercase tracking-widest text-zinc-500">Afinidade</h4>
-              <div className="overflow-hidden rounded border border-zinc-800/80 bg-zinc-900/30 focus-within:border-green-500/50 focus-within:ring-1 focus-within:ring-green-500/50 transition-all">
+            <section className="flex flex-col gap-2">
+              <h4 className="text-[10px] font-bold uppercase tracking-widest text-green-400/90">Afinidade</h4>
+              <div className="overflow-hidden border border-green-900/80 bg-[#090a0b] focus-within:border-green-500 transition-all">
                 <ToolbarFormato editorRef={afinidadeRef as any} />
                 <div
                   ref={(el) => {
@@ -602,10 +601,10 @@ export const ModalPoderes: React.FC = () => {
 
           </div>
 
-          <div className="flex flex-shrink-0 items-center justify-end gap-3 border-t border-white/5 bg-zinc-900/40 px-6 py-5">
+          <div className="flex flex-shrink-0 items-center justify-end gap-3 border-t border-green-900/70 bg-[#0a0f0c] px-6 py-4">
             <button
               onClick={() => setNexPoderEditando(null)}
-              className="rounded border border-zinc-700 px-6 py-2.5 text-xs font-bold uppercase tracking-widest text-zinc-400 hover:bg-zinc-800 hover:text-white transition-colors"
+              className="border border-zinc-700 bg-[#090a0b] px-5 py-2 text-xs font-bold uppercase tracking-widest text-zinc-300 hover:border-zinc-500 hover:text-white transition-colors cursor-pointer"
             >
               Cancelar
             </button>
@@ -616,7 +615,7 @@ export const ModalPoderes: React.FC = () => {
                 editarPoder(nexPoderEditando, nomeEditando, texto, textoAfinidade);
                 setNexPoderEditando(null);
               }}
-              className="rounded bg-green-600 px-6 py-2.5 text-xs font-bold uppercase tracking-widest text-white shadow-[0_0_15px_rgba(22,163,74,0.4)] hover:bg-green-500 hover:-translate-y-0.5 hover:shadow-[0_0_20px_rgba(22,163,74,0.6)] transition-all"
+              className="border border-green-500 bg-green-950/60 px-5 py-2 text-xs font-bold uppercase tracking-widest text-green-300 hover:bg-green-500 hover:text-zinc-950 transition-colors cursor-pointer"
             >
               Aplicar
             </button>
@@ -628,15 +627,16 @@ export const ModalPoderes: React.FC = () => {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 font-sans" onClick={() => setNexModalAberto(null)}>
-      <div className="w-full max-w-4xl bg-zinc-950 border border-zinc-800 rounded-lg shadow-2xl overflow-hidden flex flex-col h-[90vh]" onClick={(e) => e.stopPropagation()}>
-        <div className="flex flex-col border-b border-zinc-800 p-5 pb-4 bg-zinc-900/50">
+      <div className="w-full max-w-4xl iris-frame bg-[#080b09] shadow-2xl overflow-hidden flex flex-col h-[90vh]" onClick={(e) => e.stopPropagation()}>
+        <div className="flex flex-col border-b border-green-900/70 p-5 pb-4 bg-[#0a0f0c]">
           <div className="flex items-center justify-between mb-4">
-            <h3 className="font-display text-lg uppercase tracking-wide text-zinc-100 m-0">
-              ESCOLHER PODER — <span className="text-green-500">{typeof nexModalAberto === 'string' ? (nexModalAberto.startsWith('extra_dedo_decepado') ? 'DEDO DECEPADO' : nexModalAberto === 'extra_monstruoso_ocult_40' ? 'MONSTRUOSO 40%' : nexModalAberto === 'extra_servente_65' ? `SERVENTE 65% (${serventeElementoPrimario || 'SANGUE'})` : 'PODER EXTRA') : (regras['nex_experiencia'] ? `NÍVEL ${calcularNivel((nexModalAberto as number) > 1000 ? (nexModalAberto as number) - 1000 : (nexModalAberto as number))}` : `NEX ${nexModalAberto && (nexModalAberto as number) > 1000 ? (nexModalAberto as number) - 1000 : nexModalAberto}%`)}</span>
+            <h3 className="flex items-center gap-2 font-display text-lg uppercase tracking-[0.14em] text-white m-0">
+              <span className="font-mono text-green-400 font-bold">&gt;</span>
+              <span>ESCOLHER PODER — <span className="text-green-400">{typeof nexModalAberto === 'string' ? (nexModalAberto.startsWith('extra_dedo_decepado') ? 'DEDO DECEPADO' : nexModalAberto === 'extra_monstruoso_ocult_40' ? 'MONSTRUOSO 40%' : nexModalAberto === 'extra_servente_65' ? `SERVENTE 65% (${serventeElementoPrimario || 'SANGUE'})` : 'PODER EXTRA') : (regras['nex_experiencia'] ? `NÍVEL ${calcularNivel((nexModalAberto as number) > 1000 ? (nexModalAberto as number) - 1000 : (nexModalAberto as number))}` : `NEX ${nexModalAberto && (nexModalAberto as number) > 1000 ? (nexModalAberto as number) - 1000 : nexModalAberto}%`)}</span></span>
             </h3>
             <button
               onClick={() => setNexModalAberto(null)}
-              className="border-none bg-transparent text-2xl text-zinc-500 transition hover:text-zinc-100 leading-none h-6"
+              className="border-none bg-transparent text-2xl text-zinc-500 transition hover:text-green-400 leading-none h-6 cursor-pointer"
             >
               &times;
             </button>
@@ -647,23 +647,23 @@ export const ModalPoderes: React.FC = () => {
               value={busca}
               onChange={(e) => setBusca(e.target.value)}
               placeholder="Buscar poder..."
-              className="flex-1 rounded border border-zinc-700 bg-zinc-950 px-3 py-1.5 text-sm text-zinc-100 outline-none placeholder:text-zinc-600 focus:border-green-700"
+              className="flex-1 rounded-none border border-green-900/80 bg-[#090a0b] px-3 py-1.5 text-sm text-zinc-100 outline-none placeholder:text-zinc-600 focus:border-green-500"
             />
             <button
               onClick={() => setMostrarFiltrosAvancados(!mostrarFiltrosAvancados)}
-              className={`rounded border px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider transition ${
+              className={`rounded-none border px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider transition cursor-pointer ${
                 mostrarFiltrosAvancados || filtroFonte !== 'Todas'
-                  ? 'border-green-800 bg-green-900/40 text-green-300'
-                  : 'border-zinc-700 bg-zinc-900 text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800'
+                  ? 'border-green-500 bg-green-950/60 text-green-300'
+                  : 'border-green-900/70 bg-[#090a0b] text-zinc-400 hover:border-green-600 hover:text-green-300'
               }`}
             >
               Filtros
             </button>
           </div>
           <Collapse isOpen={mostrarFiltrosAvancados} className="z-50">
-            <div className="flex flex-wrap items-center gap-3 pt-3 border-t border-zinc-800/80 mt-3">
+            <div className="flex flex-wrap items-center gap-3 pt-3 border-t border-green-900/50 mt-3">
               <div className="flex flex-col gap-1 w-full sm:w-auto flex-1 min-w-[120px]">
-                <label className="text-[10px] font-bold uppercase tracking-wider text-zinc-500">Fonte</label>
+                <label className="text-[10px] font-bold uppercase tracking-wider text-green-400/90">Fonte</label>
                 <CustomSelect
                   value={filtroFonte}
                   onChange={setFiltroFonte}
@@ -675,6 +675,7 @@ export const ModalPoderes: React.FC = () => {
                     { value: 'Homebrew', label: 'Homebrew' }
                   ]}
                   wrapperClassName="w-full"
+                  className="!rounded-none bg-[#090a0b] border border-green-900/80"
                 />
               </div>
             </div>
@@ -682,15 +683,15 @@ export const ModalPoderes: React.FC = () => {
         </div>
 
         {abasDisponiveis.length > 1 && (
-          <div className="flex border-b border-zinc-800 bg-zinc-950">
+          <div className="flex border-b border-green-900/70 bg-[#070a08]">
             {abasDisponiveis.map(([aba, rotulo]) => (
               <button
                 key={aba}
                 onClick={() => handleTabChange(aba)}
-                className={`min-w-[70px] flex-1 rounded-t px-1 py-2.5 text-xs font-bold uppercase tracking-wider transition ${
+                className={`min-w-[70px] flex-1 px-1 py-2.5 text-xs font-bold uppercase tracking-wider transition cursor-pointer ${
                   abaModalPoderes === aba
-                    ? 'border border-b-0 border-green-900 bg-zinc-900 text-zinc-100'
-                    : 'border border-transparent text-zinc-500 hover:bg-zinc-900 hover:text-zinc-300'
+                    ? 'border-b-2 border-green-500 bg-green-950/25 text-white'
+                    : 'border-b-2 border-transparent text-zinc-500 hover:bg-[#0c120e] hover:text-zinc-300'
                 }`}
               >
                 {rotulo}
@@ -700,14 +701,14 @@ export const ModalPoderes: React.FC = () => {
         )}
 
         {abaModalPoderes === 'paranormais' && nexModalAberto !== 'extra_servente_65' && (
-          <div className="flex flex-wrap items-center gap-2 border-b border-zinc-800 bg-zinc-900/90 px-4 py-3">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-500">Elementos:</span>
+          <div className="flex flex-wrap items-center gap-2 border-b border-green-900/60 bg-[#0a0f0c] px-4 py-3">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-green-400/90">Elementos:</span>
             <button
               onClick={() => setSubAbaElemento(null)}
-              className={`rounded px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider transition ${
+              className={`rounded-none px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider transition cursor-pointer border ${
                 subAbaElemento === null
-                  ? 'bg-green-900/40 text-green-300 border border-green-800'
-                  : 'bg-zinc-800/60 text-zinc-500 border border-zinc-700 hover:text-zinc-300'
+                  ? 'bg-green-950/60 text-green-300 border-green-500'
+                  : 'bg-[#090a0b] text-zinc-500 border-green-900/60 hover:border-green-700 hover:text-zinc-300'
               }`}
             >
               Todos
@@ -718,7 +719,7 @@ export const ModalPoderes: React.FC = () => {
                 <button
                   key={elem}
                   onClick={() => setSubAbaElemento(elem)}
-                  className={`rounded px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider transition border ${
+                  className={`rounded-none px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider transition border cursor-pointer ${
                     ativo
                       ? (() => {
                           const elStr = elem.toLowerCase();
@@ -729,7 +730,7 @@ export const ModalPoderes: React.FC = () => {
                           if (elStr.includes('energia')) return 'border-purple-900 bg-purple-950/20 text-purple-500';
                           return 'border-zinc-600 text-zinc-100';
                         })()
-                      : 'border-zinc-700 text-zinc-500 hover:text-zinc-300'
+                      : 'border-green-900/60 bg-[#090a0b] text-zinc-500 hover:border-green-700 hover:text-zinc-300'
                   }`}
                 >
                   {elem}

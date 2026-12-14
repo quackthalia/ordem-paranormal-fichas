@@ -105,27 +105,28 @@ export const ModalEscolherRitualAprendido: React.FC<Props> = ({
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 font-sans" onClick={onClose}>
       <div 
-        className="w-full max-w-4xl bg-zinc-950 border border-zinc-800 rounded-lg shadow-2xl overflow-hidden flex flex-col h-[90vh]"
+        className="iris-frame w-full max-w-4xl bg-[#080b09] shadow-2xl overflow-hidden flex flex-col h-[90vh]"
         onClick={(e) => e.stopPropagation()}
       >
         
         {/* Header */}
-        <div className="flex flex-col border-b border-zinc-800 p-5 pb-4 bg-zinc-900/50">
+        <div className="flex flex-col border-b border-green-900/70 p-5 pb-4 bg-[#0a0f0c]">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h2 className="font-display text-lg uppercase tracking-wide text-zinc-100">
-                ESCOLHER RITUAL
+              <h2 className="font-display text-lg uppercase tracking-[0.14em] text-white flex items-center gap-2">
+                <span className="font-mono text-green-400 font-bold">&gt;</span>
+                <span>Escolher Ritual</span>
               </h2>
               <p className="mt-1 text-xs text-zinc-400">Selecione um ritual para este poder.</p>
             </div>
-            <button onClick={onClose} className="border-none bg-transparent text-2xl text-zinc-500 transition hover:text-zinc-100">&times;</button>
+            <button onClick={onClose} className="border-none bg-transparent text-2xl text-zinc-500 transition hover:text-green-400">&times;</button>
           </div>
 
           <InputOtimizado
             value={busca}
             onChange={setBusca}
             placeholder="Buscar ritual..."
-            className="flex-1 rounded border border-zinc-700 bg-zinc-950 px-3 py-1.5 text-sm text-zinc-100 outline-none placeholder:text-zinc-600 focus:border-green-700 w-full"
+            className="flex-1 border border-green-900/80 bg-[#090a0b] px-3 py-1.5 text-sm text-zinc-100 outline-none placeholder:text-zinc-500 transition-colors focus:border-green-500 w-full"
           />
         </div>
 
@@ -157,7 +158,7 @@ export const ModalEscolherRitualAprendido: React.FC<Props> = ({
       <div 
         key={ritual.idAprendido} 
         onClick={() => setExpandidos(prev => prev.includes(ritual.idAprendido) ? prev.filter(id => id !== ritual.idAprendido) : [...prev, ritual.idAprendido])} 
-        className="bg-zinc-900/40 border border-zinc-800 rounded hover:border-green-500/50 hover:bg-zinc-900/80 group flex flex-col border-l-4 overflow-hidden transition-all duration-300 ease-in-out cursor-pointer" 
+        className="bg-[#090a0b]/90 border border-green-900/60 hover:border-green-600/80 hover:bg-zinc-900/75 group flex flex-col border-l-[3px] overflow-hidden transition-all duration-300 ease-in-out cursor-pointer" 
         style={{ borderLeftColor: corElemento }}
       >
         <div className="flex items-start justify-between gap-3 p-3">
@@ -242,19 +243,19 @@ export const ModalEscolherRitualAprendido: React.FC<Props> = ({
             </div>
           </Collapse>
           <Collapse isOpen={expandido}>
-            <div className="mt-2 pt-2 border-t border-zinc-800/50 text-[0.6rem] uppercase tracking-wider text-zinc-600">
+            <div className="mt-2 pt-2 border-t border-zinc-800/70 text-[0.6rem] font-semibold uppercase tracking-wider text-green-400/90">
               Fonte: {ritual.Fonte || 'NÃO DEFINIDA'}
             </div>
           </Collapse>
         </div>
         
-        <div className="flex flex-nowrap overflow-hidden transition-all duration-300 ease-in-out items-center justify-end gap-2 mt-auto text-[11px] border-t border-zinc-800 p-3 pt-2">
+        <div className="flex flex-nowrap overflow-hidden transition-all duration-300 ease-in-out items-center justify-end gap-2 mt-auto text-[11px] border-t border-zinc-800/70 p-3 pt-2">
           <button
             onClick={(e) => {
               e.stopPropagation();
               onSelect(ritual.Nome_Ritual);
             }}
-            className="px-3 py-1 bg-green-700 hover:bg-green-600 text-white rounded font-bold text-[10px] uppercase tracking-wider ml-auto"
+            className="px-3 py-1 border border-green-500 bg-green-950/60 text-green-300 hover:bg-green-500 hover:text-zinc-950 font-bold text-[10px] uppercase tracking-wider ml-auto transition-colors"
           >
             Selecionar
           </button>

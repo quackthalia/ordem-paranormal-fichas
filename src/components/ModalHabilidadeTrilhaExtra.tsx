@@ -209,10 +209,10 @@ export const ModalHabilidadeTrilhaExtra: React.FC<ModalHabilidadeTrilhaExtraProp
     return (
       <div 
         key={id} 
-        className={`semi-card bg-zinc-900/60 border rounded-lg p-3.5 transition-all duration-200 flex flex-col justify-between ${
+        className={`semi-card bg-[#090a0b]/90 border border-l-[3px] p-3.5 transition-all duration-200 flex flex-col justify-between ${
           status.pode 
-            ? 'border-zinc-800 hover:border-green-500/50 hover:bg-zinc-900/90 shadow-sm' 
-            : 'border-zinc-900/80 bg-zinc-950/40 opacity-70'
+            ? 'border-green-900/60 border-l-green-500/85 hover:border-green-600/80 hover:bg-zinc-900/75' 
+            : 'border-zinc-900/80 border-l-zinc-700 bg-zinc-950/40 opacity-65'
         }`}
       >
         <div>
@@ -222,19 +222,19 @@ export const ModalHabilidadeTrilhaExtra: React.FC<ModalHabilidadeTrilhaExtraProp
           >
             <div className="flex flex-col gap-1 min-w-0">
               <div className="flex items-center gap-1.5 flex-wrap">
-                <span className="inline-block rounded bg-green-950/70 border border-green-800/60 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider leading-tight text-green-300">
+                <span className="inline-block bg-green-950/70 border border-green-700/70 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider leading-tight text-green-300">
                   {regras['nex_experiencia'] ? `NV ${calcularNivel(nivel)}` : `${nivel}%`}
                 </span>
                 <AutoBadge value={(trilha as any)[`Auto_${nivel}`]} compact />
               </div>
               <h4 className="font-bold text-zinc-100 text-sm tracking-wide leading-snug">{nome}</h4>
             </div>
-            <span className="text-zinc-500 text-xs px-1 hover:text-zinc-300 transition-colors shrink-0">
-              {isExpanded ? '▲' : '▼'}
+            <span className={`text-[10px] px-1 transition-transform shrink-0 mt-0.5 ${isExpanded ? 'rotate-180 text-green-400' : 'text-zinc-500'}`}>
+              ▼
             </span>
           </div>
 
-          <div className="text-xs text-zinc-400 mb-3 leading-relaxed">
+          <div className="text-xs text-zinc-300 mb-3 leading-relaxed">
             <Collapse isOpen={isExpanded} previewHeight="4em">
               <div 
                 className="select-none leading-relaxed" 
@@ -244,8 +244,8 @@ export const ModalHabilidadeTrilhaExtra: React.FC<ModalHabilidadeTrilhaExtraProp
           </div>
         </div>
 
-        <div className="flex items-center justify-between gap-2 pt-2.5 border-t border-zinc-800/60 mt-auto shrink-0">
-          <span className="text-[10px] text-zinc-500 tracking-wider">
+        <div className="flex items-center justify-between gap-2 pt-2.5 border-t border-zinc-800/70 mt-auto shrink-0">
+          <span className="text-[10px] text-zinc-400 tracking-wider">
             {trilha.Nome_Trilha}
           </span>
           {status.pode ? (
@@ -263,12 +263,12 @@ export const ModalHabilidadeTrilhaExtra: React.FC<ModalHabilidadeTrilhaExtraProp
                   nivelHab: nivel,
                 });
               }}
-              className="px-3.5 py-1.5 bg-green-700 hover:bg-green-600 text-white rounded font-bold text-[11px] uppercase tracking-wider transition active:scale-95 shadow-sm"
+              className="px-3.5 py-1.5 border border-green-500 bg-green-950/60 text-green-300 hover:bg-green-500 hover:text-zinc-950 font-bold text-[10px] uppercase tracking-wider transition active:scale-95"
             >
               Escolher
             </button>
           ) : (
-            <span className="text-[10px] font-bold text-zinc-500 bg-zinc-900 px-2 py-1 rounded border border-zinc-800 text-right leading-tight max-w-[200px]">
+            <span className="text-[10px] font-bold text-zinc-500 bg-zinc-900 px-2 py-1 border border-zinc-800 text-right leading-tight max-w-[200px]">
               {status.motivo}
             </span>
           )}
@@ -280,21 +280,22 @@ export const ModalHabilidadeTrilhaExtra: React.FC<ModalHabilidadeTrilhaExtraProp
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 font-sans" onClick={onClose}>
       <div 
-        className="w-full max-w-4xl bg-zinc-950 border border-zinc-800 rounded-xl shadow-2xl overflow-hidden flex flex-col h-[90vh]" 
+        className="iris-frame w-full max-w-4xl bg-[#080b09] shadow-2xl overflow-hidden flex flex-col h-[90vh]" 
         onClick={(e) => e.stopPropagation()}
       >
         {/* Cabeçalho */}
-        <div className="flex flex-col border-b border-zinc-800 p-5 pb-4 bg-zinc-900/60">
+        <div className="flex flex-col border-b border-green-900/70 p-5 pb-4 bg-[#0a0f0c]">
           <div className="flex items-center justify-between mb-1">
-            <h2 className="font-display text-lg uppercase tracking-wide text-zinc-100 flex items-center gap-2">
-              <span>{tituloCustom || 'DOMINAR HABILIDADE RITUALÍSTICA'}</span>
-              <span className="text-green-500 text-sm font-sans font-bold">
+            <h2 className="font-display text-lg uppercase tracking-[0.14em] text-white flex items-center gap-2 flex-wrap">
+              <span className="font-mono text-green-400 font-bold">&gt;</span>
+              <span>{tituloCustom || 'Dominar Habilidade Ritualística'}</span>
+              <span className="text-green-400 text-xs font-sans font-bold">
                 {subtituloCustom || (apenas10 ? '(10%)' : '(Trilhas de Ocultista)')}
               </span>
             </h2>
             <button 
               onClick={onClose} 
-              className="text-zinc-500 hover:text-white transition text-2xl leading-none px-1"
+              className="text-zinc-500 hover:text-green-400 transition text-2xl leading-none px-1"
             >
               &times;
             </button>
@@ -311,14 +312,14 @@ export const ModalHabilidadeTrilhaExtra: React.FC<ModalHabilidadeTrilhaExtraProp
               value={busca}
               onChange={setBusca}
               placeholder="Buscar trilha ou habilidade ritualística..."
-              className="flex-1 rounded-lg border border-zinc-700 bg-zinc-900/90 px-3.5 py-2 text-sm text-zinc-100 outline-none placeholder:text-zinc-600 focus:border-green-600 transition"
+              className="flex-1 border border-green-900/80 bg-[#090a0b] px-3.5 py-2 text-sm text-zinc-100 outline-none placeholder:text-zinc-500 focus:border-green-500 transition"
             />
             <button
               onClick={() => setMostrarFiltrosAvancados(!mostrarFiltrosAvancados)}
-              className={`rounded-lg border px-3 py-1.5 text-xs font-bold uppercase tracking-wider transition ${
+              className={`border px-3 py-1.5 text-xs font-bold uppercase tracking-wider transition ${
                 mostrarFiltrosAvancados || filtroFonte !== 'Todas'
-                  ? 'border-green-700 bg-green-950/60 text-green-300'
-                  : 'border-zinc-700 bg-zinc-900 text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800'
+                  ? 'border-green-500 bg-green-950/50 text-green-300'
+                  : 'border-green-900/80 bg-[#090a0b] text-zinc-300 hover:border-green-500/80 hover:text-green-300'
               }`}
             >
               Filtros
@@ -326,9 +327,9 @@ export const ModalHabilidadeTrilhaExtra: React.FC<ModalHabilidadeTrilhaExtraProp
           </div>
 
           <Collapse isOpen={mostrarFiltrosAvancados} className="z-50">
-            <div className="flex flex-wrap items-center gap-3 pt-3 border-t border-zinc-800/80 mt-3">
+            <div className="flex flex-wrap items-center gap-3 pt-3 border-t border-green-950/80 mt-3">
               <div className="flex flex-col gap-1 w-full sm:w-auto flex-1 min-w-[140px]">
-                <label className="text-[10px] font-bold uppercase tracking-wider text-zinc-500">Fonte</label>
+                <label className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">Fonte</label>
                 <CustomSelect
                   value={filtroFonte}
                   onChange={setFiltroFonte}
@@ -340,6 +341,7 @@ export const ModalHabilidadeTrilhaExtra: React.FC<ModalHabilidadeTrilhaExtraProp
                     { value: 'Homebrew', label: 'Homebrew' }
                   ]}
                   wrapperClassName="w-full"
+                  className="!rounded-none !border-green-900/80 !bg-[#090a0b]"
                 />
               </div>
             </div>
@@ -359,7 +361,7 @@ export const ModalHabilidadeTrilhaExtra: React.FC<ModalHabilidadeTrilhaExtraProp
                 return (
                   <div 
                     key={trilha.Codigo_Trilha} 
-                    className="rounded-xl border border-zinc-800 bg-zinc-900/40 overflow-hidden shadow-md"
+                    className="border border-green-900/65 bg-[#090a0b]/85 overflow-hidden"
                   >
                     {/* Header da Trilha */}
                     <div 
@@ -368,10 +370,11 @@ export const ModalHabilidadeTrilhaExtra: React.FC<ModalHabilidadeTrilhaExtraProp
                           ? prev.filter(c => c !== trilha.Codigo_Trilha) 
                           : [...prev, trilha.Codigo_Trilha]
                       )}
-                      className="bg-zinc-800/60 px-4 py-3 border-b border-zinc-800 flex justify-between items-center cursor-pointer hover:bg-zinc-800 transition"
+                      className="bg-zinc-900/75 px-4 py-3 border-b border-zinc-800/80 flex justify-between items-center cursor-pointer hover:bg-zinc-800/70 transition"
                     >
                       <div className="flex items-center gap-2.5">
-                        <span className="font-bold text-zinc-100 uppercase tracking-wider text-sm">
+                        <span className="font-mono text-xs font-bold text-green-400">&gt;</span>
+                        <span className="font-display text-sm text-white uppercase tracking-[0.14em] translate-y-[1px]">
                           {trilha.Nome_Trilha}
                         </span>
                         {trilha.nome_pericia && (
@@ -381,11 +384,11 @@ export const ModalHabilidadeTrilhaExtra: React.FC<ModalHabilidadeTrilhaExtraProp
                         )}
                       </div>
                       <div className="flex items-center gap-3">
-                        <span className="text-[10px] text-zinc-500 uppercase tracking-wider px-2 py-0.5 rounded bg-zinc-900 border border-zinc-800">
+                        <span className="text-[10px] font-semibold text-green-400/90 uppercase tracking-wider px-2 py-0.5 bg-[#060a07] border border-green-900/70">
                           {trilha.Fonte_Trilha || 'OPRPG'}
                         </span>
-                        <span className="text-zinc-400 text-xs">
-                          {estaExpandida ? '▲' : '▼'}
+                        <span className={`text-[10px] transition-transform ${estaExpandida ? 'rotate-180 text-green-400' : 'text-zinc-500'}`}>
+                          ▼
                         </span>
                       </div>
                     </div>

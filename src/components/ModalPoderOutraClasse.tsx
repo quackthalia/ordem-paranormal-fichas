@@ -169,34 +169,36 @@ export const ModalPoderOutraClasse: React.FC<{ isOpen: boolean; onClose: () => v
               const blocked = !req.atende || alreadyHas || bloqRitual;
 
               return (
-                <div key={poder.codigo_poder} onClick={() => setExpandidos(prev => prev.includes(poder.codigo_poder) ? prev.filter(id => id !== poder.codigo_poder) : [...prev, poder.codigo_poder])} className={`bg-zinc-900/40 border border-zinc-800/80 rounded p-3 hover:border-green-500/50 hover:bg-zinc-900/80 group flex flex-col overflow-hidden transition-all duration-300 ease-in-out ${isExpanded ? 'min-h-[170px] max-h-[3000px]' : 'min-h-[170px] max-h-[170px]'} cursor-pointer`}>
+                <div key={poder.codigo_poder} onClick={() => setExpandidos(prev => prev.includes(poder.codigo_poder) ? prev.filter(id => id !== poder.codigo_poder) : [...prev, poder.codigo_poder])} className={`bg-[#090a0b]/90 border border-l-[3px] border-l-green-500/85 p-3 hover:border-green-600/80 hover:bg-zinc-900/75 group flex flex-col overflow-hidden transition-all duration-300 ease-in-out ${isExpanded ? 'border-green-600/75 min-h-[170px] max-h-[3000px]' : 'border-green-900/60 min-h-[170px] max-h-[170px]'} cursor-pointer`}>
                   <div 
                     className="flex items-start justify-between gap-3 mb-2 cursor-pointer"
                   >
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-bold text-zinc-200 group-hover:text-green-400 transition select-none truncate">{poder.Nome}</span>
+                      <span className="font-bold text-zinc-100 group-hover:text-green-400 transition select-none truncate">{poder.Nome}</span>
                       <AutoBadge value={poder.Automatico} />
-                      <span className="inline-block rounded bg-zinc-800 px-1.5 py-px text-[9px] font-bold uppercase tracking-wider leading-tight text-zinc-400">{poder.Tipo || poder.Classe}</span>
+                      <span className="status-tag-rough inline-flex items-center bg-white pl-2 pr-3 pt-[4px] pb-[2px] select-none">
+                        <span className="block font-display text-[9px] font-bold uppercase tracking-wider text-zinc-950 leading-none">{poder.Tipo || poder.Classe}</span>
+                      </span>
                     </div>
-                    <span className="w-5 text-center text-zinc-500 text-xs flex-shrink-0 mt-0.5">{isExpanded ? '▲' : '▼'}</span>
+                    <span className={`w-5 text-center text-[10px] flex-shrink-0 mt-1 transition-transform ${isExpanded ? 'rotate-180 text-green-400' : 'text-zinc-500'}`}>▼</span>
                   </div>
 
                   <div className="flex-1 flex flex-col">
                     <Collapse isOpen={isExpanded} previewHeight="4.5em">
                       <p 
-                        className="text-xs text-zinc-400 mb-2 leading-relaxed whitespace-pre-wrap select-none"
+                        className="text-xs text-zinc-300 mb-2 leading-relaxed whitespace-pre-wrap select-none"
                         dangerouslySetInnerHTML={{ __html: formatarDescricao(poder.Descricao) }}
                       />
                     </Collapse>
                     <Collapse isOpen={isExpanded}>
-                      <div className="mt-2 text-left border-t border-zinc-800/50 pt-2 flex flex-col gap-2">
+                      <div className="mt-2 text-left border-t border-zinc-800/70 pt-2 flex flex-col gap-2">
                         {poder.PreRequisitos && (
-                          <div className="inline-block rounded bg-amber-400/5 px-3 py-2 text-xs italic text-amber-400 border border-amber-500/20">
+                          <div className="inline-block bg-amber-400/5 px-3 py-2 text-xs italic text-amber-400 border border-amber-500/25">
                             <strong>Pré-requisitos:</strong> {formatarTextoPreRequisitos(poder.PreRequisitos, contextoPrereq.nomesPericias)}
                           </div>
                         )}
                         {poder.Fonte && (
-                          <div className="text-[0.6rem] uppercase tracking-wider text-zinc-600">
+                          <div className="text-[0.6rem] font-semibold uppercase tracking-wider text-green-400/90">
                             Fonte: {poder.Fonte}
                           </div>
                         )}
@@ -204,11 +206,11 @@ export const ModalPoderOutraClasse: React.FC<{ isOpen: boolean; onClose: () => v
                     </Collapse>
                   </div>
 
-                  <div className="flex flex-nowrap items-center gap-2 mt-auto text-[11px] border-t border-zinc-800/50 pt-2 shrink-0">
+                  <div className="flex flex-nowrap items-center gap-2 mt-auto text-[11px] border-t border-zinc-800/70 pt-2 shrink-0">
                     <div className="flex items-center justify-end w-full gap-2">
                       {!alreadyHas && escolhendoElementoId === poder.codigo_poder ? (
-                        <div className="flex flex-wrap gap-1 items-center bg-zinc-950 p-1.5 rounded border border-zinc-800" onClick={e => e.stopPropagation()}>
-                          <span className="text-[0.55rem] text-zinc-500 uppercase font-bold px-1 hidden sm:inline">Elemento:</span>
+                        <div className="flex flex-wrap gap-1 items-center bg-[#060a07] p-1.5 border border-green-900/70" onClick={e => e.stopPropagation()}>
+                          <span className="text-[0.55rem] text-zinc-400 uppercase font-bold px-1 hidden sm:inline">Elemento:</span>
                           {['Sangue', 'Morte', 'Conhecimento', 'Energia'].map(elem => {
                             const valElem = verificarPreRequisitos(poder as Poder, contextoPrereq, elem);
                             return (
@@ -222,7 +224,7 @@ export const ModalPoderOutraClasse: React.FC<{ isOpen: boolean; onClose: () => v
                                   poderesHook.escolherPoderExtra(poder, elem, undefined, 'extra_regra31');
                                   onClose();
                                 }}
-                                className={`rounded px-1.5 py-0.5 text-[0.55rem] font-bold uppercase transition border ${
+                                className={`px-1.5 py-0.5 text-[0.55rem] font-bold uppercase transition border ${
                                   !valElem.atende 
                                     ? 'bg-zinc-900 border-zinc-800 text-zinc-600 cursor-not-allowed opacity-50'
                                     : 'border-zinc-700 hover:scale-105'
@@ -242,11 +244,11 @@ export const ModalPoderOutraClasse: React.FC<{ isOpen: boolean; onClose: () => v
                               </button>
                             );
                           })}
-                          <button onClick={(e) => { e.stopPropagation(); setEscolhendoElementoId(null); }} className="ml-1 rounded px-1 py-0.5 text-[0.6rem] font-bold text-zinc-500 hover:text-zinc-100 hover:bg-zinc-800 transition">✕</button>
+                          <button onClick={(e) => { e.stopPropagation(); setEscolhendoElementoId(null); }} className="ml-1 px-1 py-0.5 text-[0.6rem] font-bold text-zinc-500 hover:text-zinc-100 hover:bg-zinc-800 transition">✕</button>
                         </div>
                       ) : !alreadyHas && escolhendoPericiaId === poder.codigo_poder ? (
-                        <div className="flex flex-wrap gap-1 items-center bg-zinc-950 p-1.5 rounded border border-zinc-800" onClick={e => e.stopPropagation()}>
-                          <span className="text-[0.55rem] text-zinc-500 uppercase font-bold px-1 hidden sm:inline">Perícia:</span>
+                        <div className="flex flex-wrap gap-1 items-center bg-[#060a07] p-1.5 border border-green-900/70" onClick={e => e.stopPropagation()}>
+                          <span className="text-[0.55rem] text-zinc-400 uppercase font-bold px-1 hidden sm:inline">Perícia:</span>
                           <CustomSelect
   value=""
   onChange={(val) => {
@@ -277,11 +279,11 @@ export const ModalPoderOutraClasse: React.FC<{ isOpen: boolean; onClose: () => v
     })
   ]}
   wrapperClassName="max-w-[120px]"
-  className="bg-zinc-900 border border-zinc-700 text-xs text-zinc-300 rounded px-1 py-1"
+  className="!rounded-none bg-[#090a0b] border border-green-900/80 text-xs text-zinc-200 px-1.5 py-1"
 />
                           <button
                             onClick={(e) => { e.stopPropagation(); setEscolhendoPericiaId(null); }}
-                            className="ml-1 rounded px-1 py-0.5 text-[0.6rem] font-bold text-zinc-500 hover:text-zinc-100 hover:bg-zinc-800 transition"
+                            className="ml-1 px-1 py-0.5 text-[0.6rem] font-bold text-zinc-500 hover:text-zinc-100 hover:bg-zinc-800 transition"
                           >
                             ✕
                           </button>
@@ -302,7 +304,7 @@ export const ModalPoderOutraClasse: React.FC<{ isOpen: boolean; onClose: () => v
                               }
                             }
                           }}
-                          className={`ml-auto px-3 py-1 rounded font-bold text-[10px] uppercase tracking-wider transition-colors ${blocked ? 'bg-zinc-800 text-zinc-600 cursor-not-allowed' : 'bg-green-700 hover:bg-green-600 text-white active:scale-95'}`}
+                          className={`ml-auto px-3 py-1 border font-bold text-[10px] uppercase tracking-wider transition-colors ${blocked ? 'border-zinc-800 bg-zinc-900 text-zinc-600 cursor-not-allowed' : 'border-green-500 bg-green-950/60 text-green-300 hover:bg-green-500 hover:text-zinc-950 active:scale-95'}`}
                         >
                           Escolher
                         </button>
@@ -315,29 +317,32 @@ export const ModalPoderOutraClasse: React.FC<{ isOpen: boolean; onClose: () => v
   };
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 font-sans" onClick={onClose}>
-      <div className="w-full max-w-4xl bg-zinc-950 border border-zinc-800 rounded-lg shadow-2xl overflow-hidden flex flex-col h-[90vh]" onClick={e => e.stopPropagation()}>
-        <div className="flex flex-col border-b border-zinc-800 p-5 pb-4 bg-zinc-900/50">
+      <div className="iris-frame w-full max-w-4xl bg-[#080b09] shadow-2xl overflow-hidden flex flex-col h-[90vh]" onClick={e => e.stopPropagation()}>
+        <div className="flex flex-col border-b border-green-900/70 p-5 pb-4 bg-[#0a0f0c]">
           <div className="flex items-center justify-between mb-4">
-            <h3 className="font-display text-lg uppercase tracking-wide text-zinc-100">PODER DE OUTRA CLASSE</h3>
-            <button onClick={onClose} className="border-none bg-transparent text-2xl text-zinc-500 transition hover:text-zinc-100">&times;</button>
+            <h3 className="font-display text-lg uppercase tracking-[0.14em] text-white flex items-center gap-2">
+              <span className="font-mono text-green-400 font-bold">&gt;</span>
+              <span>Poder de Outra Classe</span>
+            </h3>
+            <button onClick={onClose} className="border-none bg-transparent text-2xl text-zinc-500 transition hover:text-green-400">&times;</button>
           </div>
           <div className="flex items-stretch gap-2">
-            <InputOtimizado value={filtro} onChange={setFiltro} placeholder={`Buscar poder de ${abaAtiva}...`} className="flex-1 rounded border border-zinc-700 bg-zinc-950 px-3 py-1.5 text-sm text-zinc-100 outline-none placeholder:text-zinc-600 focus:border-green-700" />
+            <InputOtimizado value={filtro} onChange={setFiltro} placeholder={`Buscar poder de ${abaAtiva}...`} className="flex-1 border border-green-900/80 bg-[#090a0b] px-3 py-1.5 text-sm text-zinc-100 outline-none placeholder:text-zinc-500 transition-colors focus:border-green-500" />
             <button
               onClick={() => setMostrarFiltrosAvancados(!mostrarFiltrosAvancados)}
-              className={`rounded border px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider transition ${
+              className={`border px-3 py-1 text-[11px] font-bold uppercase tracking-wider transition ${
                 mostrarFiltrosAvancados || filtroFonte !== 'Todas'
-                  ? 'border-green-800 bg-green-900/40 text-green-300'
-                  : 'border-zinc-700 bg-zinc-900 text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800'
+                  ? 'border-green-500 bg-green-950/50 text-green-300'
+                  : 'border-green-900/80 bg-[#090a0b] text-zinc-300 hover:border-green-500/80 hover:text-green-300'
               }`}
             >
               Filtros
             </button>
           </div>
           <Collapse isOpen={mostrarFiltrosAvancados} className="z-50">
-            <div className="flex flex-wrap items-center gap-3 pt-3 border-t border-zinc-800/80 mt-3">
+            <div className="flex flex-wrap items-center gap-3 pt-3 border-t border-green-950/80 mt-3">
               <div className="flex flex-col gap-1 w-full sm:w-auto flex-1 min-w-[120px]">
-                <label className="text-[10px] font-bold uppercase tracking-wider text-zinc-500">Fonte</label>
+                <label className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">Fonte</label>
                 <CustomSelect
                   value={filtroFonte}
                   onChange={setFiltroFonte}
@@ -349,18 +354,19 @@ export const ModalPoderOutraClasse: React.FC<{ isOpen: boolean; onClose: () => v
                     { value: 'Homebrew', label: 'Homebrew' }
                   ]}
                   wrapperClassName="w-full"
+                  className="!rounded-none !border-green-900/80 !bg-[#090a0b]"
                 />
               </div>
             </div>
           </Collapse>
         </div>
         
-        <div className="flex border-b border-zinc-800 bg-zinc-950">
+        <div className="flex border-b border-green-900/60 bg-[#070a08]">
           {classesDisponiveis.map(c => (
             <button
               key={c}
               onClick={() => setAbaAtiva(c)}
-              className={`min-w-[70px] flex-1 rounded-t px-1 py-2.5 text-xs font-bold uppercase tracking-wider transition ${abaAtiva === c ? 'border border-b-0 border-green-900 bg-zinc-900 text-zinc-100' : 'border border-transparent text-zinc-500 hover:bg-zinc-900 hover:text-zinc-300'}`}
+              className={`min-w-[70px] flex-1 px-1 py-2.5 text-xs font-bold uppercase tracking-[0.14em] transition border-b-2 ${abaAtiva === c ? 'border-green-500 bg-green-950/25 text-white' : 'border-transparent text-zinc-500 hover:bg-zinc-900/60 hover:text-zinc-300'}`}
             >
               {c}
             </button>

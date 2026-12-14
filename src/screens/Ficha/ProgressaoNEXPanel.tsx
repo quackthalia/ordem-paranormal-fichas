@@ -147,8 +147,8 @@ const ProgressaoBlock = ({ item, nexPatamar }: { item: ProgressaoNexItem, nexPat
           {/* MODAL DE EDIÇÃO DE TEXTO */}
           {isEditing && (
             <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-5" onClick={(e) => e.stopPropagation()}>
-              <div className="flex w-full max-w-2xl flex-col gap-4 rounded-lg border border-zinc-700 bg-zinc-900 p-6 shadow-2xl shadow-black/50" onClick={e => e.stopPropagation()}>
-                <h3 className="font-display border-b border-zinc-800 pb-2.5 text-left text-lg uppercase tracking-wide text-zinc-100">
+              <div className="iris-frame flex w-full max-w-2xl flex-col gap-4 bg-[#080b09] p-6 shadow-2xl" onClick={e => e.stopPropagation()}>
+                <h3 className="font-display border-b border-green-900/70 pb-2.5 text-left text-lg uppercase tracking-[0.14em] text-white">
                   Editar Texto <span className="text-green-500">(NEX {item.Nex_Progrecao})</span>
                 </h3>
 
@@ -165,7 +165,7 @@ const ProgressaoBlock = ({ item, nexPatamar }: { item: ProgressaoNexItem, nexPat
                       }}
                       contentEditable
                       onBlur={(e) => setEditText(e.currentTarget.innerHTML)}
-                      className="min-h-48 overflow-y-auto custom-scrollbar rounded-b border border-zinc-700 bg-zinc-950 p-3 text-left text-sm leading-relaxed text-zinc-100 outline-none focus:border-green-700"
+                      className="min-h-48 overflow-y-auto custom-scrollbar border border-green-900/80 bg-[#090a0b] p-3 text-left text-sm leading-relaxed text-zinc-100 outline-none focus:border-green-500"
                     />
                   </div>
                 </div>
@@ -174,20 +174,20 @@ const ProgressaoBlock = ({ item, nexPatamar }: { item: ProgressaoNexItem, nexPat
                   {progressaoNexEditados[item.Codigo_Progrecao] && (
                     <button 
                       onClick={handleResetEdit}
-                      className="rounded border border-green-900/50 bg-green-950/30 px-4 py-2 text-sm font-bold text-green-500 transition hover:bg-green-900/50 hover:text-green-300 mr-auto"
+                      className="border border-green-800/80 bg-green-950/30 px-4 py-2 text-xs font-bold uppercase tracking-wider text-green-400 transition hover:border-green-500 hover:text-green-300 mr-auto"
                     >
                       Restaurar Original
                     </button>
                   )}
                   <button
                     onClick={() => setIsEditing(false)}
-                    className="rounded border border-zinc-700 bg-zinc-800 px-4 py-2 text-sm font-bold text-zinc-300 transition hover:bg-zinc-700"
+                    className="border border-zinc-700 bg-[#090a0b] px-4 py-2 text-xs font-bold uppercase tracking-wider text-zinc-300 transition hover:border-zinc-500 hover:text-white"
                   >
                     Cancelar
                   </button>
                   <button
                     onClick={handleSaveEdit}
-                    className="rounded bg-green-700 px-4 py-2 text-sm font-bold text-zinc-100 transition hover:bg-green-600"
+                    className="border border-green-500 bg-green-950/60 px-4 py-2 text-xs font-bold uppercase tracking-wider text-green-300 transition hover:bg-green-500 hover:text-zinc-950"
                   >
                     Aplicar
                   </button>

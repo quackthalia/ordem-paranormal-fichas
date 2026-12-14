@@ -898,7 +898,7 @@ const ArmaCombateCard: React.FC<ArmaCombateCardProps> = React.memo(({ armaInv, e
             )}
           </div>
 
-          {/* COMPOSIÇÃO DE DANO (TAGS RETAS) */}
+          {/* COMPOSIÇÃO DE DANO (CÉLULAS NO MESMO PADRÃO TÁTICO) */}
           {parsedDano.length > 0 && (
             <div className="flex flex-col gap-1">
               <span className="text-[9px] font-bold uppercase tracking-[0.14em] text-zinc-400">
@@ -906,15 +906,18 @@ const ArmaCombateCard: React.FC<ArmaCombateCardProps> = React.memo(({ armaInv, e
               </span>
               <div className="flex flex-wrap gap-1.5">
                 {parsedDano.map((pd, index) => (
-                  <span
+                  <div
                     key={index}
-                    className="inline-flex items-center gap-1.5 border border-zinc-800 bg-zinc-900/70 px-2 py-1 text-[11px]"
+                    className="border border-zinc-800 bg-zinc-900/60 px-2.5 py-1.5 flex flex-col gap-0.5 min-w-[74px]"
                     title={pd.label}
                   >
-                    <span className="font-bold text-zinc-100 tabular-nums">{pd.valor}</span>
-                    <span className="text-zinc-600" aria-hidden="true">·</span>
-                    <span className={`font-semibold text-[10px] ${getCorElementoTexto(pd.tipo)}`}>{pd.tipo}</span>
-                  </span>
+                    <span className={`text-[9px] font-bold uppercase tracking-[0.12em] leading-tight ${getCorElementoTexto(pd.tipo)}`}>
+                      {pd.tipo}
+                    </span>
+                    <span className="text-xs font-bold text-zinc-100 tabular-nums">
+                      {pd.valor}
+                    </span>
+                  </div>
                 ))}
               </div>
             </div>

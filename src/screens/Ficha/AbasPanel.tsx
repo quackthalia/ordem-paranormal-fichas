@@ -3043,7 +3043,7 @@ return (
                               <div className="flex items-center gap-3 min-w-0 flex-1">
                                 <span className="text-sm font-bold truncate text-zinc-100">{hab.nome}</span>
                                 {hab.extra && (
-                                  <span className={`shrink-0 inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold tracking-wide ${hab.extra.toLowerCase().includes('ritua') ? 'text-green-400/95' : 'text-amber-400/90'}`}>
+                                  <span className={`shrink-0 inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold tracking-wide ${hab.extra.toLowerCase().includes('ritua') ? 'text-green-400/95' : 'text-amber-200'}`}>
                                     <span className="text-zinc-600">·</span>
                                     {hab.extra}
                                   </span>
@@ -3233,17 +3233,17 @@ return (
                                 <div className="mt-3 text-[0.6rem] font-semibold uppercase tracking-wider text-green-400/90">Fonte: {hab.fonte || 'NÃO DEFINIDA'}</div>
 
                                 {hab.subPoder && (
-                                  <div className="mt-4 rounded-r border-l-2 border-amber-500 bg-zinc-900/80 p-3">
+                                  <div className="mt-4 border-l-2 border-amber-200/80 bg-zinc-900/80 p-3">
                                     <div className="mb-1.5 flex items-center justify-between">
                                       <span className="text-sm font-bold text-zinc-100">{hab.subPoder.nome}</span>
                                       {hab.subPoder.extra && (
-                                        <span className="shrink-0 inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold tracking-wide text-amber-400/90">
+                                        <span className="shrink-0 inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold tracking-wide text-amber-200">
                                           <span className="text-zinc-600">·</span>
                                           {hab.subPoder.extra}
                                         </span>
                                       )}
                                     </div>
-                                    <div className="text-xs text-zinc-400">{hab.subPoder.descricao}</div>
+                                    <div className="text-xs text-zinc-300">{hab.subPoder.descricao}</div>
                                   </div>
                                 )}
 

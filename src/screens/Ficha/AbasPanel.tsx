@@ -1966,7 +1966,7 @@ const AbasPanelInner: React.FC = () => {
                                         e.stopPropagation(); 
                                         removerPoder(slotKey); 
                                       }}
-                                      className="text-xs text-green-500 hover:text-green-400 bg-green-950/30 hover:bg-green-900/50 px-3 py-1.5 rounded border border-green-900/50 transition-colors"
+                                      className="text-xs text-green-500 hover:text-green-400 bg-green-950/30 hover:bg-green-900/50 px-3 py-1.5 border border-green-900/50 transition-colors cursor-pointer"
                                     >
                                       Remover
                                     </button>
@@ -3009,7 +3009,7 @@ return (
                                          trilhasHook.setTrilhaSelecionada(null);
                                        }
                                      }}
-                                       className="text-xs text-green-500 hover:text-green-400 bg-green-950/30 hover:bg-green-900/50 px-3 py-1.5 rounded border border-green-900/50 transition-colors"
+                                       className="text-xs text-green-500 hover:text-green-400 bg-green-950/30 hover:bg-green-900/50 px-3 py-1.5 border border-green-900/50 transition-colors cursor-pointer"
                                      >Remover</button>
                                   </div>
                                 </div>
@@ -3279,7 +3279,7 @@ return (
                                   <div className="flex justify-end gap-2 mt-3 pt-3 border-t border-zinc-800/50">
                                     {hab.id === 'extra_regra32' && (
                                       <button onClick={(e) => { e.stopPropagation(); setModalPoderOutraOrigemAberto(true); }}
-                                        className="text-xs px-3 py-1.5 rounded bg-zinc-900 border border-zinc-700 hover:border-green-700 hover:bg-green-900/20 text-zinc-300 hover:text-green-400 transition-colors"
+                                        className="text-xs px-3 py-1.5 bg-[#090a0b] border border-zinc-700 hover:border-green-600 hover:bg-green-950/40 text-zinc-300 hover:text-green-300 transition-colors cursor-pointer"
                                       >Trocar Origem</button>
                                     )}
                                     <button onClick={(e) => { e.stopPropagation(); const nivel = extrairKeyDoId(hab.id); if (nivel !== null) { setNexPoderEditando(nivel); setNomeEditando(hab.nome); setDescricaoEditando(hab.descricao); setAfinidadeEditando(hab.afinidade || ''); } }}
@@ -3318,7 +3318,7 @@ return (
                                         removerPoder(nivel); 
                                       }
                                     }}
-                                      className="text-xs text-green-500 hover:text-green-400 bg-green-950/30 hover:bg-green-900/50 px-3 py-1.5 rounded border border-green-900/50 transition-colors"
+                                      className="text-xs text-green-500 hover:text-green-400 bg-green-950/30 hover:bg-green-900/50 px-3 py-1.5 border border-green-900/50 transition-colors cursor-pointer"
                                     >Remover</button>
                                   </div>
                                 )}

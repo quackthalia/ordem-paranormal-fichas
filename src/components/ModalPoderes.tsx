@@ -149,11 +149,11 @@ function PoderCard({
         <Collapse isOpen={estaExpandido} previewHeight="4.5em">
           <div className="mb-2 flex flex-col gap-1.5">
             <p 
-              className="text-xs text-zinc-400 leading-relaxed whitespace-pre-wrap select-none"
+              className="text-xs text-zinc-200 leading-relaxed whitespace-pre-wrap select-none"
               dangerouslySetInnerHTML={{ __html: formatarDescricao(poder.Descricao) }}
             />
             {ehParanormal && paranormalData?.Afinidade && (
-              <p className="text-xs leading-relaxed text-zinc-400 select-none">
+              <p className="text-xs leading-relaxed text-zinc-200 select-none">
                 <strong className="text-green-400 font-bold">Afinidade:</strong> {paranormalData.Afinidade}
               </p>
             )}
@@ -594,7 +594,7 @@ export const ModalPoderes: React.FC = () => {
                     }
                   }}
                   contentEditable
-                  className="w-full p-4 text-sm text-zinc-300 outline-none overflow-y-auto custom-scrollbar min-h-[120px] max-h-[250px] leading-relaxed"
+                  className="w-full p-4 text-sm text-zinc-100 outline-none overflow-y-auto custom-scrollbar min-h-[120px] max-h-[250px] leading-relaxed"
                 />
               </div>
             </section>
@@ -613,7 +613,7 @@ export const ModalPoderes: React.FC = () => {
                     }
                   }}
                   contentEditable
-                  className="w-full p-4 text-sm text-zinc-300 outline-none overflow-y-auto custom-scrollbar min-h-[80px] max-h-[250px] leading-relaxed"
+                  className="w-full p-4 text-sm text-zinc-100 outline-none overflow-y-auto custom-scrollbar min-h-[80px] max-h-[250px] leading-relaxed"
                 />
               </div>
             </section>

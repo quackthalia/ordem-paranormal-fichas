@@ -187,7 +187,7 @@ export const ModalPoderOutraClasse: React.FC<{ isOpen: boolean; onClose: () => v
                   <div className="flex-1 flex flex-col">
                     <Collapse isOpen={isExpanded} previewHeight="4.5em">
                       <p 
-                        className="text-xs text-zinc-300 mb-2 leading-relaxed whitespace-pre-wrap select-none"
+                        className="text-xs text-zinc-200 mb-2 leading-relaxed whitespace-pre-wrap select-none"
                         dangerouslySetInnerHTML={{ __html: formatarDescricao(poder.Descricao) }}
                       />
                     </Collapse>

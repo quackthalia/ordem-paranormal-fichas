@@ -234,7 +234,7 @@ export const ModalHabilidadeTrilhaExtra: React.FC<ModalHabilidadeTrilhaExtraProp
             </span>
           </div>
 
-          <div className="text-xs text-zinc-300 mb-3 leading-relaxed">
+          <div className="text-xs text-zinc-200 mb-3 leading-relaxed">
             <Collapse isOpen={isExpanded} previewHeight="4em">
               <div 
                 className="select-none leading-relaxed" 
@@ -394,7 +394,7 @@ export const ModalHabilidadeTrilhaExtra: React.FC<ModalHabilidadeTrilhaExtraProp
 
                     {/* Descrição curta da Trilha */}
                     {trilha.Descricao_Trilha && (
-                      <div className="px-4 py-2.5 text-xs text-zinc-400 border-b border-zinc-800/40 bg-zinc-950/20 leading-relaxed">
+                      <div className="px-4 py-2.5 text-xs text-zinc-200 border-b border-zinc-800/40 bg-zinc-950/20 leading-relaxed">
                         <Collapse isOpen={estaExpandida} previewHeight="1.5em">
                           <div dangerouslySetInnerHTML={{ __html: formatarDescricao(trilha.Descricao_Trilha) }} />
                         </Collapse>

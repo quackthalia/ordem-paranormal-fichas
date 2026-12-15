@@ -503,7 +503,7 @@ export function ModalTrilhas({
                     <div className="flex-1 flex flex-col">
                       <Collapse isOpen={estaExpandida} previewHeight="4.5em">
                         <div className="cursor-pointer" onClick={() => !estaExpandida && setTrilhasModalExpandidas(prev => [...prev, trilha.Codigo_Trilha])}>
-                        <div className="text-xs text-zinc-400 mb-2 leading-relaxed whitespace-pre-wrap select-none" dangerouslySetInnerHTML={{ __html: formatarDescricao(trilha.Descricao_Trilha) }} />
+                        <div className="text-xs text-zinc-200 mb-2 leading-relaxed whitespace-pre-wrap select-none" dangerouslySetInnerHTML={{ __html: formatarDescricao(trilha.Descricao_Trilha) }} />
                       </div></Collapse>
                     </div>
 
@@ -544,7 +544,7 @@ export function ModalTrilhas({
                               <Collapse isOpen={isHabExpanded}>
                                 <div className="px-3 py-2 border-t border-zinc-800/50 bg-zinc-950/80">
                                   <div
-                                    className="text-[11px] leading-relaxed text-zinc-400"
+                                    className="text-[11px] leading-relaxed text-zinc-200"
                                     dangerouslySetInnerHTML={{ __html: formatarDescricao(descHab) }}
                                   />
                                 </div>
@@ -680,7 +680,7 @@ export function ModalTrilhas({
                     <div className="flex-1 flex flex-col">
                       <Collapse isOpen={estaExpandida} previewHeight="4.5em">
                         <div className="cursor-pointer" onClick={() => !estaExpandida && setTrilhasModalExpandidas(prev => [...prev, trilha.Codigo_Trilha])}>
-                        <div className="text-xs text-zinc-400 mb-2 leading-relaxed whitespace-pre-wrap select-none" dangerouslySetInnerHTML={{ __html: formatarDescricao(trilha.Descricao_Trilha) }} />
+                        <div className="text-xs text-zinc-200 mb-2 leading-relaxed whitespace-pre-wrap select-none" dangerouslySetInnerHTML={{ __html: formatarDescricao(trilha.Descricao_Trilha) }} />
                       </div></Collapse>
                     </div>
 
@@ -721,7 +721,7 @@ export function ModalTrilhas({
                               <Collapse isOpen={isHabExpanded}>
                                 <div className="px-3 py-2 border-t border-zinc-800/50 bg-zinc-950/80">
                                   <div
-                                    className="text-[11px] leading-relaxed text-zinc-400"
+                                    className="text-[11px] leading-relaxed text-zinc-200"
                                     dangerouslySetInnerHTML={{ __html: formatarDescricao(descHab) }}
                                   />
                                 </div>

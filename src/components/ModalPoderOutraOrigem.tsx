@@ -145,7 +145,7 @@ export const ModalPoderOutraOrigem: React.FC<{ isOpen: boolean; onClose: () => v
 
                   <div className="flex-1 flex flex-col">
                     <Collapse isOpen={isExpanded} previewHeight="4.5em">
-                      <p className="text-xs text-zinc-300 mb-2 leading-relaxed whitespace-pre-wrap select-none">
+                      <p className="text-xs text-zinc-200 mb-2 leading-relaxed whitespace-pre-wrap select-none">
                         <strong className="text-green-400 font-semibold">{origem.Nome_Poder}. </strong>
                         <span dangerouslySetInnerHTML={{ __html: formatarDescricao(origem.Descricao_Poder) }} />
                       </p>

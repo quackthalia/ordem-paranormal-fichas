@@ -444,7 +444,7 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
 
                 <Collapse isOpen={estaExpandido}>
                   <div className="border-t border-green-900/40 px-4 py-3 mt-2 text-left">
-                    <div className="mb-4 text-sm leading-relaxed text-zinc-400" dangerouslySetInnerHTML={{ __html: formatarDescricao(trilha.Descricao_Trilha) }} />
+                    <div className="mb-4 text-sm leading-relaxed text-zinc-200" dangerouslySetInnerHTML={{ __html: formatarDescricao(trilha.Descricao_Trilha) }} />
                     
                     {[10, 40, 65, 99].map(nexLvl => {
                       const habNameKey = `Nome_Habilidade_${nexLvl}` as keyof typeof trilha;
@@ -478,7 +478,7 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
                               Escolher
                             </button>
                           </div>
-                          <div className="text-xs leading-relaxed text-zinc-400" dangerouslySetInnerHTML={{ __html: formatarDescricao(descHab) }} />
+                          <div className="text-xs leading-relaxed text-zinc-200" dangerouslySetInnerHTML={{ __html: formatarDescricao(descHab) }} />
                         </div>
                       );
                     })}
@@ -558,11 +558,11 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
                   <Collapse isOpen={estaExpandido} previewHeight="4.5em">
                     <div className="mb-2 flex flex-col gap-1.5">
                       <p 
-                        className="text-xs text-zinc-400 leading-relaxed whitespace-pre-wrap select-none"
+                        className="text-xs text-zinc-200 leading-relaxed whitespace-pre-wrap select-none"
                         dangerouslySetInnerHTML={{ __html: formatarDescricao(poder.Descricao) }} 
                       />
                       {ehParanormal && 'Afinidade' in poder && poder.Afinidade && (
-                        <p className="text-xs leading-relaxed text-zinc-400 select-none">
+                        <p className="text-xs leading-relaxed text-zinc-200 select-none">
                           <strong className="text-green-400 font-bold">Afinidade:</strong> {poder.Afinidade}
                         </p>
                       )}

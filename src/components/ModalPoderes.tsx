@@ -164,15 +164,15 @@ function PoderCard({
             {poder.PreRequisitos && (
               <div className="flex items-start gap-1.5 text-xs leading-snug">
                 {val.atende ? (
-                  <Check className="w-3.5 h-3.5 shrink-0 mt-[1px] text-zinc-400" strokeWidth={2.2} />
+                  <Check className="w-3.5 h-3.5 shrink-0 mt-[1px] text-cyan-400" strokeWidth={2.4} />
                 ) : (
                   <Lock className="w-3.5 h-3.5 shrink-0 mt-[1px] text-red-400" strokeWidth={2.2} />
                 )}
                 <div className="flex flex-wrap items-baseline gap-x-1.5">
-                  <span className={`font-mono text-[10px] font-bold uppercase tracking-wider ${val.atende ? 'text-zinc-300' : 'text-red-400'}`}>
+                  <span className={`font-mono text-[10px] font-bold uppercase tracking-wider ${val.atende ? 'text-cyan-400' : 'text-red-400'}`}>
                     Pré-requisito:
                   </span>
-                  <span className={val.atende ? 'text-zinc-400' : 'text-red-300/90'}>
+                  <span className={val.atende ? 'text-zinc-200' : 'text-red-200'}>
                     {contextoPrereq ? formatarTextoPreRequisitos(poder.PreRequisitos, contextoPrereq.nomesPericias) : poder.PreRequisitos}
                   </span>
                 </div>
@@ -181,18 +181,18 @@ function PoderCard({
 
             {ehParanormal && paranormalData?.PreRequisitosAfinidade && (
               <div className="flex items-start gap-1.5 text-xs leading-snug">
-                <Sparkles className="w-3.5 h-3.5 shrink-0 mt-[1px] text-cyan-400" strokeWidth={2} />
+                <Sparkles className="w-3.5 h-3.5 shrink-0 mt-[1px] text-purple-400" strokeWidth={2} />
                 <div className="flex flex-wrap items-baseline gap-x-1.5">
-                  <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-cyan-400">
+                  <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-purple-400">
                     Pré-requisito (Afinidade):
                   </span>
-                  <span className="text-zinc-400">{paranormalData.PreRequisitosAfinidade}</span>
+                  <span className="text-zinc-200">{paranormalData.PreRequisitosAfinidade}</span>
                 </div>
               </div>
             )}
 
             {poder.Fonte && (
-              <div className="text-[0.6rem] font-semibold uppercase tracking-wider text-green-400/90">
+              <div className="mt-1.5 text-[0.6rem] font-semibold uppercase tracking-wider text-green-400/90">
                 Fonte: {poder.Fonte}
               </div>
             )}

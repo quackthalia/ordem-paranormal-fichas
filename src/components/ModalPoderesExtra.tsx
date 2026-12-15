@@ -562,7 +562,7 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
                         dangerouslySetInnerHTML={{ __html: formatarDescricao(poder.Descricao) }} 
                       />
                       {ehParanormal && 'Afinidade' in poder && poder.Afinidade && (
-                        <p className="text-xs leading-relaxed text-zinc-300 select-none">
+                        <p className="text-xs leading-relaxed text-zinc-400 select-none">
                           <strong className="text-green-400 font-bold">Afinidade:</strong> {poder.Afinidade}
                         </p>
                       )}

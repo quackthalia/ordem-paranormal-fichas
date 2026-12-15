@@ -153,7 +153,7 @@ function PoderCard({
               dangerouslySetInnerHTML={{ __html: formatarDescricao(poder.Descricao) }}
             />
             {ehParanormal && paranormalData?.Afinidade && (
-              <p className="text-xs leading-relaxed text-zinc-300 select-none">
+              <p className="text-xs leading-relaxed text-zinc-400 select-none">
                 <strong className="text-green-400 font-bold">Afinidade:</strong> {paranormalData.Afinidade}
               </p>
             )}

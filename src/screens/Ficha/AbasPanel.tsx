@@ -5346,18 +5346,20 @@ return (
           </div>
         );
       })()}
+      <AnimatePresence>
       {modalTrilhasAberto && (
-        <ModalTrilhas onClose={() => setModalTrilhasAberto(false)} />
+        <ModalTrilhas key="modal-trilhas" onClose={() => setModalTrilhasAberto(false)} />
       )}
       {modalVersatilidadeAberto && (
-        <ModalTrilhas onClose={() => setModalVersatilidadeAberto(false)} modoVersatilidade={true} />
+        <ModalTrilhas key="modal-versatilidade" onClose={() => setModalVersatilidadeAberto(false)} modoVersatilidade={true} />
       )}
       {editandoTrilha && (
-        <ModalEditarTrilha onClose={() => setEditandoTrilha(false)} />
+        <ModalEditarTrilha key="modal-editar-trilha" onClose={() => setEditandoTrilha(false)} />
       )}
       {editandoVersatilidade && (
-        <ModalEditarTrilha onClose={() => setEditandoVersatilidade(false)} isVersatilidade={true} />
+        <ModalEditarTrilha key="modal-editar-versatilidade" onClose={() => setEditandoVersatilidade(false)} isVersatilidade={true} />
       )}
+      </AnimatePresence>
       {modalTrilhaPossuido65Aberto && (
         <ModalHabilidadeTrilhaExtra
           isOpen={true}

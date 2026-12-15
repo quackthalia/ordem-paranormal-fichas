@@ -1,6 +1,13 @@
 import { Collapse } from './Collapse';
 import React, { useState, useMemo, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Lock, LockOpen, Sparkles } from 'lucide-react';
+import {
+  MODAL_BACKDROP_MOTION,
+  MODAL_PANEL_MOTION,
+  TAB_CONTENT_MOTION,
+  TAB_INDICATOR_TRANSITION,
+} from '../utils/modalAnimations';
 import { CustomSelect } from './CustomSelect';
 import { AutoBadge } from './AutoBadge';
 import { ModalEscolherRitualAprendido } from './ModalEscolherRitualAprendido';
@@ -244,8 +251,6 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
       .sort((a, b) => a.Nome_Trilha.localeCompare(b.Nome_Trilha));
   }, [isOpen, subAbaClasse, busca, trilhas, filtroFonte]);
 
-  if (!isOpen) return null;
-
   const abas: { id: MainAba; label: string }[] = [
     { id: 'utilidade', label: 'Utilidade' },
     { id: 'combate', label: 'Combate' },
@@ -264,8 +269,18 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
   const subAbasElementos = ['Sangue', 'Morte', 'Conhecimento', 'Energia', 'Varia'];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 font-sans" onClick={onClose}>
-      <div className="w-full max-w-4xl iris-frame bg-[#080b09] shadow-2xl overflow-hidden flex flex-col h-[90vh]" onClick={e => e.stopPropagation()}>
+    <AnimatePresence>
+      {isOpen && (
+    <motion.div
+      {...MODAL_BACKDROP_MOTION}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 font-sans"
+      onClick={onClose}
+    >
+      <motion.div
+        {...MODAL_PANEL_MOTION}
+        className="w-full max-w-4xl iris-frame bg-[#080b09] shadow-2xl overflow-hidden flex flex-col h-[90vh]"
+        onClick={e => e.stopPropagation()}
+      >
         
         {/* Header */}
         <div className="flex flex-col border-b border-green-900/70 p-5 pb-4 bg-[#0a0f0c]">
@@ -320,19 +335,29 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
 
         {/* Abas */}
         <div className="flex border-b border-green-900/70 bg-[#070a08]">
-          {abas.map(aba => (
-            <button
-              key={aba.id}
-              onClick={() => setAbaPrincipal(aba.id)}
-              className={`min-w-[70px] flex-1 px-1 py-2.5 text-xs font-bold uppercase tracking-wider transition cursor-pointer ${
-                abaPrincipal === aba.id
-                  ? 'border-b-2 border-green-500 bg-green-950/25 text-white'
-                  : 'border-b-2 border-transparent text-zinc-500 hover:bg-[#0c120e] hover:text-zinc-300'
-              }`}
-            >
-              {aba.label}
-            </button>
-          ))}
+          {abas.map(aba => {
+            const ativa = abaPrincipal === aba.id;
+            return (
+              <button
+                key={aba.id}
+                onClick={() => setAbaPrincipal(aba.id)}
+                className={`relative min-w-[70px] flex-1 px-1 py-2.5 text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer ${
+                  ativa
+                    ? 'bg-green-950/25 text-white'
+                    : 'text-zinc-500 hover:bg-[#0c120e] hover:text-zinc-300'
+                }`}
+              >
+                {aba.label}
+                {ativa && (
+                  <motion.span
+                    layoutId="modal-poderes-extra-tab-indicator"
+                    transition={TAB_INDICATOR_TRANSITION}
+                    className="absolute inset-x-0 bottom-0 h-[2px] bg-green-500"
+                  />
+                )}
+              </button>
+            );
+          })}
         </div>
 
           {/* Sub Abas */}
@@ -729,18 +754,24 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
           };
             
             return (
-              <div className="flex flex-col md:flex-row gap-3 items-start">
-                <div className="flex flex-col gap-3 w-full md:w-1/2 flex-1 min-w-0">
-                  {abaPrincipal === 'trilhas'
-                    ? trilhasFiltradas.filter((_, i) => i % 2 === 0).map(renderTrilha)
-                    : listaFiltrada.filter((_, i) => i % 2 === 0).map(renderPoder)}
-                </div>
-                <div className="flex flex-col gap-3 w-full md:w-1/2 flex-1 min-w-0">
-                  {abaPrincipal === 'trilhas'
-                    ? trilhasFiltradas.filter((_, i) => i % 2 !== 0).map(renderTrilha)
-                    : listaFiltrada.filter((_, i) => i % 2 !== 0).map(renderPoder)}
-                </div>
-              </div>
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={`${abaPrincipal}-${subAbaClasse}-${subAbaElemento ?? 'all'}`}
+                  {...TAB_CONTENT_MOTION}
+                  className="flex flex-col md:flex-row gap-3 items-start"
+                >
+                  <div className="flex flex-col gap-3 w-full md:w-1/2 flex-1 min-w-0">
+                    {abaPrincipal === 'trilhas'
+                      ? trilhasFiltradas.filter((_, i) => i % 2 === 0).map(renderTrilha)
+                      : listaFiltrada.filter((_, i) => i % 2 === 0).map(renderPoder)}
+                  </div>
+                  <div className="flex flex-col gap-3 w-full md:w-1/2 flex-1 min-w-0">
+                    {abaPrincipal === 'trilhas'
+                      ? trilhasFiltradas.filter((_, i) => i % 2 !== 0).map(renderTrilha)
+                      : listaFiltrada.filter((_, i) => i % 2 !== 0).map(renderPoder)}
+                  </div>
+                </motion.div>
+              </AnimatePresence>
             );
           })()}
           
@@ -757,8 +788,9 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
             </div>
           )}
         </div>
-      </div>
+      </motion.div>
 
+      <AnimatePresence>
       {escolhendoRitualPoder && (
         <ModalEscolherRitualAprendido
           isOpen={true}
@@ -777,6 +809,9 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
           rituaisDb={contextoPrereq?.rituais || []}
         />
       )}
-    </div>
+      </AnimatePresence>
+    </motion.div>
+      )}
+    </AnimatePresence>
   );
 };

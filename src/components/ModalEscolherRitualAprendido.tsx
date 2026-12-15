@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
+import { motion } from 'framer-motion';
 import { InputOtimizado } from './InputOtimizado';
+import { MODAL_BACKDROP_MOTION, MODAL_PANEL_MOTION } from '../utils/modalAnimations';
 import { Collapse } from './Collapse';
 import type { Ritual } from '../types';
 
@@ -103,8 +105,13 @@ export const ModalEscolherRitualAprendido: React.FC<Props> = ({
   );
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 font-sans" onClick={onClose}>
-      <div 
+    <motion.div
+      {...MODAL_BACKDROP_MOTION}
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 font-sans"
+      onClick={onClose}
+    >
+      <motion.div 
+        {...MODAL_PANEL_MOTION}
         className="iris-frame w-full max-w-4xl bg-[#080b09] shadow-2xl overflow-hidden flex flex-col h-[90vh]"
         onClick={(e) => e.stopPropagation()}
       >
@@ -147,8 +154,8 @@ export const ModalEscolherRitualAprendido: React.FC<Props> = ({
           )}
         </div>
 
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   );
 
   function renderRitualCard(ritual: Ritual & { idAprendido: number }) {

@@ -2,7 +2,14 @@ import { CustomSelect } from './CustomSelect';
 import { AutoBadge } from './AutoBadge';
 import { Collapse } from './Collapse';
 import React, { useEffect, useState, useMemo } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Lock, LockOpen } from 'lucide-react';
+import {
+  MODAL_BACKDROP_MOTION,
+  MODAL_PANEL_MOTION,
+  TAB_CONTENT_MOTION,
+  TAB_INDICATOR_TRANSITION,
+} from '../utils/modalAnimations';
 import { useRPG } from '../context/RPGContext';
 import { InputOtimizado } from './InputOtimizado';
 import type { Poder } from '../types';
@@ -139,7 +146,7 @@ export const ModalPoderOutraClasse: React.FC<{ isOpen: boolean; onClose: () => v
     return Object.entries(contextoPrereq.nomesPericias).map(([id, nome]) => ({ id: Number(id), nome })).sort((a, b) => a.nome.localeCompare(b.nome));
   }, [isOpen, contextoPrereq.nomesPericias]);
 
-  if (!isOpen) return null;
+  // (AnimatePresence controla a montagem/saída via isOpen)
 
   let classesDisponiveis: string[] = [];
   if (classe === 'Especialista') classesDisponiveis = ['Combatente', 'Ocultista'];
@@ -329,8 +336,18 @@ export const ModalPoderOutraClasse: React.FC<{ isOpen: boolean; onClose: () => v
             
   };
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 font-sans" onClick={onClose}>
-      <div className="iris-frame w-full max-w-4xl bg-[#080b09] shadow-2xl overflow-hidden flex flex-col h-[90vh]" onClick={e => e.stopPropagation()}>
+    <AnimatePresence>
+      {isOpen && (
+    <motion.div
+      {...MODAL_BACKDROP_MOTION}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 font-sans"
+      onClick={onClose}
+    >
+      <motion.div
+        {...MODAL_PANEL_MOTION}
+        className="iris-frame w-full max-w-4xl bg-[#080b09] shadow-2xl overflow-hidden flex flex-col h-[90vh]"
+        onClick={e => e.stopPropagation()}
+      >
         <div className="flex flex-col border-b border-green-900/70 p-5 pb-4 bg-[#0a0f0c]">
           <div className="flex items-center justify-between mb-4">
             <div className="status-tab-rough-1 relative z-10 bg-white pl-3 pr-6 pt-1 pb-[3px] select-none inline-flex items-center shrink-0">
@@ -376,29 +393,46 @@ export const ModalPoderOutraClasse: React.FC<{ isOpen: boolean; onClose: () => v
         </div>
         
         <div className="flex border-b border-green-900/60 bg-[#070a08]">
-          {classesDisponiveis.map(c => (
-            <button
-              key={c}
-              onClick={() => setAbaAtiva(c)}
-              className={`min-w-[70px] flex-1 px-1 py-2.5 text-xs font-bold uppercase tracking-[0.14em] transition border-b-2 ${abaAtiva === c ? 'border-green-500 bg-green-950/25 text-white' : 'border-transparent text-zinc-500 hover:bg-zinc-900/60 hover:text-zinc-300'}`}
-            >
-              {c}
-            </button>
-          ))}
+          {classesDisponiveis.map(c => {
+            const ativa = abaAtiva === c;
+            return (
+              <button
+                key={c}
+                onClick={() => setAbaAtiva(c)}
+                className={`relative min-w-[70px] flex-1 px-1 py-2.5 text-xs font-bold uppercase tracking-[0.14em] transition-colors cursor-pointer ${ativa ? 'bg-green-950/25 text-white' : 'text-zinc-500 hover:bg-zinc-900/60 hover:text-zinc-300'}`}
+              >
+                {c}
+                {ativa && (
+                  <motion.span
+                    layoutId="modal-outra-classe-tab-indicator"
+                    transition={TAB_INDICATOR_TRANSITION}
+                    className="absolute inset-x-0 bottom-0 h-[2px] bg-green-500"
+                  />
+                )}
+              </button>
+            );
+          })}
         </div>
 
         <div className="flex-1 overflow-y-auto p-4 custom-scrollbar">
-          <div className="flex flex-col md:flex-row gap-3 items-start">
+          <AnimatePresence mode="wait">
+          <motion.div
+            key={abaAtiva}
+            {...TAB_CONTENT_MOTION}
+            className="flex flex-col md:flex-row gap-3 items-start"
+          >
             <div className="flex flex-col gap-3 w-full md:w-1/2 flex-1 min-w-0">
               {poderesFiltrados.filter((_, i) => i % 2 === 0).map(renderPoder)}
             </div>
             <div className="flex flex-col gap-3 w-full md:w-1/2 flex-1 min-w-0">
               {poderesFiltrados.filter((_, i) => i % 2 !== 0).map(renderPoder)}
             </div>
-          </div>
+          </motion.div>
+          </AnimatePresence>
         </div>
-      </div>
+      </motion.div>
 
+      <AnimatePresence>
       {escolhendoRitualId && (
         <ModalEscolherRitualAprendido
           isOpen={true}
@@ -420,6 +454,9 @@ export const ModalPoderOutraClasse: React.FC<{ isOpen: boolean; onClose: () => v
             rituaisDb={contextoPrereq?.rituais || []}
         />
       )}
-    </div>
+      </AnimatePresence>
+    </motion.div>
+      )}
+    </AnimatePresence>
   );
 }

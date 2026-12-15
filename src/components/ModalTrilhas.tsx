@@ -1,7 +1,14 @@
 import React, { useMemo, useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { useRPG } from '../context/RPGContext';
 import type { Trilha } from '../types';
 import { calcularNivel } from '../utils/rpgRules';
+import {
+  MODAL_BACKDROP_MOTION,
+  MODAL_PANEL_MOTION,
+  TAB_CONTENT_MOTION,
+  TAB_INDICATOR_TRANSITION,
+} from '../utils/modalAnimations';
 import { Collapse } from './Collapse';
 import { CustomSelect } from './CustomSelect';
 import { AutoBadge } from './AutoBadge';
@@ -321,8 +328,14 @@ export function ModalTrilhas({
   if (escolhendoArmaTrilha1) {
     const armasFiltradas = armasHook.armasInventario.filter(a => (!a.arma.Nome_Item?.includes('Ataque Desarmado') && !a.arma.Nome_Item?.includes('Coronhada')));
     return (
-      <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/85 p-4 font-sans backdrop-blur-sm">
-        <div className="iris-frame w-full max-w-2xl bg-[#080b09] shadow-2xl relative overflow-hidden flex flex-col max-h-[90vh]">
+      <motion.div
+        {...MODAL_BACKDROP_MOTION}
+        className="fixed inset-0 z-[60] flex items-center justify-center bg-black/85 p-4 font-sans backdrop-blur-sm"
+      >
+        <motion.div
+          {...MODAL_PANEL_MOTION}
+          className="iris-frame w-full max-w-2xl bg-[#080b09] shadow-2xl relative overflow-hidden flex flex-col max-h-[90vh]"
+        >
           <div className="flex items-start justify-between border-b border-green-900/70 p-5 bg-[#0a0f0c]">
             <div>
               <div className="status-tab-rough-1 relative z-10 bg-white pl-3 pr-6 pt-1 pb-[3px] select-none inline-flex items-center shrink-0">
@@ -377,14 +390,19 @@ export function ModalTrilhas({
               </div>
             ))}
           </div>
-        </div>
-      </div>
+        </motion.div>
+      </motion.div>
     );
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 font-sans" onClick={onClose}>
-      <div
+    <motion.div
+      {...MODAL_BACKDROP_MOTION}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 font-sans"
+      onClick={onClose}
+    >
+      <motion.div
+        {...MODAL_PANEL_MOTION}
         className="iris-frame w-full max-w-4xl bg-[#080b09] shadow-2xl overflow-hidden flex flex-col h-[90vh]"
         onClick={(e) => e.stopPropagation()}
       >
@@ -451,23 +469,37 @@ export function ModalTrilhas({
         <div className="flex flex-wrap border-b border-green-900/60 bg-[#070a08]">
           <button
             onClick={() => setAbaAtual('classe')}
-            className={`min-w-[70px] flex-1 px-1 py-2.5 text-xs font-bold uppercase tracking-[0.14em] transition border-b-2 ${
+            className={`relative min-w-[70px] flex-1 px-1 py-2.5 text-xs font-bold uppercase tracking-[0.14em] transition-colors cursor-pointer ${
               abaAtual === 'classe'
-                ? 'border-green-500 bg-green-950/25 text-white'
-                : 'border-transparent text-zinc-500 hover:bg-zinc-900/60 hover:text-zinc-300'
+                ? 'bg-green-950/25 text-white'
+                : 'text-zinc-500 hover:bg-zinc-900/60 hover:text-zinc-300'
             }`}
           >
             Trilhas da Classe ({classe})
+            {abaAtual === 'classe' && (
+              <motion.span
+                layoutId="modal-trilhas-tab-indicator"
+                transition={TAB_INDICATOR_TRANSITION}
+                className="absolute inset-x-0 bottom-0 h-[2px] bg-green-500"
+              />
+            )}
           </button>
           <button
             onClick={() => setAbaAtual('gerais')}
-            className={`min-w-[70px] flex-1 px-1 py-2.5 text-xs font-bold uppercase tracking-[0.14em] transition border-b-2 ${
+            className={`relative min-w-[70px] flex-1 px-1 py-2.5 text-xs font-bold uppercase tracking-[0.14em] transition-colors cursor-pointer ${
               abaAtual === 'gerais'
-                ? 'border-green-500 bg-green-950/25 text-white'
-                : 'border-transparent text-zinc-500 hover:bg-zinc-900/60 hover:text-zinc-300'
+                ? 'bg-green-950/25 text-white'
+                : 'text-zinc-500 hover:bg-zinc-900/60 hover:text-zinc-300'
             }`}
           >
             Trilhas Gerais
+            {abaAtual === 'gerais' && (
+              <motion.span
+                layoutId="modal-trilhas-tab-indicator"
+                transition={TAB_INDICATOR_TRANSITION}
+                className="absolute inset-x-0 bottom-0 h-[2px] bg-green-500"
+              />
+            )}
           </button>
         </div>
 
@@ -480,7 +512,12 @@ export function ModalTrilhas({
             <div className="text-center italic text-zinc-500 mt-5">Nenhuma trilha encontrada.</div>
           )}
 
-          <div className="flex flex-col md:flex-row gap-3 items-start">
+          <AnimatePresence mode="wait">
+          <motion.div
+            key={abaAtual}
+            {...TAB_CONTENT_MOTION}
+            className="flex flex-col md:flex-row gap-3 items-start"
+          >
             <div className="flex flex-col gap-3 w-full flex-1 min-w-[200px]">
               {trilhasFiltradas.filter((_, i) => i % 2 === 0).map((trilha) => {
                 const estaExpandida = trilhasModalExpandidas.includes(trilha.Codigo_Trilha);
@@ -834,9 +871,10 @@ export function ModalTrilhas({
                 );
               })}
             </div>
-          </div>
+          </motion.div>
+          </AnimatePresence>
         </div>
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   );
 }

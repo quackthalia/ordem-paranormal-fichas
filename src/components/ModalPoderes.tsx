@@ -1,6 +1,13 @@
 import { Collapse } from './Collapse';
 import React, { useRef, useMemo, useEffect, useState, useCallback } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Lock, LockOpen, Sparkles } from 'lucide-react';
+import {
+  MODAL_BACKDROP_MOTION,
+  MODAL_PANEL_MOTION,
+  TAB_CONTENT_MOTION,
+  TAB_INDICATOR_TRANSITION,
+} from '../utils/modalAnimations';
 import { useRPG } from '../context/RPGContext';
 import { usePoderesFiltrados } from '../hooks/usePoderes';
 import { InputOtimizado } from './InputOtimizado';
@@ -546,9 +553,13 @@ export const ModalPoderes: React.FC = () => {
       const poderSendoEditadoNome = poderesHook.poderesEscolhidos[nexPoderEditando]?.nome || poderesHook.poderesExtras?.find(p => p.id === nexPoderEditando)?.nome || nomeEditando;
       const ehParanormalEditando = (poderesParanormais || []).some(p => p.Nome.toLowerCase() === poderSendoEditadoNome.toLowerCase());
     return (
-      <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
+      <motion.div
+        {...MODAL_BACKDROP_MOTION}
+        className="fixed inset-0 z-[100] flex items-center justify-center p-4"
+      >
         <div className="absolute inset-0 backdrop-blur-sm bg-black/75 transition-opacity" onClick={() => setNexPoderEditando(null)} />
-        <div 
+        <motion.div 
+          {...MODAL_PANEL_MOTION}
           className="relative w-full max-w-4xl iris-frame bg-[#080b09] shadow-2xl overflow-hidden flex flex-col max-h-[90vh]" 
           onClick={e => e.stopPropagation()}
         >
@@ -640,14 +651,22 @@ export const ModalPoderes: React.FC = () => {
               Aplicar
             </button>
           </div>
-        </div>
-      </div>
+        </motion.div>
+      </motion.div>
     );
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 font-sans" onClick={() => setNexModalAberto(null)}>
-      <div className="w-full max-w-4xl iris-frame bg-[#080b09] shadow-2xl overflow-hidden flex flex-col h-[90vh]" onClick={(e) => e.stopPropagation()}>
+    <motion.div
+      {...MODAL_BACKDROP_MOTION}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 font-sans"
+      onClick={() => setNexModalAberto(null)}
+    >
+      <motion.div
+        {...MODAL_PANEL_MOTION}
+        className="w-full max-w-4xl iris-frame bg-[#080b09] shadow-2xl overflow-hidden flex flex-col h-[90vh]"
+        onClick={(e) => e.stopPropagation()}
+      >
         <div className="flex flex-col border-b border-green-900/70 p-5 pb-4 bg-[#0a0f0c]">
           <div className="flex items-center justify-between mb-4">
             <div className="status-tab-rough-1 relative z-10 bg-white pl-3 pr-6 pt-1 pb-[3px] select-none inline-flex items-center shrink-0">
@@ -705,19 +724,29 @@ export const ModalPoderes: React.FC = () => {
 
         {abasDisponiveis.length > 1 && (
           <div className="flex border-b border-green-900/70 bg-[#070a08]">
-            {abasDisponiveis.map(([aba, rotulo]) => (
-              <button
-                key={aba}
-                onClick={() => handleTabChange(aba)}
-                className={`min-w-[70px] flex-1 px-1 py-2.5 text-xs font-bold uppercase tracking-wider transition cursor-pointer ${
-                  abaModalPoderes === aba
-                    ? 'border-b-2 border-green-500 bg-green-950/25 text-white'
-                    : 'border-b-2 border-transparent text-zinc-500 hover:bg-[#0c120e] hover:text-zinc-300'
-                }`}
-              >
-                {rotulo}
-              </button>
-            ))}
+            {abasDisponiveis.map(([aba, rotulo]) => {
+              const ativa = abaModalPoderes === aba;
+              return (
+                <button
+                  key={aba}
+                  onClick={() => handleTabChange(aba)}
+                  className={`relative min-w-[70px] flex-1 px-1 py-2.5 text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer ${
+                    ativa
+                      ? 'bg-green-950/25 text-white'
+                      : 'text-zinc-500 hover:bg-[#0c120e] hover:text-zinc-300'
+                  }`}
+                >
+                  {rotulo}
+                  {ativa && (
+                    <motion.span
+                      layoutId="modal-poderes-tab-indicator"
+                      transition={TAB_INDICATOR_TRANSITION}
+                      className="absolute inset-x-0 bottom-0 h-[2px] bg-green-500"
+                    />
+                  )}
+                </button>
+              );
+            })}
           </div>
         )}
 
@@ -858,14 +887,20 @@ export const ModalPoderes: React.FC = () => {
             });
 
             return (
-              <div className="flex flex-col md:flex-row gap-3 items-start">
-                <div className="flex flex-col gap-3 w-full flex-1 min-w-[200px]">
-                  {renderedPoderes.filter((_, i) => i % 2 === 0)}
-                </div>
-                <div className="flex flex-col gap-3 w-full flex-1 min-w-[200px]">
-                  {renderedPoderes.filter((_, i) => i % 2 !== 0)}
-                </div>
-              </div>
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={`${abaModalPoderes}-${subAbaElemento ?? 'all'}`}
+                  {...TAB_CONTENT_MOTION}
+                  className="flex flex-col md:flex-row gap-3 items-start"
+                >
+                  <div className="flex flex-col gap-3 w-full flex-1 min-w-[200px]">
+                    {renderedPoderes.filter((_, i) => i % 2 === 0)}
+                  </div>
+                  <div className="flex flex-col gap-3 w-full flex-1 min-w-[200px]">
+                    {renderedPoderes.filter((_, i) => i % 2 !== 0)}
+                  </div>
+                </motion.div>
+              </AnimatePresence>
             );
           })()}
 
@@ -875,9 +910,10 @@ export const ModalPoderes: React.FC = () => {
             </div>
           )}
         </div>
-      </div>
+      </motion.div>
 
       {/* Modal de Escolher Ritual Aprendido */}
+      <AnimatePresence>
       {ritualModalAbertoPara && (
         <ModalEscolherRitualAprendido
           isOpen={true}
@@ -915,6 +951,7 @@ export const ModalPoderes: React.FC = () => {
             rituaisDb={contextoPrereq?.rituais || []}
         />
       )}
-    </div>
+      </AnimatePresence>
+    </motion.div>
   );
 };

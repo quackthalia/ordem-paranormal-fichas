@@ -1,9 +1,11 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { useRPG } from '../../context/RPGContext';
 import { ToolbarFormato } from '../../components/ToolbarFormato';
 import { obterCorBadge } from '../../utils/rpgRules';
 import { useProgressaoNex, type ProgressaoNexItem } from '../../hooks/useProgressaoNex';
 import { Collapse } from '../../components/Collapse';
+import { MODAL_BACKDROP_MOTION, MODAL_PANEL_MOTION } from '../../utils/modalAnimations';
 
 function obterCorTexto(elemento: string): string {
   if (!elemento) return '#ffffff';
@@ -57,14 +59,14 @@ const ProgressaoBlock = ({ item, nexPatamar }: { item: ProgressaoNexItem, nexPat
   const [editText, setEditText] = useState('');
   const editorRef = useRef<HTMLDivElement>(null);
 
-    useEffect(() => {
-      if (isEditing) {
-        document.body.style.overflow = 'hidden';
-      } else {
-        document.body.style.overflow = 'unset';
-      }
-      return () => { document.body.style.overflow = 'unset'; };
-    }, [isEditing]);
+  useEffect(() => {
+    if (isEditing) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = 'unset';
+    }
+    return () => { document.body.style.overflow = 'unset'; };
+  }, [isEditing]);
 
   const elementoDaLinha = item.Elemento_Progrecao?.trim();
 
@@ -145,70 +147,76 @@ const ProgressaoBlock = ({ item, nexPatamar }: { item: ProgressaoNexItem, nexPat
           </div>
 
           {/* MODAL DE EDIÇÃO DE TEXTO */}
-          {isEditing && (
-            <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-5" onClick={(e) => e.stopPropagation()}>
-              <div className="iris-frame flex w-full max-w-2xl flex-col gap-4 bg-[#080b09] p-6 shadow-2xl" onClick={e => e.stopPropagation()}>
-                <div className="flex items-center gap-2.5 flex-wrap border-b border-green-900/70 pb-3">
-                  <div className="status-tab-rough-1 relative z-10 bg-white pl-3 pr-6 pt-1 pb-[3px] select-none inline-flex items-center shrink-0">
-                    <h3 className="block translate-y-[1.5px] font-display text-sm font-bold uppercase tracking-[0.14em] text-zinc-950 leading-tight m-0">
-                      Editar Texto (NEX {item.Nex_Progrecao})
-                    </h3>
+          <AnimatePresence>
+            {isEditing && (
+              <motion.div
+                {...MODAL_BACKDROP_MOTION}
+                className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-5"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <motion.div
+                  {...MODAL_PANEL_MOTION}
+                  className="iris-frame flex w-full max-w-2xl flex-col gap-4 bg-[#080b09] p-6 shadow-2xl"
+                  onClick={e => e.stopPropagation()}
+                >
+                  <div className="flex items-center gap-2.5 flex-wrap border-b border-green-900/70 pb-3">
+                    <div className="status-tab-rough-1 relative z-10 bg-white pl-3 pr-6 pt-1 pb-[3px] select-none inline-flex items-center shrink-0">
+                      <h3 className="block translate-y-[1.5px] font-display text-sm font-bold uppercase tracking-[0.14em] text-zinc-950 leading-tight m-0">
+                        Editar Texto (NEX {item.Nex_Progrecao})
+                      </h3>
+                    </div>
                   </div>
-                </div>
 
-                <div className="flex flex-col gap-1.5 text-left">
-                  <div>
-                    <ToolbarFormato editorRef={editorRef as any} />
-                    <div
-                      ref={(el) => {
-                        editorRef.current = el;
-                        if (el && !el.dataset.initialized) {
-                          el.innerHTML = editText;
-                          el.dataset.initialized = 'true';
-                        }
-                      }}
-                      contentEditable
-                      onBlur={(e) => setEditText(e.currentTarget.innerHTML)}
-                      className="min-h-48 overflow-y-auto custom-scrollbar border border-green-900/80 bg-[#090a0b] p-3 text-left text-sm leading-relaxed text-zinc-100 outline-none focus:border-green-500"
-                    />
+                  <div className="flex flex-col gap-1.5 text-left">
+                    <div>
+                      <ToolbarFormato editorRef={editorRef as any} />
+                      <div
+                        ref={(el) => {
+                          editorRef.current = el;
+                          if (el && !el.dataset.initialized) {
+                            el.innerHTML = editText;
+                            el.dataset.initialized = 'true';
+                          }
+                        }}
+                        contentEditable
+                        onBlur={(e) => setEditText(e.currentTarget.innerHTML)}
+                        className="min-h-48 overflow-y-auto custom-scrollbar border border-green-900/80 bg-[#090a0b] p-3 text-left text-sm leading-relaxed text-zinc-100 outline-none focus:border-green-500"
+                      />
+                    </div>
                   </div>
-                </div>
 
-                <div className="mt-2 flex justify-end gap-2.5">
-                  {progressaoNexEditados[item.Codigo_Progrecao] && (
-                    <button 
-                      onClick={handleResetEdit}
-                      className="border border-green-800/80 bg-green-950/30 px-4 py-2 text-xs font-bold uppercase tracking-wider text-green-400 transition hover:border-green-500 hover:text-green-300 mr-auto"
+                  <div className="mt-2 flex justify-end gap-2.5">
+                    {progressaoNexEditados[item.Codigo_Progrecao] && (
+                      <button 
+                        onClick={handleResetEdit}
+                        className="border border-green-800/80 bg-green-950/30 px-4 py-2 text-xs font-bold uppercase tracking-wider text-green-400 transition hover:border-green-500 hover:text-green-300 mr-auto"
+                      >
+                        Restaurar Original
+                      </button>
+                    )}
+                    <button
+                      onClick={() => setIsEditing(false)}
+                      className="border border-zinc-700 bg-[#090a0b] px-4 py-2 text-xs font-bold uppercase tracking-wider text-zinc-300 transition hover:border-zinc-500 hover:text-white"
                     >
-                      Restaurar Original
+                      Cancelar
                     </button>
-                  )}
-                  <button
-                    onClick={() => setIsEditing(false)}
-                    className="border border-zinc-700 bg-[#090a0b] px-4 py-2 text-xs font-bold uppercase tracking-wider text-zinc-300 transition hover:border-zinc-500 hover:text-white"
-                  >
-                    Cancelar
-                  </button>
-                  <button
-                    onClick={handleSaveEdit}
-                    className="border border-green-500 bg-green-950/60 px-4 py-2 text-xs font-bold uppercase tracking-wider text-green-300 transition hover:bg-green-500 hover:text-zinc-950"
-                  >
-                    Aplicar
-                  </button>
-                </div>
-              </div>
-            </div>
-          )}
+                    <button
+                      onClick={handleSaveEdit}
+                      className="border border-green-500 bg-green-950/60 px-4 py-2 text-xs font-bold uppercase tracking-wider text-green-300 transition hover:bg-green-500 hover:text-zinc-950"
+                    >
+                      Aplicar
+                    </button>
+                  </div>
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>
 
           <div className="text-zinc-300 leading-relaxed space-y-2 mb-4">
             {textoParaExibir.split('\n').map((linha: string, idx: number) => (
               <p key={idx} dangerouslySetInnerHTML={{ __html: formatarDescricaoProg(linha) }} />
             ))}
           </div>
-
-
-
-
 
           {/* ESCOLHIDO / EDITAR PODER */}
           {temPoderEscolhido && (

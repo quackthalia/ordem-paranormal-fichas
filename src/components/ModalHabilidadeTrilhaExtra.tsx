@@ -1,5 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { supabase } from '../services/supabase';
+import { MODAL_BACKDROP_MOTION, MODAL_PANEL_MOTION } from '../utils/modalAnimations';
 import { Collapse } from './Collapse';
 import { CustomSelect } from './CustomSelect';
 import { AutoBadge } from './AutoBadge';
@@ -132,7 +134,7 @@ export const ModalHabilidadeTrilhaExtra: React.FC<ModalHabilidadeTrilhaExtraProp
     });
   }, [trilhas, busca, filtroFonte, nexLevels]);
 
-  if (!isOpen) return null;
+  // (AnimatePresence controla a montagem/saída via isOpen)
 
   // Função para validar se uma habilidade específica de uma trilha pode ser escolhida
   const checarDisponibilidadeHabilidade = (trilha: Trilha, nivel: number) => {
@@ -278,8 +280,15 @@ export const ModalHabilidadeTrilhaExtra: React.FC<ModalHabilidadeTrilhaExtraProp
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 font-sans" onClick={onClose}>
-      <div 
+    <AnimatePresence>
+      {isOpen && (
+    <motion.div
+      {...MODAL_BACKDROP_MOTION}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 font-sans"
+      onClick={onClose}
+    >
+      <motion.div 
+        {...MODAL_PANEL_MOTION}
         className="iris-frame w-full max-w-4xl bg-[#080b09] shadow-2xl overflow-hidden flex flex-col h-[90vh]" 
         onClick={(e) => e.stopPropagation()}
       >
@@ -411,7 +420,9 @@ export const ModalHabilidadeTrilhaExtra: React.FC<ModalHabilidadeTrilhaExtraProp
             </div>
           )}
         </div>
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
+      )}
+    </AnimatePresence>
   );
 };

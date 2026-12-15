@@ -2,6 +2,8 @@ import { CustomSelect } from './CustomSelect';
 import { AutoBadge } from './AutoBadge';
 import { Collapse } from './Collapse';
 import React, { useEffect, useState, useMemo } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { MODAL_BACKDROP_MOTION, MODAL_PANEL_MOTION } from '../utils/modalAnimations';
 import { useRPG } from '../context/RPGContext';
 import { InputOtimizado } from './InputOtimizado';
 import { supabase } from '../services/supabase';
@@ -93,7 +95,7 @@ export const ModalPoderOutraOrigem: React.FC<{ isOpen: boolean; onClose: () => v
     fetchOrigens();
   }, [isOpen, origensHook.origens]);
 
-  if (!isOpen) return null;
+  // (AnimatePresence controla a montagem/saída via isOpen)
 
   // Filtrar pela string e garantir que não seja a origem atual
   const origensFiltradas = origens.filter(o => {
@@ -261,8 +263,18 @@ export const ModalPoderOutraOrigem: React.FC<{ isOpen: boolean; onClose: () => v
             
   };
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 font-sans" onClick={onClose}>
-      <div className="iris-frame w-full max-w-4xl bg-[#080b09] shadow-2xl overflow-hidden flex flex-col h-[90vh]" onClick={e => e.stopPropagation()}>
+    <AnimatePresence>
+      {isOpen && (
+    <motion.div
+      {...MODAL_BACKDROP_MOTION}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 font-sans"
+      onClick={onClose}
+    >
+      <motion.div
+        {...MODAL_PANEL_MOTION}
+        className="iris-frame w-full max-w-4xl bg-[#080b09] shadow-2xl overflow-hidden flex flex-col h-[90vh]"
+        onClick={e => e.stopPropagation()}
+      >
         <div className="flex flex-col border-b border-green-900/70 p-5 pb-4 bg-[#0a0f0c]">
           <div className="flex items-center justify-between mb-4">
             <div className="status-tab-rough-1 relative z-10 bg-white pl-3 pr-6 pt-1 pb-[3px] select-none inline-flex items-center shrink-0">
@@ -317,8 +329,9 @@ export const ModalPoderOutraOrigem: React.FC<{ isOpen: boolean; onClose: () => v
             </div>
           </div>
         </div>
-      </div>
+      </motion.div>
 
+      <AnimatePresence>
       {escolhendoRitualId && (
         <ModalEscolherRitualAprendido
           isOpen={true}
@@ -339,6 +352,9 @@ export const ModalPoderOutraOrigem: React.FC<{ isOpen: boolean; onClose: () => v
             rituaisDb={contextoPrereq?.rituais || []}
         />
       )}
-    </div>
+      </AnimatePresence>
+    </motion.div>
+      )}
+    </AnimatePresence>
   );
 }

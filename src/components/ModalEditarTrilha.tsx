@@ -1,5 +1,7 @@
 import React, { useRef, useEffect, useState } from 'react';
+import { motion } from 'framer-motion';
 import { useRPG } from '../context/RPGContext';
+import { MODAL_BACKDROP_MOTION, MODAL_PANEL_MOTION } from '../utils/modalAnimations';
 import { InputOtimizado } from './InputOtimizado';
 import { ToolbarFormato } from './ToolbarFormato';
 import type { TrilhaSelecionada } from '../types';
@@ -74,10 +76,14 @@ export function ModalEditarTrilha({
   };
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
+    <motion.div
+      {...MODAL_BACKDROP_MOTION}
+      className="fixed inset-0 z-[100] flex items-center justify-center p-4"
+    >
       <div className="absolute inset-0 backdrop-blur-sm bg-black/75 transition-opacity" onClick={onClose} />
-      <div
+      <motion.div
         ref={ref}
+        {...MODAL_PANEL_MOTION}
         className="iris-frame relative w-full max-w-4xl overflow-hidden bg-[#080b09] shadow-2xl flex flex-col max-h-[90vh]"
       >
         <div className="flex flex-shrink-0 items-center justify-between border-b border-green-900/70 bg-[#0a0f0c] px-6 py-4 relative z-10">
@@ -205,7 +211,7 @@ export function ModalEditarTrilha({
             Salvar Alterações
           </button>
         </div>
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   );
 }

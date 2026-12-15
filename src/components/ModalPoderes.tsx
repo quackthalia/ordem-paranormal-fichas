@@ -1,6 +1,6 @@
 import { Collapse } from './Collapse';
 import React, { useRef, useMemo, useEffect, useState, useCallback } from 'react';
-import { Lock, Check, Sparkles } from 'lucide-react';
+import { Lock, LockOpen, Sparkles } from 'lucide-react';
 import { useRPG } from '../context/RPGContext';
 import { usePoderesFiltrados } from '../hooks/usePoderes';
 import { InputOtimizado } from './InputOtimizado';
@@ -166,7 +166,7 @@ function PoderCard({
               {poder.PreRequisitos && (
                 <div className="flex items-start gap-1.5 text-xs leading-snug">
                   {val.atende ? (
-                    <Check className="w-3.5 h-3.5 shrink-0 mt-[1px] text-white" strokeWidth={2.4} />
+                    <LockOpen className="w-3.5 h-3.5 shrink-0 mt-[1px] text-white" strokeWidth={2.2} />
                   ) : (
                     <Lock className="w-3.5 h-3.5 shrink-0 mt-[1px] text-amber-300" strokeWidth={2.2} />
                   )}

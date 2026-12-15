@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Check } from 'lucide-react';
+import { LockOpen } from 'lucide-react';
 
 import { useRPG } from '../../context/RPGContext';
 import { InputOtimizado } from '../../components/InputOtimizado';
@@ -3263,7 +3263,7 @@ return (
 
                                 {hab.preRequisitos && (
                                   <div className="mt-3 flex items-start gap-1.5 text-xs leading-snug">
-                                    <Check className="w-3.5 h-3.5 shrink-0 mt-[1px] text-white" strokeWidth={2.4} />
+                                    <LockOpen className="w-3.5 h-3.5 shrink-0 mt-[1px] text-white" strokeWidth={2.2} />
                                     <div className="flex flex-wrap items-baseline gap-x-1.5">
                                       <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-white">
                                         Pré-requisito:

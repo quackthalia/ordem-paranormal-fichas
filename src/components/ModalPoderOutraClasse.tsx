@@ -2,6 +2,7 @@ import { CustomSelect } from './CustomSelect';
 import { AutoBadge } from './AutoBadge';
 import { Collapse } from './Collapse';
 import React, { useEffect, useState, useMemo } from 'react';
+import { Lock, Check } from 'lucide-react';
 import { useRPG } from '../context/RPGContext';
 import { InputOtimizado } from './InputOtimizado';
 import type { Poder } from '../types';
@@ -193,17 +194,20 @@ export const ModalPoderOutraClasse: React.FC<{ isOpen: boolean; onClose: () => v
                     <Collapse isOpen={isExpanded}>
                       <div className="mt-2 text-left border-t border-zinc-800/70 pt-2 flex flex-col gap-2">
                         {poder.PreRequisitos && (
-                          <div className={`flex flex-wrap items-baseline gap-x-2 gap-y-0.5 px-2.5 py-1.5 text-xs border border-l-2 ${
-                            req.atende
-                              ? 'bg-[#090a0b] border-zinc-800/90 border-l-zinc-400'
-                              : 'bg-red-950/20 border-red-900/50 border-l-red-500/85'
-                          }`}>
-                            <span className={`font-mono text-[10px] font-bold uppercase tracking-wider ${req.atende ? 'text-zinc-300' : 'text-red-400'}`}>
-                              Pré-requisitos
-                            </span>
-                            <span className={req.atende ? 'text-zinc-400' : 'text-red-200/90'}>
-                              {formatarTextoPreRequisitos(poder.PreRequisitos, contextoPrereq.nomesPericias)}
-                            </span>
+                          <div className="flex items-start gap-1.5 text-xs leading-snug">
+                            {req.atende ? (
+                              <Check className="w-3.5 h-3.5 shrink-0 mt-[1px] text-zinc-400" strokeWidth={2.2} />
+                            ) : (
+                              <Lock className="w-3.5 h-3.5 shrink-0 mt-[1px] text-red-400" strokeWidth={2.2} />
+                            )}
+                            <div className="flex flex-wrap items-baseline gap-x-1.5">
+                              <span className={`font-mono text-[10px] font-bold uppercase tracking-wider ${req.atende ? 'text-zinc-300' : 'text-red-400'}`}>
+                                Pré-requisito:
+                              </span>
+                              <span className={req.atende ? 'text-zinc-400' : 'text-red-300/90'}>
+                                {formatarTextoPreRequisitos(poder.PreRequisitos, contextoPrereq.nomesPericias)}
+                              </span>
+                            </div>
                           </div>
                         )}
                         {poder.Fonte && (

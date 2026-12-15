@@ -1,5 +1,6 @@
 import { Collapse } from './Collapse';
 import React, { useRef, useMemo, useEffect, useState, useCallback } from 'react';
+import { Lock, Check, Sparkles } from 'lucide-react';
 import { useRPG } from '../context/RPGContext';
 import { usePoderesFiltrados } from '../hooks/usePoderes';
 import { InputOtimizado } from './InputOtimizado';
@@ -161,26 +162,32 @@ function PoderCard({
             )}
 
             {poder.PreRequisitos && (
-              <div className={`flex flex-wrap items-baseline gap-x-2 gap-y-0.5 px-2.5 py-1.5 text-xs border border-l-2 ${
-                val.atende
-                  ? 'bg-[#090a0b] border-zinc-800/90 border-l-zinc-400'
-                  : 'bg-red-950/20 border-red-900/50 border-l-red-500/85'
-              }`}>
-                <span className={`font-mono text-[10px] font-bold uppercase tracking-wider ${val.atende ? 'text-zinc-300' : 'text-red-400'}`}>
-                  Pré-requisitos
-                </span>
-                <span className={val.atende ? 'text-zinc-400' : 'text-red-200/90'}>
-                  {contextoPrereq ? formatarTextoPreRequisitos(poder.PreRequisitos, contextoPrereq.nomesPericias) : poder.PreRequisitos}
-                </span>
+              <div className="flex items-start gap-1.5 text-xs leading-snug">
+                {val.atende ? (
+                  <Check className="w-3.5 h-3.5 shrink-0 mt-[1px] text-zinc-400" strokeWidth={2.2} />
+                ) : (
+                  <Lock className="w-3.5 h-3.5 shrink-0 mt-[1px] text-red-400" strokeWidth={2.2} />
+                )}
+                <div className="flex flex-wrap items-baseline gap-x-1.5">
+                  <span className={`font-mono text-[10px] font-bold uppercase tracking-wider ${val.atende ? 'text-zinc-300' : 'text-red-400'}`}>
+                    Pré-requisito:
+                  </span>
+                  <span className={val.atende ? 'text-zinc-400' : 'text-red-300/90'}>
+                    {contextoPrereq ? formatarTextoPreRequisitos(poder.PreRequisitos, contextoPrereq.nomesPericias) : poder.PreRequisitos}
+                  </span>
+                </div>
               </div>
             )}
 
             {ehParanormal && paranormalData?.PreRequisitosAfinidade && (
-              <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 bg-[#060907] border border-cyan-900/50 border-l-2 border-l-cyan-400/80 px-2.5 py-1.5 text-xs">
-                <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-cyan-400">
-                  Pré-requisitos da Afinidade
-                </span>
-                <span className="text-zinc-300">{paranormalData.PreRequisitosAfinidade}</span>
+              <div className="flex items-start gap-1.5 text-xs leading-snug">
+                <Sparkles className="w-3.5 h-3.5 shrink-0 mt-[1px] text-cyan-400" strokeWidth={2} />
+                <div className="flex flex-wrap items-baseline gap-x-1.5">
+                  <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-cyan-400">
+                    Pré-requisito (Afinidade):
+                  </span>
+                  <span className="text-zinc-400">{paranormalData.PreRequisitosAfinidade}</span>
+                </div>
               </div>
             )}
 

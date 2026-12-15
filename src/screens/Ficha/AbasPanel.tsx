@@ -3230,8 +3230,6 @@ return (
                                   </div>
                                 )}
 
-                                <div className="mt-3 text-[0.6rem] font-semibold uppercase tracking-wider text-green-400/90">Fonte: {hab.fonte || 'NÃO DEFINIDA'}</div>
-
                                 {hab.subPoder && (
                                   <div className="mt-4 border-l-2 border-amber-200/80 bg-zinc-900/80 p-3">
                                     <div className="mb-1.5 flex items-center justify-between">
@@ -3264,7 +3262,7 @@ return (
                                 )}
 
                                 {hab.preRequisitos && (
-                                  <div className="mt-3 mb-2 flex items-start gap-1.5 text-xs leading-snug">
+                                  <div className="mt-3 flex items-start gap-1.5 text-xs leading-snug">
                                     <Check className="w-3.5 h-3.5 shrink-0 mt-[1px] text-white" strokeWidth={2.4} />
                                     <div className="flex flex-wrap items-baseline gap-x-1.5">
                                       <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-white">
@@ -3274,6 +3272,8 @@ return (
                                     </div>
                                   </div>
                                 )}
+
+                                <div className="mt-3 text-[0.6rem] font-semibold uppercase tracking-wider text-green-400/90">Fonte: {hab.fonte || 'NÃO DEFINIDA'}</div>
 
                                 {(!hab.isSlotVazio && (hab.id.startsWith('escolha_nex_') || hab.id.startsWith('escolha_extra_') || hab.id === 'extra_regra32' || hab.id === 'escolha_extra_possuido_trilha_65')) && (
                                   <div className="flex justify-end gap-2 mt-3 pt-3 border-t border-zinc-800/50">

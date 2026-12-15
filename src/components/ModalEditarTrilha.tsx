@@ -82,10 +82,11 @@ export function ModalEditarTrilha({
       >
         <div className="flex flex-shrink-0 items-center justify-between border-b border-green-900/70 bg-[#0a0f0c] px-6 py-4 relative z-10">
           <div>
-            <h2 className="font-display text-lg uppercase tracking-[0.14em] text-white flex items-center gap-2">
-              <span className="font-mono text-green-400 font-bold">&gt;</span>
-              <span>{isVersatilidade ? 'Editar Versatilidade' : 'Editar Trilha'}</span>
-            </h2>
+            <div className="status-tab-rough-1 relative z-10 bg-white pl-3 pr-6 pt-1 pb-[3px] select-none inline-flex items-center shrink-0">
+              <h2 className="block translate-y-[1.5px] font-display text-sm font-bold uppercase tracking-[0.14em] text-zinc-950 leading-tight m-0">
+                {isVersatilidade ? 'Editar Versatilidade' : 'Editar Trilha'}
+              </h2>
+            </div>
             <p className="text-[10px] text-zinc-400 mt-1 uppercase tracking-widest font-semibold">
               Personalizar habilidades
             </p>

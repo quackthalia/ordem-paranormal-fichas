@@ -148,9 +148,16 @@ const ProgressaoBlock = ({ item, nexPatamar }: { item: ProgressaoNexItem, nexPat
           {isEditing && (
             <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-5" onClick={(e) => e.stopPropagation()}>
               <div className="iris-frame flex w-full max-w-2xl flex-col gap-4 bg-[#080b09] p-6 shadow-2xl" onClick={e => e.stopPropagation()}>
-                <h3 className="font-display border-b border-green-900/70 pb-2.5 text-left text-lg uppercase tracking-[0.14em] text-white">
-                  Editar Texto <span className="text-green-500">(NEX {item.Nex_Progrecao})</span>
-                </h3>
+                <div className="flex items-center gap-2.5 flex-wrap border-b border-green-900/70 pb-3">
+                  <div className="status-tab-rough-1 relative z-10 bg-white pl-3 pr-6 pt-1 pb-[3px] select-none inline-flex items-center shrink-0">
+                    <h3 className="block translate-y-[1.5px] font-display text-sm font-bold uppercase tracking-[0.14em] text-zinc-950 leading-tight m-0">
+                      Editar Texto
+                    </h3>
+                  </div>
+                  <span className="text-xs font-bold uppercase tracking-wider text-green-400">
+                    (NEX {item.Nex_Progrecao})
+                  </span>
+                </div>
 
                 <div className="flex flex-col gap-1.5 text-left">
                   <div>

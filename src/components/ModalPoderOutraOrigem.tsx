@@ -265,10 +265,11 @@ export const ModalPoderOutraOrigem: React.FC<{ isOpen: boolean; onClose: () => v
       <div className="iris-frame w-full max-w-4xl bg-[#080b09] shadow-2xl overflow-hidden flex flex-col h-[90vh]" onClick={e => e.stopPropagation()}>
         <div className="flex flex-col border-b border-green-900/70 p-5 pb-4 bg-[#0a0f0c]">
           <div className="flex items-center justify-between mb-4">
-            <h3 className="font-display text-lg uppercase tracking-[0.14em] text-white flex items-center gap-2">
-              <span className="font-mono text-green-400 font-bold">&gt;</span>
-              <span>Poder de Outra Origem</span>
-            </h3>
+            <div className="status-tab-rough-1 relative z-10 bg-white pl-3 pr-6 pt-1 pb-[3px] select-none inline-flex items-center shrink-0">
+              <h3 className="block translate-y-[1.5px] font-display text-sm font-bold uppercase tracking-[0.14em] text-zinc-950 leading-tight m-0">
+                Poder de Outra Origem
+              </h3>
+            </div>
             <button onClick={onClose} className="border-none bg-transparent text-2xl text-zinc-500 transition hover:text-green-400">&times;</button>
           </div>
           <div className="flex items-stretch gap-2">

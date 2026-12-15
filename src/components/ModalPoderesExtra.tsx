@@ -269,10 +269,11 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
         {/* Header */}
         <div className="flex flex-col border-b border-green-900/70 p-5 pb-4 bg-[#0a0f0c]">
           <div className="flex items-center justify-between mb-4">
-            <h3 className="flex items-center gap-2 font-display text-lg uppercase tracking-[0.14em] text-white m-0">
-              <span className="font-mono text-green-400 font-bold">&gt;</span>
-              <span>ESCOLHER PODER EXTRA</span>
-            </h3>
+            <div className="status-tab-rough-1 relative z-10 bg-white pl-3 pr-6 pt-1 pb-[3px] select-none inline-flex items-center shrink-0">
+              <h3 className="block translate-y-[1.5px] font-display text-sm font-bold uppercase tracking-[0.14em] text-zinc-950 leading-tight m-0">
+                ESCOLHER PODER EXTRA
+              </h3>
+            </div>
             <button onClick={onClose} className="border-none bg-transparent text-2xl text-zinc-500 transition hover:text-green-400 leading-none h-6 cursor-pointer">&times;</button>
           </div>
           <div className="flex items-stretch gap-2">

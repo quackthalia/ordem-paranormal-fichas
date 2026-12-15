@@ -530,15 +530,15 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
                     <AutoBadge value={automaticoVal} />
                     {ehParanormal && 'Elemento' in poder && poder.Elemento && (
                       <span
-                        className={`inline-block px-1.5 py-px text-[9px] font-bold uppercase tracking-wider leading-tight border ${
+                        className={`inline-block px-1.5 py-px text-[9px] font-bold uppercase tracking-wider leading-tight ${
                           (() => {
                             const elStr = poder.Elemento!.toLowerCase();
-                            if (elStr.includes('medo')) return 'border-zinc-400 bg-zinc-200/90 text-zinc-950 px-2';
-                            if (elStr.includes('sangue')) return 'border-red-900/70 bg-red-950/30 text-red-400';
-                            if (elStr.includes('morte')) return 'border-zinc-700 bg-black/70 text-white px-2';
-                            if (elStr.includes('conhecimento')) return 'border-yellow-900/70 bg-yellow-950/30 text-yellow-400';
-                            if (elStr.includes('energia')) return 'border-purple-900/70 bg-purple-950/30 text-purple-400';
-                            return 'border-zinc-700 text-zinc-400';
+                            if (elStr.includes('medo')) return 'bg-zinc-200/80 text-zinc-950 px-2';
+                            if (elStr.includes('sangue')) return 'text-red-500';
+                            if (elStr.includes('morte')) return 'bg-black/50 text-white px-2';
+                            if (elStr.includes('conhecimento')) return 'text-yellow-500';
+                            if (elStr.includes('energia')) return 'text-purple-500';
+                            return 'text-zinc-400';
                           })()
                         }`}
                       >

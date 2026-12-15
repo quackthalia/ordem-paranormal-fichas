@@ -556,59 +556,60 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
 
                 <div className="flex-1 flex flex-col">
                   <Collapse isOpen={estaExpandido} previewHeight="4.5em">
-                    <p 
-                      className="text-xs text-zinc-400 mb-2 leading-relaxed whitespace-pre-wrap select-none"
-                      dangerouslySetInnerHTML={{ __html: formatarDescricao(poder.Descricao) }} 
-                    />
-                  </Collapse>
-
-                  <Collapse isOpen={estaExpandido}>
-                    <div className="mt-2 text-left border-t border-green-900/40 pt-2 flex flex-col gap-2">
+                    <div className="mb-2 flex flex-col gap-1.5">
+                      <p 
+                        className="text-xs text-zinc-400 leading-relaxed whitespace-pre-wrap select-none"
+                        dangerouslySetInnerHTML={{ __html: formatarDescricao(poder.Descricao) }} 
+                      />
                       {ehParanormal && 'Afinidade' in poder && poder.Afinidade && (
-                        <p className="text-xs leading-relaxed text-zinc-300">
+                        <p className="text-xs leading-relaxed text-zinc-300 select-none">
                           <strong className="text-green-400 font-bold">Afinidade:</strong> {poder.Afinidade}
                         </p>
                       )}
-
-                      {poder.PreRequisitos && (
-                        <div className="flex items-start gap-1.5 text-xs leading-snug">
-                          {val.atende ? (
-                            <Check className="w-3.5 h-3.5 shrink-0 mt-[1px] text-white" strokeWidth={2.4} />
-                          ) : (
-                            <Lock className="w-3.5 h-3.5 shrink-0 mt-[1px] text-amber-300" strokeWidth={2.2} />
-                          )}
-                          <div className="flex flex-wrap items-baseline gap-x-1.5">
-                            <span className={`font-mono text-[10px] font-bold uppercase tracking-wider ${val.atende ? 'text-white' : 'text-amber-300'}`}>
-                              Pré-requisito:
-                            </span>
-                            <span className={val.atende ? 'text-zinc-200' : 'text-amber-100/90'}>
-                              {formatarTextoPreRequisitos(poder.PreRequisitos, contextoPrereq.nomesPericias)}
-                            </span>
-                          </div>
-                        </div>
-                      )}
-
-                      {ehParanormal && 'PreRequisitosAfinidade' in poder && poder.PreRequisitosAfinidade && (
-                        <div className="flex items-start gap-1.5 text-xs leading-snug">
-                          <Sparkles className="w-3.5 h-3.5 shrink-0 mt-[1px] text-purple-400" strokeWidth={2} />
-                          <div className="flex flex-wrap items-baseline gap-x-1.5">
-                            <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-purple-400">
-                              Pré-requisito (Afinidade):
-                            </span>
-                            <span className="text-zinc-200">{poder.PreRequisitosAfinidade}</span>
-                          </div>
-                        </div>
-                      )}
-
-                      
-
-                      {poder.Fonte && (
-                        <div className="mt-1.5 text-[0.6rem] font-semibold uppercase tracking-wider text-green-400/90">
-                          Fonte: {poder.Fonte}
-                        </div>
-                      )}
                     </div>
                   </Collapse>
+
+                  {(poder.PreRequisitos || (ehParanormal && 'PreRequisitosAfinidade' in poder && poder.PreRequisitosAfinidade) || poder.Fonte) && (
+                    <Collapse isOpen={estaExpandido}>
+                      <div className="mt-1 text-left border-t border-green-900/40 pt-2 flex flex-col gap-2">
+                        {poder.PreRequisitos && (
+                          <div className="flex items-start gap-1.5 text-xs leading-snug">
+                            {val.atende ? (
+                              <Check className="w-3.5 h-3.5 shrink-0 mt-[1px] text-white" strokeWidth={2.4} />
+                            ) : (
+                              <Lock className="w-3.5 h-3.5 shrink-0 mt-[1px] text-amber-300" strokeWidth={2.2} />
+                            )}
+                            <div className="flex flex-wrap items-baseline gap-x-1.5">
+                              <span className={`font-mono text-[10px] font-bold uppercase tracking-wider ${val.atende ? 'text-white' : 'text-amber-300'}`}>
+                                Pré-requisito:
+                              </span>
+                              <span className={val.atende ? 'text-zinc-200' : 'text-amber-100/90'}>
+                                {formatarTextoPreRequisitos(poder.PreRequisitos, contextoPrereq.nomesPericias)}
+                              </span>
+                            </div>
+                          </div>
+                        )}
+
+                        {ehParanormal && 'PreRequisitosAfinidade' in poder && poder.PreRequisitosAfinidade && (
+                          <div className="flex items-start gap-1.5 text-xs leading-snug">
+                            <Sparkles className="w-3.5 h-3.5 shrink-0 mt-[1px] text-purple-400" strokeWidth={2} />
+                            <div className="flex flex-wrap items-baseline gap-x-1.5">
+                              <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-purple-400">
+                                Pré-requisito (Afinidade):
+                              </span>
+                              <span className="text-zinc-200">{poder.PreRequisitosAfinidade}</span>
+                            </div>
+                          </div>
+                        )}
+
+                        {poder.Fonte && (
+                          <div className="mt-1.5 text-[0.6rem] font-semibold uppercase tracking-wider text-green-400/90">
+                            Fonte: {poder.Fonte}
+                          </div>
+                        )}
+                      </div>
+                    </Collapse>
+                  )}
                 </div>
 
                 <div className="flex flex-nowrap items-center gap-2 mt-auto text-[11px] border-t border-green-900/40 pt-2 shrink-0">

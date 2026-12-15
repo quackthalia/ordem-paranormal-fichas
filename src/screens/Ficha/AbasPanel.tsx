@@ -3267,11 +3267,11 @@ return (
                                 )}
 
                                 {hab.preRequisitos && (
-                                  <div className="mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-0.5 bg-[#060907] border border-green-900/50 border-l-2 border-l-green-500/80 px-2.5 py-1.5 text-xs">
-                                    <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-green-400">
+                                  <div className="mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-0.5 bg-[#090a0b] border border-zinc-800/90 border-l-2 border-l-zinc-400 px-2.5 py-1.5 text-xs">
+                                    <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-zinc-300">
                                       Pré-requisitos
                                     </span>
-                                    <span className="text-zinc-300">{hab.preRequisitos}</span>
+                                    <span className="text-zinc-400">{hab.preRequisitos}</span>
                                   </div>
                                 )}
 

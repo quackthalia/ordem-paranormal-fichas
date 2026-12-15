@@ -5,8 +5,8 @@ import { Lock, LockOpen, Sparkles } from 'lucide-react';
 import {
   MODAL_BACKDROP_MOTION,
   MODAL_PANEL_MOTION,
-  TAB_CONTENT_MOTION,
   TAB_INDICATOR_TRANSITION,
+  getTabSlideMotion,
 } from '../utils/modalAnimations';
 import { useRPG } from '../context/RPGContext';
 import { usePoderesFiltrados } from '../hooks/usePoderes';
@@ -542,12 +542,19 @@ export const ModalPoderes: React.FC = () => {
     };
   }, [nexModalAberto, setPoderesModalExpandidos]);
 
+  const [tabDirection, setTabDirection] = useState(1);
+
   const handleTabChange = useCallback((aba: AbaModalPoderes) => {
+    const oldIdx = abasDisponiveis.findIndex(([id]) => id === abaModalPoderes);
+    const newIdx = abasDisponiveis.findIndex(([id]) => id === aba);
+    if (oldIdx !== -1 && newIdx !== -1 && newIdx !== oldIdx) {
+      setTabDirection(newIdx > oldIdx ? 1 : -1);
+    }
     if (scrollContainerRef.current) {
       scrollPositions.current[abaModalPoderes] = scrollContainerRef.current.scrollTop;
     }
     setAbaModalPoderes(aba);
-  }, [abaModalPoderes, setAbaModalPoderes]);
+  }, [abaModalPoderes, setAbaModalPoderes, abasDisponiveis]);
 
   if (nexPoderEditando !== null) {
       const poderSendoEditadoNome = poderesHook.poderesEscolhidos[nexPoderEditando]?.nome || poderesHook.poderesExtras?.find(p => p.id === nexPoderEditando)?.nome || nomeEditando;
@@ -790,7 +797,7 @@ export const ModalPoderes: React.FC = () => {
           </div>
         )}
 
-        <div ref={scrollContainerRef} className="flex-1 overflow-y-auto p-4 custom-scrollbar">
+        <div ref={scrollContainerRef} className="flex-1 overflow-y-auto overflow-x-hidden p-4 custom-scrollbar">
           {(() => {
             const renderedPoderes = listaFiltrada.map((poder: any) => {
               const estaExpandido = poderesModalExpandidos.includes(poder.codigo_poder);
@@ -889,7 +896,7 @@ export const ModalPoderes: React.FC = () => {
             return (
               <motion.div
                 key={`${abaModalPoderes}-${subAbaElemento ?? 'all'}`}
-                {...TAB_CONTENT_MOTION}
+                {...getTabSlideMotion(tabDirection)}
                 className="flex flex-col md:flex-row gap-3 items-start"
               >
                 <div className="flex flex-col gap-3 w-full flex-1 min-w-[200px]">

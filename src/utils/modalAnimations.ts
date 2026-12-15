@@ -35,7 +35,18 @@ export const MODAL_PANEL_MOTION = {
 };
 
 export const TAB_CONTENT_MOTION = {
-  initial: { opacity: 0 },
-  animate: { opacity: 1 },
+  initial: { opacity: 0.35, x: 24 },
+  animate: { opacity: 1, x: 0 },
   transition: TAB_CONTENT_TRANSITION,
 };
+
+export function getTabSlideMotion(direction: number) {
+  return {
+    initial: { opacity: 0.35, x: direction * 24 },
+    animate: { opacity: 1, x: 0 },
+    transition: {
+      duration: 0.22,
+      ease: [0.16, 1, 0.3, 1] as [number, number, number, number],
+    },
+  };
+}

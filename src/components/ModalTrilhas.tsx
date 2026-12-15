@@ -6,8 +6,8 @@ import { calcularNivel } from '../utils/rpgRules';
 import {
   MODAL_BACKDROP_MOTION,
   MODAL_PANEL_MOTION,
-  TAB_CONTENT_MOTION,
   TAB_INDICATOR_TRANSITION,
+  getTabSlideMotion,
 } from '../utils/modalAnimations';
 import { Collapse } from './Collapse';
 import { CustomSelect } from './CustomSelect';
@@ -504,7 +504,7 @@ export function ModalTrilhas({
         </div>
 
         {/* Lista de Trilhas */}
-        <div className="flex-1 overflow-y-auto p-4 custom-scrollbar">
+        <div className="flex-1 overflow-y-auto overflow-x-hidden p-4 custom-scrollbar">
           {loading && <div className="text-center italic text-zinc-500 mt-5">Carregando trilhas...</div>}
           {error && <div className="text-center italic text-red-500 mt-5">Erro: {error}</div>}
 
@@ -514,7 +514,7 @@ export function ModalTrilhas({
 
           <motion.div
             key={abaAtual}
-            {...TAB_CONTENT_MOTION}
+            {...getTabSlideMotion(abaAtual === 'gerais' ? 1 : -1)}
             className="flex flex-col md:flex-row gap-3 items-start"
           >
             <div className="flex flex-col gap-3 w-full flex-1 min-w-[200px]">

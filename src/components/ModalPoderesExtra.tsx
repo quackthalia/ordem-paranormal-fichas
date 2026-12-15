@@ -5,8 +5,8 @@ import { Lock, LockOpen, Sparkles } from 'lucide-react';
 import {
   MODAL_BACKDROP_MOTION,
   MODAL_PANEL_MOTION,
-  TAB_CONTENT_MOTION,
   TAB_INDICATOR_TRANSITION,
+  getTabSlideMotion,
 } from '../utils/modalAnimations';
 import { CustomSelect } from './CustomSelect';
 import { AutoBadge } from './AutoBadge';
@@ -89,6 +89,7 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
   }, [isOpen]);
 
   const [abaPrincipal, setAbaPrincipal] = useState<MainAba>('utilidade');
+  const [tabDirection, setTabDirection] = useState(1);
   const [subAbaClasse, setSubAbaClasse] = useState<SubAbaClasse>('todas');
   const [subAbaElemento, setSubAbaElemento] = useState<string | null>(null);
   const [busca, setBusca] = useState('');
@@ -340,7 +341,12 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
             return (
               <button
                 key={aba.id}
-                onClick={() => setAbaPrincipal(aba.id)}
+                onClick={() => {
+                  const oldIdx = abas.findIndex(a => a.id === abaPrincipal);
+                  const newIdx = abas.findIndex(a => a.id === aba.id);
+                  if (newIdx !== oldIdx) setTabDirection(newIdx > oldIdx ? 1 : -1);
+                  setAbaPrincipal(aba.id);
+                }}
                 className={`relative min-w-[70px] flex-1 px-1 py-2.5 text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer ${
                   ativa
                     ? 'bg-green-950/25 text-white'
@@ -419,7 +425,7 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
           )}
 
         {/* Lista */}
-        <div className="flex-1 overflow-y-auto p-4 custom-scrollbar">
+        <div className="flex-1 overflow-y-auto overflow-x-hidden p-4 custom-scrollbar">
                     {(() => {
             const renderTrilha = (trilha: any) => {
             const codigo = trilha.Codigo_Trilha;
@@ -756,7 +762,7 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
             return (
               <motion.div
                 key={`${abaPrincipal}-${subAbaClasse}-${subAbaElemento ?? 'all'}`}
-                {...TAB_CONTENT_MOTION}
+                {...getTabSlideMotion(tabDirection)}
                 className="flex flex-col md:flex-row gap-3 items-start"
               >
                 <div className="flex flex-col gap-3 w-full md:w-1/2 flex-1 min-w-0">

@@ -1957,7 +1957,7 @@ const AbasPanelInner: React.FC = () => {
                                           setModalTrilhaExtraAberto(true); 
                                         }
                                       }}
-                                      className="text-xs px-3 py-1.5 rounded bg-zinc-900 border border-zinc-700 hover:border-yellow-700 hover:bg-yellow-900/20 text-zinc-300 hover:text-yellow-400 transition-colors"
+                                      className="text-xs px-3 py-1.5 bg-[#090a0b] border border-zinc-700 hover:border-green-600 hover:bg-green-950/40 text-zinc-300 hover:text-green-300 transition-colors cursor-pointer"
                                     >
                                       Trocar Habilidade
                                     </button>
@@ -2848,7 +2848,7 @@ return (
                                   <div className="flex justify-end gap-2 mt-3 pt-3 border-t border-zinc-800/50">
                                     {!isVersatilidade && (
                                       <button onClick={(e) => { e.stopPropagation(); setEditandoTrilha(true); }}
-                                        className="text-xs px-3 py-1.5 rounded bg-zinc-900 border border-zinc-700 hover:border-yellow-700 hover:bg-yellow-900/20 text-zinc-300 hover:text-yellow-400 transition-colors"
+                                        className="text-xs px-3 py-1.5 bg-[#090a0b] border border-zinc-700 hover:border-green-600 hover:bg-green-950/40 text-zinc-300 hover:text-green-300 transition-colors cursor-pointer"
                                       >Editar</button>
                                     )}
                                     <button onClick={(e) => {
@@ -3283,7 +3283,7 @@ return (
                                       >Trocar Origem</button>
                                     )}
                                     <button onClick={(e) => { e.stopPropagation(); const nivel = extrairKeyDoId(hab.id); if (nivel !== null) { setNexPoderEditando(nivel); setNomeEditando(hab.nome); setDescricaoEditando(hab.descricao); setAfinidadeEditando(hab.afinidade || ''); } }}
-                                      className="text-xs px-3 py-1.5 rounded bg-zinc-900 border border-zinc-700 hover:border-yellow-700 hover:bg-yellow-900/20 text-zinc-300 hover:text-yellow-400 transition-colors"
+                                      className="text-xs px-3 py-1.5 bg-[#090a0b] border border-zinc-700 hover:border-green-600 hover:bg-green-950/40 text-zinc-300 hover:text-green-300 transition-colors cursor-pointer"
                                     >Editar</button>
                                     <button onClick={(e) => { 
                                       e.stopPropagation(); 

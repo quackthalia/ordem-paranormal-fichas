@@ -11,12 +11,12 @@ export const MODAL_PANEL_TRANSITION: Transition = {
 };
 
 export const TAB_CONTENT_TRANSITION: Transition = {
-  duration: 0.12,
-  ease: 'easeOut',
+  duration: 0.22,
+  ease: [0.16, 1, 0.3, 1],
 };
 
 export const TAB_INDICATOR_TRANSITION: Transition = {
-  duration: 0.16,
+  duration: 0.24,
   ease: [0.22, 1, 0.36, 1],
 };
 
@@ -35,7 +35,7 @@ export const MODAL_PANEL_MOTION = {
 };
 
 export const TAB_CONTENT_MOTION = {
-  initial: { opacity: 0.45 },
-  animate: { opacity: 1 },
+  initial: { opacity: 0, y: 6 },
+  animate: { opacity: 1, y: 0 },
   transition: TAB_CONTENT_TRANSITION,
 };

@@ -887,20 +887,18 @@ export const ModalPoderes: React.FC = () => {
             });
 
             return (
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={`${abaModalPoderes}-${subAbaElemento ?? 'all'}`}
-                  {...TAB_CONTENT_MOTION}
-                  className="flex flex-col md:flex-row gap-3 items-start"
-                >
-                  <div className="flex flex-col gap-3 w-full flex-1 min-w-[200px]">
-                    {renderedPoderes.filter((_, i) => i % 2 === 0)}
-                  </div>
-                  <div className="flex flex-col gap-3 w-full flex-1 min-w-[200px]">
-                    {renderedPoderes.filter((_, i) => i % 2 !== 0)}
-                  </div>
-                </motion.div>
-              </AnimatePresence>
+              <motion.div
+                key={`${abaModalPoderes}-${subAbaElemento ?? 'all'}`}
+                {...TAB_CONTENT_MOTION}
+                className="flex flex-col md:flex-row gap-3 items-start"
+              >
+                <div className="flex flex-col gap-3 w-full flex-1 min-w-[200px]">
+                  {renderedPoderes.filter((_, i) => i % 2 === 0)}
+                </div>
+                <div className="flex flex-col gap-3 w-full flex-1 min-w-[200px]">
+                  {renderedPoderes.filter((_, i) => i % 2 !== 0)}
+                </div>
+              </motion.div>
             );
           })()}
 

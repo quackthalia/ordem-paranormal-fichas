@@ -754,24 +754,22 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
           };
             
             return (
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={`${abaPrincipal}-${subAbaClasse}-${subAbaElemento ?? 'all'}`}
-                  {...TAB_CONTENT_MOTION}
-                  className="flex flex-col md:flex-row gap-3 items-start"
-                >
-                  <div className="flex flex-col gap-3 w-full md:w-1/2 flex-1 min-w-0">
-                    {abaPrincipal === 'trilhas'
-                      ? trilhasFiltradas.filter((_, i) => i % 2 === 0).map(renderTrilha)
-                      : listaFiltrada.filter((_, i) => i % 2 === 0).map(renderPoder)}
-                  </div>
-                  <div className="flex flex-col gap-3 w-full md:w-1/2 flex-1 min-w-0">
-                    {abaPrincipal === 'trilhas'
-                      ? trilhasFiltradas.filter((_, i) => i % 2 !== 0).map(renderTrilha)
-                      : listaFiltrada.filter((_, i) => i % 2 !== 0).map(renderPoder)}
-                  </div>
-                </motion.div>
-              </AnimatePresence>
+              <motion.div
+                key={`${abaPrincipal}-${subAbaClasse}-${subAbaElemento ?? 'all'}`}
+                {...TAB_CONTENT_MOTION}
+                className="flex flex-col md:flex-row gap-3 items-start"
+              >
+                <div className="flex flex-col gap-3 w-full md:w-1/2 flex-1 min-w-0">
+                  {abaPrincipal === 'trilhas'
+                    ? trilhasFiltradas.filter((_, i) => i % 2 === 0).map(renderTrilha)
+                    : listaFiltrada.filter((_, i) => i % 2 === 0).map(renderPoder)}
+                </div>
+                <div className="flex flex-col gap-3 w-full md:w-1/2 flex-1 min-w-0">
+                  {abaPrincipal === 'trilhas'
+                    ? trilhasFiltradas.filter((_, i) => i % 2 !== 0).map(renderTrilha)
+                    : listaFiltrada.filter((_, i) => i % 2 !== 0).map(renderPoder)}
+                </div>
+              </motion.div>
             );
           })()}
           

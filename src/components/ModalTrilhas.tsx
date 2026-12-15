@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { useRPG } from '../context/RPGContext';
 import type { Trilha } from '../types';
 import { calcularNivel } from '../utils/rpgRules';
@@ -512,7 +512,6 @@ export function ModalTrilhas({
             <div className="text-center italic text-zinc-500 mt-5">Nenhuma trilha encontrada.</div>
           )}
 
-          <AnimatePresence mode="wait">
           <motion.div
             key={abaAtual}
             {...TAB_CONTENT_MOTION}
@@ -872,7 +871,6 @@ export function ModalTrilhas({
               })}
             </div>
           </motion.div>
-          </AnimatePresence>
         </div>
       </motion.div>
     </motion.div>

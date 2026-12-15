@@ -415,7 +415,6 @@ export const ModalPoderOutraClasse: React.FC<{ isOpen: boolean; onClose: () => v
         </div>
 
         <div className="flex-1 overflow-y-auto p-4 custom-scrollbar">
-          <AnimatePresence mode="wait">
           <motion.div
             key={abaAtiva}
             {...TAB_CONTENT_MOTION}
@@ -428,7 +427,6 @@ export const ModalPoderOutraClasse: React.FC<{ isOpen: boolean; onClose: () => v
               {poderesFiltrados.filter((_, i) => i % 2 !== 0).map(renderPoder)}
             </div>
           </motion.div>
-          </AnimatePresence>
         </div>
       </motion.div>
 

@@ -1075,8 +1075,6 @@ const AbasPanelInner: React.FC = () => {
           let categoria: CategoriaHabilidade;
           if (pp) {
             categoria = 'paranormais';
-          } else if (escolhido.categoria === 'gerais' || poderesGeraisMap.has(escolhido.nome.toLowerCase().trim())) {
-            categoria = 'gerais';
           } else {
             categoria = 'utilidade';
           }
@@ -1143,8 +1141,6 @@ const AbasPanelInner: React.FC = () => {
           let categoria: CategoriaHabilidade;
           if (pp) {
             categoria = 'paranormais';
-          } else if (escolhido.categoria === 'gerais' || poderesGeraisMap.has(escolhido.nome.toLowerCase().trim())) {
-            categoria = 'gerais';
           } else {
             categoria = 'combate';
           }
@@ -1204,7 +1200,7 @@ const AbasPanelInner: React.FC = () => {
         let categoria: CategoriaHabilidade;
         if (pp) {
           categoria = 'paranormais';
-        } else if (escolhido.categoria === 'gerais' || poderesGeraisMap.has(escolhido.nome.toLowerCase().trim())) {
+        } else if (escolhido.categoria === 'gerais') {
           categoria = 'gerais';
         } else if (escolhido.categoria === 'combate') {
           categoria = 'combate';

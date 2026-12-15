@@ -161,14 +161,26 @@ function PoderCard({
             )}
 
             {poder.PreRequisitos && (
-              <div className="inline-block bg-amber-400/5 px-3 py-2 text-xs italic text-amber-400 border border-amber-500/25">
-                <strong>Pré-requisitos:</strong> {contextoPrereq ? formatarTextoPreRequisitos(poder.PreRequisitos, contextoPrereq.nomesPericias) : poder.PreRequisitos}
+              <div className={`flex flex-wrap items-baseline gap-x-2 gap-y-0.5 px-2.5 py-1.5 text-xs border border-l-2 ${
+                val.atende
+                  ? 'bg-[#060907] border-green-900/50 border-l-green-500/80'
+                  : 'bg-red-950/20 border-red-900/50 border-l-red-500/85'
+              }`}>
+                <span className={`font-mono text-[10px] font-bold uppercase tracking-wider ${val.atende ? 'text-green-400' : 'text-red-400'}`}>
+                  Pré-requisitos
+                </span>
+                <span className={val.atende ? 'text-zinc-300' : 'text-red-200/90'}>
+                  {contextoPrereq ? formatarTextoPreRequisitos(poder.PreRequisitos, contextoPrereq.nomesPericias) : poder.PreRequisitos}
+                </span>
               </div>
             )}
 
             {ehParanormal && paranormalData?.PreRequisitosAfinidade && (
-              <div className="inline-block bg-purple-400/5 px-3 py-2 text-xs italic text-purple-400 border border-purple-500/25">
-                <strong>Pré-requisitos da Afinidade:</strong> {paranormalData.PreRequisitosAfinidade}
+              <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 bg-[#060907] border border-cyan-900/50 border-l-2 border-l-cyan-400/80 px-2.5 py-1.5 text-xs">
+                <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-cyan-400">
+                  Pré-requisitos da Afinidade
+                </span>
+                <span className="text-zinc-300">{paranormalData.PreRequisitosAfinidade}</span>
               </div>
             )}
 

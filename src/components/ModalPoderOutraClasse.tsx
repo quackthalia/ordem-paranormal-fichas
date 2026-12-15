@@ -193,8 +193,17 @@ export const ModalPoderOutraClasse: React.FC<{ isOpen: boolean; onClose: () => v
                     <Collapse isOpen={isExpanded}>
                       <div className="mt-2 text-left border-t border-zinc-800/70 pt-2 flex flex-col gap-2">
                         {poder.PreRequisitos && (
-                          <div className="inline-block bg-amber-400/5 px-3 py-2 text-xs italic text-amber-400 border border-amber-500/25">
-                            <strong>Pré-requisitos:</strong> {formatarTextoPreRequisitos(poder.PreRequisitos, contextoPrereq.nomesPericias)}
+                          <div className={`flex flex-wrap items-baseline gap-x-2 gap-y-0.5 px-2.5 py-1.5 text-xs border border-l-2 ${
+                            req.atende
+                              ? 'bg-[#060907] border-green-900/50 border-l-green-500/80'
+                              : 'bg-red-950/20 border-red-900/50 border-l-red-500/85'
+                          }`}>
+                            <span className={`font-mono text-[10px] font-bold uppercase tracking-wider ${req.atende ? 'text-green-400' : 'text-red-400'}`}>
+                              Pré-requisitos
+                            </span>
+                            <span className={req.atende ? 'text-zinc-300' : 'text-red-200/90'}>
+                              {formatarTextoPreRequisitos(poder.PreRequisitos, contextoPrereq.nomesPericias)}
+                            </span>
                           </div>
                         )}
                         {poder.Fonte && (

@@ -391,15 +391,13 @@ export function ModalTrilhas({
         <div className="flex flex-col border-b border-green-900/70 p-5 pb-4 bg-[#0a0f0c]">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <div className="flex items-center gap-2.5 flex-wrap">
-                <div className="status-tab-rough-1 relative z-10 bg-white pl-3 pr-6 pt-1 pb-[3px] select-none inline-flex items-center shrink-0">
-                  <h2 className="block translate-y-[1.5px] font-display text-sm font-bold uppercase tracking-[0.14em] text-zinc-950 leading-tight m-0">
-                    {tituloCustom || (modoVersatilidade ? 'Selecionar Versatilidade' : 'Selecionar Trilha')}
-                  </h2>
-                </div>
-                <span className="text-green-400 text-xs font-sans font-bold uppercase tracking-wider">
-                  {subtituloCustom || (modoVersatilidade ? (regras['nex_experiencia'] ? '(Nível 10)' : '(NEX 50%)') : (regras['nex_experiencia'] ? '(Nível 2)' : '(NEX 10%)'))}
-                </span>
+              <div className="status-tab-rough-1 relative z-10 bg-white pl-3 pr-6 pt-1 pb-[3px] select-none inline-flex items-center shrink-0">
+                <h2 className="block translate-y-[1.5px] font-display text-sm font-bold uppercase tracking-[0.14em] text-zinc-950 leading-tight m-0">
+                  {tituloCustom || (modoVersatilidade ? 'Selecionar Versatilidade' : 'Selecionar Trilha')}{' '}
+                  <span className="text-green-800">
+                    {subtituloCustom || (modoVersatilidade ? (regras['nex_experiencia'] ? '(Nível 10)' : '(NEX 50%)') : (regras['nex_experiencia'] ? '(Nível 2)' : '(NEX 10%)'))}
+                  </span>
+                </h2>
               </div>
               <p className="mt-1 text-xs text-zinc-400">Selecione uma opção da lista abaixo.</p>
             </div>

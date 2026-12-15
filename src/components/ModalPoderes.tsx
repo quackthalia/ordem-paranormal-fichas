@@ -533,15 +533,10 @@ export const ModalPoderes: React.FC = () => {
           <div className="flex flex-shrink-0 items-center justify-between border-b border-green-900/70 bg-[#0a0f0c] px-6 py-4">
             <div className="flex items-center gap-4">
               <div>
-                <div className="flex items-center gap-2.5 flex-wrap">
-                  <div className="status-tab-rough-1 relative z-10 bg-white pl-3 pr-6 pt-1 pb-[3px] select-none inline-flex items-center shrink-0">
-                    <h2 className="block translate-y-[1.5px] font-display text-sm font-bold uppercase tracking-[0.14em] text-zinc-950 leading-tight m-0">
-                      EDITAR PODER
-                    </h2>
-                  </div>
-                  <span className="text-[11px] text-green-400/90 uppercase tracking-widest font-semibold">
-                    {typeof nexPoderEditando === 'number' ? (regras['nex_experiencia'] ? `NÍVEL ${calcularNivel(nexPoderEditando)}` : `NEX ${nexPoderEditando}%`) : 'PODER EXTRA'}
-                  </span>
+                <div className="status-tab-rough-1 relative z-10 bg-white pl-3 pr-6 pt-1 pb-[3px] select-none inline-flex items-center shrink-0">
+                  <h2 className="block translate-y-[1.5px] font-display text-sm font-bold uppercase tracking-[0.14em] text-zinc-950 leading-tight m-0">
+                    EDITAR PODER — <span className="text-green-800">{typeof nexPoderEditando === 'number' ? (regras['nex_experiencia'] ? `NÍVEL ${calcularNivel(nexPoderEditando)}` : `NEX ${nexPoderEditando}%`) : 'PODER EXTRA'}</span>
+                  </h2>
                 </div>
               </div>
             </div>
@@ -633,15 +628,10 @@ export const ModalPoderes: React.FC = () => {
       <div className="w-full max-w-4xl iris-frame bg-[#080b09] shadow-2xl overflow-hidden flex flex-col h-[90vh]" onClick={(e) => e.stopPropagation()}>
         <div className="flex flex-col border-b border-green-900/70 p-5 pb-4 bg-[#0a0f0c]">
           <div className="flex items-center justify-between mb-4">
-            <div className="flex items-center gap-2.5 flex-wrap">
-              <div className="status-tab-rough-1 relative z-10 bg-white pl-3 pr-6 pt-1 pb-[3px] select-none inline-flex items-center shrink-0">
-                <h3 className="block translate-y-[1.5px] font-display text-sm font-bold uppercase tracking-[0.14em] text-zinc-950 leading-tight m-0">
-                  ESCOLHER PODER
-                </h3>
-              </div>
-              <span className="text-xs font-bold uppercase tracking-wider text-green-400">
-                {typeof nexModalAberto === 'string' ? (nexModalAberto.startsWith('extra_dedo_decepado') ? 'DEDO DECEPADO' : nexModalAberto === 'extra_monstruoso_ocult_40' ? 'MONSTRUOSO 40%' : nexModalAberto === 'extra_servente_65' ? `SERVENTE 65% (${serventeElementoPrimario || 'SANGUE'})` : 'PODER EXTRA') : (regras['nex_experiencia'] ? `NÍVEL ${calcularNivel((nexModalAberto as number) > 1000 ? (nexModalAberto as number) - 1000 : (nexModalAberto as number))}` : `NEX ${nexModalAberto && (nexModalAberto as number) > 1000 ? (nexModalAberto as number) - 1000 : nexModalAberto}%`)}
-              </span>
+            <div className="status-tab-rough-1 relative z-10 bg-white pl-3 pr-6 pt-1 pb-[3px] select-none inline-flex items-center shrink-0">
+              <h3 className="block translate-y-[1.5px] font-display text-sm font-bold uppercase tracking-[0.14em] text-zinc-950 leading-tight m-0">
+                ESCOLHER PODER — <span className="text-green-800">{typeof nexModalAberto === 'string' ? (nexModalAberto.startsWith('extra_dedo_decepado') ? 'DEDO DECEPADO' : nexModalAberto === 'extra_monstruoso_ocult_40' ? 'MONSTRUOSO 40%' : nexModalAberto === 'extra_servente_65' ? `SERVENTE 65% (${serventeElementoPrimario || 'SANGUE'})` : 'PODER EXTRA') : (regras['nex_experiencia'] ? `NÍVEL ${calcularNivel((nexModalAberto as number) > 1000 ? (nexModalAberto as number) - 1000 : (nexModalAberto as number))}` : `NEX ${nexModalAberto && (nexModalAberto as number) > 1000 ? (nexModalAberto as number) - 1000 : nexModalAberto}%`)}</span>
+              </h3>
             </div>
             <button
               onClick={() => setNexModalAberto(null)}

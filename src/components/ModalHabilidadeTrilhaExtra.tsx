@@ -286,15 +286,13 @@ export const ModalHabilidadeTrilhaExtra: React.FC<ModalHabilidadeTrilhaExtraProp
         {/* Cabeçalho */}
         <div className="flex flex-col border-b border-green-900/70 p-5 pb-4 bg-[#0a0f0c]">
           <div className="flex items-center justify-between mb-1">
-            <div className="flex items-center gap-2.5 flex-wrap">
-              <div className="status-tab-rough-1 relative z-10 bg-white pl-3 pr-6 pt-1 pb-[3px] select-none inline-flex items-center shrink-0">
-                <h2 className="block translate-y-[1.5px] font-display text-sm font-bold uppercase tracking-[0.14em] text-zinc-950 leading-tight m-0">
-                  {tituloCustom || 'Dominar Habilidade Ritualística'}
-                </h2>
-              </div>
-              <span className="text-green-400 text-xs font-sans font-bold uppercase tracking-wider">
-                {subtituloCustom || (apenas10 ? '(10%)' : '(Trilhas de Ocultista)')}
-              </span>
+            <div className="status-tab-rough-1 relative z-10 bg-white pl-3 pr-6 pt-1 pb-[3px] select-none inline-flex items-center shrink-0">
+              <h2 className="block translate-y-[1.5px] font-display text-sm font-bold uppercase tracking-[0.14em] text-zinc-950 leading-tight m-0">
+                {tituloCustom || 'Dominar Habilidade Ritualística'}{' '}
+                <span className="text-green-800">
+                  {subtituloCustom || (apenas10 ? '(10%)' : '(Trilhas de Ocultista)')}
+                </span>
+              </h2>
             </div>
             <button 
               onClick={onClose} 

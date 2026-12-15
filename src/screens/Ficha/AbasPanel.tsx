@@ -3269,9 +3269,9 @@ return (
 
                                 {hab.preRequisitos && (
                                   <div className="mt-3 mb-2 flex items-start gap-1.5 text-xs leading-snug">
-                                    <Check className="w-3.5 h-3.5 shrink-0 mt-[1px] text-cyan-400" strokeWidth={2.4} />
+                                    <Check className="w-3.5 h-3.5 shrink-0 mt-[1px] text-white" strokeWidth={2.4} />
                                     <div className="flex flex-wrap items-baseline gap-x-1.5">
-                                      <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-cyan-400">
+                                      <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-white">
                                         Pré-requisito:
                                       </span>
                                       <span className="text-zinc-200">{hab.preRequisitos}</span>

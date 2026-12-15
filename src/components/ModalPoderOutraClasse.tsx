@@ -196,15 +196,15 @@ export const ModalPoderOutraClasse: React.FC<{ isOpen: boolean; onClose: () => v
                         {poder.PreRequisitos && (
                           <div className="flex items-start gap-1.5 text-xs leading-snug">
                             {req.atende ? (
-                              <Check className="w-3.5 h-3.5 shrink-0 mt-[1px] text-cyan-400" strokeWidth={2.4} />
+                              <Check className="w-3.5 h-3.5 shrink-0 mt-[1px] text-white" strokeWidth={2.4} />
                             ) : (
-                              <Lock className="w-3.5 h-3.5 shrink-0 mt-[1px] text-red-400" strokeWidth={2.2} />
+                              <Lock className="w-3.5 h-3.5 shrink-0 mt-[1px] text-amber-300" strokeWidth={2.2} />
                             )}
                             <div className="flex flex-wrap items-baseline gap-x-1.5">
-                              <span className={`font-mono text-[10px] font-bold uppercase tracking-wider ${req.atende ? 'text-cyan-400' : 'text-red-400'}`}>
+                              <span className={`font-mono text-[10px] font-bold uppercase tracking-wider ${req.atende ? 'text-white' : 'text-amber-300'}`}>
                                 Pré-requisito:
                               </span>
-                              <span className={req.atende ? 'text-zinc-200' : 'text-red-200'}>
+                              <span className={req.atende ? 'text-zinc-200' : 'text-amber-100/90'}>
                                 {formatarTextoPreRequisitos(poder.PreRequisitos, contextoPrereq.nomesPericias)}
                               </span>
                             </div>

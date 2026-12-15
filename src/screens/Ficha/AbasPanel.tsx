@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { LockOpen } from 'lucide-react';
+import { formatarTextoPreRequisitos } from '../../utils/preRequisitos';
 
 import { useRPG } from '../../context/RPGContext';
 import { InputOtimizado } from '../../components/InputOtimizado';
@@ -1724,7 +1725,7 @@ const AbasPanelInner: React.FC = () => {
                                         <div dangerouslySetInnerHTML={{ __html: formatarDescricao(hab.descricao) }} />
                                         {hab.preRequisitos && (
                                           <div className="mt-2 text-[10px] text-zinc-500">
-                                            <strong className="text-zinc-400">Pré-requisitos:</strong> {hab.preRequisitos}
+                                            <strong className="text-zinc-400">Pré-requisitos:</strong> {formatarTextoPreRequisitos(hab.preRequisitos, periciasHook.nomesPericias)}
                                           </div>
                                         )}
 
@@ -3268,7 +3269,7 @@ return (
                                       <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-white">
                                         Pré-requisito:
                                       </span>
-                                      <span className="text-zinc-200">{hab.preRequisitos}</span>
+                                      <span className="text-zinc-200">{formatarTextoPreRequisitos(hab.preRequisitos, periciasHook.nomesPericias)}</span>
                                     </div>
                                   </div>
                                 )}

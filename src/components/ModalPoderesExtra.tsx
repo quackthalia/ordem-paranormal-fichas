@@ -6,7 +6,6 @@ import {
   MODAL_BACKDROP_MOTION,
   MODAL_PANEL_MOTION,
   TAB_INDICATOR_TRANSITION,
-  getTabSlideMotion,
 } from '../utils/modalAnimations';
 import { CustomSelect } from './CustomSelect';
 import { AutoBadge } from './AutoBadge';
@@ -760,10 +759,9 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
           };
             
             return (
-              <motion.div
+              <div
                 key={`${abaPrincipal}-${subAbaClasse}-${subAbaElemento ?? 'all'}`}
-                {...getTabSlideMotion(tabDirection)}
-                className="flex flex-col md:flex-row gap-3 items-start"
+                className={`flex flex-col md:flex-row gap-3 items-start ${tabDirection >= 0 ? 'tab-slide-right' : 'tab-slide-left'}`}
               >
                 <div className="flex flex-col gap-3 w-full md:w-1/2 flex-1 min-w-0">
                   {abaPrincipal === 'trilhas'
@@ -775,7 +773,7 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
                     ? trilhasFiltradas.filter((_, i) => i % 2 !== 0).map(renderTrilha)
                     : listaFiltrada.filter((_, i) => i % 2 !== 0).map(renderPoder)}
                 </div>
-              </motion.div>
+              </div>
             );
           })()}
           

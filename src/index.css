@@ -470,3 +470,35 @@ body:has(.fixed.inset-0) {
   );
   box-shadow: inset 0 0 120px rgba(127, 29, 29, 0.52);
 }
+
+@keyframes tabSlideFromRight {
+  from {
+    opacity: 0.25;
+    transform: translate3d(20px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes tabSlideFromLeft {
+  from {
+    opacity: 0.25;
+    transform: translate3d(-20px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.tab-slide-right {
+  animation: tabSlideFromRight 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+.tab-slide-left {
+  animation: tabSlideFromLeft 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}

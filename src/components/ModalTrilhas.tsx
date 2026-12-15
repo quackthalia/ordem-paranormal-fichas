@@ -7,7 +7,6 @@ import {
   MODAL_BACKDROP_MOTION,
   MODAL_PANEL_MOTION,
   TAB_INDICATOR_TRANSITION,
-  getTabSlideMotion,
 } from '../utils/modalAnimations';
 import { Collapse } from './Collapse';
 import { CustomSelect } from './CustomSelect';
@@ -512,10 +511,9 @@ export function ModalTrilhas({
             <div className="text-center italic text-zinc-500 mt-5">Nenhuma trilha encontrada.</div>
           )}
 
-          <motion.div
+          <div
             key={abaAtual}
-            {...getTabSlideMotion(abaAtual === 'gerais' ? 1 : -1)}
-            className="flex flex-col md:flex-row gap-3 items-start"
+            className={`flex flex-col md:flex-row gap-3 items-start ${abaAtual === 'gerais' ? 'tab-slide-right' : 'tab-slide-left'}`}
           >
             <div className="flex flex-col gap-3 w-full flex-1 min-w-[200px]">
               {trilhasFiltradas.filter((_, i) => i % 2 === 0).map((trilha) => {
@@ -870,7 +868,7 @@ export function ModalTrilhas({
                 );
               })}
             </div>
-          </motion.div>
+          </div>
         </div>
       </motion.div>
     </motion.div>

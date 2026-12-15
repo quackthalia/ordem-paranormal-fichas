@@ -6,7 +6,6 @@ import {
   MODAL_BACKDROP_MOTION,
   MODAL_PANEL_MOTION,
   TAB_INDICATOR_TRANSITION,
-  getTabSlideMotion,
 } from '../utils/modalAnimations';
 import { useRPG } from '../context/RPGContext';
 import { usePoderesFiltrados } from '../hooks/usePoderes';
@@ -894,10 +893,9 @@ export const ModalPoderes: React.FC = () => {
             });
 
             return (
-              <motion.div
+              <div
                 key={`${abaModalPoderes}-${subAbaElemento ?? 'all'}`}
-                {...getTabSlideMotion(tabDirection)}
-                className="flex flex-col md:flex-row gap-3 items-start"
+                className={`flex flex-col md:flex-row gap-3 items-start ${tabDirection >= 0 ? 'tab-slide-right' : 'tab-slide-left'}`}
               >
                 <div className="flex flex-col gap-3 w-full flex-1 min-w-[200px]">
                   {renderedPoderes.filter((_, i) => i % 2 === 0)}
@@ -905,7 +903,7 @@ export const ModalPoderes: React.FC = () => {
                 <div className="flex flex-col gap-3 w-full flex-1 min-w-[200px]">
                   {renderedPoderes.filter((_, i) => i % 2 !== 0)}
                 </div>
-              </motion.div>
+              </div>
             );
           })()}
 

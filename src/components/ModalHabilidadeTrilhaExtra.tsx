@@ -289,9 +289,7 @@ export const ModalHabilidadeTrilhaExtra: React.FC<ModalHabilidadeTrilhaExtraProp
             <div className="status-tab-rough-1 relative z-10 bg-white pl-3 pr-6 pt-1 pb-[3px] select-none inline-flex items-center shrink-0">
               <h2 className="block translate-y-[1.5px] font-display text-sm font-bold uppercase tracking-[0.14em] text-zinc-950 leading-tight m-0">
                 {tituloCustom || 'Dominar Habilidade Ritualística'}{' '}
-                <span className="text-green-800">
-                  {subtituloCustom || (apenas10 ? '(10%)' : '(Trilhas de Ocultista)')}
-                </span>
+                {subtituloCustom || (apenas10 ? '(10%)' : '(Trilhas de Ocultista)')}
               </h2>
             </div>
             <button 

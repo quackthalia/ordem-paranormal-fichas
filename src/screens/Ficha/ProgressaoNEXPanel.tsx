@@ -151,7 +151,7 @@ const ProgressaoBlock = ({ item, nexPatamar }: { item: ProgressaoNexItem, nexPat
                 <div className="flex items-center gap-2.5 flex-wrap border-b border-green-900/70 pb-3">
                   <div className="status-tab-rough-1 relative z-10 bg-white pl-3 pr-6 pt-1 pb-[3px] select-none inline-flex items-center shrink-0">
                     <h3 className="block translate-y-[1.5px] font-display text-sm font-bold uppercase tracking-[0.14em] text-zinc-950 leading-tight m-0">
-                      Editar Texto <span className="text-green-800">(NEX {item.Nex_Progrecao})</span>
+                      Editar Texto (NEX {item.Nex_Progrecao})
                     </h3>
                   </div>
                 </div>

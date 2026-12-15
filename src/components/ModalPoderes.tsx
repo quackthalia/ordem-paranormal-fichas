@@ -535,7 +535,7 @@ export const ModalPoderes: React.FC = () => {
               <div>
                 <div className="status-tab-rough-1 relative z-10 bg-white pl-3 pr-6 pt-1 pb-[3px] select-none inline-flex items-center shrink-0">
                   <h2 className="block translate-y-[1.5px] font-display text-sm font-bold uppercase tracking-[0.14em] text-zinc-950 leading-tight m-0">
-                    EDITAR PODER — <span className="text-green-800">{typeof nexPoderEditando === 'number' ? (regras['nex_experiencia'] ? `NÍVEL ${calcularNivel(nexPoderEditando)}` : `NEX ${nexPoderEditando}%`) : 'PODER EXTRA'}</span>
+                    EDITAR PODER — {typeof nexPoderEditando === 'number' ? (regras['nex_experiencia'] ? `NÍVEL ${calcularNivel(nexPoderEditando)}` : `NEX ${nexPoderEditando}%`) : 'PODER EXTRA'}
                   </h2>
                 </div>
               </div>
@@ -630,7 +630,7 @@ export const ModalPoderes: React.FC = () => {
           <div className="flex items-center justify-between mb-4">
             <div className="status-tab-rough-1 relative z-10 bg-white pl-3 pr-6 pt-1 pb-[3px] select-none inline-flex items-center shrink-0">
               <h3 className="block translate-y-[1.5px] font-display text-sm font-bold uppercase tracking-[0.14em] text-zinc-950 leading-tight m-0">
-                ESCOLHER PODER — <span className="text-green-800">{typeof nexModalAberto === 'string' ? (nexModalAberto.startsWith('extra_dedo_decepado') ? 'DEDO DECEPADO' : nexModalAberto === 'extra_monstruoso_ocult_40' ? 'MONSTRUOSO 40%' : nexModalAberto === 'extra_servente_65' ? `SERVENTE 65% (${serventeElementoPrimario || 'SANGUE'})` : 'PODER EXTRA') : (regras['nex_experiencia'] ? `NÍVEL ${calcularNivel((nexModalAberto as number) > 1000 ? (nexModalAberto as number) - 1000 : (nexModalAberto as number))}` : `NEX ${nexModalAberto && (nexModalAberto as number) > 1000 ? (nexModalAberto as number) - 1000 : nexModalAberto}%`)}</span>
+                ESCOLHER PODER — {typeof nexModalAberto === 'string' ? (nexModalAberto.startsWith('extra_dedo_decepado') ? 'DEDO DECEPADO' : nexModalAberto === 'extra_monstruoso_ocult_40' ? 'MONSTRUOSO 40%' : nexModalAberto === 'extra_servente_65' ? `SERVENTE 65% (${serventeElementoPrimario || 'SANGUE'})` : 'PODER EXTRA') : (regras['nex_experiencia'] ? `NÍVEL ${calcularNivel((nexModalAberto as number) > 1000 ? (nexModalAberto as number) - 1000 : (nexModalAberto as number))}` : `NEX ${nexModalAberto && (nexModalAberto as number) > 1000 ? (nexModalAberto as number) - 1000 : nexModalAberto}%`)}
               </h3>
             </div>
             <button

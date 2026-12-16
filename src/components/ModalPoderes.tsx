@@ -754,47 +754,55 @@ export const ModalPoderes: React.FC = () => {
           </div>
         )}
 
-        <Collapse isOpen={abaModalPoderes === 'paranormais' && nexModalAberto !== 'extra_servente_65'} className="shrink-0">
-          <div className="flex flex-wrap items-center gap-2 border-b border-green-900/60 bg-[#0a0f0c] px-4 py-3">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-green-400/90">Elementos:</span>
-            <button
-              onClick={() => setSubAbaElemento(null)}
-              className={`rounded-none px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider transition cursor-pointer border ${
-                subAbaElemento === null
-                  ? 'bg-green-950/60 text-green-300 border-green-500'
-                  : 'bg-[#090a0b] text-zinc-500 border-green-900/60 hover:border-green-700 hover:text-zinc-300'
-              }`}
-            >
-              Todos
-            </button>
-            {ELEMENTOS.map(elem => {
-              const ativo = subAbaElemento === elem;
-              return (
-                <button
-                  key={elem}
-                  onClick={() => setSubAbaElemento(elem)}
-                  className={`rounded-none px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider transition border cursor-pointer ${
-                    ativo
-                      ? (() => {
-                          const elStr = elem.toLowerCase();
-                          if (elStr.includes('medo')) return 'border-zinc-500 bg-zinc-200/80 text-zinc-950';
-                          if (elStr.includes('sangue')) return 'border-red-900 bg-red-950/20 text-red-500';
-                          if (elStr.includes('morte')) return 'border-zinc-700 bg-black/50 text-white';
-                          if (elStr.includes('conhecimento')) return 'border-yellow-900 bg-yellow-950/20 text-yellow-500';
-                          if (elStr.includes('energia')) return 'border-purple-900 bg-purple-950/20 text-purple-500';
-                          return 'border-zinc-600 text-zinc-100';
-                        })()
-                      : 'border-green-900/60 bg-[#090a0b] text-zinc-500 hover:border-green-700 hover:text-zinc-300'
-                  }`}
-                >
-                  {elem}
-                </button>
-              );
-            })}
+        <div
+          className={`grid shrink-0 transition-[grid-template-rows,opacity] duration-250 ease-out ${
+            abaModalPoderes === 'paranormais' && nexModalAberto !== 'extra_servente_65'
+              ? 'grid-rows-[1fr] opacity-100'
+              : 'grid-rows-[0fr] opacity-0 pointer-events-none'
+          }`}
+        >
+          <div className="overflow-hidden">
+            <div className="flex flex-wrap items-center gap-2 border-b border-green-900/60 bg-[#0a0f0c] px-4 py-3">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-green-400/90">Elementos:</span>
+              <button
+                onClick={() => setSubAbaElemento(null)}
+                className={`rounded-none px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider transition cursor-pointer border ${
+                  subAbaElemento === null
+                    ? 'bg-green-950/60 text-green-300 border-green-500'
+                    : 'bg-[#090a0b] text-zinc-500 border-green-900/60 hover:border-green-700 hover:text-zinc-300'
+                }`}
+              >
+                Todos
+              </button>
+              {ELEMENTOS.map(elem => {
+                const ativo = subAbaElemento === elem;
+                return (
+                  <button
+                    key={elem}
+                    onClick={() => setSubAbaElemento(elem)}
+                    className={`rounded-none px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider transition border cursor-pointer ${
+                      ativo
+                        ? (() => {
+                            const elStr = elem.toLowerCase();
+                            if (elStr.includes('medo')) return 'border-zinc-500 bg-zinc-200/80 text-zinc-950';
+                            if (elStr.includes('sangue')) return 'border-red-900 bg-red-950/20 text-red-500';
+                            if (elStr.includes('morte')) return 'border-zinc-700 bg-black/50 text-white';
+                            if (elStr.includes('conhecimento')) return 'border-yellow-900 bg-yellow-950/20 text-yellow-500';
+                            if (elStr.includes('energia')) return 'border-purple-900 bg-purple-950/20 text-purple-500';
+                            return 'border-zinc-600 text-zinc-100';
+                          })()
+                        : 'border-green-900/60 bg-[#090a0b] text-zinc-500 hover:border-green-700 hover:text-zinc-300'
+                    }`}
+                  >
+                    {elem}
+                  </button>
+                );
+              })}
+            </div>
           </div>
-        </Collapse>
+        </div>
 
-        <div ref={scrollContainerRef} className="flex-1 overflow-y-auto overflow-x-hidden p-4 custom-scrollbar">
+        <div ref={scrollContainerRef} className="flex-1 overflow-y-auto overflow-x-hidden p-4 custom-scrollbar" style={{ contain: 'layout style' }}>
           {(() => {
             const renderedPoderes = listaFiltrada.map((poder: any) => {
               const estaExpandido = poderesModalExpandidos.includes(poder.codigo_poder);

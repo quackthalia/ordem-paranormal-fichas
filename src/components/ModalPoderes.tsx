@@ -56,6 +56,7 @@ function formatarDescricao(texto: string): string {
     resultado = resultado.replace(/\*(.*?)\*/g, '<strong>$1</strong>');
     resultado = resultado.replace(/_(.*?)_/g, '<em>$1</em>');
   }
+  resultado = resultado.replace(/\+\+([\s\S]*?)\+\+/g, '<span class="semi-auto-part">$1</span>');
   resultado = resultado.replace(/\n/g, '<br />');
   return resultado;
 }
@@ -123,7 +124,7 @@ const PoderCard = React.memo(function PoderCard({
   const periciasDisponiveis = contextoPrereq ? Object.entries(contextoPrereq.nomesPericias).map(([id, nome]) => ({ id: Number(id), nome })).sort((a,b) => a.nome.localeCompare(b.nome)) : [];
 
   return (
-    <div onClick={onToggle} className={`iris-hud-card p-3.5 group flex flex-col overflow-hidden ${estaExpandido ? 'is-expanded min-h-[170px] max-h-[3000px]' : 'min-h-[170px] max-h-[170px]'} cursor-pointer`}>
+    <div onClick={onToggle} className={`iris-hud-card semi-card p-3.5 group flex flex-col overflow-hidden ${estaExpandido ? 'is-expanded min-h-[170px] max-h-[3000px]' : 'min-h-[170px] max-h-[170px]'} cursor-pointer`}>
       <div
         className="flex items-start justify-between gap-3 mb-2"
       >
@@ -160,7 +161,8 @@ const PoderCard = React.memo(function PoderCard({
             />
             {ehParanormal && paranormalData?.Afinidade && (
               <p className="text-xs leading-relaxed text-zinc-200 select-none">
-                <strong className="text-green-400 font-bold">Afinidade:</strong> {paranormalData.Afinidade}
+                <strong className="text-green-400 font-bold">Afinidade:</strong>{' '}
+                <span dangerouslySetInnerHTML={{ __html: formatarDescricao(paranormalData.Afinidade) }} />
               </p>
             )}
           </div>

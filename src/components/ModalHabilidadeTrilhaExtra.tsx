@@ -211,11 +211,12 @@ export const ModalHabilidadeTrilhaExtra: React.FC<ModalHabilidadeTrilhaExtraProp
     return (
       <div 
         key={id} 
-        className={`semi-card bg-[#090a0b]/90 border border-l-[3px] p-3.5 transition-all duration-200 flex flex-col justify-between ${
-          status.pode 
-            ? 'border-green-900/60 border-l-green-500/85 hover:border-green-600/80 hover:bg-zinc-900/75' 
-            : 'border-zinc-900/80 border-l-zinc-700 bg-zinc-950/40 opacity-65'
+        className={`iris-hud-card semi-card p-3.5 flex flex-col justify-between ${
+          isExpanded ? 'is-expanded' : ''
+        } ${
+          status.pode ? '' : 'opacity-60'
         }`}
+        style={!status.pode ? ({ '--hud-corner': '#52525b', '--hud-corner-active': '#71717a' } as React.CSSProperties) : undefined}
       >
         <div>
           <div 

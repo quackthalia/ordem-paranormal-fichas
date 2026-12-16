@@ -361,7 +361,7 @@ export function ModalTrilhas({
               <div 
                 key={a.id} 
                 onClick={() => prosseguirEscolha(escolhendoArmaTrilha1, a.id)}
-                className="cursor-pointer border border-green-900/60 border-l-[3px] border-l-green-500/85 bg-[#090a0b]/90 hover:border-green-600/80 hover:bg-zinc-900/75 p-3 transition flex items-center justify-between group"
+                className="iris-hud-card cursor-pointer p-3.5 flex items-center justify-between group"
               >
                 <div className="flex flex-col gap-1 min-w-0 justify-center">
                   <span className="font-bold text-sm text-zinc-100 truncate leading-none mt-0.5 flex items-center gap-2">
@@ -527,7 +527,7 @@ export function ModalTrilhas({
                 const nexLevels = [10, 40, 65, 99];
 
                 return (
-                  <div key={trilha.Codigo_Trilha} className={`bg-[#090a0b]/90 border border-l-[3px] border-l-green-500/85 p-3 hover:border-green-600/80 hover:bg-zinc-900/75 group flex flex-col overflow-hidden transition-colors duration-200 cursor-pointer min-h-[170px] ${estaExpandida ? 'border-green-600/75' : 'border-green-900/60'}`}>
+                  <div key={trilha.Codigo_Trilha} className={`iris-hud-card p-3.5 group flex flex-col overflow-hidden cursor-pointer min-h-[170px] ${estaExpandida ? 'is-expanded' : ''}`}>
                     <div className="flex justify-between items-start mb-2 cursor-pointer" onClick={() => setTrilhasModalExpandidas(prev => prev.includes(trilha.Codigo_Trilha) ? prev.filter(i => i !== trilha.Codigo_Trilha) : [...prev, trilha.Codigo_Trilha])}>
                       <div className="flex flex-col gap-1">
                         <span className="font-bold text-zinc-200 group-hover:text-green-400 transition uppercase tracking-wider text-sm">{trilha.Nome_Trilha}</span>
@@ -704,7 +704,7 @@ export function ModalTrilhas({
                 const nexLevels = [10, 40, 65, 99];
 
                 return (
-                  <div key={trilha.Codigo_Trilha} className={`bg-[#090a0b]/90 border border-l-[3px] border-l-green-500/85 p-3 hover:border-green-600/80 hover:bg-zinc-900/75 group flex flex-col overflow-hidden transition-colors duration-200 cursor-pointer min-h-[170px] ${estaExpandida ? 'border-green-600/75' : 'border-green-900/60'}`}>
+                  <div key={trilha.Codigo_Trilha} className={`iris-hud-card p-3.5 group flex flex-col overflow-hidden cursor-pointer min-h-[170px] ${estaExpandida ? 'is-expanded' : ''}`}>
                     <div className="flex justify-between items-start mb-2 cursor-pointer" onClick={() => setTrilhasModalExpandidas(prev => prev.includes(trilha.Codigo_Trilha) ? prev.filter(i => i !== trilha.Codigo_Trilha) : [...prev, trilha.Codigo_Trilha])}>
                       <div className="flex flex-col gap-1">
                         <span className="font-bold text-zinc-200 group-hover:text-green-400 transition uppercase tracking-wider text-sm">{trilha.Nome_Trilha}</span>

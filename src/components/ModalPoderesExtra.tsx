@@ -448,7 +448,7 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
             const codigo = trilha.Codigo_Trilha;
             const estaExpandido = poderesExpandidos.includes(codigo);
             return (
-              <div key={codigo} className={`bg-[#090a0b]/90 border border-l-[3px] border-l-green-500/85 p-3 hover:border-green-600/80 hover:bg-[#0c110e] transition group flex flex-col ${estaExpandido ? 'border-green-600/75' : 'border-green-900/60'}`}>
+              <div key={codigo} className={`iris-hud-card p-3.5 group flex flex-col ${estaExpandido ? 'is-expanded' : ''}`}>
                 <div
                   onClick={() => toggleExpandir(codigo)}
                   className="flex cursor-pointer items-center justify-between gap-3 transition"
@@ -569,7 +569,7 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
             }
 
             return (
-              <div key={codigo} onClick={() => toggleExpandir(codigo as number)} className={`bg-[#090a0b]/90 border border-l-[3px] border-l-green-500/85 p-3 hover:border-green-600/80 hover:bg-[#0c110e] group flex flex-col overflow-hidden transition-all duration-300 ease-in-out ${estaExpandido ? 'border-green-600/75 min-h-[170px] max-h-[3000px]' : 'border-green-900/60 min-h-[170px] max-h-[170px]'} cursor-pointer`}>
+              <div key={codigo} onClick={() => toggleExpandir(codigo as number)} className={`iris-hud-card p-3.5 group flex flex-col overflow-hidden ${estaExpandido ? 'is-expanded min-h-[170px] max-h-[3000px]' : 'min-h-[170px] max-h-[170px]'} cursor-pointer`}>
                 <div
                   className="flex items-start justify-between gap-3 mb-2"
                 >

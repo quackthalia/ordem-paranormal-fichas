@@ -470,3 +470,45 @@ body:has(.fixed.inset-0) {
   );
   box-shadow: inset 0 0 120px rgba(127, 29, 29, 0.52);
 }
+
+/* Visor tático HUD I.R.I.S. — 4 cantoneiras em L verdes nos cantos */
+.iris-hud-card {
+  --hud-corner: color-mix(in srgb, var(--color-green-500, #16db65) 75%, transparent);
+  --hud-corner-active: var(--color-green-400, #4ade80);
+  position: relative;
+  background-color: rgba(9, 12, 10, 0.88);
+  border: 1px solid color-mix(in srgb, var(--color-green-500, #16db65) 14%, transparent);
+  background-image:
+    linear-gradient(to right, var(--hud-corner), var(--hud-corner)),
+    linear-gradient(to bottom, var(--hud-corner), var(--hud-corner)),
+    linear-gradient(to left, var(--hud-corner), var(--hud-corner)),
+    linear-gradient(to bottom, var(--hud-corner), var(--hud-corner)),
+    linear-gradient(to right, var(--hud-corner), var(--hud-corner)),
+    linear-gradient(to top, var(--hud-corner), var(--hud-corner)),
+    linear-gradient(to left, var(--hud-corner), var(--hud-corner)),
+    linear-gradient(to top, var(--hud-corner), var(--hud-corner));
+  background-repeat: no-repeat;
+  background-position:
+    top left, top left,
+    top right, top right,
+    bottom left, bottom left,
+    bottom right, bottom right;
+  background-size:
+    10px 1.5px, 1.5px 10px,
+    10px 1.5px, 1.5px 10px,
+    10px 1.5px, 1.5px 10px,
+    10px 1.5px, 1.5px 10px;
+  transition: background-color 200ms ease, border-color 200ms ease, background-size 200ms ease, max-height 300ms ease-in-out;
+}
+
+.iris-hud-card:hover,
+.iris-hud-card.is-expanded {
+  --hud-corner: var(--hud-corner-active);
+  background-color: rgba(13, 19, 15, 0.95);
+  border-color: color-mix(in srgb, var(--color-green-500, #16db65) 28%, transparent);
+  background-size:
+    14px 2px, 2px 14px,
+    14px 2px, 2px 14px,
+    14px 2px, 2px 14px,
+    14px 2px, 2px 14px;
+}

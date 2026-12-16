@@ -184,7 +184,7 @@ export const ModalPoderOutraClasse: React.FC<{ isOpen: boolean; onClose: () => v
               const blocked = !req.atende || alreadyHas || bloqRitual;
 
               return (
-                <div key={poder.codigo_poder} onClick={() => setExpandidos(prev => prev.includes(poder.codigo_poder) ? prev.filter(id => id !== poder.codigo_poder) : [...prev, poder.codigo_poder])} className={`bg-[#090a0b]/90 border border-l-[3px] border-l-green-500/85 p-3 hover:border-green-600/80 hover:bg-zinc-900/75 group flex flex-col overflow-hidden transition-all duration-300 ease-in-out ${isExpanded ? 'border-green-600/75 min-h-[170px] max-h-[3000px]' : 'border-green-900/60 min-h-[170px] max-h-[170px]'} cursor-pointer`}>
+                <div key={poder.codigo_poder} onClick={() => setExpandidos(prev => prev.includes(poder.codigo_poder) ? prev.filter(id => id !== poder.codigo_poder) : [...prev, poder.codigo_poder])} className={`iris-hud-card p-3.5 group flex flex-col overflow-hidden ${isExpanded ? 'is-expanded min-h-[170px] max-h-[3000px]' : 'min-h-[170px] max-h-[170px]'} cursor-pointer`}>
                   <div 
                     className="flex items-start justify-between gap-3 mb-2 cursor-pointer"
                   >

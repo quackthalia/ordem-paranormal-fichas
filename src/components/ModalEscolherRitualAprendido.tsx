@@ -166,8 +166,8 @@ export const ModalEscolherRitualAprendido: React.FC<Props> = ({
       <div 
         key={ritual.idAprendido} 
         onClick={() => setExpandidos(prev => prev.includes(ritual.idAprendido) ? prev.filter(id => id !== ritual.idAprendido) : [...prev, ritual.idAprendido])} 
-        className="bg-[#090a0b]/90 border border-green-900/60 hover:border-green-600/80 hover:bg-zinc-900/75 group flex flex-col border-l-[3px] overflow-hidden transition-all duration-300 ease-in-out cursor-pointer" 
-        style={{ borderLeftColor: corElemento }}
+        className={`iris-hud-card group flex flex-col overflow-hidden cursor-pointer ${expandido ? 'is-expanded' : ''}`} 
+        style={{ '--hud-corner': corElemento, '--hud-corner-active': corElemento } as React.CSSProperties}
       >
         <div className="flex items-start justify-between gap-3 p-3">
           <div className="flex flex-col gap-1">

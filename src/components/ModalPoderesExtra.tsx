@@ -364,7 +364,7 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
         </div>
 
           {/* Sub Abas */}
-          {(abaPrincipal === 'utilidade' || abaPrincipal === 'combate' || abaPrincipal === 'trilhas') && (
+          <Collapse isOpen={abaPrincipal === 'utilidade' || abaPrincipal === 'combate' || abaPrincipal === 'trilhas'} className="shrink-0">
             <div className="flex flex-wrap items-center gap-2 border-b border-green-900/60 bg-[#0a0f0c] px-4 py-3">
               {subAbasClasses.map(sub => (
                 <button
@@ -380,9 +380,9 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
                 </button>
               ))}
             </div>
-          )}
+          </Collapse>
 
-          {abaPrincipal === 'paranormais' && (
+          <Collapse isOpen={abaPrincipal === 'paranormais'} className="shrink-0">
             <div className="flex flex-wrap items-center gap-2 border-b border-green-900/60 bg-[#0a0f0c] px-4 py-3">
               <button
                 onClick={() => setSubAbaElemento(null)}
@@ -419,7 +419,7 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
                 );
               })}
             </div>
-          )}
+          </Collapse>
 
         {/* Lista */}
         <div className="flex-1 overflow-y-auto overflow-x-hidden p-4 custom-scrollbar">

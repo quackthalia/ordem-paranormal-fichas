@@ -754,7 +754,7 @@ export const ModalPoderes: React.FC = () => {
           </div>
         )}
 
-        {abaModalPoderes === 'paranormais' && nexModalAberto !== 'extra_servente_65' && (
+        <Collapse isOpen={abaModalPoderes === 'paranormais' && nexModalAberto !== 'extra_servente_65'} className="shrink-0">
           <div className="flex flex-wrap items-center gap-2 border-b border-green-900/60 bg-[#0a0f0c] px-4 py-3">
             <span className="text-[10px] font-bold uppercase tracking-wider text-green-400/90">Elementos:</span>
             <button
@@ -792,7 +792,7 @@ export const ModalPoderes: React.FC = () => {
               );
             })}
           </div>
-        )}
+        </Collapse>
 
         <div ref={scrollContainerRef} className="flex-1 overflow-y-auto overflow-x-hidden p-4 custom-scrollbar">
           {(() => {

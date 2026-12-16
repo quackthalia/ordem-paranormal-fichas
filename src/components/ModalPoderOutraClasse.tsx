@@ -54,7 +54,6 @@ export const ModalPoderOutraClasse: React.FC<{ isOpen: boolean; onClose: () => v
   const [mostrarFiltrosAvancados, setMostrarFiltrosAvancados] = useState(false);
   const [expandidos, setExpandidos] = useState<number[]>([]);
   const [abaAtiva, setAbaAtiva] = useState<string>('');
-  const [tabDirection, setTabDirection] = useState(1);
 
   const [escolhendoElementoId, setEscolhendoElementoId] = useState<number | null>(null);
   const [escolhendoRitualId, setEscolhendoRitualId] = useState<number | null>(null);
@@ -398,12 +397,7 @@ export const ModalPoderOutraClasse: React.FC<{ isOpen: boolean; onClose: () => v
             return (
               <button
                 key={c}
-                onClick={() => {
-                  const oldIdx = classesDisponiveis.indexOf(abaAtiva);
-                  const newIdx = classesDisponiveis.indexOf(c);
-                  if (newIdx !== oldIdx) setTabDirection(newIdx > oldIdx ? 1 : -1);
-                  setAbaAtiva(c);
-                }}
+                onClick={() => setAbaAtiva(c)}
                 className={`relative min-w-[70px] flex-1 px-1 py-2.5 text-xs font-bold uppercase tracking-[0.14em] transition-colors cursor-pointer ${ativa ? 'bg-green-950/25 text-white' : 'text-zinc-500 hover:bg-zinc-900/60 hover:text-zinc-300'}`}
               >
                 {c}
@@ -420,10 +414,7 @@ export const ModalPoderOutraClasse: React.FC<{ isOpen: boolean; onClose: () => v
         </div>
 
         <div className="flex-1 overflow-y-auto overflow-x-hidden p-4 custom-scrollbar">
-          <div
-            key={abaAtiva}
-            className={`flex flex-col md:flex-row gap-3 items-start ${tabDirection >= 0 ? 'tab-slide-right' : 'tab-slide-left'}`}
-          >
+          <div className="flex flex-col md:flex-row gap-3 items-start">
             <div className="flex flex-col gap-3 w-full md:w-1/2 flex-1 min-w-0">
               {poderesFiltrados.filter((_, i) => i % 2 === 0).map(renderPoder)}
             </div>

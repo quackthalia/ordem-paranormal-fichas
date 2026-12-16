@@ -541,19 +541,12 @@ export const ModalPoderes: React.FC = () => {
     };
   }, [nexModalAberto, setPoderesModalExpandidos]);
 
-  const [tabDirection, setTabDirection] = useState(1);
-
   const handleTabChange = useCallback((aba: AbaModalPoderes) => {
-    const oldIdx = abasDisponiveis.findIndex(([id]) => id === abaModalPoderes);
-    const newIdx = abasDisponiveis.findIndex(([id]) => id === aba);
-    if (oldIdx !== -1 && newIdx !== -1 && newIdx !== oldIdx) {
-      setTabDirection(newIdx > oldIdx ? 1 : -1);
-    }
     if (scrollContainerRef.current) {
       scrollPositions.current[abaModalPoderes] = scrollContainerRef.current.scrollTop;
     }
     setAbaModalPoderes(aba);
-  }, [abaModalPoderes, setAbaModalPoderes, abasDisponiveis]);
+  }, [abaModalPoderes, setAbaModalPoderes]);
 
   if (nexPoderEditando !== null) {
       const poderSendoEditadoNome = poderesHook.poderesEscolhidos[nexPoderEditando]?.nome || poderesHook.poderesExtras?.find(p => p.id === nexPoderEditando)?.nome || nomeEditando;
@@ -893,10 +886,7 @@ export const ModalPoderes: React.FC = () => {
             });
 
             return (
-              <div
-                key={`${abaModalPoderes}-${subAbaElemento ?? 'all'}`}
-                className={`flex flex-col md:flex-row gap-3 items-start ${tabDirection >= 0 ? 'tab-slide-right' : 'tab-slide-left'}`}
-              >
+              <div className="flex flex-col md:flex-row gap-3 items-start">
                 <div className="flex flex-col gap-3 w-full flex-1 min-w-[200px]">
                   {renderedPoderes.filter((_, i) => i % 2 === 0)}
                 </div>

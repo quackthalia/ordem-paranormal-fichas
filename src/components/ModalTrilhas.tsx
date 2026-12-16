@@ -511,10 +511,7 @@ export function ModalTrilhas({
             <div className="text-center italic text-zinc-500 mt-5">Nenhuma trilha encontrada.</div>
           )}
 
-          <div
-            key={abaAtual}
-            className={`flex flex-col md:flex-row gap-3 items-start ${abaAtual === 'gerais' ? 'tab-slide-right' : 'tab-slide-left'}`}
-          >
+          <div className="flex flex-col md:flex-row gap-3 items-start">
             <div className="flex flex-col gap-3 w-full flex-1 min-w-[200px]">
               {trilhasFiltradas.filter((_, i) => i % 2 === 0).map((trilha) => {
                 const estaExpandida = trilhasModalExpandidas.includes(trilha.Codigo_Trilha);

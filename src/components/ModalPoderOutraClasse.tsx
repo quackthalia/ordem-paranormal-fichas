@@ -55,6 +55,10 @@ export const ModalPoderOutraClasse: React.FC<{ isOpen: boolean; onClose: () => v
   const [expandidos, setExpandidos] = useState<number[]>([]);
   const [abaAtiva, setAbaAtiva] = useState<string>('');
 
+  useEffect(() => {
+    setExpandidos([]);
+  }, [abaAtiva]);
+
   const [escolhendoElementoId, setEscolhendoElementoId] = useState<number | null>(null);
   const [escolhendoRitualId, setEscolhendoRitualId] = useState<number | null>(null);
   const [escolhendoPericiaId, setEscolhendoPericiaId] = useState<number | null>(null);

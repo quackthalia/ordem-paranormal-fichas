@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import { useRPG } from '../context/RPGContext';
 import type { Trilha } from '../types';
@@ -66,6 +66,11 @@ export function ModalTrilhas({
   const [filtroFonte, setFiltroFonte] = useState<string>('Todas');
   const [mostrarFiltrosAvancados, setMostrarFiltrosAvancados] = useState(false);
   const [trilhasModalExpandidas, setTrilhasModalExpandidas] = useState<number[]>([]);
+
+  useEffect(() => {
+    setTrilhasModalExpandidas([]);
+    setHabilidadesExpandidas([]);
+  }, [abaAtual]);
   const [escolhendoArmaTrilha1, setEscolhendoArmaTrilha1] = useState<Trilha | null>(null);
     const [escolhendoElementoLamina, setEscolhendoElementoLamina] = useState<number | null>(null);
   const [escolhendoPericiaAgenteSecreto, setEscolhendoPericiaAgenteSecreto] = useState<number | null>(null);

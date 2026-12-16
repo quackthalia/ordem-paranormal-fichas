@@ -541,12 +541,17 @@ export const ModalPoderes: React.FC = () => {
     };
   }, [nexModalAberto, setPoderesModalExpandidos]);
 
+  useEffect(() => {
+    setPoderesModalExpandidos([]);
+  }, [abaModalPoderes, subAbaElemento, setPoderesModalExpandidos]);
+
   const handleTabChange = useCallback((aba: AbaModalPoderes) => {
     if (scrollContainerRef.current) {
       scrollPositions.current[abaModalPoderes] = scrollContainerRef.current.scrollTop;
     }
+    setPoderesModalExpandidos([]);
     setAbaModalPoderes(aba);
-  }, [abaModalPoderes, setAbaModalPoderes]);
+  }, [abaModalPoderes, setAbaModalPoderes, setPoderesModalExpandidos]);
 
   if (nexPoderEditando !== null) {
       const poderSendoEditadoNome = poderesHook.poderesEscolhidos[nexPoderEditando]?.nome || poderesHook.poderesExtras?.find(p => p.id === nexPoderEditando)?.nome || nomeEditando;

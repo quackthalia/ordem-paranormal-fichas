@@ -131,6 +131,10 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
   }, [atributos, nex, nivel, periciasHook.pericias, periciasHook.nomesPericias, poderesHook.poderesEscolhidos, trilhasHook.trilhaSelecionada, rituaisHook.rituaisAprendidos, rituaisHook.rituais, origensHook.origemSelecionada, regras]);
 
   const [poderesExpandidos, setPoderesExpandidos] = useState<number[]>([]);
+
+  useEffect(() => {
+    setPoderesExpandidos([]);
+  }, [abaPrincipal, subAbaClasse, subAbaElemento]);
   const [escolhendoElementoId, setEscolhendoElementoId] = useState<number | string | null>(null);
   const [escolhendoPericiaId, setEscolhendoPericiaId] = useState<number | string | null>(null);
   const [escolhendoRitualPoder, setEscolhendoRitualPoder] = useState<Poder | PoderParanormal | null>(null);

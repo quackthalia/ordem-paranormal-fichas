@@ -1,5 +1,5 @@
 import { Collapse } from './Collapse';
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, useDeferredValue } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Lock, LockOpen, Sparkles } from 'lucide-react';
 import {
@@ -253,6 +253,9 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
       })
       .sort((a, b) => a.Nome_Trilha.localeCompare(b.Nome_Trilha));
   }, [isOpen, subAbaClasse, busca, trilhas, filtroFonte]);
+
+  const listaRenderizada = useDeferredValue(listaFiltrada);
+  const trilhasRenderizadas = useDeferredValue(trilhasFiltradas);
 
   const abas: { id: MainAba; label: string }[] = [
     { id: 'utilidade', label: 'Utilidade' },
@@ -776,13 +779,13 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
               <div className="flex flex-col md:flex-row gap-3 items-start">
                 <div className="flex flex-col gap-3 w-full md:w-1/2 flex-1 min-w-0">
                   {abaPrincipal === 'trilhas'
-                    ? trilhasFiltradas.filter((_, i) => i % 2 === 0).map(renderTrilha)
-                    : listaFiltrada.filter((_, i) => i % 2 === 0).map(renderPoder)}
+                    ? trilhasRenderizadas.filter((_, i) => i % 2 === 0).map(renderTrilha)
+                    : listaRenderizada.filter((_, i) => i % 2 === 0).map(renderPoder)}
                 </div>
                 <div className="flex flex-col gap-3 w-full md:w-1/2 flex-1 min-w-0">
                   {abaPrincipal === 'trilhas'
-                    ? trilhasFiltradas.filter((_, i) => i % 2 !== 0).map(renderTrilha)
-                    : listaFiltrada.filter((_, i) => i % 2 !== 0).map(renderPoder)}
+                    ? trilhasRenderizadas.filter((_, i) => i % 2 !== 0).map(renderTrilha)
+                    : listaRenderizada.filter((_, i) => i % 2 !== 0).map(renderPoder)}
                 </div>
               </div>
             );

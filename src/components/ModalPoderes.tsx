@@ -1,5 +1,5 @@
 import { Collapse } from './Collapse';
-import React, { useRef, useMemo, useEffect, useState, useCallback } from 'react';
+import React, { useRef, useMemo, useEffect, useState, useCallback, useDeferredValue } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Lock, LockOpen, Sparkles } from 'lucide-react';
 import {
@@ -61,7 +61,7 @@ function formatarDescricao(texto: string): string {
 }
 
 /** Card de poder (reutilizado) */
-function PoderCard({
+const PoderCard = React.memo(function PoderCard({
   poder,
   ehParanormal,
   paranormalData,
@@ -312,7 +312,7 @@ function PoderCard({
       </div>
     </div>
   );
-}
+});
 
 export const ModalPoderes: React.FC = () => {
   useEffect(() => {
@@ -487,6 +487,8 @@ export const ModalPoderes: React.FC = () => {
     
     return filtrada;
   }, [listaFiltradaBase, abaModalPoderes, subAbaElemento, busca, filtroFonte, nexModalAberto, serventeElementoPrimario]);
+
+  const listaRenderizada = useDeferredValue(listaFiltrada);
 
   useEffect(() => { setSubAbaElemento(null); }, [abaModalPoderes]);
 
@@ -804,7 +806,7 @@ export const ModalPoderes: React.FC = () => {
 
         <div ref={scrollContainerRef} className="flex-1 overflow-y-auto overflow-x-hidden p-4 custom-scrollbar" style={{ contain: 'layout style' }}>
           {(() => {
-            const renderedPoderes = listaFiltrada.map((poder: any) => {
+            const renderedPoderes = listaRenderizada.map((poder: any) => {
               const estaExpandido = poderesModalExpandidos.includes(poder.codigo_poder);
               const pp = (poderesParanormais || []).find(
                 (p: { Nome: string }) => p.Nome === poder.Nome

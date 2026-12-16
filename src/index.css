@@ -169,7 +169,8 @@ button {
 }
 
 .semi-card:has(.semi-badge:hover) .semi-auto-part {
-  text-decoration-color: #11d458;
+  text-decoration-color: #11d458 !important;
+  color: #ffffff;
 }
 
 html:has(body[style*="overflow: hidden"]),

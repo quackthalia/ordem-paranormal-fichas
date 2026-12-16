@@ -443,7 +443,7 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
           </div>
 
         {/* Lista */}
-        <div ref={scrollContainerRef} className="flex-1 overflow-y-auto overflow-x-hidden p-4 custom-scrollbar" style={{ contain: 'layout style' }}>
+        <div ref={scrollContainerRef} className="flex-1 overflow-y-auto overflow-x-hidden p-4 custom-scrollbar">
                     {(() => {
             const renderTrilha = (trilha: any) => {
             const codigo = trilha.Codigo_Trilha;
@@ -504,10 +504,13 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
                       if (!nomeHab) return null;
 
                       return (
-                        <div key={nexLvl} className="mb-2 border border-green-900/50 bg-[#060907] p-3">
+                        <div key={nexLvl} className="semi-card mb-2 border border-green-900/50 bg-[#060907] p-3">
                           <div className="mb-2 flex items-center justify-between gap-2">
-                            <span className="text-sm font-bold text-zinc-200">
-                              <span className="text-green-400">{regras['nex_experiencia'] ? `Nível ${calcularNivel(nexLvl)}` : `NEX ${nexLvl}%`}</span> - <span className="text-zinc-300">{nomeHab}</span>
+                            <span className="text-sm font-bold text-zinc-200 flex items-center gap-2 flex-wrap">
+                              <span>
+                                <span className="text-green-400">{regras['nex_experiencia'] ? `Nível ${calcularNivel(nexLvl)}` : `NEX ${nexLvl}%`}</span> - <span className="text-zinc-300">{nomeHab}</span>
+                              </span>
+                              <AutoBadge value={(trilha as any)[`Auto_${nexLvl}`]} compact />
                             </span>
                             <button
                               onClick={(e) => {

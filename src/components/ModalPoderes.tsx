@@ -804,7 +804,7 @@ export const ModalPoderes: React.FC = () => {
           </div>
         </div>
 
-        <div ref={scrollContainerRef} className="flex-1 overflow-y-auto overflow-x-hidden p-4 custom-scrollbar" style={{ contain: 'layout style' }}>
+        <div ref={scrollContainerRef} className="flex-1 overflow-y-auto overflow-x-hidden p-4 custom-scrollbar">
           {(() => {
             const renderedPoderes = listaFiltrada.map((poder: any) => {
               const estaExpandido = poderesModalExpandidos.includes(poder.codigo_poder);

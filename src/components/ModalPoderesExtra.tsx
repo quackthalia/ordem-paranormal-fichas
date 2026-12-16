@@ -365,10 +365,10 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
 
           {/* Sub Abas */}
           <div
-            className={`grid shrink-0 transition-[grid-template-rows,opacity] duration-250 ease-out ${
+            className={`grid shrink-0 transition-[grid-template-rows] duration-[180ms] ease-out ${
               abaPrincipal === 'utilidade' || abaPrincipal === 'combate' || abaPrincipal === 'trilhas'
-                ? 'grid-rows-[1fr] opacity-100'
-                : 'grid-rows-[0fr] opacity-0 pointer-events-none'
+                ? 'grid-rows-[1fr]'
+                : 'grid-rows-[0fr] pointer-events-none'
             }`}
           >
             <div className="overflow-hidden">
@@ -391,10 +391,10 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
           </div>
 
           <div
-            className={`grid shrink-0 transition-[grid-template-rows,opacity] duration-250 ease-out ${
+            className={`grid shrink-0 transition-[grid-template-rows] duration-[180ms] ease-out ${
               abaPrincipal === 'paranormais'
-                ? 'grid-rows-[1fr] opacity-100'
-                : 'grid-rows-[0fr] opacity-0 pointer-events-none'
+                ? 'grid-rows-[1fr]'
+                : 'grid-rows-[0fr] pointer-events-none'
             }`}
           >
             <div className="overflow-hidden">

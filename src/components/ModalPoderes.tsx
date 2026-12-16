@@ -1,5 +1,5 @@
 import { Collapse } from './Collapse';
-import React, { useRef, useMemo, useEffect, useState, useCallback, useDeferredValue } from 'react';
+import React, { useRef, useMemo, useEffect, useState, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Lock, LockOpen, Sparkles } from 'lucide-react';
 import {
@@ -488,15 +488,13 @@ export const ModalPoderes: React.FC = () => {
     return filtrada;
   }, [listaFiltradaBase, abaModalPoderes, subAbaElemento, busca, filtroFonte, nexModalAberto, serventeElementoPrimario]);
 
-  const listaRenderizada = useDeferredValue(listaFiltrada);
-
   useEffect(() => { setSubAbaElemento(null); }, [abaModalPoderes]);
 
   useEffect(() => {
     if (scrollContainerRef.current) {
-      scrollContainerRef.current.scrollTop = scrollPositions.current[abaModalPoderes] || 0;
+      scrollContainerRef.current.scrollTop = 0;
     }
-  }, [abaModalPoderes]);
+  }, [abaModalPoderes, subAbaElemento]);
 
   const ehCombate = nexModalAberto !== null && PATAMARES_COMBATE.includes(nexModalAberto);
 
@@ -549,11 +547,11 @@ export const ModalPoderes: React.FC = () => {
 
   const handleTabChange = useCallback((aba: AbaModalPoderes) => {
     if (scrollContainerRef.current) {
-      scrollPositions.current[abaModalPoderes] = scrollContainerRef.current.scrollTop;
+      scrollContainerRef.current.scrollTop = 0;
     }
     setPoderesModalExpandidos([]);
     setAbaModalPoderes(aba);
-  }, [abaModalPoderes, setAbaModalPoderes, setPoderesModalExpandidos]);
+  }, [setAbaModalPoderes, setPoderesModalExpandidos]);
 
   if (nexPoderEditando !== null) {
       const poderSendoEditadoNome = poderesHook.poderesEscolhidos[nexPoderEditando]?.nome || poderesHook.poderesExtras?.find(p => p.id === nexPoderEditando)?.nome || nomeEditando;
@@ -806,7 +804,7 @@ export const ModalPoderes: React.FC = () => {
 
         <div ref={scrollContainerRef} className="flex-1 overflow-y-auto overflow-x-hidden p-4 custom-scrollbar" style={{ contain: 'layout style' }}>
           {(() => {
-            const renderedPoderes = listaRenderizada.map((poder: any) => {
+            const renderedPoderes = listaFiltrada.map((poder: any) => {
               const estaExpandido = poderesModalExpandidos.includes(poder.codigo_poder);
               const pp = (poderesParanormais || []).find(
                 (p: { Nome: string }) => p.Nome === poder.Nome

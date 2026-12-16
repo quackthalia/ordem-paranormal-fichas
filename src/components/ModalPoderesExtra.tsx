@@ -1,5 +1,5 @@
 import { Collapse } from './Collapse';
-import React, { useState, useMemo, useEffect, useDeferredValue } from 'react';
+import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Lock, LockOpen, Sparkles } from 'lucide-react';
 import {
@@ -131,9 +131,13 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
   }, [atributos, nex, nivel, periciasHook.pericias, periciasHook.nomesPericias, poderesHook.poderesEscolhidos, trilhasHook.trilhaSelecionada, rituaisHook.rituaisAprendidos, rituaisHook.rituais, origensHook.origemSelecionada, regras]);
 
   const [poderesExpandidos, setPoderesExpandidos] = useState<number[]>([]);
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setPoderesExpandidos([]);
+    if (scrollContainerRef.current) {
+      scrollContainerRef.current.scrollTop = 0;
+    }
   }, [abaPrincipal, subAbaClasse, subAbaElemento]);
   const [escolhendoElementoId, setEscolhendoElementoId] = useState<number | string | null>(null);
   const [escolhendoPericiaId, setEscolhendoPericiaId] = useState<number | string | null>(null);
@@ -253,9 +257,6 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
       })
       .sort((a, b) => a.Nome_Trilha.localeCompare(b.Nome_Trilha));
   }, [isOpen, subAbaClasse, busca, trilhas, filtroFonte]);
-
-  const listaRenderizada = useDeferredValue(listaFiltrada);
-  const trilhasRenderizadas = useDeferredValue(trilhasFiltradas);
 
   const abas: { id: MainAba; label: string }[] = [
     { id: 'utilidade', label: 'Utilidade' },
@@ -441,7 +442,7 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
           </div>
 
         {/* Lista */}
-        <div className="flex-1 overflow-y-auto overflow-x-hidden p-4 custom-scrollbar" style={{ contain: 'layout style' }}>
+        <div ref={scrollContainerRef} className="flex-1 overflow-y-auto overflow-x-hidden p-4 custom-scrollbar" style={{ contain: 'layout style' }}>
                     {(() => {
             const renderTrilha = (trilha: any) => {
             const codigo = trilha.Codigo_Trilha;
@@ -779,13 +780,13 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
               <div className="flex flex-col md:flex-row gap-3 items-start">
                 <div className="flex flex-col gap-3 w-full md:w-1/2 flex-1 min-w-0">
                   {abaPrincipal === 'trilhas'
-                    ? trilhasRenderizadas.filter((_, i) => i % 2 === 0).map(renderTrilha)
-                    : listaRenderizada.filter((_, i) => i % 2 === 0).map(renderPoder)}
+                    ? trilhasFiltradas.filter((_, i) => i % 2 === 0).map(renderTrilha)
+                    : listaFiltrada.filter((_, i) => i % 2 === 0).map(renderPoder)}
                 </div>
                 <div className="flex flex-col gap-3 w-full md:w-1/2 flex-1 min-w-0">
                   {abaPrincipal === 'trilhas'
-                    ? trilhasRenderizadas.filter((_, i) => i % 2 !== 0).map(renderTrilha)
-                    : listaRenderizada.filter((_, i) => i % 2 !== 0).map(renderPoder)}
+                    ? trilhasFiltradas.filter((_, i) => i % 2 !== 0).map(renderTrilha)
+                    : listaFiltrada.filter((_, i) => i % 2 !== 0).map(renderPoder)}
                 </div>
               </div>
             );

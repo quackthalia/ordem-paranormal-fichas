@@ -1,7 +1,7 @@
 import { CustomSelect } from './CustomSelect';
 import { AutoBadge } from './AutoBadge';
 import { Collapse } from './Collapse';
-import React, { useEffect, useState, useMemo } from 'react';
+import React, { useEffect, useState, useMemo, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Lock, LockOpen } from 'lucide-react';
 import {
@@ -54,9 +54,13 @@ export const ModalPoderOutraClasse: React.FC<{ isOpen: boolean; onClose: () => v
   const [mostrarFiltrosAvancados, setMostrarFiltrosAvancados] = useState(false);
   const [expandidos, setExpandidos] = useState<number[]>([]);
   const [abaAtiva, setAbaAtiva] = useState<string>('');
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setExpandidos([]);
+    if (scrollContainerRef.current) {
+      scrollContainerRef.current.scrollTop = 0;
+    }
   }, [abaAtiva]);
 
   const [escolhendoElementoId, setEscolhendoElementoId] = useState<number | null>(null);
@@ -417,7 +421,7 @@ export const ModalPoderOutraClasse: React.FC<{ isOpen: boolean; onClose: () => v
           })}
         </div>
 
-        <div className="flex-1 overflow-y-auto overflow-x-hidden p-4 custom-scrollbar">
+        <div ref={scrollContainerRef} className="flex-1 overflow-y-auto overflow-x-hidden p-4 custom-scrollbar">
           <div className="flex flex-col md:flex-row gap-3 items-start">
             <div className="flex flex-col gap-3 w-full md:w-1/2 flex-1 min-w-0">
               {poderesFiltrados.filter((_, i) => i % 2 === 0).map(renderPoder)}

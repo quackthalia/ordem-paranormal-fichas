@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { useRPG } from '../context/RPGContext';
 import type { Trilha } from '../types';
@@ -66,10 +66,14 @@ export function ModalTrilhas({
   const [filtroFonte, setFiltroFonte] = useState<string>('Todas');
   const [mostrarFiltrosAvancados, setMostrarFiltrosAvancados] = useState(false);
   const [trilhasModalExpandidas, setTrilhasModalExpandidas] = useState<number[]>([]);
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setTrilhasModalExpandidas([]);
     setHabilidadesExpandidas([]);
+    if (scrollContainerRef.current) {
+      scrollContainerRef.current.scrollTop = 0;
+    }
   }, [abaAtual]);
   const [escolhendoArmaTrilha1, setEscolhendoArmaTrilha1] = useState<Trilha | null>(null);
     const [escolhendoElementoLamina, setEscolhendoElementoLamina] = useState<number | null>(null);
@@ -508,7 +512,7 @@ export function ModalTrilhas({
         </div>
 
         {/* Lista de Trilhas */}
-        <div className="flex-1 overflow-y-auto overflow-x-hidden p-4 custom-scrollbar">
+        <div ref={scrollContainerRef} className="flex-1 overflow-y-auto overflow-x-hidden p-4 custom-scrollbar">
           {loading && <div className="text-center italic text-zinc-500 mt-5">Carregando trilhas...</div>}
           {error && <div className="text-center italic text-red-500 mt-5">Erro: {error}</div>}
 

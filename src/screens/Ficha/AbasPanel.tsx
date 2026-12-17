@@ -4939,10 +4939,10 @@ return (
       ref={paneId === 'top' ? topPaneRef : bottomPaneRef}
       className="relative flex flex-1 flex-col min-h-0 text-zinc-100"
     >
-      {/* Barra de abas estilo navegador/computador */}
+      {/* Barra de abas estilo pasta/computador sobrepostas */}
       <div
         ref={paneId === 'top' ? topBarRef : bottomBarRef}
-        className={`relative z-20 flex flex-nowrap items-end overflow-x-auto gap-1 px-1 custom-scrollbar shrink-0 ${
+        className={`relative z-20 flex flex-nowrap items-end overflow-x-auto px-0.5 custom-scrollbar shrink-0 ${
           dropZoneTarget === paneId ? 'bg-green-950/20' : ''
         }`}
       >
@@ -4955,12 +4955,15 @@ return (
               type="button"
               onPointerDown={(e) => iniciarArrasteAba(e, aba, onSelectTab)}
               title="Arraste para reordenar ou mover para outro painel"
-              className={`relative shrink-0 flex-1 min-w-0 px-1.5 xl:px-2 text-[9.5px] xl:text-[10.5px] 2xl:text-[11px] font-bold uppercase tracking-tight xl:tracking-normal whitespace-nowrap text-center cursor-grab active:cursor-grabbing select-none rounded-t-[3px] transition-all duration-150 ${
+              style={!isActive ? { zIndex: tabs.length - idx } : undefined}
+              className={`relative shrink-0 flex-1 min-w-0 px-2 xl:px-2.5 text-[9.5px] xl:text-[10.5px] 2xl:text-[11px] font-bold uppercase tracking-tight xl:tracking-normal whitespace-nowrap text-center cursor-grab active:cursor-grabbing select-none rounded-none transition-all duration-150 ${
+                idx > 0 ? '-ml-1.5' : ''
+              } ${
                 isActive
-                  ? 'z-20 -mb-[1px] py-2 2xl:py-2.5 bg-[#0a0e0b] text-white phosphor-text border border-b-0 border-green-700/80 border-t-2 border-t-green-400 shadow-[0_-4px_14px_rgba(34,197,94,0.12)]'
-                  : 'z-10 mt-1.5 py-1.5 2xl:py-[7px] bg-[#050806]/85 text-zinc-400 hover:text-zinc-200 hover:bg-[#0c130e]/90 border border-b-0 border-green-950/80'
+                  ? 'z-30 -mb-[1px] py-2 2xl:py-2.5 bg-green-500 text-zinc-950 border border-b-0 border-green-400 shadow-[0_-4px_14px_rgba(34,197,94,0.28),-3px_0_8px_rgba(0,0,0,0.75),3px_0_8px_rgba(0,0,0,0.75)]'
+                  : 'mt-1.5 py-1.5 2xl:py-[7px] bg-[#080d0a] text-zinc-300 hover:z-20 hover:text-green-300 hover:bg-[#0e1711] border border-b-0 border-green-900/80 shadow-[-3px_0_6px_rgba(0,0,0,0.65)]'
               } ${draggingTab === aba ? 'opacity-35' : ''} ${
-                insertHover?.pane === paneId && insertHover.idx === idx && draggingTab !== aba ? '!bg-green-500/15 !text-green-300 !border-green-500/60' : ''
+                insertHover?.pane === paneId && insertHover.idx === idx && draggingTab !== aba ? '!bg-green-500/25 !text-green-200 !border-green-400' : ''
               }`}
             >
               {LABEL_ABA[aba]}

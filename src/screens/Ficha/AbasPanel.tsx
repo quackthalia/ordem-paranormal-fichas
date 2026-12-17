@@ -4956,23 +4956,23 @@ return (
               onPointerDown={(e) => iniciarArrasteAba(e, aba, onSelectTab)}
               title="Arraste para reordenar ou mover para outro painel"
               style={!isActive ? { zIndex: tabs.length - idx } : undefined}
-              className={`iris-folder-tab group relative shrink-0 flex-1 min-w-0 p-[1px] pb-0 cursor-grab active:cursor-grabbing select-none transition-all duration-150 ${
-                idx > 0 ? '-ml-3' : ''
+              className={`iris-folder-tab group relative shrink-0 flex-1 min-w-0 cursor-grab active:cursor-grabbing select-none transition-all duration-150 ${
+                idx > 0 ? '-ml-2' : ''
               } ${
                 isActive
-                  ? 'z-30 -mb-[2px] bg-green-400'
-                  : 'mt-1.5 bg-green-900/90 hover:z-20 hover:bg-green-600/80'
+                  ? 'z-30 -mb-[1px] bg-green-500'
+                  : 'mt-1 p-[1px] pb-0 bg-green-900/65 hover:z-20 hover:bg-green-600/75'
               } ${draggingTab === aba ? 'opacity-35' : ''} ${
                 insertHover?.pane === paneId && insertHover.idx === idx && draggingTab !== aba ? '!bg-green-400' : ''
               }`}
             >
               <span
-                className={`iris-folder-tab-inner flex w-full items-center justify-center whitespace-nowrap text-[9.5px] xl:text-[10.5px] 2xl:text-[11px] font-bold uppercase tracking-tight xl:tracking-normal transition-colors duration-150 ${
-                  idx > 0 ? 'pl-3.5 pr-4' : 'pl-2.5 pr-4'
+                className={`iris-folder-tab-inner flex w-full items-center justify-center whitespace-nowrap text-[9.5px] xl:text-[10px] 2xl:text-[11px] font-bold uppercase tracking-tight xl:tracking-normal transition-colors duration-150 ${
+                  idx > 0 ? 'pl-3 pr-3.5' : 'pl-2 pr-3.5'
                 } ${
                   isActive
-                    ? 'py-2 2xl:py-2.5 bg-green-500 text-zinc-950 font-extrabold'
-                    : 'py-1.5 2xl:py-[7px] bg-[#070b08] text-zinc-300 group-hover:text-green-300 group-hover:bg-[#0d1610]'
+                    ? 'py-[7px] 2xl:py-[9px] bg-green-500 text-zinc-950 font-extrabold'
+                    : 'py-[5px] 2xl:py-[6px] bg-[#070b08] text-zinc-400 group-hover:text-green-300 group-hover:bg-[#0d1610]'
                 } ${
                   insertHover?.pane === paneId && insertHover.idx === idx && draggingTab !== aba ? '!bg-green-950/80 !text-green-200' : ''
                 }`}
@@ -5003,7 +5003,7 @@ return (
 
       {/* Corpo do painel conectado continuamente à aba ativa */}
       <div
-        className={`relative z-10 iris-frame iris-right-panel !rounded-t-none !border-t-2 !border-t-green-500 flex flex-1 flex-col min-h-0 p-2.5 sm:p-3 xl:p-4 transition-colors ${
+        className={`relative z-10 iris-frame iris-right-panel !rounded-t-none !border-t !border-t-green-500/80 flex flex-1 flex-col min-h-0 p-2.5 sm:p-3 xl:p-4 transition-colors ${
           dropZoneTarget === paneId ? '!border-green-500/80 ring-1 ring-green-500/40' : ''
         }`}
       >

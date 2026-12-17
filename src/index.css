@@ -514,12 +514,11 @@ body:has(.fixed.inset-0) {
     14px 2px, 2px 14px;
 }
 
-/* Abas estilo pasta/fichário I.R.I.S. com quina superior direita chanfrada e sobreposição */
+/* Abas estilo pasta/fichário I.R.I.S. com quina superior direita chanfrada e sobreposição limpa */
 .iris-folder-tab {
-  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
-  filter: drop-shadow(-3px 0 4px rgba(0, 0, 0, 0.72));
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
 }
 
 .iris-folder-tab-inner {
-  clip-path: polygon(0 0, calc(100% - 11px) 0, 100% 11px, 100% 100%, 0 100%);
+  clip-path: polygon(0 0, calc(100% - 9.5px) 0, 100% 9.5px, 100% 100%, 0 100%);
 }

@@ -4937,32 +4937,36 @@ return (
   ) => (
     <div
       ref={paneId === 'top' ? topPaneRef : bottomPaneRef}
-      className={`relative iris-frame iris-right-panel flex flex-1 flex-col min-h-0 p-2.5 sm:p-3 xl:p-4 text-zinc-100 transition-colors ${
-        dropZoneTarget === paneId ? '!border-green-500/80 ring-1 ring-green-500/40' : ''
-      }`}
+      className="relative flex flex-1 flex-col min-h-0 text-zinc-100"
     >
+      {/* Barra de abas estilo navegador/computador */}
       <div
         ref={paneId === 'top' ? topBarRef : bottomBarRef}
-        className={`mb-3 flex flex-nowrap items-center overflow-x-auto gap-x-0 sm:gap-x-0.5 xl:gap-x-1 border-b border-green-950/80 custom-scrollbar pb-1 shrink-0 ${
-          dropZoneTarget === paneId ? 'bg-green-950/20 rounded-t' : ''
+        className={`relative z-20 flex flex-nowrap items-end overflow-x-auto gap-1 px-1 custom-scrollbar shrink-0 ${
+          dropZoneTarget === paneId ? 'bg-green-950/20' : ''
         }`}
       >
-        {tabs.map((aba, idx) => (
-          <button
-            key={aba}
-            data-aba-idx={idx}
-            type="button"
-            onPointerDown={(e) => iniciarArrasteAba(e, aba, onSelectTab)}
-            title="Arraste para reordenar ou mover para outro painel"
-            className={`shrink-0 px-0.5 xl:px-1 py-1.5 2xl:py-2 text-[9.5px] xl:text-[10.5px] 2xl:text-xs font-bold uppercase tracking-tighter xl:tracking-tight 2xl:tracking-normal transition-colors whitespace-nowrap flex-1 text-center cursor-grab active:cursor-grabbing select-none ${
-              activeTab === aba ? 'border-b-2 border-green-500 text-white phosphor-text' : 'border-b-2 border-transparent text-zinc-300 hover:text-white'
-            } ${draggingTab === aba ? 'opacity-35' : ''} ${
-              insertHover?.pane === paneId && insertHover.idx === idx && draggingTab !== aba ? 'bg-green-500/10 text-green-300 rounded-t' : ''
-            }`}
-          >
-            {LABEL_ABA[aba]}
-          </button>
-        ))}
+        {tabs.map((aba, idx) => {
+          const isActive = activeTab === aba;
+          return (
+            <button
+              key={aba}
+              data-aba-idx={idx}
+              type="button"
+              onPointerDown={(e) => iniciarArrasteAba(e, aba, onSelectTab)}
+              title="Arraste para reordenar ou mover para outro painel"
+              className={`relative shrink-0 flex-1 min-w-0 px-1.5 xl:px-2 text-[9.5px] xl:text-[10.5px] 2xl:text-[11px] font-bold uppercase tracking-tight xl:tracking-normal whitespace-nowrap text-center cursor-grab active:cursor-grabbing select-none rounded-t-[3px] transition-all duration-150 ${
+                isActive
+                  ? 'z-20 -mb-[1px] py-2 2xl:py-2.5 bg-[#0a0e0b] text-white phosphor-text border border-b-0 border-green-700/80 border-t-2 border-t-green-400 shadow-[0_-4px_14px_rgba(34,197,94,0.12)]'
+                  : 'z-10 mt-1.5 py-1.5 2xl:py-[7px] bg-[#050806]/85 text-zinc-400 hover:text-zinc-200 hover:bg-[#0c130e]/90 border border-b-0 border-green-950/80'
+              } ${draggingTab === aba ? 'opacity-35' : ''} ${
+                insertHover?.pane === paneId && insertHover.idx === idx && draggingTab !== aba ? '!bg-green-500/15 !text-green-300 !border-green-500/60' : ''
+              }`}
+            >
+              {LABEL_ABA[aba]}
+            </button>
+          );
+        })}
         {paneId === 'bottom' && (
           <button
             type="button"
@@ -4975,15 +4979,22 @@ return (
               }));
             }}
             title="Reagrupar abas no painel principal"
-            className="ml-1 shrink-0 rounded px-1.5 py-1 text-[10px] font-bold text-zinc-500 hover:bg-zinc-800 hover:text-zinc-200 transition"
+            className="mb-1 ml-1 shrink-0 rounded px-1.5 py-1 text-[10px] font-bold text-zinc-500 hover:bg-zinc-800 hover:text-zinc-200 transition"
           >
             ↥
           </button>
         )}
       </div>
 
-      <div className={`mt-1 flex flex-1 flex-col min-h-0 ${draggingTab ? 'pointer-events-none select-none' : ''}`}>
-        {renderAbaConteudo(activeTab)}
+      {/* Corpo do painel conectado à aba ativa */}
+      <div
+        className={`relative z-10 iris-frame iris-right-panel flex flex-1 flex-col min-h-0 p-2.5 sm:p-3 xl:p-4 transition-colors ${
+          dropZoneTarget === paneId ? '!border-green-500/80 ring-1 ring-green-500/40' : ''
+        }`}
+      >
+        <div className={`flex flex-1 flex-col min-h-0 ${draggingTab ? 'pointer-events-none select-none' : ''}`}>
+          {renderAbaConteudo(activeTab)}
+        </div>
       </div>
     </div>
   );

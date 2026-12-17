@@ -17,7 +17,10 @@ export const CharacterHeader: React.FC = React.memo(() => {
     setFotoPersonagem,
   } = rpg;
   const origemNome = origensHook.origemSelecionada?.Nome || '';
-  const trilhaNome = trilhasHook.trilhaSelecionada?.Nome_Trilha || '';
+  const trilhaNomeRaw = trilhasHook.trilhaSelecionada?.Nome_Trilha || '';
+  const trilhaNome = /^agente\s+perf?orm[aá]tico$/i.test(trilhaNomeRaw.trim())
+    ? 'Performático'
+    : trilhaNomeRaw;
   const classeComTrilha = [classe, trilhaNome].filter(Boolean).join(' ');
 
   const [modalOrigemAberto, setModalOrigemAberto] = useState(false);

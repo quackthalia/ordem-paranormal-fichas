@@ -160,20 +160,20 @@ export const CharacterHeader: React.FC = React.memo(() => {
       </div>
 
       {/* Bloco verde único fino (mesma altura das abas): Nome | Classe • Origem | Jogador */}
-      <div className="flex flex-1 flex-wrap sm:flex-nowrap items-center gap-x-3 gap-y-1 min-h-[36px] bg-green-500 px-3 py-1 text-zinc-950 min-w-0">
-        {/* Nome do Personagem */}
+      <div className="flex flex-1 flex-wrap sm:flex-nowrap items-center gap-x-2.5 gap-y-1 min-h-[36px] bg-green-500 px-3 py-1 text-zinc-950 min-w-0">
+        {/* Nome do Personagem (largura compacta para dar folga à Origem) */}
         <input
           type="text"
           placeholder="Nome do Personagem"
           value={localNomePersonagem}
           onChange={e => setLocalNomePersonagem(e.target.value)}
           onBlur={() => setNomePersonagem(localNomePersonagem)}
-          className="flex-[1.2] min-w-[110px] bg-transparent text-sm font-extrabold tracking-tight text-zinc-950 placeholder:text-zinc-950/45 outline-none focus:bg-black/10 px-1 py-0.5 transition-colors"
+          className="w-32 sm:w-36 xl:w-44 shrink-0 bg-transparent text-sm font-extrabold tracking-tight text-zinc-950 placeholder:text-zinc-950/45 outline-none focus:bg-black/10 px-1 py-0.5 transition-colors"
         />
 
         <span className="hidden sm:block h-4 w-px bg-zinc-950/25 shrink-0" aria-hidden="true" />
 
-        {/* Classe • Origem + Trocar */}
+        {/* Classe • Origem + Trocar (ocupa o espaço principal para não cortar origens longas) */}
         <div className="flex flex-1 items-center gap-1.5 min-w-0">
           <input
             key={`classe-${classe || ''}`}
@@ -181,7 +181,7 @@ export const CharacterHeader: React.FC = React.memo(() => {
             defaultValue={classe || ''}
             placeholder="Classe"
             size={Math.max(6, (classe || 'Classe').length)}
-            className="w-auto max-w-[115px] bg-transparent text-[11px] font-bold uppercase tracking-wider text-zinc-950/90 placeholder:text-zinc-950/45 outline-none focus:bg-black/10 px-0.5 transition-colors"
+            className="w-auto max-w-[105px] shrink-0 bg-transparent text-[11px] font-bold uppercase tracking-wider text-zinc-950/90 placeholder:text-zinc-950/45 outline-none focus:bg-black/10 px-0.5 transition-colors"
           />
           <span className="text-zinc-950/45 font-bold select-none shrink-0">•</span>
           <input
@@ -189,7 +189,7 @@ export const CharacterHeader: React.FC = React.memo(() => {
             type="text"
             defaultValue={origemNome}
             placeholder="Origem"
-            className="flex-1 min-w-[70px] bg-transparent text-[11px] font-bold uppercase tracking-wider text-zinc-950/90 placeholder:text-zinc-950/45 outline-none focus:bg-black/10 px-0.5 transition-colors"
+            className="flex-1 min-w-[110px] bg-transparent text-[11px] font-bold uppercase tracking-wider text-zinc-950/90 placeholder:text-zinc-950/45 outline-none focus:bg-black/10 px-0.5 transition-colors"
           />
           <button
             onClick={() => setModalOrigemAberto(true)}
@@ -203,7 +203,7 @@ export const CharacterHeader: React.FC = React.memo(() => {
         <span className="hidden sm:block h-4 w-px bg-zinc-950/25 shrink-0" aria-hidden="true" />
 
         {/* Jogador */}
-        <div className="flex items-center gap-1.5 shrink-0">
+        <div className="flex items-center gap-1 shrink-0">
           <span className="font-mono text-[8.5px] font-bold uppercase tracking-wider text-zinc-950/65 select-none">
             Jogador
           </span>
@@ -213,7 +213,7 @@ export const CharacterHeader: React.FC = React.memo(() => {
             value={localNomeJogador}
             onChange={e => setLocalNomeJogador(e.target.value)}
             onBlur={() => setNomeJogador(localNomeJogador)}
-            className="w-24 sm:w-28 bg-transparent text-right text-xs font-bold text-zinc-950 placeholder:text-zinc-950/45 outline-none focus:bg-black/10 px-1 transition-colors"
+            className="w-20 sm:w-24 bg-transparent text-right text-xs font-bold text-zinc-950 placeholder:text-zinc-950/45 outline-none focus:bg-black/10 px-1 transition-colors"
           />
         </div>
       </div>

@@ -21,7 +21,7 @@ export const CharacterHeader: React.FC = React.memo(() => {
   const [modalFotoAberto, setModalFotoAberto] = useState(false);
   const [localNomePersonagem, setLocalNomePersonagem] = useState(nomePersonagem || '');
   const [localNomeJogador, setLocalNomeJogador] = useState(nomeJogador || '');
-  const [localClasse, setLocalClasse] = useState(classe || '');
+  const [localOrigem, setLocalOrigem] = useState(origemNome);
   const avatarInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -33,8 +33,8 @@ export const CharacterHeader: React.FC = React.memo(() => {
   }, [nomeJogador]);
 
   useEffect(() => {
-    setLocalClasse(classe || '');
-  }, [classe]);
+    setLocalOrigem(origemNome);
+  }, [origemNome]);
 
   useEffect(() => {
     const t = setTimeout(() => {
@@ -191,21 +191,21 @@ export const CharacterHeader: React.FC = React.memo(() => {
           </div>
         </div>
 
-        {/* Linha 2: Classe // Origem + Trocar */}
+        {/* Linha 2: Origem // Classe + Trocar */}
         <div className="flex items-center gap-2 pt-1 min-w-0">
-          <div className="inline-grid items-center shrink-0 max-w-[140px]">
+          <div className="inline-grid items-center min-w-0 max-w-[70%]">
             <span
               aria-hidden="true"
-              className="invisible col-start-1 row-start-1 whitespace-pre text-[11px] font-bold uppercase tracking-wider px-0.5 leading-tight"
+              className="invisible col-start-1 row-start-1 whitespace-pre truncate text-[11px] font-bold uppercase tracking-wider px-0.5 leading-tight"
             >
-              {localClasse || 'Classe'}
+              {localOrigem || 'Origem'}
             </span>
             <input
               type="text"
               size={1}
-              value={localClasse}
-              onChange={e => setLocalClasse(e.target.value)}
-              placeholder="Classe"
+              value={localOrigem}
+              onChange={e => setLocalOrigem(e.target.value)}
+              placeholder="Origem"
               className="col-start-1 row-start-1 w-full min-w-0 bg-transparent text-[11px] font-bold uppercase tracking-wider text-zinc-950/90 placeholder:text-zinc-950/45 outline-none focus:bg-black/10 px-0.5 transition-colors leading-tight"
             />
           </div>
@@ -213,10 +213,10 @@ export const CharacterHeader: React.FC = React.memo(() => {
             //
           </span>
           <input
-            key={`origem-${origemNome}`}
+            key={`classe-${classe || ''}`}
             type="text"
-            defaultValue={origemNome}
-            placeholder="Origem"
+            defaultValue={classe || ''}
+            placeholder="Classe"
             className="flex-1 min-w-0 bg-transparent text-[11px] font-bold uppercase tracking-wider text-zinc-950/90 placeholder:text-zinc-950/45 outline-none focus:bg-black/10 px-0.5 transition-colors leading-tight"
           />
           <button

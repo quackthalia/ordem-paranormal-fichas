@@ -167,7 +167,7 @@ export const CharacterHeader: React.FC = React.memo(() => {
       {/* Bloco verde compacto de 2 linhas (alinhado ao topo da aba lateral): Nome + Jogador / Classe • Origem */}
       <div className="flex flex-1 flex-col justify-center h-[56px] bg-green-500 px-3.5 py-1 text-zinc-950 min-w-0">
         {/* Linha 1: Nome do Personagem + Jogador */}
-        <div className="flex items-baseline justify-between gap-3 border-b border-zinc-950/20 pb-1.5 min-w-0">
+        <div className="flex items-baseline justify-between gap-3 border-b border-zinc-950/20 pb-1 min-w-0">
           <input
             type="text"
             placeholder="Nome do Personagem"
@@ -192,7 +192,7 @@ export const CharacterHeader: React.FC = React.memo(() => {
         </div>
 
         {/* Linha 2: Classe // Origem + Trocar */}
-        <div className="flex items-center gap-2 pt-1.5 min-w-0">
+        <div className="flex items-center gap-2 pt-1 min-w-0">
           <div className="inline-grid items-center shrink-0 max-w-[140px]">
             <span
               aria-hidden="true"

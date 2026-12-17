@@ -198,7 +198,7 @@ export function usePericias(
     // Regras de treinamento/bônus para quem já tinha
     const regrasTreino = [40, 41, 44, 45, 68];
     // Regras de bônus fixo
-    const regrasBonusFixo = [4, 9, 46, 47, 49, 50, 52, 55, 56, 57, 58, 2601, 2602];
+    const regrasBonusFixo = [9, 46, 47, 49, 50, 52, 55, 56, 57, 58, 2601, 2602];
     
     if (regrasTreino.some(r => regrasAutomaticasAtivas?.has(r)) || regrasBonusFixo.some(r => regrasAutomaticasAtivas?.has(r))) {
       todosPoderesComRegra.forEach(poder => {
@@ -245,14 +245,8 @@ export function usePericias(
           }
         }
 
-        // Regra 4: Reflexos Defensivos e Precognição dão +2 em testes de resistência (Fortitude, Reflexos, Vontade)
-        // Patrulha (origem Policial) dá apenas +2 em Defesa
-        if (codigoRegra === 4 && idSlot !== 'origem_poder' && !nomePoder?.toLowerCase().includes('patrulha')) {
-          bonus['Fortitude'] = (bonus['Fortitude'] || 0) + 2;
-          bonus['Reflexos'] = (bonus['Reflexos'] || 0) + 2;
-          bonus['Vontade'] = (bonus['Vontade'] || 0) + 2;
-        }
-        
+        // Regra 4 (Reflexos Defensivos / Precognição / Patrulha) aplica apenas +2 em Defesa (testes de resistência não somam diretamente nas perícias)
+
         // Regra 44 sempre dá +INT em Intuição, independentemente da perícia do poder
         if (codigoRegra === 44) {
           bonus['Intuição'] = (bonus['Intuição'] || 0) + atributos.INT;

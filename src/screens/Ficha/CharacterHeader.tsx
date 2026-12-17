@@ -129,11 +129,11 @@ export const CharacterHeader: React.FC = React.memo(() => {
         </div>
       )}
 
-      {/* Avatar do Personagem — mesma altura compacta da barra */}
+      {/* Avatar do Personagem — altura adaptada exatamente ao bloco verde de 2 linhas */}
       <div
         onClick={() => setModalFotoAberto(true)}
         title="Clique para visualizar ou alterar a foto do agente"
-        className="h-[36px] w-[36px] shrink-0 overflow-hidden bg-[#060907] border border-green-500/70 hover:border-green-400 flex items-center justify-center relative group cursor-pointer transition-colors"
+        className="h-[56px] w-[56px] shrink-0 overflow-hidden bg-[#060907] border border-green-500/70 hover:border-green-400 flex items-center justify-center relative group cursor-pointer transition-colors"
       >
         {fotoPersonagem ? (
           <img
@@ -143,7 +143,7 @@ export const CharacterHeader: React.FC = React.memo(() => {
           />
         ) : (
           <svg
-            className="h-5 w-5 text-green-500/50 transition group-hover:text-green-400"
+            className="h-8 w-8 text-green-500/50 transition group-hover:text-green-400"
             fill="currentColor"
             viewBox="0 0 24 24"
           >
@@ -159,29 +159,42 @@ export const CharacterHeader: React.FC = React.memo(() => {
         />
       </div>
 
-      {/* Bloco verde único fino (mesma altura das abas): Nome | Classe • Origem | Jogador */}
-      <div className="flex flex-1 flex-wrap sm:flex-nowrap items-center gap-x-2.5 gap-y-1 min-h-[36px] bg-green-500 px-3 py-1 text-zinc-950 min-w-0">
-        {/* Nome do Personagem (largura compacta para dar folga à Origem) */}
-        <input
-          type="text"
-          placeholder="Nome do Personagem"
-          value={localNomePersonagem}
-          onChange={e => setLocalNomePersonagem(e.target.value)}
-          onBlur={() => setNomePersonagem(localNomePersonagem)}
-          className="w-32 sm:w-36 xl:w-44 shrink-0 bg-transparent text-sm font-extrabold tracking-tight text-zinc-950 placeholder:text-zinc-950/45 outline-none focus:bg-black/10 px-1 py-0.5 transition-colors"
-        />
+      {/* Bloco verde compacto de 2 linhas (alinhado ao topo da aba lateral): Nome + Jogador / Classe • Origem */}
+      <div className="flex flex-1 flex-col justify-center h-[56px] bg-green-500 px-3.5 py-1 text-zinc-950 min-w-0">
+        {/* Linha 1: Nome do Personagem + Jogador */}
+        <div className="flex items-baseline justify-between gap-3 border-b border-zinc-950/20 pb-0.5 min-w-0">
+          <input
+            type="text"
+            placeholder="Nome do Personagem"
+            value={localNomePersonagem}
+            onChange={e => setLocalNomePersonagem(e.target.value)}
+            onBlur={() => setNomePersonagem(localNomePersonagem)}
+            className="flex-1 min-w-0 bg-transparent text-sm sm:text-[15px] font-extrabold tracking-tight text-zinc-950 placeholder:text-zinc-950/45 outline-none focus:bg-black/10 px-0.5 transition-colors leading-tight"
+          />
+          <div className="flex items-baseline gap-1.5 shrink-0">
+            <span className="font-mono text-[8.5px] font-bold uppercase tracking-wider text-zinc-950/65 select-none">
+              Jogador
+            </span>
+            <input
+              type="text"
+              placeholder="Seu Nome"
+              value={localNomeJogador}
+              onChange={e => setLocalNomeJogador(e.target.value)}
+              onBlur={() => setNomeJogador(localNomeJogador)}
+              className="w-24 sm:w-32 bg-transparent text-right text-xs font-bold text-zinc-950 placeholder:text-zinc-950/45 outline-none focus:bg-black/10 px-1 transition-colors leading-tight"
+            />
+          </div>
+        </div>
 
-        <span className="hidden sm:block h-4 w-px bg-zinc-950/25 shrink-0" aria-hidden="true" />
-
-        {/* Classe • Origem + Trocar (ocupa o espaço principal para não cortar origens longas) */}
-        <div className="flex flex-1 items-center gap-1.5 min-w-0">
+        {/* Linha 2: Classe • Origem + Trocar */}
+        <div className="flex items-center gap-1.5 pt-0.5 min-w-0">
           <input
             key={`classe-${classe || ''}`}
             type="text"
             defaultValue={classe || ''}
             placeholder="Classe"
             size={Math.max(6, (classe || 'Classe').length)}
-            className="w-auto max-w-[105px] shrink-0 bg-transparent text-[11px] font-bold uppercase tracking-wider text-zinc-950/90 placeholder:text-zinc-950/45 outline-none focus:bg-black/10 px-0.5 transition-colors"
+            className="w-auto max-w-[130px] shrink-0 bg-transparent text-[11px] font-bold uppercase tracking-wider text-zinc-950/90 placeholder:text-zinc-950/45 outline-none focus:bg-black/10 px-0.5 transition-colors leading-tight"
           />
           <span className="text-zinc-950/45 font-bold select-none shrink-0">•</span>
           <input
@@ -189,7 +202,7 @@ export const CharacterHeader: React.FC = React.memo(() => {
             type="text"
             defaultValue={origemNome}
             placeholder="Origem"
-            className="flex-1 min-w-[110px] bg-transparent text-[11px] font-bold uppercase tracking-wider text-zinc-950/90 placeholder:text-zinc-950/45 outline-none focus:bg-black/10 px-0.5 transition-colors"
+            className="flex-1 min-w-0 bg-transparent text-[11px] font-bold uppercase tracking-wider text-zinc-950/90 placeholder:text-zinc-950/45 outline-none focus:bg-black/10 px-0.5 transition-colors leading-tight"
           />
           <button
             onClick={() => setModalOrigemAberto(true)}
@@ -198,23 +211,6 @@ export const CharacterHeader: React.FC = React.memo(() => {
           >
             Trocar
           </button>
-        </div>
-
-        <span className="hidden sm:block h-4 w-px bg-zinc-950/25 shrink-0" aria-hidden="true" />
-
-        {/* Jogador */}
-        <div className="flex items-center gap-1 shrink-0">
-          <span className="font-mono text-[8.5px] font-bold uppercase tracking-wider text-zinc-950/65 select-none">
-            Jogador
-          </span>
-          <input
-            type="text"
-            placeholder="Seu Nome"
-            value={localNomeJogador}
-            onChange={e => setLocalNomeJogador(e.target.value)}
-            onBlur={() => setNomeJogador(localNomeJogador)}
-            className="w-20 sm:w-24 bg-transparent text-right text-xs font-bold text-zinc-950 placeholder:text-zinc-950/45 outline-none focus:bg-black/10 px-1 transition-colors"
-          />
         </div>
       </div>
     </div>

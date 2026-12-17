@@ -129,11 +129,11 @@ export const CharacterHeader: React.FC = React.memo(() => {
         </div>
       )}
 
-      {/* Avatar do Personagem (fora das faixas verdes, alinhado à altura do grid) */}
+      {/* Avatar do Personagem */}
       <div
         onClick={() => setModalFotoAberto(true)}
         title="Clique para visualizar ou alterar a foto do agente"
-        className="h-[62px] w-[62px] shrink-0 overflow-hidden bg-[#060907] border border-green-700/70 hover:border-green-400 shadow-md flex items-center justify-center relative group cursor-pointer transition-colors"
+        className="h-16 w-16 shrink-0 overflow-hidden bg-[#060907] border border-green-500/70 hover:border-green-400 shadow-md flex items-center justify-center relative group cursor-pointer transition-colors"
       >
         {fotoPersonagem ? (
           <img
@@ -143,7 +143,7 @@ export const CharacterHeader: React.FC = React.memo(() => {
           />
         ) : (
           <svg
-            className="h-8 w-8 text-green-500/45 transition group-hover:text-green-400"
+            className="h-9 w-9 text-green-500/45 transition group-hover:text-green-400"
             fill="currentColor"
             viewBox="0 0 24 24"
           >
@@ -159,75 +159,58 @@ export const CharacterHeader: React.FC = React.memo(() => {
         />
       </div>
 
-      {/* Info Grid — 4 faixas finas de terminal (verde com texto preto) */}
-      <div className="grid flex-1 grid-cols-1 sm:grid-cols-2 gap-1.5 min-w-0">
-        {/* Personagem */}
-        <div className="iris-agent-banner flex items-center gap-2 px-2.5 py-1 min-w-0">
-          <span className="font-mono text-[9px] font-bold uppercase tracking-[0.12em] text-zinc-950/70 shrink-0 select-none">
-            Personagem
-          </span>
-          <span className="text-zinc-950/35 text-[10px] font-mono select-none">//</span>
+      {/* Bloco verde único e limpo: Nome + Jogador em cima, Classe + Origem juntos embaixo */}
+      <div className="flex flex-1 flex-col justify-center min-h-[64px] bg-green-500 px-4 py-2 text-zinc-950 min-w-0">
+        {/* Linha 1: Nome do Personagem + Jogador */}
+        <div className="flex items-baseline justify-between gap-4 border-b border-zinc-950/20 pb-1 min-w-0">
           <input
             type="text"
-            placeholder="Nome"
+            placeholder="Nome do Personagem"
             value={localNomePersonagem}
             onChange={e => setLocalNomePersonagem(e.target.value)}
             onBlur={() => setNomePersonagem(localNomePersonagem)}
-            className="flex-1 min-w-0 bg-transparent text-xs font-extrabold text-zinc-950 placeholder:text-zinc-950/45 outline-none focus:bg-black/10 px-1 py-0.5 transition-colors"
+            className="flex-1 min-w-0 bg-transparent text-base sm:text-lg font-extrabold tracking-tight text-zinc-950 placeholder:text-zinc-950/45 outline-none focus:bg-black/10 px-0.5 transition-colors leading-tight"
           />
+          <div className="flex items-baseline gap-1.5 shrink-0">
+            <span className="font-mono text-[9px] font-bold uppercase tracking-wider text-zinc-950/65 select-none">
+              Jogador
+            </span>
+            <input
+              type="text"
+              placeholder="Seu Nome"
+              value={localNomeJogador}
+              onChange={e => setLocalNomeJogador(e.target.value)}
+              onBlur={() => setNomeJogador(localNomeJogador)}
+              className="w-28 sm:w-36 bg-transparent text-right text-xs font-bold text-zinc-950 placeholder:text-zinc-950/45 outline-none focus:bg-black/10 px-1 transition-colors"
+            />
+          </div>
         </div>
 
-        {/* Jogador */}
-        <div className="iris-agent-banner flex items-center gap-2 px-2.5 py-1 min-w-0">
-          <span className="font-mono text-[9px] font-bold uppercase tracking-[0.12em] text-zinc-950/70 shrink-0 select-none">
-            Jogador
-          </span>
-          <span className="text-zinc-950/35 text-[10px] font-mono select-none">//</span>
-          <input
-            type="text"
-            placeholder="Seu Nome"
-            value={localNomeJogador}
-            onChange={e => setLocalNomeJogador(e.target.value)}
-            onBlur={() => setNomeJogador(localNomeJogador)}
-            className="flex-1 min-w-0 bg-transparent text-xs font-extrabold text-zinc-950 placeholder:text-zinc-950/45 outline-none focus:bg-black/10 px-1 py-0.5 transition-colors"
-          />
-        </div>
-
-        {/* Origem */}
-        <div className="iris-agent-banner flex items-center gap-2 px-2.5 py-1 min-w-0 relative">
-          <span className="font-mono text-[9px] font-bold uppercase tracking-[0.12em] text-zinc-950/70 shrink-0 select-none">
-            Origem
-          </span>
-          <span className="text-zinc-950/35 text-[10px] font-mono select-none">//</span>
-          <input
-            key={`origem-${origemNome}`}
-            type="text"
-            defaultValue={origemNome}
-            placeholder="Sua Origem"
-            className="flex-1 min-w-0 bg-transparent text-xs font-extrabold text-zinc-950 placeholder:text-zinc-950/45 outline-none focus:bg-black/10 px-1 py-0.5 transition-colors"
-          />
-          <button
-            onClick={() => setModalOrigemAberto(true)}
-            className="shrink-0 bg-zinc-950 hover:bg-zinc-900 text-green-400 hover:text-green-300 px-1.5 py-[2px] font-mono text-[9px] font-bold uppercase tracking-wider transition cursor-pointer"
-            title="Mudar Origem"
-          >
-            Trocar
-          </button>
-        </div>
-
-        {/* Classe */}
-        <div className="iris-agent-banner flex items-center gap-2 px-2.5 py-1 min-w-0">
-          <span className="font-mono text-[9px] font-bold uppercase tracking-[0.12em] text-zinc-950/70 shrink-0 select-none">
-            Classe
-          </span>
-          <span className="text-zinc-950/35 text-[10px] font-mono select-none">//</span>
+        {/* Linha 2: Classe e Origem juntos */}
+        <div className="flex items-center gap-2 pt-1 min-w-0">
           <input
             key={`classe-${classe || ''}`}
             type="text"
             defaultValue={classe || ''}
-            placeholder="Sua Classe"
-            className="flex-1 min-w-0 bg-transparent text-xs font-extrabold text-zinc-950 placeholder:text-zinc-950/45 outline-none focus:bg-black/10 px-1 py-0.5 transition-colors"
+            placeholder="Classe"
+            size={Math.max(6, (classe || 'Classe').length)}
+            className="w-auto max-w-[140px] bg-transparent text-xs font-bold uppercase tracking-wider text-zinc-950/90 placeholder:text-zinc-950/45 outline-none focus:bg-black/10 px-0.5 transition-colors"
           />
+          <span className="text-zinc-950/45 font-bold select-none">•</span>
+          <input
+            key={`origem-${origemNome}`}
+            type="text"
+            defaultValue={origemNome}
+            placeholder="Origem"
+            className="flex-1 min-w-0 bg-transparent text-xs font-bold uppercase tracking-wider text-zinc-950/90 placeholder:text-zinc-950/45 outline-none focus:bg-black/10 px-0.5 transition-colors"
+          />
+          <button
+            onClick={() => setModalOrigemAberto(true)}
+            className="shrink-0 bg-zinc-950 hover:bg-zinc-900 text-green-400 hover:text-green-300 px-2 py-[2px] font-mono text-[9px] font-bold uppercase tracking-wider transition cursor-pointer"
+            title="Mudar Origem"
+          >
+            Trocar
+          </button>
         </div>
       </div>
     </div>

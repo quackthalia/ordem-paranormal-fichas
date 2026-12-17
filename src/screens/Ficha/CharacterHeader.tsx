@@ -18,9 +18,12 @@ export const CharacterHeader: React.FC = React.memo(() => {
   } = rpg;
   const origemNome = origensHook.origemSelecionada?.Nome || '';
   const trilhaNomeRaw = trilhasHook.trilhaSelecionada?.Nome_Trilha || '';
-  const trilhaNome = /^agente\s+perf?orm[aá]tico$/i.test(trilhaNomeRaw.trim())
+  const trilhaTrim = trilhaNomeRaw.trim();
+  const trilhaNome = /^agente\s+perf?orm[aá]tico$/i.test(trilhaTrim)
     ? 'Performático'
-    : trilhaNomeRaw;
+    : /^jaleco\s+branco$/i.test(trilhaTrim)
+      ? 'de Jaleco Branco'
+      : trilhaNomeRaw;
   const classeComTrilha = [classe, trilhaNome].filter(Boolean).join(' ');
 
   const [modalOrigemAberto, setModalOrigemAberto] = useState(false);

@@ -288,6 +288,11 @@ body:has(.fixed.inset-0) {
     11px 1.5px, 1.5px 11px;
 }
 
+/* Painel direito de abas: sem cantoneiras nos cantos para não colidir com a linha verde superior */
+.iris-right-panel {
+  background-image: none;
+}
+
 /* Textos mais brancos e legíveis na coluna da direita */
 .iris-right-panel .text-zinc-300 {
   color: #f4f4f5;

@@ -8,6 +8,7 @@ export const CharacterHeader: React.FC = React.memo(() => {
   const {
     classe,
     origensHook,
+    trilhasHook,
     nomePersonagem,
     setNomePersonagem,
     nomeJogador,
@@ -16,6 +17,8 @@ export const CharacterHeader: React.FC = React.memo(() => {
     setFotoPersonagem,
   } = rpg;
   const origemNome = origensHook.origemSelecionada?.Nome || '';
+  const trilhaNome = trilhasHook.trilhaSelecionada?.Nome_Trilha || '';
+  const classeComTrilha = [classe, trilhaNome].filter(Boolean).join(' ');
 
   const [modalOrigemAberto, setModalOrigemAberto] = useState(false);
   const [modalFotoAberto, setModalFotoAberto] = useState(false);
@@ -213,9 +216,9 @@ export const CharacterHeader: React.FC = React.memo(() => {
             //
           </span>
           <input
-            key={`classe-${classe || ''}`}
+            key={`classe-trilha-${classeComTrilha}`}
             type="text"
-            defaultValue={classe || ''}
+            defaultValue={classeComTrilha}
             placeholder="Classe"
             className="flex-1 min-w-0 bg-transparent text-[11px] font-bold uppercase tracking-wider text-zinc-950/90 placeholder:text-zinc-950/45 outline-none focus:bg-black/10 px-0.5 transition-colors leading-tight"
           />

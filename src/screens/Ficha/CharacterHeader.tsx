@@ -21,6 +21,7 @@ export const CharacterHeader: React.FC = React.memo(() => {
   const [modalFotoAberto, setModalFotoAberto] = useState(false);
   const [localNomePersonagem, setLocalNomePersonagem] = useState(nomePersonagem || '');
   const [localNomeJogador, setLocalNomeJogador] = useState(nomeJogador || '');
+  const [localClasse, setLocalClasse] = useState(classe || '');
   const avatarInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -30,6 +31,10 @@ export const CharacterHeader: React.FC = React.memo(() => {
   useEffect(() => {
     setLocalNomeJogador(nomeJogador || '');
   }, [nomeJogador]);
+
+  useEffect(() => {
+    setLocalClasse(classe || '');
+  }, [classe]);
 
   useEffect(() => {
     const t = setTimeout(() => {
@@ -186,17 +191,27 @@ export const CharacterHeader: React.FC = React.memo(() => {
           </div>
         </div>
 
-        {/* Linha 2: Classe • Origem + Trocar */}
-        <div className="flex items-center gap-1.5 pt-0.5 min-w-0">
-          <input
-            key={`classe-${classe || ''}`}
-            type="text"
-            defaultValue={classe || ''}
-            placeholder="Classe"
-            size={Math.max(6, (classe || 'Classe').length)}
-            className="w-auto max-w-[130px] shrink-0 bg-transparent text-[11px] font-bold uppercase tracking-wider text-zinc-950/90 placeholder:text-zinc-950/45 outline-none focus:bg-black/10 px-0.5 transition-colors leading-tight"
-          />
-          <span className="text-zinc-950/45 font-bold select-none shrink-0">•</span>
+        {/* Linha 2: Classe // Origem + Trocar */}
+        <div className="flex items-center gap-2 pt-0.5 min-w-0">
+          <div className="inline-grid items-center shrink-0 max-w-[140px]">
+            <span
+              aria-hidden="true"
+              className="invisible col-start-1 row-start-1 whitespace-pre text-[11px] font-bold uppercase tracking-wider px-0.5 leading-tight"
+            >
+              {localClasse || 'Classe'}
+            </span>
+            <input
+              type="text"
+              size={1}
+              value={localClasse}
+              onChange={e => setLocalClasse(e.target.value)}
+              placeholder="Classe"
+              className="col-start-1 row-start-1 w-full min-w-0 bg-transparent text-[11px] font-bold uppercase tracking-wider text-zinc-950/90 placeholder:text-zinc-950/45 outline-none focus:bg-black/10 px-0.5 transition-colors leading-tight"
+            />
+          </div>
+          <span className="font-mono text-[11px] font-black text-zinc-950/55 select-none shrink-0 leading-tight">
+            //
+          </span>
           <input
             key={`origem-${origemNome}`}
             type="text"

@@ -482,7 +482,7 @@ export const FichaScreen: React.FC = () => {
 
         {/* COLUNA DIREITA: Abas (Combate, Habilidades, Rituais...) */}
         <div className="relative w-full xl:w-auto xl:min-w-[300px] xl:flex-[1_1_37%] 2xl:flex-[1_1_36%] xl:self-stretch">
-          <div className="h-[72vh] min-h-[520px] xl:h-auto xl:min-h-0 xl:absolute xl:inset-0 pb-10 xl:pt-[22px]">
+          <div className="h-[72vh] min-h-[520px] xl:h-auto xl:min-h-0 xl:absolute xl:inset-0 pb-10">
             <AbasPanel />
           </div>
         </div>

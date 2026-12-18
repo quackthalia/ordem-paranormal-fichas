@@ -585,19 +585,19 @@ export const PericiasTable: React.FC = React.memo(() => {
         <table className="w-full border-collapse text-white">
           <thead className="status-tag-attr bg-zinc-100">
             <tr className="font-mono text-[10px] 2xl:text-[11px] uppercase tracking-[0.08em] 2xl:tracking-[0.12em] text-zinc-950">
-              <th colSpan={2} className="pl-2 pr-1 2xl:pr-2 py-[3.5px] text-center w-full font-extrabold leading-none select-none">
+              <th colSpan={2} className="pl-2 pr-1 2xl:pr-2 py-[4.5px] text-center w-full font-extrabold leading-none select-none">
                 Perícia
               </th>
-              <th className="px-1 2xl:px-2 py-[3.5px] text-center whitespace-nowrap font-extrabold leading-none select-none">
+              <th className="px-1 2xl:px-2 py-[4.5px] text-center whitespace-nowrap font-extrabold leading-none select-none">
                 Dados
               </th>
-              <th className="px-1 2xl:px-2 py-[3.5px] text-center whitespace-nowrap font-extrabold leading-none select-none">
+              <th className="px-1 2xl:px-2 py-[4.5px] text-center whitespace-nowrap font-extrabold leading-none select-none">
                 Bônus
               </th>
-              <th className="px-1 2xl:px-2 py-[3.5px] text-center whitespace-nowrap font-extrabold leading-none select-none">
+              <th className="px-1 2xl:px-2 py-[4.5px] text-center whitespace-nowrap font-extrabold leading-none select-none">
                 Treino
               </th>
-              <th className="px-1 2xl:px-2 py-[3.5px] text-center whitespace-nowrap font-extrabold leading-none select-none">
+              <th className="px-1 2xl:px-2 py-[4.5px] text-center whitespace-nowrap font-extrabold leading-none select-none">
                 Outros
               </th>
             </tr>

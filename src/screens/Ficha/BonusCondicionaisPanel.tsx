@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+﻿import React from 'react';
 import { useRPG } from '../../context/RPGContext';
 
 interface TreeItemProps {
@@ -43,9 +43,6 @@ export const BonusCondicionaisPanel: React.FC = () => {
     queimarVigCount,
     temIntuitivo10,
   } = useRPG();
-
-  const [condicionaisAberto, setCondicionaisAberto] = useState(true);
-  const [ativosAberto, setAtivosAberto] = useState(true);
 
   const temPerseverante40 =
     trilhasHook.trilhaSelecionada?.Codigo_Trilha === 20 &&
@@ -148,13 +145,9 @@ export const BonusCondicionaisPanel: React.FC = () => {
     <div className="flex flex-1 flex-col gap-3 font-mono">
       {/* RAMO 1: CONDICIONAIS */}
       <div className="flex flex-col">
-        <button
-          type="button"
-          onClick={() => setCondicionaisAberto(prev => !prev)}
-          className="group flex items-center gap-1.5 text-left cursor-pointer select-none py-0.5 text-green-400 hover:text-green-300 transition-colors"
-        >
-          <span className="text-[10px] leading-none text-green-400 transition-transform duration-150">
-            {condicionaisAberto ? '▼' : '▶'}
+        <div className="flex items-center gap-1.5 select-none py-0.5 text-green-400">
+          <span className="text-[10px] leading-none text-green-400" aria-hidden="true">
+            ▼
           </span>
           <span className="text-xs font-bold uppercase tracking-[0.14em] phosphor-text">
             Condicionais
@@ -164,10 +157,9 @@ export const BonusCondicionaisPanel: React.FC = () => {
               ({condicionaisAuto.length + condicionaisManuais.length})
             </span>
           )}
-        </button>
+        </div>
 
-        {condicionaisAberto && (
-          <div className="flex flex-col">
+        <div className="flex flex-col">
             {condicionaisAuto.map((item, idx) => (
               <TreeBranchItem key={`c-auto-${idx}`}>
                 <span
@@ -218,19 +210,14 @@ export const BonusCondicionaisPanel: React.FC = () => {
                 }}
               />
             </TreeBranchItem>
-          </div>
-        )}
+        </div>
       </div>
 
       {/* RAMO 2: SEMPRE ATIVOS */}
       <div className="flex flex-col">
-        <button
-          type="button"
-          onClick={() => setAtivosAberto(prev => !prev)}
-          className="group flex items-center gap-1.5 text-left cursor-pointer select-none py-0.5 text-green-400 hover:text-green-300 transition-colors"
-        >
-          <span className="text-[10px] leading-none text-green-400 transition-transform duration-150">
-            {ativosAberto ? '▼' : '▶'}
+        <div className="flex items-center gap-1.5 select-none py-0.5 text-green-400">
+          <span className="text-[10px] leading-none text-green-400" aria-hidden="true">
+            ▼
           </span>
           <span className="text-xs font-bold uppercase tracking-[0.14em] phosphor-text">
             Sempre Ativos
@@ -240,10 +227,9 @@ export const BonusCondicionaisPanel: React.FC = () => {
               ({ativosAuto.length + ativosManuais.length})
             </span>
           )}
-        </button>
+        </div>
 
-        {ativosAberto && (
-          <div className="flex flex-col">
+        <div className="flex flex-col">
             {ativosAuto.map((item, idx) => (
               <TreeBranchItem key={`a-auto-${idx}`}>
                 <span
@@ -294,8 +280,7 @@ export const BonusCondicionaisPanel: React.FC = () => {
                 }}
               />
             </TreeBranchItem>
-          </div>
-        )}
+        </div>
       </div>
     </div>
   );

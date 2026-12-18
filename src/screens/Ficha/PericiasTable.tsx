@@ -448,9 +448,9 @@ export const PericiasTable: React.FC = React.memo(() => {
   ]);
 
   return (
-    <div className="relative iris-frame pt-1.5 pb-3.5 px-3.5 xl:pt-2 xl:pb-4 xl:px-4 2xl:pt-2.5 2xl:pb-5 2xl:px-5 flex flex-col h-full flex-1 min-w-0">
+    <div className="relative iris-frame pt-2.5 pb-3.5 px-3.5 xl:pt-3 xl:pb-4 xl:px-4 2xl:pt-3.5 2xl:pb-5 2xl:px-5 flex flex-col h-full flex-1 min-w-0">
       {/* Título centralizado limpo */}
-      <div className="flex items-center justify-center mb-1.5 border-b border-green-500/35 pb-1.5">
+      <div className="flex items-center justify-center pt-0.5 pb-2.5 mb-2 border-b border-green-500/35">
         <h3 className="font-display text-base 2xl:text-lg uppercase tracking-[0.22em] text-white text-center leading-none">
           Perícias
         </h3>

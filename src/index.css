@@ -119,9 +119,8 @@ html::-webkit-scrollbar-track {
 html::-webkit-scrollbar-thumb {
   background-color: #11d458;
   border-radius: 0;
-  border: 2px solid #060a07;
-  border-left: 3px solid #060a07;
-  border-right: 2px solid #060a07;
+  border: none;
+  border-left: 1px solid #11d458;
   box-shadow: none;
 }
 html::-webkit-scrollbar-thumb:hover {

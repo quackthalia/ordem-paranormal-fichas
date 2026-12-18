@@ -122,16 +122,14 @@ export function CustomSelect({ value, onChange, options, className = '', wrapper
               opt.disabled
                 ? 'opacity-45 cursor-not-allowed bg-[#050806] text-zinc-600'
                 : isSelected
-                  ? isCentered
-                    ? 'bg-green-500 text-zinc-950 font-extrabold'
-                    : 'bg-green-950/75 text-green-300 font-bold border-l-2 border-green-400'
+                  ? 'bg-green-500 text-zinc-950 font-extrabold'
                   : 'cursor-pointer select-none text-zinc-300 hover:bg-green-500/15 hover:text-green-200'
             }`}
           >
             <div className={`w-full flex flex-col ${isCentered ? 'justify-center items-center text-center' : isRight ? 'justify-end items-end text-right' : 'justify-start items-start text-left'}`}>
               <span className={`block w-full ${isCentered ? 'text-center whitespace-nowrap' : isRight ? 'text-right truncate' : 'text-left truncate'}`}>{opt.label}</span>
               {opt.subtitle && (
-                <span className="text-[10px] mt-0.5 whitespace-normal leading-tight text-red-400/80">
+                <span className={`text-[10px] mt-0.5 whitespace-normal leading-tight ${isSelected ? 'text-zinc-950/80' : 'text-red-400/80'}`}>
                   {opt.subtitle}
                 </span>
               )}
@@ -156,7 +154,7 @@ export function CustomSelect({ value, onChange, options, className = '', wrapper
         }}
         className={unstyled 
           ? `flex w-full items-center ${hideIcon ? 'justify-center' : 'justify-between'} ${textAlignment} text-sm text-zinc-100 outline-none transition ${className}`
-          : `flex w-full items-center ${hideIcon ? 'justify-center' : 'justify-between'} ${textAlignment} rounded border border-zinc-700 bg-zinc-900 px-3 py-1.5 text-sm text-zinc-100 outline-none hover:border-zinc-500 focus:border-green-600 transition ${className}`
+          : `flex w-full items-center ${hideIcon ? 'justify-center' : 'justify-between'} ${textAlignment} border border-green-900/70 bg-[#060b07] px-3 py-1.5 font-mono text-xs sm:text-sm text-zinc-100 outline-none hover:border-green-500/70 focus:border-green-400 transition-colors ${className}`
         }
       >
         <span className="block truncate">
@@ -164,7 +162,7 @@ export function CustomSelect({ value, onChange, options, className = '', wrapper
         </span>
         {!hideIcon && (
           <span className="pointer-events-none ml-2 flex items-center">
-            <svg className={`h-4 w-4 text-zinc-400 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <svg className={`h-4 w-4 text-green-500/75 transition-transform duration-200 ${isOpen ? 'rotate-180 text-green-400' : ''}`} viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
               <path fillRule="evenodd" d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z" clipRule="evenodd" />
             </svg>
           </span>

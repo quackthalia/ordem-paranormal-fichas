@@ -189,7 +189,7 @@ export const HubScreen: React.FC = () => {
                     {menuAberto && (
                       <div
                         onClick={e => e.stopPropagation()}
-                        className="animate-dropdown-down origin-top-right absolute right-0 mt-1 w-44 rounded-md border border-zinc-700 bg-zinc-900 py-1.5 shadow-2xl z-30 text-xs"
+                        className="animate-dropdown-down origin-top-right absolute right-0 mt-1 w-44 border border-green-500/50 bg-[#060b07]/95 backdrop-blur-md py-0.5 shadow-[0_8px_24px_rgba(0,0,0,0.85)] z-30 font-mono text-xs"
                       >
                         <button
                           type="button"
@@ -197,7 +197,7 @@ export const HubScreen: React.FC = () => {
                             duplicarAgenteDoHub(agente);
                             setMenuAbertoId(null);
                           }}
-                          className="flex w-full items-center px-3.5 py-2 text-left text-zinc-200 transition-colors duration-150 hover:bg-zinc-800 hover:text-green-400 cursor-pointer"
+                          className="flex w-full items-center px-3 py-1.5 text-left text-zinc-300 transition-colors duration-150 hover:bg-green-500/15 hover:text-green-200 cursor-pointer"
                         >
                           Duplicar Agente
                         </button>
@@ -207,11 +207,11 @@ export const HubScreen: React.FC = () => {
                             exportarFicha(rpg, agente);
                             setMenuAbertoId(null);
                           }}
-                          className="flex w-full items-center px-3.5 py-2 text-left text-zinc-200 transition-colors duration-150 hover:bg-zinc-800 hover:text-green-400 cursor-pointer"
+                          className="flex w-full items-center px-3 py-1.5 text-left text-zinc-300 transition-colors duration-150 hover:bg-green-500/15 hover:text-green-200 cursor-pointer"
                         >
                           Exportar JSON
                         </button>
-                        <div className="my-1 border-t border-zinc-800" />
+                        <div className="my-0.5 border-t border-green-950/80" />
                         {confirmandoExclusaoId === agente.id ? (
                           <button
                             type="button"
@@ -220,7 +220,7 @@ export const HubScreen: React.FC = () => {
                               setConfirmandoExclusaoId(null);
                               setMenuAbertoId(null);
                             }}
-                            className="flex w-full items-center bg-red-950/60 px-3.5 py-2 text-left font-bold text-red-400 transition-colors duration-150 hover:bg-red-900/60 cursor-pointer"
+                            className="flex w-full items-center bg-red-950/70 px-3 py-1.5 text-left font-bold text-red-300 transition-colors duration-150 hover:bg-red-900/70 cursor-pointer"
                           >
                             Confirmar Exclusão
                           </button>
@@ -228,7 +228,7 @@ export const HubScreen: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => setConfirmandoExclusaoId(agente.id)}
-                            className="flex w-full items-center px-3.5 py-2 text-left text-red-400 transition-colors duration-150 hover:bg-zinc-800 cursor-pointer"
+                            className="flex w-full items-center px-3 py-1.5 text-left text-red-400 transition-colors duration-150 hover:bg-red-950/35 hover:text-red-300 cursor-pointer"
                           >
                             Excluir Agente
                           </button>

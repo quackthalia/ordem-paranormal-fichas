@@ -583,38 +583,28 @@ export const PericiasTable: React.FC = React.memo(() => {
       {/* TABELA */}
       <div className="w-full flex-1 min-w-0">
         <table className="w-full border-collapse text-white">
-          <thead>
-            <tr className="border-b border-green-500/40 font-mono text-[10px] 2xl:text-[11px] uppercase tracking-[0.06em] 2xl:tracking-[0.1em] text-zinc-950">
-              <th colSpan={2} className="pl-0 pr-1 2xl:pr-2 py-1.5 text-center w-full">
-                <span className="status-tag-attr block w-full bg-zinc-100 px-2 py-[2.5px] font-extrabold leading-none select-none">
-                  Perícia
-                </span>
+          <thead className="status-tag-attr bg-zinc-100">
+            <tr className="font-mono text-[10px] 2xl:text-[11px] uppercase tracking-[0.08em] 2xl:tracking-[0.12em] text-zinc-950">
+              <th colSpan={2} className="pl-2 pr-1 2xl:pr-2 py-1.5 text-center w-full font-extrabold leading-none select-none">
+                Perícia
               </th>
-              <th className="px-1 2xl:px-2 py-1.5 text-center whitespace-nowrap">
-                <span className="status-tag-attr inline-block bg-zinc-100 px-1.5 py-[2.5px] font-extrabold leading-none select-none">
-                  Dados
-                </span>
+              <th className="px-1 2xl:px-2 py-1.5 text-center whitespace-nowrap font-extrabold leading-none select-none">
+                Dados
               </th>
-              <th className="px-1 2xl:px-2 py-1.5 text-center whitespace-nowrap">
-                <span className="status-tag-attr inline-block bg-zinc-100 px-1.5 py-[2.5px] font-extrabold leading-none select-none">
-                  Bônus
-                </span>
+              <th className="px-1 2xl:px-2 py-1.5 text-center whitespace-nowrap font-extrabold leading-none select-none">
+                Bônus
               </th>
-              <th className="px-1 2xl:px-2 py-1.5 text-center whitespace-nowrap">
-                <span className="status-tag-attr inline-block bg-zinc-100 px-1.5 py-[2.5px] font-extrabold leading-none select-none">
-                  Treino
-                </span>
+              <th className="px-1 2xl:px-2 py-1.5 text-center whitespace-nowrap font-extrabold leading-none select-none">
+                Treino
               </th>
-              <th className="px-1 2xl:px-2 py-1.5 text-center whitespace-nowrap">
-                <span className="status-tag-attr inline-block bg-zinc-100 px-1.5 py-[2.5px] font-extrabold leading-none select-none">
-                  Outros
-                </span>
+              <th className="px-1 2xl:px-2 py-1.5 text-center whitespace-nowrap font-extrabold leading-none select-none">
+                Outros
               </th>
             </tr>
           </thead>
           <tbody>
             <tr aria-hidden="true">
-              <td colSpan={6} className="h-1.5 p-0 border-0" />
+              <td colSpan={6} className="h-2 p-0 border-0" />
             </tr>
             {Object.entries(pericias)
                 .sort((a, b) => a[1].id - b[1].id)

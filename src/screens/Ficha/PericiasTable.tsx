@@ -401,15 +401,13 @@ export const PericiasTable: React.FC = React.memo(() => {
 
   return (
     <div className="relative iris-frame pt-2.5 pb-3.5 px-3.5 xl:pt-3 xl:pb-4 xl:px-4 2xl:pt-3.5 2xl:pb-6 2xl:px-6 flex flex-col h-full flex-1 min-w-0">
-      {/* Cabeçalho I.R.I.S. com etiqueta branca e trilhos de fósforo verde */}
-      <div className="flex items-center gap-2.5 mb-2">
-        <div className="h-[2px] flex-1 bg-gradient-to-r from-transparent via-green-500/40 to-green-500/80" />
-        <div className="status-tab-rough-1 bg-zinc-100 pl-3.5 pr-4 pt-[3px] pb-[4px] select-none shrink-0 flex items-center">
-          <h3 className="font-display text-sm 2xl:text-base font-bold uppercase tracking-[0.22em] text-zinc-950 leading-none">
-            Perícias
-          </h3>
-        </div>
-        <div className="h-[2px] flex-1 bg-gradient-to-l from-transparent via-green-500/40 to-green-500/80" />
+      {/* Cabeçalho I.R.I.S. limpo com trilhos de fósforo verde */}
+      <div className="flex items-center gap-3 mb-2">
+        <div className="h-[1px] flex-1 bg-gradient-to-r from-transparent via-green-500/45 to-green-500/80" />
+        <h3 className="font-display text-base 2xl:text-lg uppercase tracking-[0.22em] text-white text-center leading-none">
+          Perícias
+        </h3>
+        <div className="h-[1px] flex-1 bg-gradient-to-l from-transparent via-green-500/45 to-green-500/80" />
       </div>
 
       <div className="w-full h-6 mb-2.5 2xl:mb-3 flex items-center justify-between gap-2 px-0.5">
@@ -527,7 +525,7 @@ export const PericiasTable: React.FC = React.memo(() => {
         <table className="w-full border-collapse text-white">
           <thead>
             <tr className="border-y border-green-500/45 bg-green-500/[0.07] font-mono text-[10px] 2xl:text-[11px] uppercase tracking-[0.14em] text-green-400/90">
-              <th className="py-1.5 w-11 2xl:w-13 text-right pr-2 font-normal text-green-500/50">d20</th>
+              <th className="py-1.5 w-11 2xl:w-13" />
               <th className="pl-1 2xl:pl-1.5 pr-2 2xl:pr-3 py-1.5 text-left w-full font-bold">Perícia</th>
               <th className="px-1.5 2xl:px-2.5 py-1.5 text-center whitespace-nowrap font-bold">Dados</th>
               <th className="px-1.5 2xl:px-2.5 py-1.5 text-center whitespace-nowrap font-bold">Bônus</th>

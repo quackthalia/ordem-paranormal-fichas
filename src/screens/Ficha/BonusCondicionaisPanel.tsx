@@ -3,22 +3,25 @@ import { useRPG } from '../../context/RPGContext';
 
 interface TreeItemProps {
   isLast?: boolean;
+  isInput?: boolean;
   children: React.ReactNode;
 }
 
-const TreeBranchItem: React.FC<TreeItemProps> = ({ isLast = false, children }) => (
-  <div className="relative pl-6 py-[3px] flex items-start">
+const TreeBranchItem: React.FC<TreeItemProps> = ({ isLast = false, isInput = false, children }) => (
+  <div className={`relative pl-6 flex items-start ${isInput ? 'pt-2.5 pb-[3px]' : 'py-[4px]'}`}>
     {/* Tronco vertical da árvore */}
     <span
       aria-hidden="true"
       className={`pointer-events-none absolute left-[5px] top-0 w-px bg-green-500/55 ${
-        isLast ? 'h-[12px]' : 'bottom-0'
+        isLast ? (isInput ? 'h-[18px]' : 'h-[13px]') : 'bottom-0'
       }`}
     />
     {/* Galho horizontal da árvore */}
     <span
       aria-hidden="true"
-      className="pointer-events-none absolute left-[5px] top-[12px] h-px w-3.5 bg-green-500/55"
+      className={`pointer-events-none absolute left-[5px] h-px w-3.5 bg-green-500/55 ${
+        isInput ? 'top-[18px]' : 'top-[13px]'
+      }`}
     />
     <div className="flex-1 min-w-0">{children}</div>
   </div>
@@ -192,7 +195,7 @@ export const BonusCondicionaisPanel: React.FC = () => {
               </TreeBranchItem>
             ))}
 
-            <TreeBranchItem isLast>
+            <TreeBranchItem isLast isInput>
               <input
                 className="w-full bg-transparent text-green-300 font-mono text-[11px] leading-snug py-0 outline-none placeholder:text-green-500/45 focus:text-green-200 transition-colors"
                 placeholder="Anotar bônus condicional e apertar Enter..."
@@ -262,7 +265,7 @@ export const BonusCondicionaisPanel: React.FC = () => {
               </TreeBranchItem>
             ))}
 
-            <TreeBranchItem isLast>
+            <TreeBranchItem isLast isInput>
               <input
                 className="w-full bg-transparent text-green-300 font-mono text-[11px] leading-snug py-0 outline-none placeholder:text-green-500/45 focus:text-green-200 transition-colors"
                 placeholder="Anotar bônus ativo e apertar Enter..."

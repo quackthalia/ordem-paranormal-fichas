@@ -586,8 +586,8 @@ export const PericiasTable: React.FC = React.memo(() => {
           <thead>
             <tr className="border-b border-green-500/40 font-mono text-[10px] 2xl:text-[11px] uppercase tracking-[0.06em] 2xl:tracking-[0.1em] text-zinc-950">
               <th className="py-1.5 w-10 2xl:w-12" />
-              <th className="pl-1 2xl:pl-1.5 pr-1.5 2xl:pr-2.5 py-1.5 text-left w-full">
-                <span className="status-tag-attr inline-block bg-zinc-100 px-1.5 py-[2.5px] font-extrabold leading-none select-none">
+              <th className="pl-1.5 2xl:pl-2 pr-1 2xl:pr-2 py-1.5 text-left w-full">
+                <span className="status-tag-attr block w-full bg-zinc-100 px-2 py-[2.5px] font-extrabold leading-none select-none">
                   Perícia
                 </span>
               </th>
@@ -693,7 +693,7 @@ export const PericiasTable: React.FC = React.memo(() => {
                           tooltipTitle="Somente Treinada"
                           tooltipBody="Esta perícia só pode ser utilizada se você for treinado nela."
                           bloqueada={isPericiaBloqueada}
-                          sizeClass="h-3.5 w-3.5 2xl:h-4 2xl:w-4"
+                          sizeClass="h-3.5 w-3.5 2xl:h-4 2xl:w-4 translate-y-[1px]"
                         />
                       )}
                       {nome === 'Profissão' && dadosPericia.treino >= 5 && (

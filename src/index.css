@@ -288,9 +288,19 @@ body:has(.fixed.inset-0) {
     11px 1.5px, 1.5px 11px;
 }
 
-/* Painel direito de abas: sem cantoneiras nos cantos para não colidir com a linha verde superior */
+/* Painel direito de abas: sem cantoneiras superiores (┌ ┐) para não colidir com a linha verde, mantendo as inferiores (└ ┘) */
 .iris-right-panel {
-  background-image: none;
+  background-image:
+    linear-gradient(to right, rgb(50 235 116 / 0.58), rgb(50 235 116 / 0.58)),
+    linear-gradient(to top, rgb(50 235 116 / 0.58), rgb(50 235 116 / 0.58)),
+    linear-gradient(to left, rgb(50 235 116 / 0.58), rgb(50 235 116 / 0.58)),
+    linear-gradient(to top, rgb(50 235 116 / 0.58), rgb(50 235 116 / 0.58));
+  background-position:
+    bottom left, bottom left,
+    bottom right, bottom right;
+  background-size:
+    12px 1.5px, 1.5px 12px,
+    12px 1.5px, 1.5px 12px;
 }
 
 /* Textos mais brancos e legíveis na coluna da direita */

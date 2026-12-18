@@ -646,21 +646,6 @@ export const PericiasTable: React.FC = React.memo(() => {
                   </td>
                   <td className={`pl-1.5 2xl:pl-2 pr-2 2xl:pr-3 py-2 2xl:py-2.5 font-bold text-xs 2xl:text-sm whitespace-nowrap ${corTexto}`}>
                     <div className="flex items-center gap-1.5">
-                      {nome === 'Profissão' && dadosPericia.treino >= 5 && (
-                        <button
-                          onClick={() => {
-                            const el = document.getElementById('profissao-panel');
-                            if (el) el.style.overflow = 'hidden';
-                            setProfissaoExpandida(!profissaoExpandida);
-                          }}
-                          className="text-zinc-500 hover:text-green-400 transition transform shrink-0"
-                          title="Expandir profissões"
-                        >
-                          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={profissaoExpandida ? "rotate-180" : ""}>
-                            <polyline points="6 9 12 15 18 9"></polyline>
-                          </svg>
-                        </button>
-                      )}
                       <span 
                         className={`cursor-pointer transition whitespace-nowrap ${isPericiaBloqueada ? 'cursor-not-allowed hover:text-red-400' : 'hover:underline hover:text-green-400'}`}
                         onClick={() => setPericiaAberta({ nome: isPericiaBloqueada ? `${nome} (Bloqueada)` : nome, descricao: isPericiaBloqueada ? 'Esta perícia foi bloqueada pela trilha Vontade Vampírica (Inocência aparente te torna incapaz de usar Intimidação).' : (dadosPericia.descricao || 'Sem descrição..') })}
@@ -691,6 +676,22 @@ export const PericiasTable: React.FC = React.memo(() => {
                           tooltipBody="Esta perícia só pode ser utilizada se você for treinado nela."
                           bloqueada={isPericiaBloqueada}
                         />
+                      )}
+                      {nome === 'Profissão' && dadosPericia.treino >= 5 && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const el = document.getElementById('profissao-panel');
+                            if (el) el.style.overflow = 'hidden';
+                            setProfissaoExpandida(!profissaoExpandida);
+                          }}
+                          className="ml-0.5 text-zinc-400 hover:text-green-400 transition-colors cursor-pointer shrink-0"
+                          title="Expandir profissões"
+                        >
+                          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className={`transition-transform duration-200 ${profissaoExpandida ? 'rotate-180 text-green-400' : ''}`}>
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                          </svg>
+                        </button>
                       )}
                     </div>
                   </td>

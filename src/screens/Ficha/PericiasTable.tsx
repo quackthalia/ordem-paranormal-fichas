@@ -163,7 +163,7 @@ function PericiaFlagIcon({
       <div className="pointer-events-none absolute left-full top-1/2 z-50 ml-2 w-56 -translate-y-1/2 whitespace-normal font-sans font-normal opacity-0 transition-all duration-200 group-hover:opacity-100">
         <div className="border border-green-500/45 bg-[#060b07]/95 p-3 text-xs leading-relaxed text-zinc-300 shadow-[0_0_20px_rgba(0,0,0,0.85)] backdrop-blur-md">
           <p className="mb-1 font-mono font-bold uppercase tracking-wider text-green-400 text-[0.65rem]">
-            // {tooltipTitle}
+            {tooltipTitle}
           </p>
           <p>{tooltipBody}</p>
         </div>

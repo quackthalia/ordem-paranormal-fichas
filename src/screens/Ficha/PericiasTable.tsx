@@ -450,13 +450,12 @@ export const PericiasTable: React.FC = React.memo(() => {
   return (
     <div className="relative iris-frame pt-2.5 pb-3.5 px-3.5 xl:pt-3 xl:pb-4 xl:px-4 2xl:pt-3.5 2xl:pb-5 2xl:px-5 flex flex-col h-full flex-1 min-w-0">
       {/* Título centralizado (etiqueta branca sozinha na linha de cima) */}
-      <div className="flex flex-col items-center gap-2 mb-2.5">
+      <div className="flex items-center justify-center mb-2.5 border-b border-green-500/35 pb-2">
         <div className="status-tab-rough-1 bg-zinc-100 pl-4 pr-6 pt-[8px] pb-[4px] select-none inline-flex items-center">
           <h3 className="font-display text-sm 2xl:text-base font-bold uppercase tracking-[0.22em] text-zinc-950 text-center leading-none">
             Perícias
           </h3>
         </div>
-        <div className="h-[2px] w-full bg-gradient-to-r from-transparent via-green-500/75 to-transparent" />
       </div>
 
       {/* Sub-barra abaixo do título: Engrenagem (expande inline) à esquerda | Switch retrô Modificadores à direita */}
@@ -587,7 +586,7 @@ export const PericiasTable: React.FC = React.memo(() => {
       <div className="w-full flex-1 min-w-0">
         <table className="w-full border-collapse text-white">
           <thead>
-            <tr className="font-mono text-[9.5px] 2xl:text-[10.5px] uppercase tracking-[0.16em] text-green-500/75">
+            <tr className="border-b border-green-500/40 font-mono text-[9.5px] 2xl:text-[10.5px] uppercase tracking-[0.16em] text-green-500/75">
               <th className="py-1.5 w-11 2xl:w-13" />
               <th className="pl-1.5 2xl:pl-2 pr-2 2xl:pr-3 py-1.5 text-left w-full font-semibold">Perícia</th>
               <th className="px-1.5 2xl:px-2.5 py-1.5 text-center whitespace-nowrap font-semibold">Dados</th>
@@ -595,13 +594,11 @@ export const PericiasTable: React.FC = React.memo(() => {
               <th className="px-1.5 2xl:px-2.5 py-1.5 text-center whitespace-nowrap font-semibold">Treino</th>
               <th className="px-1.5 2xl:px-2.5 py-1.5 text-center whitespace-nowrap font-semibold">Outros</th>
             </tr>
-            <tr>
-              <td colSpan={6} className="p-0">
-                <div className="h-[2px] w-full bg-gradient-to-r from-transparent via-green-500/70 to-transparent" />
-              </td>
-            </tr>
           </thead>
           <tbody>
+            <tr aria-hidden="true">
+              <td colSpan={6} className="h-2 p-0 border-0" />
+            </tr>
             {Object.entries(pericias)
                 .sort((a, b) => a[1].id - b[1].id)
                 .map(([nome, dadosPericia]) => {

@@ -107,7 +107,7 @@ export function D20HexBadge({
 }) {
   return (
     <span
-      className={`inline-flex items-center gap-0.5 font-bold text-[13px] 2xl:text-[15px] leading-none select-none ${corTexto}`}
+      className={`inline-flex items-center gap-0.5 font-bold text-xs 2xl:text-sm leading-none select-none ${corTexto}`}
       title={tooltip || `${qtd}d20`}
     >
       <span className="tabular-nums">{qtd}</span>
@@ -129,7 +129,7 @@ export function D20HexBadge({
             }}
           />
         )}
-        <span className="pointer-events-none absolute inset-0 flex items-center justify-center text-[8px] 2xl:text-[9px] font-black tracking-tighter !text-zinc-950 leading-none pt-[0.5px] -translate-x-[0.75px]">
+        <span className="pointer-events-none absolute inset-0 flex items-center justify-center text-[8px] 2xl:text-[9px] font-black tracking-tighter !text-zinc-950 leading-none pt-[0.5px]">
           20
         </span>
       </span>
@@ -143,7 +143,7 @@ function PericiaFlagIcon({
   tooltipTitle,
   tooltipBody,
   bloqueada,
-  sizeClass = 'h-3.5 w-3.5 2xl:h-4 2xl:w-4',
+  sizeClass = 'h-3 w-3 2xl:h-3.5 2xl:w-3.5',
 }: {
   icon: React.ComponentType<{ className?: string }>;
   tooltipTitle: string;
@@ -662,7 +662,7 @@ export const PericiasTable: React.FC = React.memo(() => {
                       />
                     </div>
                   </td>
-                  <td className={`pl-1.5 2xl:pl-2 pr-2 2xl:pr-3 py-2 2xl:py-2.5 font-bold text-[13px] 2xl:text-[15px] whitespace-nowrap ${corTexto}`}>
+                  <td className={`pl-1.5 2xl:pl-2 pr-2 2xl:pr-3 py-2 2xl:py-2.5 font-bold text-xs 2xl:text-[13.5px] whitespace-nowrap ${corTexto}`}>
                     <div className="flex items-center gap-1.5">
                       <span 
                         className={`cursor-pointer transition whitespace-nowrap ${isPericiaBloqueada ? 'cursor-not-allowed hover:text-red-400' : 'hover:underline hover:text-green-400'}`}

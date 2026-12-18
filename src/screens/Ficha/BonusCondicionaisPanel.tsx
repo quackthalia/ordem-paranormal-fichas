@@ -52,7 +52,7 @@ const formatarTextoBonus = (texto: string, negativo = false) => {
         return <React.Fragment key={i}>{parte}</React.Fragment>;
       })}
       {fonte && (
-        <span className={`font-mono text-[11px] ${negativo ? 'text-red-400/80' : 'text-green-400/80'}`}>
+        <span className={`font-mono text-[11px] font-semibold ${negativo ? 'text-red-400' : 'text-green-400'}`}>
           {fonte}
         </span>
       )}

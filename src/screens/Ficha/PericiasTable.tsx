@@ -425,8 +425,8 @@ export const PericiasTable: React.FC = React.memo(() => {
     <div className="relative iris-frame pt-2.5 pb-3.5 px-3.5 xl:pt-3 xl:pb-4 xl:px-4 2xl:pt-3.5 2xl:pb-5 2xl:px-5 flex flex-col h-full flex-1 min-w-0">
       {/* Título centralizado (etiqueta branca sozinha na linha de cima) */}
       <div className="flex items-center justify-center mb-2 border-b border-green-500/35 pb-2">
-        <div className="status-tab-rough-1 bg-zinc-100 pl-4 pr-6 pt-[4px] pb-[8px] select-none inline-flex items-center">
-          <h3 className="font-display text-sm 2xl:text-base font-bold uppercase tracking-[0.22em] text-zinc-950 text-center leading-none -translate-y-[1px]">
+        <div className="status-tab-rough-1 bg-zinc-100 pl-4 pr-6 pt-[8px] pb-[4px] select-none inline-flex items-center">
+          <h3 className="font-display text-sm 2xl:text-base font-bold uppercase tracking-[0.22em] text-zinc-950 text-center leading-none">
             Perícias
           </h3>
         </div>

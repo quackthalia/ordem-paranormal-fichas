@@ -586,13 +586,33 @@ export const PericiasTable: React.FC = React.memo(() => {
       <div className="w-full flex-1 min-w-0">
         <table className="w-full border-collapse text-white">
           <thead>
-            <tr className="border-b border-green-500/40 font-mono text-[9.5px] 2xl:text-[10.5px] uppercase tracking-[0.16em] text-green-500/75">
+            <tr className="border-b border-green-500/40 font-mono text-[9.5px] 2xl:text-[10.5px] uppercase tracking-[0.12em] text-zinc-950">
               <th className="py-1.5 w-11 2xl:w-13" />
-              <th className="pl-1.5 2xl:pl-2 pr-2 2xl:pr-3 py-1.5 text-left w-full font-semibold">Perícia</th>
-              <th className="px-1.5 2xl:px-2.5 py-1.5 text-center whitespace-nowrap font-semibold">Dados</th>
-              <th className="px-1.5 2xl:px-2.5 py-1.5 text-center whitespace-nowrap font-semibold">Bônus</th>
-              <th className="px-1.5 2xl:px-2.5 py-1.5 text-center whitespace-nowrap font-semibold">Treino</th>
-              <th className="px-1.5 2xl:px-2.5 py-1.5 text-center whitespace-nowrap font-semibold">Outros</th>
+              <th className="pl-1.5 2xl:pl-2 pr-2 2xl:pr-3 py-1.5 text-left w-full">
+                <span className="status-tag-attr inline-block bg-zinc-100 px-2 py-[3px] font-extrabold leading-none select-none">
+                  Perícia
+                </span>
+              </th>
+              <th className="px-1.5 lg:px-2.5 2xl:px-3.5 py-1.5 text-center whitespace-nowrap">
+                <span className="status-tag-attr inline-block bg-zinc-100 px-2 py-[3px] font-extrabold leading-none select-none">
+                  Dados
+                </span>
+              </th>
+              <th className="px-1.5 lg:px-2.5 2xl:px-3.5 py-1.5 text-center whitespace-nowrap">
+                <span className="status-tag-attr inline-block bg-zinc-100 px-2 py-[3px] font-extrabold leading-none select-none">
+                  Bônus
+                </span>
+              </th>
+              <th className="px-1.5 lg:px-2.5 2xl:px-3.5 py-1.5 text-center whitespace-nowrap">
+                <span className="status-tag-attr inline-block bg-zinc-100 px-2 py-[3px] font-extrabold leading-none select-none">
+                  Treino
+                </span>
+              </th>
+              <th className="px-1.5 lg:px-2.5 2xl:px-3.5 py-1.5 text-center whitespace-nowrap">
+                <span className="status-tag-attr inline-block bg-zinc-100 px-2 py-[3px] font-extrabold leading-none select-none">
+                  Outros
+                </span>
+              </th>
             </tr>
           </thead>
           <tbody>
@@ -696,7 +716,7 @@ export const PericiasTable: React.FC = React.memo(() => {
                     </div>
                   </td>
 
-                  <td className="px-1.5 2xl:px-2.5 py-2 2xl:py-2.5 text-center font-mono text-xs 2xl:text-sm">
+                  <td className="px-1.5 lg:px-2.5 2xl:px-3.5 py-2 2xl:py-2.5 text-center font-mono text-xs 2xl:text-sm">
                     {(() => {
                       const estiloAttr = ATRIBUTO_BLOCO_TREINO[dadosPericia.treino] ?? ATRIBUTO_BLOCO_TREINO[0];
                       return (
@@ -730,11 +750,11 @@ export const PericiasTable: React.FC = React.memo(() => {
                     })()}
                   </td>
 
-                  <td className={`px-1.5 2xl:px-2.5 py-2 2xl:py-2.5 text-center font-mono tabular-nums font-bold text-xs 2xl:text-sm whitespace-nowrap ${corTexto}`}>
+                  <td className={`px-1.5 lg:px-2.5 2xl:px-3.5 py-2 2xl:py-2.5 text-center font-mono tabular-nums font-bold text-xs 2xl:text-sm whitespace-nowrap ${corTexto}`}>
                     {totalBonus > 0 ? `+${totalBonus}` : totalBonus}
                   </td>
 
-                  <td className="px-1.5 2xl:px-2.5 py-2 2xl:py-2.5 text-center">
+                  <td className="px-1.5 lg:px-2.5 2xl:px-3.5 py-2 2xl:py-2.5 text-center">
                     <div className="flex justify-center">
                       <CustomSelect
                         value={String(dadosPericia.treino)}
@@ -756,7 +776,7 @@ export const PericiasTable: React.FC = React.memo(() => {
                     </div>
                   </td>
 
-                  <td className="px-1.5 2xl:px-2.5 py-2 2xl:py-2.5 text-center">
+                  <td className="px-1.5 lg:px-2.5 2xl:px-3.5 py-2 2xl:py-2.5 text-center">
                     <input
                       type="number"
                       onKeyDown={bloquearLetras}

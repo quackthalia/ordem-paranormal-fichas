@@ -654,7 +654,7 @@ export const PericiasTable: React.FC = React.memo(() => {
                       const estiloAttr = ATRIBUTO_BLOCO_TREINO[dadosPericia.treino] ?? ATRIBUTO_BLOCO_TREINO[0];
                       return (
                         <div
-                          className={`inline-flex items-center justify-center px-2 py-[3px] transition-colors ${
+                          className={`status-tag-attr inline-flex items-center justify-center px-2 py-[3px] transition-colors ${
                             isPericiaBloqueada ? 'bg-zinc-800' : estiloAttr.box
                           }`}
                         >

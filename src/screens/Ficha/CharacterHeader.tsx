@@ -78,7 +78,7 @@ export const CharacterHeader: React.FC = React.memo(() => {
   };
 
   return (
-    <div className="flex w-full items-center gap-2.5">
+    <div className="flex w-full items-center gap-2.5 xl:mt-[3px] 2xl:mt-[4px]">
       {modalOrigemAberto && <ModalMudarOrigem onClose={() => setModalOrigemAberto(false)} />}
 
       {/* Modal de visualização da foto do personagem */}

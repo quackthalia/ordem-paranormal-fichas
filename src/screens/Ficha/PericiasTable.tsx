@@ -40,23 +40,21 @@ const ATRIBUTO_BLOCO_TREINO: Record<number, { box: string; text: string }> = {
   },
 };
 
-/** Ícone SVG geométrico e reto de maleta (Requer Kit), só contorno. */
+/** Ícone SVG simples e reto de maleta (Requer Kit), só contorno sem linha no meio. */
 function MalaKitIcon({ className }: { className?: string }) {
   return (
     <svg
       viewBox="0 0 16 16"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.5"
+      strokeWidth="1.6"
       strokeLinecap="square"
       strokeLinejoin="miter"
       className={className}
       aria-hidden="true"
     >
-      <path d="M5.5 4.5V2.75H10.5V4.5" />
+      <path d="M5.5 4.75V2.75H10.5V4.75" />
       <rect x="1.75" y="4.75" width="12.5" height="8.75" />
-      <line x1="1.75" y1="8.5" x2="14.25" y2="8.5" />
-      <line x1="7.25" y1="8.5" x2="8.75" y2="8.5" strokeWidth="2" />
     </svg>
   );
 }
@@ -424,10 +422,10 @@ export const PericiasTable: React.FC = React.memo(() => {
   ]);
 
   return (
-    <div className="relative iris-frame pt-2.5 pb-3.5 px-3.5 xl:pt-3 xl:pb-4 xl:px-4 2xl:pt-3.5 2xl:pb-5 2xl:px-5 flex flex-col h-full flex-1 min-w-0">
+    <div className="relative iris-frame pt-1.5 pb-3.5 px-3.5 xl:pt-2 xl:pb-4 xl:px-4 2xl:pt-2.5 2xl:pb-5 2xl:px-5 flex flex-col h-full flex-1 min-w-0">
       {/* Cabeçalho centralizado com etiqueta branca */}
-      <div className="flex items-center justify-center mb-2 border-b border-green-500/35 pb-2">
-        <div className="status-tab-rough-1 bg-zinc-100 pl-4 pr-5 pt-[4px] pb-[5px] select-none inline-flex items-center">
+      <div className="flex items-center justify-center mb-1.5 border-b border-green-500/35 pb-1.5">
+        <div className="status-tab-rough-1 bg-zinc-100 pl-4 pr-5 pt-[3px] pb-[4px] select-none inline-flex items-center">
           <h3 className="font-display text-sm 2xl:text-base font-bold uppercase tracking-[0.22em] text-zinc-950 text-center leading-none">
             Perícias
           </h3>
@@ -477,7 +475,7 @@ export const PericiasTable: React.FC = React.memo(() => {
                 transition={{ duration: 0.18, ease: 'easeOut' }}
                 className="flex items-center gap-1.5 2xl:gap-2 whitespace-nowrap overflow-x-auto custom-scrollbar font-mono"
               >
-                <label className="flex cursor-pointer items-center gap-1 text-[9.5px] 2xl:text-[10px] uppercase tracking-wide 2xl:tracking-wider text-zinc-300 font-bold hover:text-green-300 transition-colors select-none">
+                <label className="flex cursor-pointer items-center gap-1.5 text-[11px] 2xl:text-xs uppercase tracking-wide text-zinc-200 font-bold hover:text-green-300 transition-colors select-none">
                   <input
                     type="checkbox"
                     className="cursor-pointer accent-green-500"
@@ -488,11 +486,11 @@ export const PericiasTable: React.FC = React.memo(() => {
                 </label>
                 {regrasAtivas && (
                   <>
-                    <span className="text-[9px] text-green-500/45 select-none" aria-hidden="true">//</span>
-                    <span className={`text-[9.5px] 2xl:text-[10px] uppercase tracking-wide 2xl:tracking-wider font-bold select-none tabular-nums ${limites.maxTreinadas - totais.totalTreinadasUsadas < 0 ? 'text-red-400' : 'text-green-400'}`}>
+                    <span className="text-[11px] text-green-500/45 select-none" aria-hidden="true">//</span>
+                    <span className={`text-[11px] 2xl:text-xs uppercase tracking-wide font-bold select-none tabular-nums ${limites.maxTreinadas - totais.totalTreinadasUsadas < 0 ? 'text-red-400' : 'text-green-400'}`}>
                       Treinar: {limites.maxTreinadas - totais.totalTreinadasUsadas}
                     </span>
-                    <span className={`text-[9.5px] 2xl:text-[10px] uppercase tracking-wide 2xl:tracking-wider font-bold select-none tabular-nums ${limites.maxUpgrades - totais.totalUpgradesGastos < 0 ? 'text-red-400' : 'text-teal-300'}`}>
+                    <span className={`text-[11px] 2xl:text-xs uppercase tracking-wide font-bold select-none tabular-nums ${limites.maxUpgrades - totais.totalUpgradesGastos < 0 ? 'text-red-400' : 'text-teal-300'}`}>
                       Upgrades: {limites.maxUpgrades - totais.totalUpgradesGastos}
                     </span>
                   </>

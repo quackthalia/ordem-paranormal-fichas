@@ -1,5 +1,4 @@
 import React from 'react';
-import { Weight, Star } from 'lucide-react';
 import { useRPG } from '../../context/RPGContext';
 import type { AtributoKey } from '../../types';
 import { CustomSelect } from '../../components/CustomSelect';
@@ -40,21 +39,48 @@ const ATRIBUTO_BLOCO_TREINO: Record<number, { box: string; text: string }> = {
   },
 };
 
-/** Ícone SVG simples e reto de maleta (Requer Kit), só contorno sem linha no meio. */
+/** Ícone SVG preenchido e reto de maleta (Requer Kit). */
 function MalaKitIcon({ className }: { className?: string }) {
   return (
     <svg
       viewBox="0 0 16 16"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.6"
-      strokeLinecap="square"
-      strokeLinejoin="miter"
+      fill="currentColor"
       className={className}
       aria-hidden="true"
     >
-      <path d="M5.5 4.75V2.75H10.5V4.75" />
-      <rect x="1.75" y="4.75" width="12.5" height="8.75" />
+      <path d="M5 4V2.5H11V4H14.5V13.5H1.5V4H5ZM6.5 3.75V4H9.5V3.75H6.5Z" />
+    </svg>
+  );
+}
+
+/** Ícone SVG preenchido de estrela (Somente Treinada). */
+function EstrelaTreinadaIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 16 16"
+      fill="currentColor"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M8 1.2L10.05 5.35L14.65 6.02L11.32 9.26L12.1 13.85L8 11.68L3.9 13.85L4.68 9.26L1.35 6.02L5.95 5.35L8 1.2Z" />
+    </svg>
+  );
+}
+
+/** Ícone SVG preenchido de peso (Penalidade de Carga). */
+function PesoCargaIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 16 16"
+      fill="currentColor"
+      className={className}
+      aria-hidden="true"
+    >
+      <path
+        fillRule="evenodd"
+        clipRule="evenodd"
+        d="M8 1.5C6.48 1.5 5.25 2.73 5.25 4.25C5.25 4.65 5.34 5.03 5.5 5.37L3.1 6.2L1.75 14H14.25L12.9 6.2L10.5 5.37C10.66 5.03 10.75 4.65 10.75 4.25C10.75 2.73 9.52 1.5 8 1.5ZM8 3C7.31 3 6.75 3.56 6.75 4.25C6.75 4.94 7.31 5.5 8 5.5C8.69 5.5 9.25 4.94 9.25 4.25C9.25 3.56 8.69 3 8 3Z"
+      />
     </svg>
   );
 }
@@ -111,7 +137,7 @@ export function D20HexBadge({
   );
 }
 
-/** Ícone vetorial quadrado/contorno indicador de perícia (Kit, Carga ou Somente Treinada), herdando a cor do grau de treino. */
+/** Ícone vetorial preenchido indicador de perícia (Kit, Carga ou Somente Treinada), herdando a cor do grau de treino. */
 function PericiaFlagIcon({
   icon: Icon,
   tooltipTitle,
@@ -119,7 +145,7 @@ function PericiaFlagIcon({
   bloqueada,
   sizeClass = 'h-3.5 w-3.5 2xl:h-4 2xl:w-4',
 }: {
-  icon: React.ComponentType<{ className?: string; strokeWidth?: number; strokeLinecap?: 'butt' | 'round' | 'square'; strokeLinejoin?: 'miter' | 'round' | 'bevel' }>;
+  icon: React.ComponentType<{ className?: string }>;
   tooltipTitle: string;
   tooltipBody: string;
   bloqueada?: boolean;
@@ -129,10 +155,10 @@ function PericiaFlagIcon({
     <div className="group relative flex items-center shrink-0">
       <div
         className={`flex items-center justify-center cursor-help transition ${
-          bloqueada ? 'opacity-35' : 'opacity-80 group-hover:opacity-100'
+          bloqueada ? 'opacity-35' : 'opacity-95 group-hover:brightness-110'
         }`}
       >
-        <Icon className={sizeClass} strokeWidth={1.9} strokeLinecap="square" strokeLinejoin="miter" />
+        <Icon className={sizeClass} />
       </div>
       <div className="pointer-events-none absolute left-full top-1/2 z-50 ml-2 w-56 -translate-y-1/2 whitespace-normal font-sans font-normal opacity-0 transition-all duration-200 group-hover:opacity-100">
         <div className="border border-green-500/45 bg-[#060b07]/95 p-3 text-xs leading-relaxed text-zinc-300 shadow-[0_0_20px_rgba(0,0,0,0.85)] backdrop-blur-md">
@@ -424,16 +450,17 @@ export const PericiasTable: React.FC = React.memo(() => {
   return (
     <div className="relative iris-frame pt-2.5 pb-3.5 px-3.5 xl:pt-3 xl:pb-4 xl:px-4 2xl:pt-3.5 2xl:pb-5 2xl:px-5 flex flex-col h-full flex-1 min-w-0">
       {/* Título centralizado (etiqueta branca sozinha na linha de cima) */}
-      <div className="flex items-center justify-center mb-2 border-b border-green-500/35 pb-2">
+      <div className="flex flex-col items-center gap-2 mb-2.5">
         <div className="status-tab-rough-1 bg-zinc-100 pl-4 pr-6 pt-[8px] pb-[4px] select-none inline-flex items-center">
           <h3 className="font-display text-sm 2xl:text-base font-bold uppercase tracking-[0.22em] text-zinc-950 text-center leading-none">
             Perícias
           </h3>
         </div>
+        <div className="h-[2px] w-full bg-gradient-to-r from-transparent via-green-500/75 to-transparent" />
       </div>
 
       {/* Sub-barra abaixo do título: Engrenagem (expande inline) à esquerda | Switch retrô Modificadores à direita */}
-      <div className="w-full h-6 mb-2.5 flex items-center justify-between gap-2 px-0.5 min-w-0">
+      <div className="w-full h-6 mb-4 2xl:mb-5 flex items-center justify-between gap-2 px-0.5 min-w-0">
         <div className="flex items-center gap-1.5 2xl:gap-2 min-w-0">
           <button
             type="button"
@@ -560,13 +587,18 @@ export const PericiasTable: React.FC = React.memo(() => {
       <div className="w-full flex-1 min-w-0">
         <table className="w-full border-collapse text-white">
           <thead>
-            <tr className="border-b border-green-500/40 font-mono text-[9.5px] 2xl:text-[10.5px] uppercase tracking-[0.16em] text-green-500/75">
+            <tr className="font-mono text-[9.5px] 2xl:text-[10.5px] uppercase tracking-[0.16em] text-green-500/75">
               <th className="py-1.5 w-11 2xl:w-13" />
               <th className="pl-1.5 2xl:pl-2 pr-2 2xl:pr-3 py-1.5 text-left w-full font-semibold">Perícia</th>
               <th className="px-1.5 2xl:px-2.5 py-1.5 text-center whitespace-nowrap font-semibold">Dados</th>
               <th className="px-1.5 2xl:px-2.5 py-1.5 text-center whitespace-nowrap font-semibold">Bônus</th>
               <th className="px-1.5 2xl:px-2.5 py-1.5 text-center whitespace-nowrap font-semibold">Treino</th>
               <th className="px-1.5 2xl:px-2.5 py-1.5 text-center whitespace-nowrap font-semibold">Outros</th>
+            </tr>
+            <tr>
+              <td colSpan={6} className="p-0">
+                <div className="h-[2px] w-full bg-gradient-to-r from-transparent via-green-500/70 to-transparent" />
+              </td>
             </tr>
           </thead>
           <tbody>
@@ -649,7 +681,7 @@ export const PericiasTable: React.FC = React.memo(() => {
                       )}
                       {dadosPericia.carga && (
                         <PericiaFlagIcon
-                          icon={Weight}
+                          icon={PesoCargaIcon}
                           tooltipTitle="Penalidade de Carga"
                           tooltipBody="Esta perícia sofre penalidade de carga (–5 no teste) se você estiver sobrecarregado."
                           bloqueada={isPericiaBloqueada}
@@ -657,7 +689,7 @@ export const PericiasTable: React.FC = React.memo(() => {
                       )}
                       {dadosPericia.somenteTreinada && (
                         <PericiaFlagIcon
-                          icon={Star}
+                          icon={EstrelaTreinadaIcon}
                           tooltipTitle="Somente Treinada"
                           tooltipBody="Esta perícia só pode ser utilizada se você for treinado nela."
                           bloqueada={isPericiaBloqueada}

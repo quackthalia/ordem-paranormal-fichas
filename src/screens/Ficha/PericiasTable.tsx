@@ -5,25 +5,26 @@ import { CustomSelect } from '../../components/CustomSelect';
 import { BonusCondicionaisPanel } from './BonusCondicionaisPanel';
 import { motion, AnimatePresence } from 'framer-motion';
 
-// Cores por grau de treino: destreinado (0) → treinado (5) → veterano (10) → expert (15)
+// Cores por grau de treino (paleta harmonizada de monitor de fósforo): destreinado (0) → treinado (5) → veterano (10) → expert (15)
 export const COR_TREINO: Record<number, string> = {
-  0: '!text-white',
-  5: '!text-emerald-400',
-  10: '!text-sky-400',
-  15: '!text-amber-400',
+  0: '!text-zinc-300/85',
+  5: '!text-green-400',
+  10: '!text-teal-300',
+  15: '!text-amber-300',
 };
 
 const BORDA_TREINO: Record<number, string> = {
-  0: 'border-green-900/80',
-  5: 'border-emerald-400',
-  10: 'border-sky-400',
-  15: 'border-amber-400',
+  0: 'border-green-900/70',
+  5: 'border-green-500/80',
+  10: 'border-teal-400/80',
+  15: 'border-amber-400/80',
 };
 
 export const KIT_TREINO: Record<number, string> = {
-  5: 'bg-emerald-400',
-  10: 'bg-sky-400',
-  15: 'bg-amber-400',
+  0: 'bg-zinc-300/75',
+  5: 'bg-green-400',
+  10: 'bg-teal-300',
+  15: 'bg-amber-300',
 };
 
 /** Ícone indicador de quantidade de d20 (ex: 2[20]) antes de cada perícia, colorido conforme o grau de treino. */
@@ -42,7 +43,7 @@ export function D20HexBadge({
 }) {
   return (
     <span
-      className={`inline-flex items-center gap-0.5 font-bold text-xs 2xl:text-sm leading-none select-none ${corTexto}`}
+      className={`inline-flex items-center gap-0.5 font-mono font-bold text-xs 2xl:text-sm leading-none select-none ${corTexto}`}
       title={tooltip || `${qtd}d20`}
     >
       <span className="tabular-nums">{qtd}</span>
@@ -246,7 +247,8 @@ const ProfissaoRow = React.memo(({ prof, idx, editingProfIndex, setEditingProfIn
             options={[{value:'0',label:'0'},{value:'5',label:'5'},{value:'10',label:'10'},{value:'15',label:'15'}]}
             wrapperClassName="w-10 2xl:w-14 shrink-0"
             minDropdownWidth={56}
-            className={`cursor-pointer border-b bg-transparent text-center font-bold outline-none !px-0 py-0.5 text-xs 2xl:text-sm ${COR_TREINO[prof.treino] ?? 'text-zinc-400'} ${BORDA_TREINO[prof.treino] ?? 'border-zinc-600'}`}
+            unstyled={true}
+            className={`cursor-pointer border-b bg-transparent text-center font-mono font-bold outline-none !px-0 py-0.5 text-xs 2xl:text-sm ${COR_TREINO[prof.treino] ?? 'text-zinc-400'} ${BORDA_TREINO[prof.treino] ?? 'border-zinc-600'}`}
             hideIcon={true}
           />
 
@@ -399,33 +401,97 @@ export const PericiasTable: React.FC = React.memo(() => {
 
   return (
     <div className="relative iris-frame pt-2.5 pb-3.5 px-3.5 xl:pt-3 xl:pb-4 xl:px-4 2xl:pt-3.5 2xl:pb-5 2xl:px-5 flex flex-col h-full flex-1 min-w-0">
-      {/* Cabeçalho integrado estilo terminal I.R.I.S. */}
-      <div className="flex items-center justify-between gap-2 pb-2 mb-2 border-b border-green-500/35">
-        <div className="flex items-center gap-2 min-w-0">
-          <span className="h-2 w-2 bg-green-500 shrink-0 shadow-[0_0_8px_rgba(34,197,94,0.7)]" aria-hidden="true" />
-          <h3 className="font-display text-sm 2xl:text-base font-bold uppercase tracking-[0.2em] text-white leading-none">
-            Perícias
-          </h3>
+      {/* Cabeçalho centralizado */}
+      <div className="flex items-center justify-center mb-1.5 border-b border-green-500/35 pb-1.5">
+        <h3 className="font-display text-base 2xl:text-lg uppercase tracking-[0.22em] text-white text-center leading-none">
+          Perícias
+        </h3>
+      </div>
+
+      {/* Sub-barra: engrenagem de regras à esquerda + Modificadores à direita */}
+      <div className="w-full h-6 mb-2.5 flex items-center justify-between gap-2 px-0.5 min-w-0">
+        <div className="flex items-center gap-1.5 2xl:gap-2 min-w-0">
+          <button
+            type="button"
+            onClick={() => setMostrarOpcoes(!mostrarOpcoes)}
+            className={`relative p-1 bg-transparent border-none transition-colors cursor-pointer shrink-0 ${
+              mostrarOpcoes ? 'text-green-400' : 'text-zinc-500 hover:text-green-400'
+            }`}
+            title="Regras de Perícias"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className={`transition-transform duration-300 ${mostrarOpcoes ? 'rotate-90' : ''}`}
+            >
+              <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+            {regrasAtivas && ((limites.maxTreinadas - totais.totalTreinadasUsadas) > 0 || (limites.maxUpgrades - totais.totalUpgradesGastos) > 0) && !mostrarOpcoes && (
+              <span
+                className="absolute top-0.5 right-0.5 h-1.5 w-1.5 rounded-full bg-green-400 shadow-[0_0_6px_rgba(74,222,128,0.95)]"
+                title="Há treinos ou upgrades disponíveis"
+              />
+            )}
+          </button>
+
+          <AnimatePresence>
+            {mostrarOpcoes && (
+              <motion.div
+                initial={{ opacity: 0, x: -10 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -10 }}
+                transition={{ duration: 0.18, ease: 'easeOut' }}
+                className="flex items-center gap-1.5 2xl:gap-2 whitespace-nowrap overflow-x-auto custom-scrollbar font-mono"
+              >
+                <label className="flex cursor-pointer items-center gap-1 text-[9.5px] 2xl:text-[10px] uppercase tracking-wide 2xl:tracking-wider text-zinc-300 font-bold hover:text-green-300 transition-colors select-none">
+                  <input
+                    type="checkbox"
+                    className="cursor-pointer accent-green-500"
+                    checked={regrasAtivas}
+                    onChange={(e) => setRegrasAtivas(e.target.checked)}
+                  />
+                  {regrasAtivas ? 'Regras' : 'Livre'}
+                </label>
+                {regrasAtivas && (
+                  <>
+                    <span className="text-[9px] text-green-500/45 select-none" aria-hidden="true">//</span>
+                    <span className={`text-[9.5px] 2xl:text-[10px] uppercase tracking-wide 2xl:tracking-wider font-bold select-none tabular-nums ${limites.maxTreinadas - totais.totalTreinadasUsadas < 0 ? 'text-red-400' : 'text-green-400'}`}>
+                      Treinar: {limites.maxTreinadas - totais.totalTreinadasUsadas}
+                    </span>
+                    <span className={`text-[9.5px] 2xl:text-[10px] uppercase tracking-wide 2xl:tracking-wider font-bold select-none tabular-nums ${limites.maxUpgrades - totais.totalUpgradesGastos < 0 ? 'text-red-400' : 'text-teal-300'}`}>
+                      Upgrades: {limites.maxUpgrades - totais.totalUpgradesGastos}
+                    </span>
+                  </>
+                )}
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
 
         <button
           type="button"
           onClick={() => setModificadoresAberto(prev => !prev)}
-          className={`group inline-flex items-center gap-1.5 border px-2 py-[3px] font-mono text-[9.5px] 2xl:text-[10px] font-bold uppercase tracking-wider transition-colors duration-150 select-none cursor-pointer shrink-0 ${
-            modificadoresAberto
-              ? 'border-green-400 bg-green-500 text-zinc-950'
-              : 'border-green-900/70 bg-transparent text-green-400/80 hover:border-green-500/70 hover:bg-green-950/40 hover:text-green-300'
+          className={`group inline-flex items-center gap-1.5 bg-transparent border-none p-0 font-mono text-[10px] 2xl:text-[11px] font-semibold uppercase tracking-wider transition-colors duration-200 select-none cursor-pointer shrink-0 ${
+            modificadoresAberto ? 'text-green-400' : 'text-zinc-400 hover:text-green-300'
           }`}
           title="Mostrar/ocultar Modificadores de Dados"
         >
           <svg
-            className={`h-3 w-3 transition-colors ${
-              modificadoresAberto ? 'text-zinc-950' : 'text-green-500/75 group-hover:text-green-300'
+            className={`h-3.5 w-3.5 transition-colors ${
+              modificadoresAberto ? 'text-green-400' : 'text-zinc-500 group-hover:text-green-400'
             }`}
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            strokeWidth="2.2"
+            strokeWidth="2"
             strokeLinecap="round"
             strokeLinejoin="round"
           >
@@ -434,73 +500,6 @@ export const PericiasTable: React.FC = React.memo(() => {
           </svg>
           <span>Modificadores</span>
         </button>
-      </div>
-
-      {/* Sub-barra discreta de regras/pontos */}
-      <div className="w-full h-5 mb-2 flex items-center gap-1.5 2xl:gap-2 px-0.5 min-w-0">
-        <button
-          type="button"
-          onClick={() => setMostrarOpcoes(!mostrarOpcoes)}
-          className={`relative p-0.5 bg-transparent border-none transition-colors cursor-pointer shrink-0 ${
-            mostrarOpcoes ? 'text-green-400' : 'text-zinc-500 hover:text-green-400'
-          }`}
-          title="Regras de Perícias"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="14"
-            height="14"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className={`transition-transform duration-300 ${mostrarOpcoes ? 'rotate-90' : ''}`}
-          >
-            <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
-            <circle cx="12" cy="12" r="3" />
-          </svg>
-          {regrasAtivas && ((limites.maxTreinadas - totais.totalTreinadasUsadas) > 0 || (limites.maxUpgrades - totais.totalUpgradesGastos) > 0) && !mostrarOpcoes && (
-            <span
-              className="absolute top-0 right-0 h-1.5 w-1.5 rounded-full bg-green-400 shadow-[0_0_6px_rgba(74,222,128,0.95)]"
-              title="Há treinos ou upgrades disponíveis"
-            />
-          )}
-        </button>
-
-        <AnimatePresence>
-          {mostrarOpcoes && (
-            <motion.div
-              initial={{ opacity: 0, x: -10 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -10 }}
-              transition={{ duration: 0.18, ease: 'easeOut' }}
-              className="flex items-center gap-1.5 2xl:gap-2 whitespace-nowrap overflow-x-auto custom-scrollbar font-mono"
-            >
-              <label className="flex cursor-pointer items-center gap-1 text-[9.5px] 2xl:text-[10px] uppercase tracking-wide 2xl:tracking-wider text-zinc-300 font-bold hover:text-green-300 transition-colors select-none">
-                <input
-                  type="checkbox"
-                  className="cursor-pointer accent-green-500"
-                  checked={regrasAtivas}
-                  onChange={(e) => setRegrasAtivas(e.target.checked)}
-                />
-                {regrasAtivas ? 'Regras' : 'Livre'}
-              </label>
-              {regrasAtivas && (
-                <>
-                  <span className="text-[9px] text-green-500/45 select-none" aria-hidden="true">//</span>
-                  <span className={`text-[9.5px] 2xl:text-[10px] uppercase tracking-wide 2xl:tracking-wider font-bold select-none tabular-nums ${limites.maxTreinadas - totais.totalTreinadasUsadas < 0 ? 'text-red-400' : 'text-emerald-400'}`}>
-                    Treinar: {limites.maxTreinadas - totais.totalTreinadasUsadas}
-                  </span>
-                  <span className={`text-[9.5px] 2xl:text-[10px] uppercase tracking-wide 2xl:tracking-wider font-bold select-none tabular-nums ${limites.maxUpgrades - totais.totalUpgradesGastos < 0 ? 'text-red-400' : 'text-cyan-400'}`}>
-                    Upgrades: {limites.maxUpgrades - totais.totalUpgradesGastos}
-                  </span>
-                </>
-              )}
-            </motion.div>
-          )}
-        </AnimatePresence>
       </div>
 
       {/* PAINEL INLINE DE MODIFICADORES DE DADOS */}
@@ -577,7 +576,7 @@ export const PericiasTable: React.FC = React.memo(() => {
                       />
                     </div>
                   </td>
-                  <td className={`pl-1 2xl:pl-1.5 pr-2 2xl:pr-3 py-1 2xl:py-1.5 font-bold text-xs 2xl:text-sm whitespace-nowrap ${corTexto}`}>
+                  <td className={`pl-1.5 2xl:pl-2 pr-2 2xl:pr-3 py-1 2xl:py-1.5 font-mono font-semibold tracking-tight text-xs 2xl:text-[13px] whitespace-nowrap ${corTexto}`}>
                     <div className="flex items-center gap-1">
                       {nome === 'Profissão' && dadosPericia.treino >= 5 && (
                         <button
@@ -637,15 +636,16 @@ export const PericiasTable: React.FC = React.memo(() => {
                   </td>
 
                   <td className={`px-1.5 2xl:px-2.5 py-1 2xl:py-1.5 text-center font-mono text-xs 2xl:text-sm ${corTexto}`}>
-                    <div className="inline-flex items-center justify-center border border-green-900/45 bg-green-950/20 group-hover/row:border-green-500/45 px-1 py-[1px] transition-colors">
+                    <div className="inline-flex items-center justify-center border border-green-900/50 bg-[#070d08] group-hover/row:border-green-500/55 px-1.5 py-[1px] transition-colors">
                       <CustomSelect
                         value={dadosPericia.atributo}
                         onChange={(val) =>
                           handleMudarPericia(nome, 'atributo', val as AtributoKey)
                         }
-                        wrapperClassName="w-8 2xl:w-10"
+                        wrapperClassName="w-8 2xl:w-9"
                         minDropdownWidth={68}
-                        className={`cursor-pointer appearance-none border-none bg-transparent text-center font-mono font-bold outline-none !px-0 text-[11px] 2xl:text-xs tracking-wider ${corTexto}`}
+                        unstyled={true}
+                        className={`cursor-pointer bg-transparent text-center font-mono font-bold outline-none !px-0 text-[11px] 2xl:text-xs tracking-wider ${corTexto}`}
                         hideIcon={true}
                         options={[
                           { value: 'FOR', label: 'FOR' },
@@ -671,7 +671,8 @@ export const PericiasTable: React.FC = React.memo(() => {
                         }
                         wrapperClassName="w-8 2xl:w-10"
                         minDropdownWidth={56}
-                        className={`cursor-pointer appearance-none border-b bg-transparent text-center font-mono tabular-nums font-bold outline-none !px-0 py-0.5 text-xs 2xl:text-sm ${corTexto} ${corBorda}`}
+                        unstyled={true}
+                        className={`cursor-pointer border-b bg-transparent text-center font-mono tabular-nums font-bold outline-none !px-0 py-0.5 text-xs 2xl:text-sm ${corTexto} ${corBorda}`}
                         hideIcon={true}
                         options={[
                           { value: '0', label: '0' },

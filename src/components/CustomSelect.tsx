@@ -95,7 +95,7 @@ export function CustomSelect({ value, onChange, options, className = '', wrapper
 
   const lista = (
     <ul 
-      className={`max-h-60 overflow-y-auto py-1 text-sm text-zinc-300 ${textAlignment} ${
+      className={`max-h-60 overflow-y-auto py-0.5 text-sm font-mono text-zinc-300 ${textAlignment} ${
         isCentered ? '[scrollbar-width:none] [&::-webkit-scrollbar]:hidden' : 'custom-scrollbar'
       }`}
     >
@@ -118,14 +118,14 @@ export function CustomSelect({ value, onChange, options, className = '', wrapper
               onChange(opt.value);
               setIsOpen(false);
             }}
-            className={`relative ${isCentered ? 'px-2 py-1.5' : 'px-3 py-2'} text-xs md:text-sm transition-colors ${
+            className={`relative ${isCentered ? 'px-2 py-1.5' : 'px-3 py-1.5'} text-xs transition-colors ${
               opt.disabled
-                ? 'opacity-50 cursor-not-allowed bg-zinc-900/50 text-zinc-500'
+                ? 'opacity-45 cursor-not-allowed bg-[#050806] text-zinc-600'
                 : isSelected
                   ? isCentered
-                    ? 'bg-zinc-800 text-green-400 font-bold'
-                    : 'bg-zinc-800 text-white font-bold border-l-2 border-green-500'
-                  : 'cursor-pointer select-none text-zinc-300 hover:bg-zinc-800/80 hover:text-white'
+                    ? 'bg-green-500 text-zinc-950 font-extrabold'
+                    : 'bg-green-950/75 text-green-300 font-bold border-l-2 border-green-400'
+                  : 'cursor-pointer select-none text-zinc-300 hover:bg-green-500/15 hover:text-green-200'
             }`}
           >
             <div className={`w-full flex flex-col ${isCentered ? 'justify-center items-center text-center' : isRight ? 'justify-end items-end text-right' : 'justify-start items-start text-left'}`}>
@@ -198,7 +198,7 @@ export function CustomSelect({ value, onChange, options, className = '', wrapper
                   bottom: pos.bottom,
                   width: pos.width,
                 }}
-                className="z-[1000] overflow-hidden rounded-sm border border-zinc-700/90 bg-zinc-950/95 backdrop-blur-md shadow-2xl shadow-black"
+                className="z-[1000] overflow-hidden border border-green-500/50 bg-[#060b07]/95 backdrop-blur-md shadow-[0_8px_24px_rgba(0,0,0,0.85)]"
               >
                 {lista}
               </motion.div>
@@ -226,7 +226,7 @@ export function CustomSelect({ value, onChange, options, className = '', wrapper
                 transition: { duration: 0.14, ease: 'easeIn' },
               }}
               style={{ transformOrigin: 'top center' }}
-              className={`absolute z-[100] mt-1.5 ${hideIcon ? 'w-full left-0' : 'w-full'} overflow-hidden rounded-lg border border-zinc-700/80 bg-zinc-900/95 backdrop-blur-md shadow-2xl shadow-black`}
+              className={`absolute z-[100] mt-1.5 ${hideIcon ? 'w-full left-0' : 'w-full'} overflow-hidden border border-green-500/50 bg-[#060b07]/95 backdrop-blur-md shadow-[0_8px_24px_rgba(0,0,0,0.85)]`}
             >
               {lista}
             </motion.div>

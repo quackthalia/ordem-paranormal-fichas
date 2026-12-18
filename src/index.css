@@ -118,13 +118,6 @@ html::-webkit-scrollbar-track {
 }
 html::-webkit-scrollbar-thumb {
   background-color: #11d458;
-  background-image: repeating-linear-gradient(
-    to bottom,
-    #11d458 0px,
-    #11d458 2px,
-    #060a07 2px,
-    #060a07 3px
-  );
   border-radius: 0;
   border: 2px solid #060a07;
   border-left: 3px solid #060a07;
@@ -133,17 +126,9 @@ html::-webkit-scrollbar-thumb {
 }
 html::-webkit-scrollbar-thumb:hover {
   background-color: #32eb74;
-  background-image: repeating-linear-gradient(
-    to bottom,
-    #32eb74 0px,
-    #32eb74 2px,
-    #060a07 2px,
-    #060a07 3px
-  );
 }
 html::-webkit-scrollbar-thumb:active {
   background-color: #76f9a6;
-  background-image: none;
 }
 html::-webkit-scrollbar-corner {
   background-color: #060a07;

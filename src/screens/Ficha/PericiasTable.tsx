@@ -449,14 +449,7 @@ export const PericiasTable: React.FC = React.memo(() => {
 
   return (
     <div className="relative iris-frame pt-2.5 pb-3.5 px-3.5 xl:pt-3 xl:pb-4 xl:px-4 2xl:pt-3.5 2xl:pb-5 2xl:px-5 flex flex-col h-full flex-1 min-w-0">
-      {/* Título centralizado limpo */}
-      <div className="flex items-center justify-center pt-0.5 pb-2.5 mb-2 border-b border-green-500/35">
-        <h3 className="font-display text-base 2xl:text-lg uppercase tracking-[0.22em] text-white text-center leading-none">
-          Perícias
-        </h3>
-      </div>
-
-      {/* Sub-barra abaixo do título: Engrenagem (expande inline) à esquerda | Switch retrô Modificadores à direita */}
+      {/* Sub-barra superior: Engrenagem (expande inline) à esquerda | Switch retrô Modificadores à direita */}
       <div className="w-full h-6 mb-2.5 2xl:mb-3 flex items-center justify-between gap-2 px-0.5 min-w-0">
         <div className="flex items-center gap-1.5 2xl:gap-2 min-w-0">
           <button

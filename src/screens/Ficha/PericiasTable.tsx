@@ -14,7 +14,7 @@ export const COR_TREINO: Record<number, string> = {
 };
 
 const BORDA_TREINO: Record<number, string> = {
-  0: 'border-zinc-500',
+  0: 'border-green-900/80',
   5: 'border-emerald-400',
   10: 'border-sky-400',
   15: 'border-amber-400',
@@ -112,13 +112,13 @@ function PericiaFlagIcon({
         )}
       </div>
       <div className="pointer-events-none absolute left-full top-1/2 z-50 ml-2 w-56 -translate-y-1/2 whitespace-normal font-normal opacity-0 transition-all duration-200 group-hover:opacity-100">
-        <div className="rounded-md border border-zinc-700 bg-zinc-900/95 p-3 text-xs leading-relaxed text-zinc-400 shadow-2xl backdrop-blur-md">
-          <p className="mb-1 font-bold uppercase tracking-wider text-zinc-200 text-[0.65rem]">
-            {tooltipTitle}
+        <div className="border border-green-500/45 bg-[#060b07]/95 p-3 text-xs leading-relaxed text-zinc-300 shadow-[0_0_20px_rgba(0,0,0,0.85)] backdrop-blur-md">
+          <p className="mb-1 font-mono font-bold uppercase tracking-wider text-green-400 text-[0.65rem]">
+            // {tooltipTitle}
           </p>
           <p>{tooltipBody}</p>
         </div>
-        <div className="absolute top-1/2 -left-1.5 h-3 w-3 -translate-y-1/2 rotate-45 border-b border-l border-zinc-700 bg-zinc-900" />
+        <div className="absolute top-1/2 -left-1.5 h-3 w-3 -translate-y-1/2 rotate-45 border-b border-l border-green-500/45 bg-[#060b07]" />
       </div>
     </div>
   );
@@ -190,7 +190,7 @@ const ProfissaoRow = React.memo(({ prof, idx, editingProfIndex, setEditingProfIn
                 }}
                 onBlur={commitNome}
                 placeholder="Nome da profissão..."
-                className="flex-1 rounded border border-zinc-700 bg-zinc-900 px-1.5 2xl:px-2 py-0.5 2xl:py-1 text-xs 2xl:text-sm text-zinc-100 outline-none focus:border-green-500 min-w-0"
+                className="flex-1 border border-green-800/70 bg-[#060b07] px-1.5 2xl:px-2 py-0.5 2xl:py-1 text-xs 2xl:text-sm text-zinc-100 outline-none focus:border-green-400 min-w-0"
               />
             ) : (
               <span 
@@ -202,8 +202,10 @@ const ProfissaoRow = React.memo(({ prof, idx, editingProfIndex, setEditingProfIn
             );
           })()}
           
-          <span className={`w-11 2xl:w-14 text-center font-bold text-xs 2xl:text-sm shrink-0 ${COR_TREINO[prof.treino] ?? 'text-white'}`}>
-            ( {prof.treino + (prof.outros || 0)} )
+          <span className={`w-11 2xl:w-14 text-center font-mono tabular-nums font-bold text-xs 2xl:text-sm shrink-0 ${COR_TREINO[prof.treino] ?? 'text-white'}`}>
+            <span className="text-green-500/45">[</span>
+            {prof.treino + (prof.outros || 0) > 0 ? `+${prof.treino + (prof.outros || 0)}` : prof.treino + (prof.outros || 0)}
+            <span className="text-green-500/45">]</span>
           </span>
 
           <CustomSelect
@@ -398,20 +400,25 @@ export const PericiasTable: React.FC = React.memo(() => {
   ]);
 
   return (
-    <div className="relative iris-frame pt-2 pb-3.5 px-3.5 xl:pt-2.5 xl:pb-4 xl:px-4 2xl:pt-3.5 2xl:pb-6 2xl:px-6 flex flex-col h-full flex-1 min-w-0">
-      <div className="flex items-center justify-center mb-1 border-b border-green-950/80 pb-1">
-        <h3 className="font-display text-base 2xl:text-lg uppercase tracking-[0.2em] text-white text-center">
-          Perícias
-        </h3>
+    <div className="relative iris-frame pt-2.5 pb-3.5 px-3.5 xl:pt-3 xl:pb-4 xl:px-4 2xl:pt-3.5 2xl:pb-6 2xl:px-6 flex flex-col h-full flex-1 min-w-0">
+      {/* Cabeçalho I.R.I.S. com etiqueta branca e trilhos de fósforo verde */}
+      <div className="flex items-center gap-2.5 mb-2">
+        <div className="h-[2px] flex-1 bg-gradient-to-r from-transparent via-green-500/40 to-green-500/80" />
+        <div className="status-tab-rough-1 bg-zinc-100 pl-3.5 pr-4 pt-[3px] pb-[4px] select-none shrink-0 flex items-center">
+          <h3 className="font-display text-sm 2xl:text-base font-bold uppercase tracking-[0.22em] text-zinc-950 leading-none">
+            Perícias
+          </h3>
+        </div>
+        <div className="h-[2px] flex-1 bg-gradient-to-l from-transparent via-green-500/40 to-green-500/80" />
       </div>
 
-      <div className="w-full h-6 mb-3.5 2xl:mb-4 flex items-center justify-between gap-2 px-0.5">
+      <div className="w-full h-6 mb-2.5 2xl:mb-3 flex items-center justify-between gap-2 px-0.5">
         <div className="flex items-center gap-1.5 2xl:gap-2 min-w-0">
           <button
             type="button"
             onClick={() => setMostrarOpcoes(!mostrarOpcoes)}
             className={`relative p-1 bg-transparent border-none transition-colors cursor-pointer shrink-0 ${
-              mostrarOpcoes ? 'text-green-400' : 'text-zinc-500 hover:text-zinc-200'
+              mostrarOpcoes ? 'text-green-400' : 'text-green-500/55 hover:text-green-300'
             }`}
             title="Regras de Perícias"
           >
@@ -432,7 +439,7 @@ export const PericiasTable: React.FC = React.memo(() => {
             </svg>
             {regrasAtivas && ((limites.maxTreinadas - totais.totalTreinadasUsadas) > 0 || (limites.maxUpgrades - totais.totalUpgradesGastos) > 0) && !mostrarOpcoes && (
               <span
-                className="absolute top-0.5 right-0.5 h-1.5 w-1.5 rounded-full bg-green-500 shadow-[0_0_6px_rgba(34,197,94,0.9)]"
+                className="absolute top-0.5 right-0.5 h-1.5 w-1.5 rounded-full bg-green-400 shadow-[0_0_6px_rgba(74,222,128,0.95)]"
                 title="Há treinos ou upgrades disponíveis"
               />
             )}
@@ -445,12 +452,12 @@ export const PericiasTable: React.FC = React.memo(() => {
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -10 }}
                 transition={{ duration: 0.18, ease: 'easeOut' }}
-                className="flex items-center gap-1.5 2xl:gap-2 whitespace-nowrap overflow-x-auto custom-scrollbar"
+                className="flex items-center gap-1.5 2xl:gap-2 whitespace-nowrap overflow-x-auto custom-scrollbar font-mono"
               >
-                <label className="flex cursor-pointer items-center gap-1 text-[9.5px] 2xl:text-[10px] uppercase tracking-wide 2xl:tracking-wider text-zinc-300 font-bold hover:text-white transition-colors select-none">
+                <label className="flex cursor-pointer items-center gap-1 text-[9.5px] 2xl:text-[10px] uppercase tracking-wide 2xl:tracking-wider text-zinc-300 font-bold hover:text-green-300 transition-colors select-none">
                   <input
                     type="checkbox"
-                    className="cursor-pointer accent-green-600"
+                    className="cursor-pointer accent-green-500"
                     checked={regrasAtivas}
                     onChange={(e) => setRegrasAtivas(e.target.checked)}
                   />
@@ -458,11 +465,11 @@ export const PericiasTable: React.FC = React.memo(() => {
                 </label>
                 {regrasAtivas && (
                   <>
-                    <span className="h-3 w-[1px] bg-zinc-800" aria-hidden="true" />
-                    <span className={`text-[9.5px] 2xl:text-[10px] uppercase tracking-wide 2xl:tracking-wider font-bold select-none ${limites.maxTreinadas - totais.totalTreinadasUsadas < 0 ? 'text-red-400' : 'text-emerald-400'}`}>
+                    <span className="text-[9px] text-green-500/45 select-none" aria-hidden="true">//</span>
+                    <span className={`text-[9.5px] 2xl:text-[10px] uppercase tracking-wide 2xl:tracking-wider font-bold select-none tabular-nums ${limites.maxTreinadas - totais.totalTreinadasUsadas < 0 ? 'text-red-400' : 'text-emerald-400'}`}>
                       Treinar: {limites.maxTreinadas - totais.totalTreinadasUsadas}
                     </span>
-                    <span className={`text-[9.5px] 2xl:text-[10px] uppercase tracking-wide 2xl:tracking-wider font-bold select-none ${limites.maxUpgrades - totais.totalUpgradesGastos < 0 ? 'text-red-400' : 'text-cyan-400'}`}>
+                    <span className={`text-[9.5px] 2xl:text-[10px] uppercase tracking-wide 2xl:tracking-wider font-bold select-none tabular-nums ${limites.maxUpgrades - totais.totalUpgradesGastos < 0 ? 'text-red-400' : 'text-cyan-400'}`}>
                       Upgrades: {limites.maxUpgrades - totais.totalUpgradesGastos}
                     </span>
                   </>
@@ -475,19 +482,21 @@ export const PericiasTable: React.FC = React.memo(() => {
         <button
           type="button"
           onClick={() => setModificadoresAberto(prev => !prev)}
-          className={`group inline-flex items-center gap-1.5 bg-transparent border-none p-0 text-[10px] 2xl:text-[11px] font-semibold uppercase tracking-wider 2xl:tracking-widest transition-colors duration-200 select-none cursor-pointer shrink-0 ${
-            modificadoresAberto ? 'text-green-400' : 'text-zinc-400 hover:text-zinc-100'
+          className={`group inline-flex items-center gap-1.5 border px-2 py-0.5 font-mono text-[9.5px] 2xl:text-[10.5px] font-bold uppercase tracking-wider transition-colors duration-150 select-none cursor-pointer shrink-0 ${
+            modificadoresAberto
+              ? 'border-green-400 bg-green-500 text-zinc-950'
+              : 'border-green-800/70 bg-green-950/20 text-green-400/90 hover:border-green-500/80 hover:bg-green-950/45 hover:text-green-300'
           }`}
           title="Mostrar/ocultar Modificadores de Dados"
         >
           <svg
-            className={`h-3.5 w-3.5 transition-colors ${
-              modificadoresAberto ? 'text-green-400' : 'text-zinc-500 group-hover:text-green-400'
+            className={`h-3 w-3 transition-colors ${
+              modificadoresAberto ? 'text-zinc-950' : 'text-green-500/80 group-hover:text-green-300'
             }`}
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            strokeWidth="2"
+            strokeWidth="2.2"
             strokeLinecap="round"
             strokeLinejoin="round"
           >
@@ -505,8 +514,8 @@ export const PericiasTable: React.FC = React.memo(() => {
         }`}
       >
         <div className="overflow-hidden">
-          <div className="pb-3.5">
-            <div className="rounded-sm border border-green-950/70 bg-[#050806]/65 px-2.5 py-2.5">
+          <div className="pb-3">
+            <div className="border border-green-500/35 bg-[#050a06]/85 px-2.5 py-2.5">
               <BonusCondicionaisPanel />
             </div>
           </div>
@@ -517,13 +526,13 @@ export const PericiasTable: React.FC = React.memo(() => {
       <div className="w-full flex-1 min-w-0">
         <table className="w-full border-collapse text-white">
           <thead>
-            <tr className="border-b border-zinc-700 text-[11px] 2xl:text-xs uppercase tracking-wider text-zinc-400">
-              <th className="py-1 2xl:py-1.5 w-11 2xl:w-13" />
-              <th className="pl-1 2xl:pl-1.5 pr-2 2xl:pr-3 py-1 2xl:py-1.5 text-left w-full">Perícia</th>
-              <th className="px-1.5 2xl:px-2.5 py-1 2xl:py-1.5 text-center whitespace-nowrap">Dados</th>
-              <th className="px-1.5 2xl:px-2.5 py-1 2xl:py-1.5 text-center whitespace-nowrap">Bônus</th>
-              <th className="px-1.5 2xl:px-2.5 py-1 2xl:py-1.5 text-center whitespace-nowrap">Treino</th>
-              <th className="px-1.5 2xl:px-2.5 py-1 2xl:py-1.5 text-center whitespace-nowrap">Outros</th>
+            <tr className="border-y border-green-500/45 bg-green-500/[0.07] font-mono text-[10px] 2xl:text-[11px] uppercase tracking-[0.14em] text-green-400/90">
+              <th className="py-1.5 w-11 2xl:w-13 text-right pr-2 font-normal text-green-500/50">d20</th>
+              <th className="pl-1 2xl:pl-1.5 pr-2 2xl:pr-3 py-1.5 text-left w-full font-bold">Perícia</th>
+              <th className="px-1.5 2xl:px-2.5 py-1.5 text-center whitespace-nowrap font-bold">Dados</th>
+              <th className="px-1.5 2xl:px-2.5 py-1.5 text-center whitespace-nowrap font-bold">Bônus</th>
+              <th className="px-1.5 2xl:px-2.5 py-1.5 text-center whitespace-nowrap font-bold">Treino</th>
+              <th className="px-1.5 2xl:px-2.5 py-1.5 text-center whitespace-nowrap font-bold">Outros</th>
             </tr>
           </thead>
           <tbody>
@@ -556,7 +565,7 @@ export const PericiasTable: React.FC = React.memo(() => {
 
               return (
                 <React.Fragment key={nome}>
-                <tr className={`border-b border-zinc-800/70 transition hover:bg-zinc-800/30 ${isPericiaBloqueada ? 'opacity-60 bg-red-950/10' : ''}`}>
+                <tr className={`group/row border-b border-green-950/65 even:bg-green-500/[0.025] transition-colors hover:bg-green-500/[0.09] ${isPericiaBloqueada ? 'opacity-60 bg-red-950/15 hover:bg-red-950/20' : ''}`}>
                   <td className="py-1 2xl:py-1.5 whitespace-nowrap">
                     <div className="flex items-center justify-end gap-1.5 2xl:gap-2 pr-0.5 2xl:pr-1">
                       <D20HexBadge
@@ -568,8 +577,10 @@ export const PericiasTable: React.FC = React.memo(() => {
                       />
                       <span
                         aria-hidden="true"
-                        className="h-[4px] w-[4px] rotate-45 shrink-0 bg-zinc-600/80"
-                      />
+                        className="font-mono text-[11px] leading-none text-green-500/40 group-hover/row:text-green-400 group-hover/row:translate-x-[1px] transition-all select-none shrink-0"
+                      >
+                        ›
+                      </span>
                     </div>
                   </td>
                   <td className={`pl-1 2xl:pl-1.5 pr-2 2xl:pr-3 py-1 2xl:py-1.5 font-bold text-xs 2xl:text-sm whitespace-nowrap ${corTexto}`}>
@@ -631,17 +642,17 @@ export const PericiasTable: React.FC = React.memo(() => {
                     </div>
                   </td>
 
-                  <td className={`px-1.5 2xl:px-2.5 py-1 2xl:py-1.5 text-center text-xs 2xl:text-sm ${corTexto}`}>
+                  <td className={`px-1.5 2xl:px-2.5 py-1 2xl:py-1.5 text-center font-mono text-xs 2xl:text-sm ${corTexto}`}>
                     <div className="flex items-center justify-center gap-0.5">
-                      <span>(</span>
+                      <span className="text-green-500/45 group-hover/row:text-green-400/80 transition-colors select-none">[</span>
                       <CustomSelect
                         value={dadosPericia.atributo}
                         onChange={(val) =>
                           handleMudarPericia(nome, 'atributo', val as AtributoKey)
                         }
-                        wrapperClassName="w-10 2xl:w-12"
+                        wrapperClassName="w-9 2xl:w-11"
                         minDropdownWidth={68}
-                        className={`cursor-pointer appearance-none border-none bg-transparent text-center font-bold outline-none !px-0 text-xs 2xl:text-sm ${corTexto}`}
+                        className={`cursor-pointer appearance-none border-none bg-transparent text-center font-mono font-bold outline-none !px-0 text-xs 2xl:text-sm ${corTexto}`}
                         hideIcon={true}
                         options={[
                           { value: 'FOR', label: 'FOR' },
@@ -651,12 +662,14 @@ export const PericiasTable: React.FC = React.memo(() => {
                           { value: 'VIG', label: 'VIG' }
                         ]}
                       />
-                      <span>)</span>
+                      <span className="text-green-500/45 group-hover/row:text-green-400/80 transition-colors select-none">]</span>
                     </div>
                   </td>
 
-                  <td className={`px-1.5 2xl:px-2.5 py-1 2xl:py-1.5 text-center font-bold text-xs 2xl:text-sm whitespace-nowrap ${corTexto}`}>
-                    ( {totalBonus} )
+                  <td className={`px-1.5 2xl:px-2.5 py-1 2xl:py-1.5 text-center font-mono tabular-nums font-bold text-xs 2xl:text-sm whitespace-nowrap ${corTexto}`}>
+                    <span className="text-green-500/40 group-hover/row:text-green-400/75 transition-colors select-none">[</span>
+                    <span className="px-0.5">{totalBonus > 0 ? `+${totalBonus}` : totalBonus}</span>
+                    <span className="text-green-500/40 group-hover/row:text-green-400/75 transition-colors select-none">]</span>
                   </td>
 
                   <td className="px-1.5 2xl:px-2.5 py-1 2xl:py-1.5 text-center">
@@ -668,7 +681,7 @@ export const PericiasTable: React.FC = React.memo(() => {
                         }
                         wrapperClassName="w-8 2xl:w-10"
                         minDropdownWidth={56}
-                        className={`cursor-pointer appearance-none border-b bg-transparent text-center font-bold outline-none !px-0 py-0.5 text-xs 2xl:text-sm ${corTexto} ${corBorda}`}
+                        className={`cursor-pointer appearance-none border-b bg-transparent text-center font-mono tabular-nums font-bold outline-none !px-0 py-0.5 text-xs 2xl:text-sm ${corTexto} ${corBorda}`}
                         hideIcon={true}
                         options={[
                           { value: '0', label: '0' },
@@ -690,7 +703,7 @@ export const PericiasTable: React.FC = React.memo(() => {
                         const bonusInternosHook = (periciasHook.bonusRegra40?.[nome] || 0) + (periciasHook.bonusVestimentas?.[nome] || 0) + (periciasHook.bonusAtributoDinamico?.[nome] || 0);
                         handleMudarPericia(nome, 'outros', Math.max(0, Number(e.target.value) - bonusRegra8 - bonusRegra13 - bonusRegra14 - bonusRegra25 - bonusTrilha4 - bonusTrilha7 - bonusMonstruoso10 - bonusInternosHook));
                       }}
-                      className={`phosphor-focus w-7 2xl:w-9 border-b bg-transparent text-center font-bold outline-none text-xs 2xl:text-sm ${corTexto} ${corBorda}`}
+                      className={`phosphor-focus w-7 2xl:w-9 border-b bg-transparent text-center font-mono tabular-nums font-bold outline-none text-xs 2xl:text-sm ${corTexto} ${corBorda}`}
                     />
                   </td>
                 </tr>
@@ -709,7 +722,7 @@ export const PericiasTable: React.FC = React.memo(() => {
                           }}
                         >
                           <div id="profissao-panel" className="min-h-0" style={{ overflow: 'hidden' }}>
-                            <div className="px-4 py-3 bg-zinc-900/50 flex flex-col">
+                            <div className="px-4 py-3 bg-[#050a06]/90 border-l-2 border-green-500/60 flex flex-col">
                               
                               {profissoes.map((prof, idx) => (
                                 <ProfissaoRow 
@@ -763,22 +776,29 @@ export const PericiasTable: React.FC = React.memo(() => {
       {/* MODAL DE DESCRIÇÃO DA PERÍCIA */}
       {periciaAberta && (
         <div 
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4"
           onClick={() => setPericiaAberta(null)}
         >
           <div 
-            className="w-full max-w-md rounded-xl border border-zinc-700 bg-zinc-900 p-6 shadow-2xl relative"
+            className="iris-frame w-full max-w-md bg-[#070b08] p-5 shadow-2xl relative"
             onClick={(e) => e.stopPropagation()}
           >
-            <button 
-              onClick={() => setPericiaAberta(null)}
-              className="absolute top-4 right-4 text-zinc-500 hover:text-zinc-300 transition"
-            >
-              ✕
-            </button>
-            <h4 className="mb-4 text-xl font-display uppercase tracking-widest text-green-500">{periciaAberta.nome}</h4>
+            <div className="flex items-start justify-between gap-3 mb-4 pb-3 border-b border-green-950/80">
+              <div className="status-tab-rough-1 bg-zinc-100 pl-3 pr-5 pt-1 pb-[4px] inline-flex items-center">
+                <h4 className="text-sm sm:text-base font-display font-bold uppercase tracking-widest text-zinc-950 leading-none">
+                  {periciaAberta.nome}
+                </h4>
+              </div>
+              <button 
+                onClick={() => setPericiaAberta(null)}
+                className="flex h-7 w-7 shrink-0 items-center justify-center border border-green-900/60 bg-[#0b110d] text-zinc-400 hover:border-green-500/70 hover:text-green-300 transition cursor-pointer"
+                title="Fechar"
+              >
+                ✕
+              </button>
+            </div>
             <div 
-              className="max-h-[60vh] overflow-y-auto custom-scrollbar text-sm text-zinc-300 leading-relaxed"
+              className="max-h-[60vh] overflow-y-auto custom-scrollbar text-sm text-zinc-200 leading-relaxed"
               dangerouslySetInnerHTML={{ __html: formatarDescricaoHTML(periciaAberta.descricao) }}
             />
           </div>

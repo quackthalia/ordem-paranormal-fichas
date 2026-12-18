@@ -23,19 +23,19 @@ const BORDA_TREINO: Record<number, string> = {
 
 const ATRIBUTO_BLOCO_TREINO: Record<number, { box: string; text: string }> = {
   0: {
-    box: 'border border-green-500/50 bg-[#060b07] hover:border-green-400',
-    text: '!text-white',
+    box: 'bg-zinc-100 hover:bg-white',
+    text: '!text-zinc-950',
   },
   5: {
-    box: 'border border-green-500 bg-green-500 hover:bg-green-400',
+    box: 'bg-green-500 hover:bg-green-400',
     text: '!text-zinc-950',
   },
   10: {
-    box: 'border border-sky-400 bg-sky-400 hover:bg-sky-300',
+    box: 'bg-sky-400 hover:bg-sky-300',
     text: '!text-zinc-950',
   },
   15: {
-    box: 'border border-amber-400 bg-amber-400 hover:bg-amber-300',
+    box: 'bg-amber-400 hover:bg-amber-300',
     text: '!text-zinc-950',
   },
 };
@@ -422,14 +422,12 @@ export const PericiasTable: React.FC = React.memo(() => {
   ]);
 
   return (
-    <div className="relative iris-frame pt-1.5 pb-3.5 px-3.5 xl:pt-2 xl:pb-4 xl:px-4 2xl:pt-2.5 2xl:pb-5 2xl:px-5 flex flex-col h-full flex-1 min-w-0">
-      {/* Cabeçalho centralizado com etiqueta branca */}
-      <div className="flex items-center justify-center mb-1.5 border-b border-green-500/35 pb-1.5">
-        <div className="status-tab-rough-1 bg-zinc-100 pl-4 pr-5 pt-[3px] pb-[4px] select-none inline-flex items-center">
-          <h3 className="font-display text-sm 2xl:text-base font-bold uppercase tracking-[0.22em] text-zinc-950 text-center leading-none">
-            Perícias
-          </h3>
-        </div>
+    <div className="relative iris-frame pt-2.5 pb-3.5 px-3.5 xl:pt-3 xl:pb-4 xl:px-4 2xl:pt-3.5 2xl:pb-5 2xl:px-5 flex flex-col h-full flex-1 min-w-0">
+      {/* Cabeçalho com faixa verde sólida e título centralizado */}
+      <div className="flex items-center justify-center mb-2 bg-green-500 py-1.5 px-3 select-none">
+        <h3 className="font-display text-sm 2xl:text-base font-extrabold uppercase tracking-[0.24em] text-zinc-950 text-center leading-none">
+          Perícias
+        </h3>
       </div>
 
       {/* Sub-barra: engrenagem de regras à esquerda + Modificadores à direita */}
@@ -656,8 +654,8 @@ export const PericiasTable: React.FC = React.memo(() => {
                       const estiloAttr = ATRIBUTO_BLOCO_TREINO[dadosPericia.treino] ?? ATRIBUTO_BLOCO_TREINO[0];
                       return (
                         <div
-                          className={`inline-flex items-center justify-center px-1.5 py-[2px] transition-colors ${
-                            isPericiaBloqueada ? 'border border-zinc-800 bg-zinc-900' : estiloAttr.box
+                          className={`status-tag-rough inline-flex items-center justify-center pl-2 pr-2.5 py-[3px] transition-colors ${
+                            isPericiaBloqueada ? 'bg-zinc-800' : estiloAttr.box
                           }`}
                         >
                           <CustomSelect

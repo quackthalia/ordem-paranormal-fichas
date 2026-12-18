@@ -27,6 +27,39 @@ const TreeBranchItem: React.FC<TreeItemProps> = ({ isLast = false, isInput = fal
   </div>
 );
 
+const formatarTextoBonus = (texto: string, negativo = false) => {
+  // Separa fonte final entre parênteses, ex: "(Primeira Impressão)"
+  const matchFonte = texto.match(/^(.*?)(\s*\([^()]+\))\s*$/);
+  const corpo = matchFonte ? matchFonte[1] : texto;
+  const fonte = matchFonte ? matchFonte[2] : null;
+
+  const partes = corpo.split(/([+-]\d+(?:d\d+)?)/g);
+
+  return (
+    <>
+      {partes.map((parte, i) => {
+        if (/^[+-]\d+(?:d\d+)?$/.test(parte)) {
+          const isNeg = parte.startsWith('-') || negativo;
+          return (
+            <span
+              key={i}
+              className={`font-mono font-bold ${isNeg ? 'text-red-400' : 'text-green-400'}`}
+            >
+              {parte}
+            </span>
+          );
+        }
+        return <React.Fragment key={i}>{parte}</React.Fragment>;
+      })}
+      {fonte && (
+        <span className={`font-mono text-[11px] ${negativo ? 'text-red-400/80' : 'text-green-400/80'}`}>
+          {fonte}
+        </span>
+      )}
+    </>
+  );
+};
+
 export const BonusCondicionaisPanel: React.FC = () => {
   const {
     regrasAutomaticasAtivas,
@@ -167,10 +200,10 @@ export const BonusCondicionaisPanel: React.FC = () => {
               <TreeBranchItem key={`c-auto-${idx}`}>
                 <span
                   className={`block font-sans text-xs leading-snug ${
-                    item.negativo ? 'text-red-400' : 'text-zinc-200'
+                    item.negativo ? 'text-red-200/90' : 'text-zinc-100'
                   }`}
                 >
-                  {item.texto}
+                  {formatarTextoBonus(item.texto, item.negativo)}
                 </span>
               </TreeBranchItem>
             ))}
@@ -178,7 +211,9 @@ export const BonusCondicionaisPanel: React.FC = () => {
             {condicionaisManuais.map((bonus, idx) => (
               <TreeBranchItem key={`c-man-${idx}`}>
                 <div className="flex items-start justify-between gap-2 group">
-                  <span className="font-sans text-xs text-zinc-100 leading-snug">{bonus}</span>
+                  <span className="font-sans text-xs text-zinc-100 leading-snug">
+                    {formatarTextoBonus(bonus)}
+                  </span>
                   <button
                     type="button"
                     onClick={() => {
@@ -237,10 +272,10 @@ export const BonusCondicionaisPanel: React.FC = () => {
               <TreeBranchItem key={`a-auto-${idx}`}>
                 <span
                   className={`block font-sans text-xs leading-snug ${
-                    item.negativo ? 'text-red-400' : 'text-zinc-200'
+                    item.negativo ? 'text-red-200/90' : 'text-zinc-100'
                   }`}
                 >
-                  {item.texto}
+                  {formatarTextoBonus(item.texto, item.negativo)}
                 </span>
               </TreeBranchItem>
             ))}
@@ -248,7 +283,9 @@ export const BonusCondicionaisPanel: React.FC = () => {
             {ativosManuais.map((bonus, idx) => (
               <TreeBranchItem key={`a-man-${idx}`}>
                 <div className="flex items-start justify-between gap-2 group">
-                  <span className="font-sans text-xs text-zinc-100 leading-snug">{bonus}</span>
+                  <span className="font-sans text-xs text-zinc-100 leading-snug">
+                    {formatarTextoBonus(bonus)}
+                  </span>
                   <button
                     type="button"
                     onClick={() => {

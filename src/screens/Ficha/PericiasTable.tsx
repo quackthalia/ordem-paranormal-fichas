@@ -107,7 +107,7 @@ export function D20HexBadge({
 }) {
   return (
     <span
-      className={`inline-flex items-center gap-0.5 font-bold text-xs 2xl:text-sm leading-none select-none ${corTexto}`}
+      className={`inline-flex items-center gap-0.5 font-bold text-[13px] 2xl:text-[15px] leading-none select-none ${corTexto}`}
       title={tooltip || `${qtd}d20`}
     >
       <span className="tabular-nums">{qtd}</span>
@@ -449,13 +449,11 @@ export const PericiasTable: React.FC = React.memo(() => {
 
   return (
     <div className="relative iris-frame pt-1.5 pb-3.5 px-3.5 xl:pt-2 xl:pb-4 xl:px-4 2xl:pt-2.5 2xl:pb-5 2xl:px-5 flex flex-col h-full flex-1 min-w-0">
-      {/* Título centralizado (etiqueta branca sozinha na linha de cima) */}
+      {/* Título centralizado limpo */}
       <div className="flex items-center justify-center mb-1.5 border-b border-green-500/35 pb-1.5">
-        <div className="status-tab-rough-1 bg-zinc-100 pl-4 pr-6 pt-[7px] pb-[3px] select-none inline-flex items-center">
-          <h3 className="font-display text-sm 2xl:text-base font-bold uppercase tracking-[0.22em] text-zinc-950 text-center leading-none">
-            Perícias
-          </h3>
-        </div>
+        <h3 className="font-display text-base 2xl:text-lg uppercase tracking-[0.22em] text-white text-center leading-none">
+          Perícias
+        </h3>
       </div>
 
       {/* Sub-barra abaixo do título: Engrenagem (expande inline) à esquerda | Switch retrô Modificadores à direita */}
@@ -506,7 +504,7 @@ export const PericiasTable: React.FC = React.memo(() => {
                   role="checkbox"
                   aria-checked={regrasAtivas}
                   onClick={() => setRegrasAtivas(!regrasAtivas)}
-                  className="group inline-flex cursor-pointer items-center gap-1.5 bg-transparent border-none p-0 text-[10.5px] 2xl:text-[11px] uppercase tracking-wide text-zinc-200 font-bold hover:text-green-300 transition-colors select-none"
+                  className="group inline-flex cursor-pointer items-center gap-1.5 bg-transparent border-none p-0 text-[11px] 2xl:text-xs uppercase tracking-wide text-zinc-200 font-bold hover:text-green-300 transition-colors select-none"
                 >
                   <span
                     aria-hidden="true"
@@ -522,11 +520,11 @@ export const PericiasTable: React.FC = React.memo(() => {
                 </button>
                 {regrasAtivas && (
                   <>
-                    <span className="text-[10px] text-green-500/45 select-none" aria-hidden="true">//</span>
-                    <span className={`text-[10.5px] 2xl:text-[11px] uppercase tracking-wide font-bold select-none tabular-nums ${limites.maxTreinadas - totais.totalTreinadasUsadas < 0 ? 'text-red-400' : 'text-green-400'}`}>
+                    <span className="text-[11px] text-green-500/45 select-none" aria-hidden="true">//</span>
+                    <span className={`text-[11px] 2xl:text-xs uppercase tracking-wide font-bold select-none tabular-nums ${limites.maxTreinadas - totais.totalTreinadasUsadas < 0 ? 'text-red-400' : 'text-green-400'}`}>
                       Treinar: {limites.maxTreinadas - totais.totalTreinadasUsadas}
                     </span>
-                    <span className={`text-[10.5px] 2xl:text-[11px] uppercase tracking-wide font-bold select-none tabular-nums ${limites.maxUpgrades - totais.totalUpgradesGastos < 0 ? 'text-red-400' : 'text-sky-400'}`}>
+                    <span className={`text-[11px] 2xl:text-xs uppercase tracking-wide font-bold select-none tabular-nums ${limites.maxUpgrades - totais.totalUpgradesGastos < 0 ? 'text-red-400' : 'text-sky-400'}`}>
                       Upgrades: {limites.maxUpgrades - totais.totalUpgradesGastos}
                     </span>
                   </>
@@ -542,7 +540,7 @@ export const PericiasTable: React.FC = React.memo(() => {
           role="switch"
           aria-checked={modificadoresAberto}
           onClick={() => setModificadoresAberto(prev => !prev)}
-          className={`group inline-flex items-center gap-2 bg-transparent border-none p-0 font-mono text-[10px] 2xl:text-[11px] font-bold uppercase tracking-wider transition-colors duration-200 select-none cursor-pointer shrink-0 ${
+          className={`group inline-flex items-center gap-2 bg-transparent border-none p-0 font-mono text-[11px] 2xl:text-xs font-bold uppercase tracking-wider transition-colors duration-200 select-none cursor-pointer shrink-0 ${
             modificadoresAberto ? 'text-green-400' : 'text-zinc-400 hover:text-green-300'
           }`}
           title="Mostrar/ocultar Modificadores de Dados"
@@ -586,7 +584,7 @@ export const PericiasTable: React.FC = React.memo(() => {
       <div className="w-full flex-1 min-w-0">
         <table className="w-full border-collapse text-white">
           <thead>
-            <tr className="border-b border-green-500/40 font-mono text-[9px] 2xl:text-[10px] uppercase tracking-[0.06em] 2xl:tracking-[0.1em] text-zinc-950">
+            <tr className="border-b border-green-500/40 font-mono text-[10px] 2xl:text-[11px] uppercase tracking-[0.06em] 2xl:tracking-[0.1em] text-zinc-950">
               <th className="py-1.5 w-10 2xl:w-12" />
               <th className="pl-1 2xl:pl-1.5 pr-1.5 2xl:pr-2.5 py-1.5 text-left w-full">
                 <span className="status-tag-attr inline-block bg-zinc-100 px-1.5 py-[2.5px] font-extrabold leading-none select-none">
@@ -664,7 +662,7 @@ export const PericiasTable: React.FC = React.memo(() => {
                       />
                     </div>
                   </td>
-                  <td className={`pl-1.5 2xl:pl-2 pr-2 2xl:pr-3 py-2 2xl:py-2.5 font-bold text-xs 2xl:text-sm whitespace-nowrap ${corTexto}`}>
+                  <td className={`pl-1.5 2xl:pl-2 pr-2 2xl:pr-3 py-2 2xl:py-2.5 font-bold text-[13px] 2xl:text-[15px] whitespace-nowrap ${corTexto}`}>
                     <div className="flex items-center gap-1.5">
                       <span 
                         className={`cursor-pointer transition whitespace-nowrap ${isPericiaBloqueada ? 'cursor-not-allowed hover:text-red-400' : 'hover:underline hover:text-green-400'}`}
@@ -733,7 +731,7 @@ export const PericiasTable: React.FC = React.memo(() => {
                             wrapperClassName="w-8 2xl:w-9"
                             minDropdownWidth={68}
                             unstyled={true}
-                            className={`cursor-pointer bg-transparent text-center font-mono font-extrabold outline-none !px-0 text-[11px] 2xl:text-xs tracking-wider ${
+                            className={`cursor-pointer bg-transparent text-center font-mono font-extrabold outline-none !px-0 text-xs 2xl:text-[13px] tracking-wider ${
                               isPericiaBloqueada ? '!text-zinc-500' : estiloAttr.text
                             }`}
                             hideIcon={true}
@@ -750,7 +748,7 @@ export const PericiasTable: React.FC = React.memo(() => {
                     })()}
                   </td>
 
-                  <td className={`px-1 2xl:px-2 py-2 2xl:py-2.5 text-center font-mono tabular-nums font-bold text-xs 2xl:text-sm whitespace-nowrap ${corTexto}`}>
+                  <td className={`px-1 2xl:px-2 py-2 2xl:py-2.5 text-center font-mono tabular-nums font-bold text-[13px] 2xl:text-[15px] whitespace-nowrap ${corTexto}`}>
                     {totalBonus > 0 ? `+${totalBonus}` : totalBonus}
                   </td>
 
@@ -764,7 +762,7 @@ export const PericiasTable: React.FC = React.memo(() => {
                         wrapperClassName="w-8 2xl:w-10"
                         minDropdownWidth={56}
                         unstyled={true}
-                        className={`cursor-pointer border-b bg-transparent text-center font-mono tabular-nums font-bold outline-none !px-0 py-0.5 text-xs 2xl:text-sm ${corTexto} ${corBorda}`}
+                        className={`cursor-pointer border-b bg-transparent text-center font-mono tabular-nums font-bold outline-none !px-0 py-0.5 text-[13px] 2xl:text-[15px] ${corTexto} ${corBorda}`}
                         hideIcon={true}
                         options={[
                           { value: '0', label: '0' },
@@ -786,7 +784,7 @@ export const PericiasTable: React.FC = React.memo(() => {
                         const bonusInternosHook = (periciasHook.bonusRegra40?.[nome] || 0) + (periciasHook.bonusVestimentas?.[nome] || 0) + (periciasHook.bonusAtributoDinamico?.[nome] || 0);
                         handleMudarPericia(nome, 'outros', Math.max(0, Number(e.target.value) - bonusRegra8 - bonusRegra13 - bonusRegra14 - bonusRegra25 - bonusTrilha4 - bonusTrilha7 - bonusMonstruoso10 - bonusInternosHook));
                       }}
-                      className={`phosphor-focus w-7 2xl:w-9 border-b bg-transparent text-center font-mono tabular-nums font-bold outline-none text-xs 2xl:text-sm ${corTexto} ${corBorda}`}
+                      className={`phosphor-focus w-7 2xl:w-9 border-b bg-transparent text-center font-mono tabular-nums font-bold outline-none text-[13px] 2xl:text-[15px] ${corTexto} ${corBorda}`}
                     />
                   </td>
                 </tr>

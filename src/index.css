@@ -98,7 +98,7 @@ button {
   background: transparent;
 }
 
-/* Scrollbar principal do site — estilo quadradão de computador antigo (fósforo verde I.R.I.S.) */
+/* Scrollbar principal do site — estilo terminal CRT monocromático anos 80 (1-bit flat fósforo verde) */
 html {
   scrollbar-width: auto;
   scrollbar-color: auto;
@@ -108,53 +108,74 @@ html::-webkit-scrollbar {
   height: 16px;
 }
 html::-webkit-scrollbar-track {
-  background-color: #050a06;
-  background-image: radial-gradient(rgb(17 212 88 / 0.24) 1px, transparent 0);
+  background-color: #060a07;
+  background-image: repeating-conic-gradient(
+    rgb(17 212 88 / 0.26) 0% 25%,
+    #060a07 0% 50%
+  );
   background-size: 4px 4px;
-  border-left: 1px solid rgb(17 212 88 / 0.45);
+  border-left: 1px solid #11d458;
 }
 html::-webkit-scrollbar-thumb {
   background-color: #11d458;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    #11d458 0px,
+    #11d458 2px,
+    #060a07 2px,
+    #060a07 3px
+  );
   border-radius: 0;
-  border: 2px solid #050a06;
-  box-shadow: inset 1px 1px 0 #76f9a6, inset -1px -1px 0 #043317;
+  border: 2px solid #060a07;
+  border-left: 3px solid #060a07;
+  border-right: 2px solid #060a07;
+  box-shadow: none;
 }
 html::-webkit-scrollbar-thumb:hover {
   background-color: #32eb74;
-  box-shadow: inset 1px 1px 0 #76f9a6, inset -1px -1px 0 #09b047;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    #32eb74 0px,
+    #32eb74 2px,
+    #060a07 2px,
+    #060a07 3px
+  );
 }
 html::-webkit-scrollbar-thumb:active {
   background-color: #76f9a6;
-  box-shadow: inset 1px 1px 0 #043317, inset -1px -1px 0 #76f9a6;
+  background-image: none;
 }
 html::-webkit-scrollbar-corner {
-  background-color: #050a06;
+  background-color: #060a07;
+  border-left: 1px solid #11d458;
+  border-top: 1px solid #11d458;
 }
 html::-webkit-scrollbar-button:single-button {
   display: block;
   width: 16px;
   height: 16px;
-  background-color: #060e08;
+  background-color: #060a07;
   background-repeat: no-repeat;
   background-position: center;
-  background-size: 8px 8px;
-  border-left: 1px solid rgb(17 212 88 / 0.45);
-  box-shadow: inset 1px 1px 0 rgb(50 235 116 / 0.45), inset -1px -1px 0 #020603;
-}
-html::-webkit-scrollbar-button:single-button:hover {
-  background-color: #043317;
-}
-html::-webkit-scrollbar-button:single-button:active {
-  background-color: #11d458;
-  box-shadow: inset 1px 1px 0 #043317, inset -1px -1px 0 #76f9a6;
+  background-size: 9px 9px;
+  border-left: 1px solid #11d458;
+  box-shadow: none;
 }
 html::-webkit-scrollbar-button:single-button:vertical:decrement {
-  border-bottom: 1px solid rgb(17 212 88 / 0.45);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath fill='%2311d458' d='M4 1.5L7.5 6.5H0.5Z'/%3E%3C/svg%3E");
+  border-bottom: 1px solid #11d458;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9' shape-rendering='crispEdges'%3E%3Cpath fill='%2311d458' d='M4 2h1v1h1v1h1v1h1v2H1V5h1V4h1V3h1V2z'/%3E%3C/svg%3E");
+}
+html::-webkit-scrollbar-button:single-button:vertical:decrement:hover {
+  background-color: #11d458;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9' shape-rendering='crispEdges'%3E%3Cpath fill='%23060a07' d='M4 2h1v1h1v1h1v1h1v2H1V5h1V4h1V3h1V2z'/%3E%3C/svg%3E");
 }
 html::-webkit-scrollbar-button:single-button:vertical:increment {
-  border-top: 1px solid rgb(17 212 88 / 0.45);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath fill='%2311d458' d='M4 6.5L0.5 1.5H7.5Z'/%3E%3C/svg%3E");
+  border-top: 1px solid #11d458;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9' shape-rendering='crispEdges'%3E%3Cpath fill='%2311d458' d='M1 2h7v2H7v1H6v1H5v1H4V6H3V5H2V4H1V2z'/%3E%3C/svg%3E");
+}
+html::-webkit-scrollbar-button:single-button:vertical:increment:hover {
+  background-color: #11d458;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9' shape-rendering='crispEdges'%3E%3Cpath fill='%23060a07' d='M1 2h7v2H7v1H6v1H5v1H4V6H3V5H2V4H1V2z'/%3E%3C/svg%3E");
 }
 
 .custom-scrollbar {

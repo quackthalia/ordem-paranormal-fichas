@@ -693,6 +693,7 @@ export const PericiasTable: React.FC = React.memo(() => {
                           tooltipTitle="Somente Treinada"
                           tooltipBody="Esta perícia só pode ser utilizada se você for treinado nela."
                           bloqueada={isPericiaBloqueada}
+                          sizeClass="h-3.5 w-3.5 2xl:h-4 2xl:w-4"
                         />
                       )}
                       {nome === 'Profissão' && dadosPericia.treino >= 5 && (
@@ -748,7 +749,7 @@ export const PericiasTable: React.FC = React.memo(() => {
                     })()}
                   </td>
 
-                  <td className={`px-1 2xl:px-2 py-2 2xl:py-2.5 text-center font-mono tabular-nums font-bold text-[13px] 2xl:text-[15px] whitespace-nowrap ${corTexto}`}>
+                  <td className={`px-1 2xl:px-2 py-2 2xl:py-2.5 text-center font-mono tabular-nums font-bold text-xs 2xl:text-[13.5px] whitespace-nowrap ${corTexto}`}>
                     {totalBonus > 0 ? `+${totalBonus}` : totalBonus}
                   </td>
 
@@ -762,7 +763,7 @@ export const PericiasTable: React.FC = React.memo(() => {
                         wrapperClassName="w-8 2xl:w-10"
                         minDropdownWidth={56}
                         unstyled={true}
-                        className={`cursor-pointer border-b bg-transparent text-center font-mono tabular-nums font-bold outline-none !px-0 py-0.5 text-[13px] 2xl:text-[15px] ${corTexto} ${corBorda}`}
+                        className={`cursor-pointer border-b bg-transparent text-center font-mono tabular-nums font-bold outline-none !px-0 py-0.5 text-xs 2xl:text-[13.5px] ${corTexto} ${corBorda}`}
                         hideIcon={true}
                         options={[
                           { value: '0', label: '0' },
@@ -784,7 +785,7 @@ export const PericiasTable: React.FC = React.memo(() => {
                         const bonusInternosHook = (periciasHook.bonusRegra40?.[nome] || 0) + (periciasHook.bonusVestimentas?.[nome] || 0) + (periciasHook.bonusAtributoDinamico?.[nome] || 0);
                         handleMudarPericia(nome, 'outros', Math.max(0, Number(e.target.value) - bonusRegra8 - bonusRegra13 - bonusRegra14 - bonusRegra25 - bonusTrilha4 - bonusTrilha7 - bonusMonstruoso10 - bonusInternosHook));
                       }}
-                      className={`phosphor-focus w-7 2xl:w-9 border-b bg-transparent text-center font-mono tabular-nums font-bold outline-none text-[13px] 2xl:text-[15px] ${corTexto} ${corBorda}`}
+                      className={`phosphor-focus w-7 2xl:w-9 border-b bg-transparent text-center font-mono tabular-nums font-bold outline-none text-xs 2xl:text-[13.5px] ${corTexto} ${corBorda}`}
                     />
                   </td>
                 </tr>

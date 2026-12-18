@@ -448,10 +448,10 @@ export const PericiasTable: React.FC = React.memo(() => {
   ]);
 
   return (
-    <div className="relative iris-frame pt-2.5 pb-3.5 px-3.5 xl:pt-3 xl:pb-4 xl:px-4 2xl:pt-3.5 2xl:pb-5 2xl:px-5 flex flex-col h-full flex-1 min-w-0">
+    <div className="relative iris-frame pt-1.5 pb-3.5 px-3.5 xl:pt-2 xl:pb-4 xl:px-4 2xl:pt-2.5 2xl:pb-5 2xl:px-5 flex flex-col h-full flex-1 min-w-0">
       {/* Título centralizado (etiqueta branca sozinha na linha de cima) */}
-      <div className="flex items-center justify-center mb-2.5 border-b border-green-500/35 pb-2">
-        <div className="status-tab-rough-1 bg-zinc-100 pl-4 pr-6 pt-[8px] pb-[4px] select-none inline-flex items-center">
+      <div className="flex items-center justify-center mb-1.5 border-b border-green-500/35 pb-1.5">
+        <div className="status-tab-rough-1 bg-zinc-100 pl-4 pr-6 pt-[7px] pb-[3px] select-none inline-flex items-center">
           <h3 className="font-display text-sm 2xl:text-base font-bold uppercase tracking-[0.22em] text-zinc-950 text-center leading-none">
             Perícias
           </h3>
@@ -459,7 +459,7 @@ export const PericiasTable: React.FC = React.memo(() => {
       </div>
 
       {/* Sub-barra abaixo do título: Engrenagem (expande inline) à esquerda | Switch retrô Modificadores à direita */}
-      <div className="w-full h-6 mb-4 2xl:mb-5 flex items-center justify-between gap-2 px-0.5 min-w-0">
+      <div className="w-full h-6 mb-2.5 2xl:mb-3 flex items-center justify-between gap-2 px-0.5 min-w-0">
         <div className="flex items-center gap-1.5 2xl:gap-2 min-w-0">
           <button
             type="button"
@@ -597,7 +597,7 @@ export const PericiasTable: React.FC = React.memo(() => {
           </thead>
           <tbody>
             <tr aria-hidden="true">
-              <td colSpan={6} className="h-2 p-0 border-0" />
+              <td colSpan={6} className="h-1.5 p-0 border-0" />
             </tr>
             {Object.entries(pericias)
                 .sort((a, b) => a[1].id - b[1].id)

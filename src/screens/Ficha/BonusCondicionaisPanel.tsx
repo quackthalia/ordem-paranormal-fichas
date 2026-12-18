@@ -26,15 +26,15 @@ export const BonusCondicionaisPanel: React.FC = () => {
   const ativosManuais = bonusDadosAtivos.split('\n').filter(s => s.trim() !== '');
 
   const rowClass = (negativo = false) =>
-    `text-xs text-zinc-100 px-2.5 py-1.5 border border-green-950/70 border-l-2 ${
-      negativo ? 'border-l-red-500/80 bg-red-950/15' : 'border-l-green-500/80 bg-[#080f0a]'
+    `text-xs text-zinc-100 px-2.5 py-1.5 border-l-2 ${
+      negativo ? 'border-l-red-500/80 bg-red-950/20' : 'border-l-green-500/80 bg-green-950/20'
     } flex gap-2 items-start leading-snug`;
 
   return (
-    <div className="flex flex-1 flex-col gap-4">
+    <div className="flex flex-1 flex-col gap-3.5">
       {/* CONDICIONAIS */}
-      <div className="flex flex-col gap-2">
-        <div className="flex items-center gap-1.5 border-b border-green-500/35 pb-1">
+      <div className="flex flex-col gap-1.5">
+        <div className="flex items-center gap-1.5">
           <span className="font-mono text-[10px] font-bold text-green-500 select-none">//</span>
           <span className="font-mono text-[10.5px] font-bold uppercase tracking-[0.16em] text-green-400">
             Condicionais
@@ -117,7 +117,7 @@ export const BonusCondicionaisPanel: React.FC = () => {
           {condicionaisManuais.map((bonus, idx) => (
             <div
               key={idx}
-              className="text-xs text-zinc-100 px-2.5 py-1.5 border border-green-950/70 border-l-2 border-l-zinc-400/70 bg-[#080f0a] flex justify-between items-start gap-2 group leading-snug"
+              className="text-xs text-zinc-100 px-2.5 py-1.5 border-l-2 border-l-zinc-400/70 bg-green-950/15 flex justify-between items-start gap-2 group leading-snug"
             >
               <div className="flex gap-2 items-start min-w-0">
                 <span className="font-mono text-zinc-400 font-bold select-none">›</span>
@@ -140,7 +140,7 @@ export const BonusCondicionaisPanel: React.FC = () => {
         </div>
 
         <input
-          className="w-full bg-[#060a07] text-zinc-100 font-mono text-[11px] py-1.5 px-2 outline-none border border-green-900/60 focus:border-green-400 placeholder:text-zinc-500 transition-colors"
+          className="w-full bg-green-950/20 focus:bg-green-950/35 text-zinc-100 font-mono text-[11px] py-1.5 px-2 outline-none border-b border-transparent focus:border-green-400/70 placeholder:text-zinc-500 transition-colors"
           placeholder="Anotar bônus condicional e apertar Enter..."
           onKeyDown={(e) => {
             if (e.key === 'Enter') {
@@ -156,8 +156,8 @@ export const BonusCondicionaisPanel: React.FC = () => {
       </div>
 
       {/* SEMPRE ATIVOS */}
-      <div className="flex flex-col gap-2">
-        <div className="flex items-center gap-1.5 border-b border-green-500/35 pb-1">
+      <div className="flex flex-col gap-1.5">
+        <div className="flex items-center gap-1.5">
           <span className="font-mono text-[10px] font-bold text-green-500 select-none">//</span>
           <span className="font-mono text-[10.5px] font-bold uppercase tracking-[0.16em] text-green-400">
             Sempre Ativos
@@ -208,7 +208,7 @@ export const BonusCondicionaisPanel: React.FC = () => {
           {ativosManuais.map((bonus, idx) => (
             <div
               key={idx}
-              className="text-xs text-zinc-100 px-2.5 py-1.5 border border-green-950/70 border-l-2 border-l-zinc-400/70 bg-[#080f0a] flex justify-between items-start gap-2 group leading-snug"
+              className="text-xs text-zinc-100 px-2.5 py-1.5 border-l-2 border-l-zinc-400/70 bg-green-950/15 flex justify-between items-start gap-2 group leading-snug"
             >
               <div className="flex gap-2 items-start min-w-0">
                 <span className="font-mono text-zinc-400 font-bold select-none">›</span>
@@ -231,7 +231,7 @@ export const BonusCondicionaisPanel: React.FC = () => {
         </div>
 
         <input
-          className="w-full bg-[#060a07] text-zinc-100 font-mono text-[11px] py-1.5 px-2 outline-none border border-green-900/60 focus:border-green-400 placeholder:text-zinc-500 transition-colors"
+          className="w-full bg-green-950/20 focus:bg-green-950/35 text-zinc-100 font-mono text-[11px] py-1.5 px-2 outline-none border-b border-transparent focus:border-green-400/70 placeholder:text-zinc-500 transition-colors"
           placeholder="Anotar bônus ativo e apertar Enter..."
           onKeyDown={(e) => {
             if (e.key === 'Enter') {

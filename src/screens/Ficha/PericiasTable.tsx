@@ -423,9 +423,18 @@ export const PericiasTable: React.FC = React.memo(() => {
 
   return (
     <div className="relative iris-frame pt-2.5 pb-3.5 px-3.5 xl:pt-3 xl:pb-4 xl:px-4 2xl:pt-3.5 2xl:pb-5 2xl:px-5 flex flex-col h-full flex-1 min-w-0">
-      {/* Barra única superior: Engrenagem (expande inline) | Etiqueta branca PERÍCIAS centralizada | Modificadores */}
-      <div className="relative flex items-center justify-between gap-2 pb-2.5 mb-1.5 border-b border-green-500/35 min-h-[30px]">
-        <div className="relative z-20 flex items-center gap-1.5 2xl:gap-2 min-w-0">
+      {/* Título centralizado (etiqueta branca sozinha na linha de cima) */}
+      <div className="flex items-center justify-center mb-2 border-b border-green-500/35 pb-2">
+        <div className="status-tab-rough-1 bg-zinc-100 pl-3.5 pr-4 pt-[3px] pb-[4px] select-none inline-flex items-center">
+          <h3 className="font-display text-sm 2xl:text-base font-bold uppercase tracking-[0.22em] text-zinc-950 text-center leading-none">
+            Perícias
+          </h3>
+        </div>
+      </div>
+
+      {/* Sub-barra abaixo do título: Engrenagem (expande inline) à esquerda | Switch retrô Modificadores à direita */}
+      <div className="w-full h-6 mb-2.5 flex items-center justify-between gap-2 px-0.5 min-w-0">
+        <div className="flex items-center gap-1.5 2xl:gap-2 min-w-0">
           <button
             type="button"
             onClick={() => setMostrarOpcoes(!mostrarOpcoes)}
@@ -466,15 +475,25 @@ export const PericiasTable: React.FC = React.memo(() => {
                 transition={{ duration: 0.18, ease: 'easeOut' }}
                 className="flex items-center gap-2 whitespace-nowrap overflow-x-auto custom-scrollbar font-mono"
               >
-                <label className="flex cursor-pointer items-center gap-1 text-[10.5px] 2xl:text-[11px] uppercase tracking-wide text-zinc-200 font-bold hover:text-green-300 transition-colors select-none">
-                  <input
-                    type="checkbox"
-                    className="cursor-pointer accent-green-500"
-                    checked={regrasAtivas}
-                    onChange={(e) => setRegrasAtivas(e.target.checked)}
-                  />
-                  {regrasAtivas ? 'Regras' : 'Livre'}
-                </label>
+                <button
+                  type="button"
+                  role="checkbox"
+                  aria-checked={regrasAtivas}
+                  onClick={() => setRegrasAtivas(!regrasAtivas)}
+                  className="group inline-flex cursor-pointer items-center gap-1.5 bg-transparent border-none p-0 text-[10.5px] 2xl:text-[11px] uppercase tracking-wide text-zinc-200 font-bold hover:text-green-300 transition-colors select-none"
+                >
+                  <span
+                    aria-hidden="true"
+                    className={`flex h-3 w-3 items-center justify-center border transition-colors ${
+                      regrasAtivas
+                        ? 'border-green-400 bg-[#050b06] shadow-[0_0_6px_rgba(74,222,128,0.4)]'
+                        : 'border-green-800/80 bg-[#050b06] group-hover:border-green-500/80'
+                    }`}
+                  >
+                    {regrasAtivas && <span className="h-1.5 w-1.5 bg-green-400" />}
+                  </span>
+                  <span>{regrasAtivas ? 'Regras' : 'Livre'}</span>
+                </button>
                 {regrasAtivas && (
                   <>
                     <span className="text-[10px] text-green-500/45 select-none" aria-hidden="true">//</span>
@@ -491,40 +510,33 @@ export const PericiasTable: React.FC = React.memo(() => {
           </AnimatePresence>
         </div>
 
-        <div
-          className={`pointer-events-none absolute left-1/2 -translate-x-1/2 transition-opacity duration-150 ${
-            mostrarOpcoes ? 'opacity-0' : 'opacity-100'
-          }`}
-        >
-          <div className="status-tab-rough-1 bg-zinc-100 pl-3.5 pr-4 pt-[3px] pb-[4px] select-none inline-flex items-center">
-            <h3 className="font-display text-sm 2xl:text-base font-bold uppercase tracking-[0.22em] text-zinc-950 text-center leading-none">
-              Perícias
-            </h3>
-          </div>
-        </div>
-
+        {/* Switch retrô de fósforo verde (estilo GLOW) para Modificadores */}
         <button
           type="button"
+          role="switch"
+          aria-checked={modificadoresAberto}
           onClick={() => setModificadoresAberto(prev => !prev)}
-          className={`group relative z-10 inline-flex items-center gap-1.5 bg-transparent border-none p-0 font-mono text-[10px] 2xl:text-[11px] font-semibold uppercase tracking-wider transition-colors duration-200 select-none cursor-pointer shrink-0 ${
+          className={`group inline-flex items-center gap-2 bg-transparent border-none p-0 font-mono text-[10px] 2xl:text-[11px] font-bold uppercase tracking-wider transition-colors duration-200 select-none cursor-pointer shrink-0 ${
             modificadoresAberto ? 'text-green-400' : 'text-zinc-400 hover:text-green-300'
           }`}
           title="Mostrar/ocultar Modificadores de Dados"
         >
-          <svg
-            className={`h-3.5 w-3.5 transition-colors ${
-              modificadoresAberto ? 'text-green-400' : 'text-zinc-500 group-hover:text-green-400'
+          <span
+            aria-hidden="true"
+            className={`relative flex h-3.5 w-7 items-center border p-[2px] transition-colors duration-200 ${
+              modificadoresAberto
+                ? 'border-green-400 bg-[#050d07] shadow-[0_0_8px_rgba(74,222,128,0.45)]'
+                : 'border-green-800/80 bg-[#050a06] group-hover:border-green-500/80'
             }`}
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
           >
-            <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2" />
-            <circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none" />
-          </svg>
+            <span
+              className={`h-full w-2.5 transition-all duration-200 ${
+                modificadoresAberto
+                  ? 'translate-x-3 bg-green-400 shadow-[0_0_6px_rgba(74,222,128,0.9)]'
+                  : 'translate-x-0 bg-green-700/70 group-hover:bg-green-500/80'
+              }`}
+            />
+          </span>
           <span>Modificadores</span>
         </button>
       </div>

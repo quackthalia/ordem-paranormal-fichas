@@ -585,8 +585,7 @@ export const PericiasTable: React.FC = React.memo(() => {
         <table className="w-full border-collapse text-white">
           <thead>
             <tr className="border-b border-green-500/40 font-mono text-[10px] 2xl:text-[11px] uppercase tracking-[0.06em] 2xl:tracking-[0.1em] text-zinc-950">
-              <th className="py-1.5 w-10 2xl:w-12" />
-              <th className="pl-1.5 2xl:pl-2 pr-1 2xl:pr-2 py-1.5 text-left w-full">
+              <th colSpan={2} className="pl-0 pr-1 2xl:pr-2 py-1.5 text-center w-full">
                 <span className="status-tag-attr block w-full bg-zinc-100 px-2 py-[2.5px] font-extrabold leading-none select-none">
                   Perícia
                 </span>

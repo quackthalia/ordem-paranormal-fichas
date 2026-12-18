@@ -1,5 +1,5 @@
 import React from 'react';
-import { Briefcase, Weight, Star } from 'lucide-react';
+import { Weight, Star } from 'lucide-react';
 import { useRPG } from '../../context/RPGContext';
 import type { AtributoKey } from '../../types';
 import { CustomSelect } from '../../components/CustomSelect';
@@ -21,12 +21,45 @@ const BORDA_TREINO: Record<number, string> = {
   15: 'border-amber-400',
 };
 
-const TREINO_BOX: Record<number, string> = {
-  0: 'border-green-900/60 bg-[#070d08] !text-zinc-300 hover:border-green-500/70 hover:!text-white',
-  5: 'border-green-500/80 bg-green-500/20 !text-green-300 hover:bg-green-500/30',
-  10: 'border-sky-400/80 bg-sky-500/20 !text-sky-300 hover:bg-sky-500/30',
-  15: 'border-amber-400/80 bg-amber-500/20 !text-amber-300 hover:bg-amber-500/30',
+const ATRIBUTO_BLOCO_TREINO: Record<number, { box: string; text: string }> = {
+  0: {
+    box: 'border border-green-500/50 bg-[#060b07] hover:border-green-400',
+    text: '!text-white',
+  },
+  5: {
+    box: 'border border-green-500 bg-green-500 hover:bg-green-400',
+    text: '!text-zinc-950',
+  },
+  10: {
+    box: 'border border-sky-400 bg-sky-400 hover:bg-sky-300',
+    text: '!text-zinc-950',
+  },
+  15: {
+    box: 'border border-amber-400 bg-amber-400 hover:bg-amber-300',
+    text: '!text-zinc-950',
+  },
 };
+
+/** Ícone SVG geométrico e reto de maleta (Requer Kit), só contorno. */
+function MalaKitIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="square"
+      strokeLinejoin="miter"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M5.5 4.5V2.75H10.5V4.5" />
+      <rect x="1.75" y="4.75" width="12.5" height="8.75" />
+      <line x1="1.75" y1="8.5" x2="14.25" y2="8.5" />
+      <line x1="7.25" y1="8.5" x2="8.75" y2="8.5" strokeWidth="2" />
+    </svg>
+  );
+}
 
 export const KIT_TREINO: Record<number, string> = {
   5: 'bg-green-400',
@@ -392,11 +425,13 @@ export const PericiasTable: React.FC = React.memo(() => {
 
   return (
     <div className="relative iris-frame pt-2.5 pb-3.5 px-3.5 xl:pt-3 xl:pb-4 xl:px-4 2xl:pt-3.5 2xl:pb-5 2xl:px-5 flex flex-col h-full flex-1 min-w-0">
-      {/* Cabeçalho centralizado */}
-      <div className="flex items-center justify-center mb-1.5 border-b border-green-500/35 pb-1.5">
-        <h3 className="font-display text-base 2xl:text-lg uppercase tracking-[0.22em] text-white text-center leading-none">
-          Perícias
-        </h3>
+      {/* Cabeçalho centralizado com etiqueta branca */}
+      <div className="flex items-center justify-center mb-2 border-b border-green-500/35 pb-2">
+        <div className="status-tab-rough-1 bg-zinc-100 pl-4 pr-5 pt-[4px] pb-[5px] select-none inline-flex items-center">
+          <h3 className="font-display text-sm 2xl:text-base font-bold uppercase tracking-[0.22em] text-zinc-950 text-center leading-none">
+            Perícias
+          </h3>
+        </div>
       </div>
 
       {/* Sub-barra: engrenagem de regras à esquerda + Modificadores à direita */}
@@ -593,7 +628,7 @@ export const PericiasTable: React.FC = React.memo(() => {
                       </span>
                       {dadosPericia.kit && (
                         <PericiaFlagIcon
-                          icon={Briefcase}
+                          icon={MalaKitIcon}
                           tooltipTitle="Requer Kit"
                           tooltipBody="Algumas perícias ou usos de perícias exigem ferramentas, chamadas “kits de perícias”. Se você não possui o kit apropriado, ainda pode usar a perícia, mas sofre –5 no teste."
                           bloqueada={isPericiaBloqueada}
@@ -619,34 +654,37 @@ export const PericiasTable: React.FC = React.memo(() => {
                   </td>
 
                   <td className="px-1.5 2xl:px-2.5 py-2 2xl:py-2.5 text-center font-mono text-xs 2xl:text-sm">
-                    <div
-                      className={`inline-flex items-center justify-center px-1.5 py-[3px] transition-colors ${
-                        isPericiaBloqueada
-                          ? 'bg-zinc-800'
-                          : 'bg-green-500 hover:bg-green-400'
-                      }`}
-                    >
-                      <CustomSelect
-                        value={dadosPericia.atributo}
-                        onChange={(val) =>
-                          handleMudarPericia(nome, 'atributo', val as AtributoKey)
-                        }
-                        wrapperClassName="w-8 2xl:w-9"
-                        minDropdownWidth={68}
-                        unstyled={true}
-                        className={`cursor-pointer bg-transparent text-center font-mono font-extrabold outline-none !px-0 text-[11px] 2xl:text-xs tracking-wider ${
-                          isPericiaBloqueada ? '!text-zinc-500' : '!text-zinc-950'
-                        }`}
-                        hideIcon={true}
-                        options={[
-                          { value: 'FOR', label: 'FOR' },
-                          { value: 'AGI', label: 'AGI' },
-                          { value: 'INT', label: 'INT' },
-                          { value: 'PRE', label: 'PRE' },
-                          { value: 'VIG', label: 'VIG' }
-                        ]}
-                      />
-                    </div>
+                    {(() => {
+                      const estiloAttr = ATRIBUTO_BLOCO_TREINO[dadosPericia.treino] ?? ATRIBUTO_BLOCO_TREINO[0];
+                      return (
+                        <div
+                          className={`inline-flex items-center justify-center px-1.5 py-[2px] transition-colors ${
+                            isPericiaBloqueada ? 'border border-zinc-800 bg-zinc-900' : estiloAttr.box
+                          }`}
+                        >
+                          <CustomSelect
+                            value={dadosPericia.atributo}
+                            onChange={(val) =>
+                              handleMudarPericia(nome, 'atributo', val as AtributoKey)
+                            }
+                            wrapperClassName="w-8 2xl:w-9"
+                            minDropdownWidth={68}
+                            unstyled={true}
+                            className={`cursor-pointer bg-transparent text-center font-mono font-extrabold outline-none !px-0 text-[11px] 2xl:text-xs tracking-wider ${
+                              isPericiaBloqueada ? '!text-zinc-500' : estiloAttr.text
+                            }`}
+                            hideIcon={true}
+                            options={[
+                              { value: 'FOR', label: 'FOR' },
+                              { value: 'AGI', label: 'AGI' },
+                              { value: 'INT', label: 'INT' },
+                              { value: 'PRE', label: 'PRE' },
+                              { value: 'VIG', label: 'VIG' }
+                            ]}
+                          />
+                        </div>
+                      );
+                    })()}
                   </td>
 
                   <td className={`px-1.5 2xl:px-2.5 py-2 2xl:py-2.5 text-center font-mono tabular-nums font-bold text-xs 2xl:text-sm whitespace-nowrap ${corTexto}`}>
@@ -660,14 +698,10 @@ export const PericiasTable: React.FC = React.memo(() => {
                         onChange={(val) =>
                           handleMudarPericia(nome, 'treino', Number(val))
                         }
-                        wrapperClassName="w-9 2xl:w-10"
+                        wrapperClassName="w-8 2xl:w-10"
                         minDropdownWidth={56}
                         unstyled={true}
-                        className={`cursor-pointer border text-center font-mono tabular-nums font-bold outline-none !px-0 py-[3px] text-[11px] 2xl:text-xs transition-colors ${
-                          isPericiaBloqueada
-                            ? 'border-zinc-800 bg-zinc-900/50 !text-zinc-600'
-                            : (TREINO_BOX[dadosPericia.treino] ?? TREINO_BOX[0])
-                        }`}
+                        className={`cursor-pointer border-b bg-transparent text-center font-mono tabular-nums font-bold outline-none !px-0 py-0.5 text-xs 2xl:text-sm ${corTexto} ${corBorda}`}
                         hideIcon={true}
                         options={[
                           { value: '0', label: '0' },

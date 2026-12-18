@@ -4,7 +4,6 @@ import { useRPG } from '../../context/RPGContext';
 import type { AtributoKey } from '../../types';
 import { CustomSelect } from '../../components/CustomSelect';
 import { BonusCondicionaisPanel } from './BonusCondicionaisPanel';
-import { motion, AnimatePresence } from 'framer-motion';
 
 // Cores por grau de treino: destreinado (0) → treinado (5) → veterano (10) → expert (15)
 export const COR_TREINO: Record<number, string> = {
@@ -23,19 +22,19 @@ const BORDA_TREINO: Record<number, string> = {
 
 const ATRIBUTO_BLOCO_TREINO: Record<number, { box: string; text: string }> = {
   0: {
-    box: 'bg-zinc-100 hover:bg-white',
-    text: '!text-zinc-950',
+    box: 'border border-green-900/60 bg-[#070d08] hover:border-green-500/60',
+    text: '!text-zinc-200',
   },
   5: {
-    box: 'bg-green-500 hover:bg-green-400',
+    box: 'border border-green-500 bg-green-500 hover:bg-green-400',
     text: '!text-zinc-950',
   },
   10: {
-    box: 'bg-sky-400 hover:bg-sky-300',
+    box: 'border border-sky-400 bg-sky-400 hover:bg-sky-300',
     text: '!text-zinc-950',
   },
   15: {
-    box: 'bg-amber-400 hover:bg-amber-300',
+    box: 'border border-amber-400 bg-amber-400 hover:bg-amber-300',
     text: '!text-zinc-950',
   },
 };
@@ -423,85 +422,51 @@ export const PericiasTable: React.FC = React.memo(() => {
 
   return (
     <div className="relative iris-frame pt-2.5 pb-3.5 px-3.5 xl:pt-3 xl:pb-4 xl:px-4 2xl:pt-3.5 2xl:pb-5 2xl:px-5 flex flex-col h-full flex-1 min-w-0">
-      {/* Cabeçalho com faixa verde sólida e título centralizado */}
-      <div className="flex items-center justify-center mb-2 bg-green-500 py-1.5 px-3 select-none">
-        <h3 className="font-display text-sm 2xl:text-base font-extrabold uppercase tracking-[0.24em] text-zinc-950 text-center leading-none">
-          Perícias
-        </h3>
-      </div>
-
-      {/* Sub-barra: engrenagem de regras à esquerda + Modificadores à direita */}
-      <div className="w-full h-6 mb-2.5 flex items-center justify-between gap-2 px-0.5 min-w-0">
-        <div className="flex items-center gap-1.5 2xl:gap-2 min-w-0">
-          <button
-            type="button"
-            onClick={() => setMostrarOpcoes(!mostrarOpcoes)}
-            className={`relative p-1 bg-transparent border-none transition-colors cursor-pointer shrink-0 ${
-              mostrarOpcoes ? 'text-green-400' : 'text-zinc-500 hover:text-green-400'
-            }`}
-            title="Regras de Perícias"
+      {/* Barra única superior: Engrenagem à esquerda | Etiqueta branca PERÍCIAS centralizada | Modificadores à direita */}
+      <div className="relative flex items-center justify-between gap-2 pb-2.5 mb-1.5 border-b border-green-500/35 min-h-[30px]">
+        <button
+          type="button"
+          onClick={() => setMostrarOpcoes(!mostrarOpcoes)}
+          className={`relative p-1 bg-transparent border-none transition-colors cursor-pointer shrink-0 z-10 ${
+            mostrarOpcoes ? 'text-green-400' : 'text-zinc-500 hover:text-green-400'
+          }`}
+          title="Regras de Perícias"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="15"
+            height="15"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className={`transition-transform duration-300 ${mostrarOpcoes ? 'rotate-90' : ''}`}
           >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="15"
-              height="15"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className={`transition-transform duration-300 ${mostrarOpcoes ? 'rotate-90' : ''}`}
-            >
-              <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
-              <circle cx="12" cy="12" r="3" />
-            </svg>
-            {regrasAtivas && ((limites.maxTreinadas - totais.totalTreinadasUsadas) > 0 || (limites.maxUpgrades - totais.totalUpgradesGastos) > 0) && !mostrarOpcoes && (
-              <span
-                className="absolute top-0.5 right-0.5 h-1.5 w-1.5 rounded-full bg-green-400 shadow-[0_0_6px_rgba(74,222,128,0.95)]"
-                title="Há treinos ou upgrades disponíveis"
-              />
-            )}
-          </button>
+            <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+          {regrasAtivas && ((limites.maxTreinadas - totais.totalTreinadasUsadas) > 0 || (limites.maxUpgrades - totais.totalUpgradesGastos) > 0) && !mostrarOpcoes && (
+            <span
+              className="absolute top-0.5 right-0.5 h-1.5 w-1.5 rounded-full bg-green-400 shadow-[0_0_6px_rgba(74,222,128,0.95)]"
+              title="Há treinos ou upgrades disponíveis"
+            />
+          )}
+        </button>
 
-          <AnimatePresence>
-            {mostrarOpcoes && (
-              <motion.div
-                initial={{ opacity: 0, x: -10 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -10 }}
-                transition={{ duration: 0.18, ease: 'easeOut' }}
-                className="flex items-center gap-1.5 2xl:gap-2 whitespace-nowrap overflow-x-auto custom-scrollbar font-mono"
-              >
-                <label className="flex cursor-pointer items-center gap-1.5 text-[11px] 2xl:text-xs uppercase tracking-wide text-zinc-200 font-bold hover:text-green-300 transition-colors select-none">
-                  <input
-                    type="checkbox"
-                    className="cursor-pointer accent-green-500"
-                    checked={regrasAtivas}
-                    onChange={(e) => setRegrasAtivas(e.target.checked)}
-                  />
-                  {regrasAtivas ? 'Regras' : 'Livre'}
-                </label>
-                {regrasAtivas && (
-                  <>
-                    <span className="text-[11px] text-green-500/45 select-none" aria-hidden="true">//</span>
-                    <span className={`text-[11px] 2xl:text-xs uppercase tracking-wide font-bold select-none tabular-nums ${limites.maxTreinadas - totais.totalTreinadasUsadas < 0 ? 'text-red-400' : 'text-green-400'}`}>
-                      Treinar: {limites.maxTreinadas - totais.totalTreinadasUsadas}
-                    </span>
-                    <span className={`text-[11px] 2xl:text-xs uppercase tracking-wide font-bold select-none tabular-nums ${limites.maxUpgrades - totais.totalUpgradesGastos < 0 ? 'text-red-400' : 'text-teal-300'}`}>
-                      Upgrades: {limites.maxUpgrades - totais.totalUpgradesGastos}
-                    </span>
-                  </>
-                )}
-              </motion.div>
-            )}
-          </AnimatePresence>
+        <div className="pointer-events-none absolute left-1/2 -translate-x-1/2">
+          <div className="status-tab-rough-1 bg-zinc-100 pl-3.5 pr-4 pt-[3px] pb-[4px] select-none inline-flex items-center">
+            <h3 className="font-display text-sm 2xl:text-base font-bold uppercase tracking-[0.22em] text-zinc-950 text-center leading-none">
+              Perícias
+            </h3>
+          </div>
         </div>
 
         <button
           type="button"
           onClick={() => setModificadoresAberto(prev => !prev)}
-          className={`group inline-flex items-center gap-1.5 bg-transparent border-none p-0 font-mono text-[10px] 2xl:text-[11px] font-semibold uppercase tracking-wider transition-colors duration-200 select-none cursor-pointer shrink-0 ${
+          className={`group relative z-10 inline-flex items-center gap-1.5 bg-transparent border-none p-0 font-mono text-[10px] 2xl:text-[11px] font-semibold uppercase tracking-wider transition-colors duration-200 select-none cursor-pointer shrink-0 ${
             modificadoresAberto ? 'text-green-400' : 'text-zinc-400 hover:text-green-300'
           }`}
           title="Mostrar/ocultar Modificadores de Dados"
@@ -522,6 +487,40 @@ export const PericiasTable: React.FC = React.memo(() => {
           </svg>
           <span>Modificadores</span>
         </button>
+      </div>
+
+      {/* Painel expansível de Regras / Pontos (ocupa 0px quando fechado) */}
+      <div
+        className={`grid transition-[grid-template-rows,opacity] duration-200 ease-out ${
+          mostrarOpcoes ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0 pointer-events-none'
+        }`}
+      >
+        <div className="overflow-hidden">
+          <div className="pb-2">
+            <div className="flex items-center justify-between gap-2 border border-green-900/60 bg-[#060b07] px-2.5 py-1.5 font-mono">
+              <label className="flex cursor-pointer items-center gap-1.5 text-[11px] 2xl:text-xs uppercase tracking-wide text-zinc-200 font-bold hover:text-green-300 transition-colors select-none">
+                <input
+                  type="checkbox"
+                  className="cursor-pointer accent-green-500"
+                  checked={regrasAtivas}
+                  onChange={(e) => setRegrasAtivas(e.target.checked)}
+                />
+                {regrasAtivas ? 'Regras Ativas' : 'Modo Livre'}
+              </label>
+              {regrasAtivas && (
+                <div className="flex items-center gap-2.5">
+                  <span className={`text-[11px] 2xl:text-xs uppercase tracking-wide font-bold select-none tabular-nums ${limites.maxTreinadas - totais.totalTreinadasUsadas < 0 ? 'text-red-400' : 'text-green-400'}`}>
+                    Treinar: {limites.maxTreinadas - totais.totalTreinadasUsadas}
+                  </span>
+                  <span className="text-[11px] text-green-500/40 select-none" aria-hidden="true">//</span>
+                  <span className={`text-[11px] 2xl:text-xs uppercase tracking-wide font-bold select-none tabular-nums ${limites.maxUpgrades - totais.totalUpgradesGastos < 0 ? 'text-red-400' : 'text-sky-400'}`}>
+                    Upgrades: {limites.maxUpgrades - totais.totalUpgradesGastos}
+                  </span>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
       </div>
 
       {/* PAINEL INLINE DE MODIFICADORES DE DADOS */}
@@ -654,8 +653,8 @@ export const PericiasTable: React.FC = React.memo(() => {
                       const estiloAttr = ATRIBUTO_BLOCO_TREINO[dadosPericia.treino] ?? ATRIBUTO_BLOCO_TREINO[0];
                       return (
                         <div
-                          className={`status-tag-attr inline-flex items-center justify-center px-2 py-[3px] transition-colors ${
-                            isPericiaBloqueada ? 'bg-zinc-800' : estiloAttr.box
+                          className={`inline-flex items-center justify-center px-1.5 py-[2px] transition-colors ${
+                            isPericiaBloqueada ? 'border border-zinc-800 bg-zinc-900' : estiloAttr.box
                           }`}
                         >
                           <CustomSelect

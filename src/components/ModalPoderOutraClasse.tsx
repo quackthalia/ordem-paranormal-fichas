@@ -147,10 +147,14 @@ export const ModalPoderOutraClasse: React.FC<{ isOpen: boolean; onClose: () => v
       filtrados = filtrados.filter(p => p.Tipo?.toLowerCase().trim() === 'utilidade' || p.Tipo?.toLowerCase().trim() === 'varia');
     }
 
+    if (regras['nex_experiencia']) {
+      filtrados = filtrados.filter(p => p.Nome?.trim().toLowerCase() !== 'transcender');
+    }
+
     // Ordenar por nome
     filtrados.sort((a, b) => a.Nome.localeCompare(b.Nome));
     setPoderes(filtrados);
-  }, [isOpen, classe, poderesHook.listaPoderesUtilidade, abaAtiva, categoriaPermitida]);
+  }, [isOpen, classe, poderesHook.listaPoderesUtilidade, abaAtiva, categoriaPermitida, regras]);
 
   const poderesFiltrados = useMemo(() => {
     if (!isOpen) return [];

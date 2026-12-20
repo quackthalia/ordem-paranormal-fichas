@@ -483,6 +483,10 @@ export const ModalPoderes: React.FC = () => {
 
   const listaFiltrada = useMemo(() => {
     let filtrada = listaFiltradaBase.filter((poder: any) => {
+      if (regras['nex_experiencia'] && poder.Nome?.trim().toLowerCase() === 'transcender') {
+        return false;
+      }
+
       if (abaModalPoderes === 'paranormais') {
         if (nexModalAberto === 'extra_servente_65') {
           const elemFiltro = serventeElementoPrimario || 'Sangue';
@@ -516,7 +520,7 @@ export const ModalPoderes: React.FC = () => {
     }
     
     return filtrada;
-  }, [listaFiltradaBase, abaModalPoderes, subAbaElemento, busca, filtroFonte, nexModalAberto, serventeElementoPrimario]);
+  }, [listaFiltradaBase, abaModalPoderes, subAbaElemento, busca, filtroFonte, nexModalAberto, serventeElementoPrimario, regras]);
 
   useEffect(() => { setSubAbaElemento(null); }, [abaModalPoderes]);
 

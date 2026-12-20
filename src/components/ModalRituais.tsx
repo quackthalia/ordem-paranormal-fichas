@@ -378,7 +378,7 @@ export const ModalRituais: React.FC<ModalRituaisProps> = ({
                     
                     <div className="flex flex-nowrap overflow-hidden transition-all duration-300 ease-in-out items-center justify-end gap-2 mt-auto text-[11px] border-t border-zinc-800/50 p-3 pt-2 ">
                       {isEscolhendo ? (
-                        <div className="flex flex-wrap gap-1 items-center bg-zinc-950 p-1.5 rounded border border-zinc-800" onClick={e => e.stopPropagation()}>
+                        <div className="flex flex-wrap gap-1 items-center bg-zinc-950 p-1.5 border border-zinc-800" onClick={e => e.stopPropagation()}>
                           <span className="text-[0.55rem] text-zinc-500 uppercase font-bold px-1">Elemento:</span>
                           {(elementosPermitidosPorRitual[codigo] || ['Sangue', 'Morte', 'Conhecimento', 'Energia']).map(elem => {
                             const jaAprendido = (elementosJaAprendidosPorRitual[codigo] || []).some(
@@ -394,7 +394,7 @@ export const ModalRituais: React.FC<ModalRituaisProps> = ({
                                   setEscolhendoElementoId(null);
                                   onSelect(ritual, elem);
                                 }}
-                                className={`text-[9px] font-bold px-1.5 py-0.5 rounded border transition-colors ${
+                                className={`text-[9px] font-bold px-1.5 py-0.5 border transition-colors ${
                                   jaAprendido
                                     ? 'border-zinc-800 bg-zinc-900 text-zinc-600 line-through opacity-50 cursor-not-allowed'
                                     : `border-zinc-600 text-zinc-200 ${getElementoButtonHoverClass(elem)}`
@@ -534,7 +534,7 @@ export const ModalRituais: React.FC<ModalRituaisProps> = ({
                     
                     <div className="flex flex-nowrap overflow-hidden transition-all duration-300 ease-in-out items-center justify-end gap-2 mt-auto text-[11px] border-t border-zinc-800/50 p-3 pt-2 ">
                       {isEscolhendo ? (
-                        <div className="flex flex-wrap gap-1 items-center bg-zinc-950 p-1.5 rounded border border-zinc-800" onClick={e => e.stopPropagation()}>
+                        <div className="flex flex-wrap gap-1 items-center bg-zinc-950 p-1.5 border border-zinc-800" onClick={e => e.stopPropagation()}>
                           <span className="text-[0.55rem] text-zinc-500 uppercase font-bold px-1">Elemento:</span>
                           {(elementosPermitidosPorRitual[codigo] || ['Sangue', 'Morte', 'Conhecimento', 'Energia']).map(elem => {
                             const jaAprendido = (elementosJaAprendidosPorRitual[codigo] || []).some(
@@ -550,7 +550,7 @@ export const ModalRituais: React.FC<ModalRituaisProps> = ({
                                   setEscolhendoElementoId(null);
                                   onSelect(ritual, elem);
                                 }}
-                                className={`text-[9px] font-bold px-1.5 py-0.5 rounded border transition-colors ${
+                                className={`text-[9px] font-bold px-1.5 py-0.5 border transition-colors ${
                                   jaAprendido
                                     ? 'border-zinc-800 bg-zinc-900 text-zinc-600 line-through opacity-50 cursor-not-allowed'
                                     : `border-zinc-600 text-zinc-200 ${getElementoButtonHoverClass(elem)}`

@@ -661,7 +661,7 @@ export function ModalTrilhas({
                             const elementosExibir = elJaExistente ? [elJaExistente] : ['Sangue', 'Morte', 'Conhecimento', 'Energia'];
 
                             return (
-                              <div className="flex flex-wrap gap-1 items-center bg-zinc-950 p-1.5 rounded border border-zinc-800 ml-auto" onClick={e => e.stopPropagation()}>
+                              <div className="flex flex-wrap gap-1 items-center bg-zinc-950 p-1.5 border border-zinc-800 ml-auto" onClick={e => e.stopPropagation()}>
                                 <span className="text-[0.55rem] text-zinc-500 uppercase font-bold px-1">Elemento:</span>
                                 {elementosExibir.map(elem => (
                                   <button
@@ -671,7 +671,7 @@ export function ModalTrilhas({
                                       setEscolhendoElementoLamina(null);
                                       prosseguirEscolhaLamina(trilha, elem);
                                     }}
-                                    className={`text-[9px] font-bold px-1.5 py-0.5 rounded border border-zinc-600 text-zinc-200 transition-colors ${getElementoButtonHoverClass(elem)}`}
+                                    className={`text-[9px] font-bold px-1.5 py-0.5 border border-zinc-600 text-zinc-200 transition-colors ${getElementoButtonHoverClass(elem)}`}
                                   >
                                     {elem}
                                   </button>
@@ -838,7 +838,7 @@ export function ModalTrilhas({
                             const elementosExibir = elJaExistente ? [elJaExistente] : ['Sangue', 'Morte', 'Conhecimento', 'Energia'];
 
                             return (
-                              <div className="flex flex-wrap gap-1 items-center bg-zinc-950 p-1.5 rounded border border-zinc-800 ml-auto" onClick={e => e.stopPropagation()}>
+                              <div className="flex flex-wrap gap-1 items-center bg-zinc-950 p-1.5 border border-zinc-800 ml-auto" onClick={e => e.stopPropagation()}>
                                 <span className="text-[0.55rem] text-zinc-500 uppercase font-bold px-1">Elemento:</span>
                                 {elementosExibir.map(elem => (
                                   <button
@@ -848,7 +848,7 @@ export function ModalTrilhas({
                                       setEscolhendoElementoLamina(null);
                                       prosseguirEscolhaLamina(trilha, elem);
                                     }}
-                                    className={`text-[9px] font-bold px-1.5 py-0.5 rounded border border-zinc-600 text-zinc-200 transition-colors ${getElementoButtonHoverClass(elem)}`}
+                                    className={`text-[9px] font-bold px-1.5 py-0.5 border border-zinc-600 text-zinc-200 transition-colors ${getElementoButtonHoverClass(elem)}`}
                                   >
                                     {elem}
                                   </button>

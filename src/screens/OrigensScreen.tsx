@@ -119,7 +119,7 @@ export const OrigensScreen: React.FC = () => {
                     <span className="text-xs text-zinc-400">Escolha uma perícia abaixo primeiro</span>
                   </div>
                 ) : escolhendoElementoPara === origem.Codigo_Origem ? (
-                  <div className="flex flex-wrap gap-1 items-center bg-zinc-950 p-1.5 rounded border border-zinc-800">
+                  <div className="flex flex-wrap gap-1 items-center bg-zinc-950 p-1.5 border border-zinc-800">
                     <span className="text-[0.55rem] text-zinc-500 uppercase font-bold px-1 hidden sm:inline">Elemento:</span>
                     {['Sangue', 'Morte', 'Conhecimento', 'Energia'].map(elem => {
                       return (
@@ -131,7 +131,7 @@ export const OrigensScreen: React.FC = () => {
                             selecionarOrigem(origem, escolhasRegra6[origem.Codigo_Origem] || 'p2', elem);
                             setTelaAtual('classe');
                           }}
-                          className={`rounded px-1.5 py-0.5 text-[0.55rem] font-bold uppercase transition-colors border border-zinc-700 ${
+                          className={`px-1.5 py-0.5 text-[0.55rem] font-bold uppercase transition-colors border border-zinc-700 ${
                             elem === 'Sangue' ? 'text-red-500 bg-transparent' :
                             elem === 'Morte' ? 'bg-black/50 text-white px-2' :
                             elem === 'Conhecimento' ? 'text-yellow-500 bg-transparent' :
@@ -144,7 +144,7 @@ export const OrigensScreen: React.FC = () => {
                     })}
                     <button 
                       onClick={(e) => { e.stopPropagation(); setEscolhendoElementoPara(null); }}
-                      className="rounded px-2 py-0.5 text-[0.55rem] font-bold uppercase transition border border-zinc-700 bg-zinc-800 text-zinc-400 hover:text-zinc-200"
+                      className="px-2 py-0.5 text-[0.55rem] font-bold uppercase transition border border-zinc-700 bg-zinc-800 text-zinc-400 hover:text-zinc-200"
                     >
                       ✕
                     </button>

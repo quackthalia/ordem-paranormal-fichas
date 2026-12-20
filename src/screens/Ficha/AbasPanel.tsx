@@ -1758,7 +1758,7 @@ const AbasPanelInner: React.FC = () => {
                                                           return { ...prev, servente_elemento_primario: elem, servente_elemento_secundario: sec };
                                                         });
                                                       }}
-                                                      className={`px-2 py-0.5 rounded text-[11px] font-bold uppercase border transition ${estilo}`}
+                                                      className={`px-2 py-0.5 text-[11px] font-bold uppercase border transition-colors ${estilo}`}
                                                     >
                                                       {elem}
                                                     </button>
@@ -1798,7 +1798,7 @@ const AbasPanelInner: React.FC = () => {
                                                         e.stopPropagation();
                                                         setPoderesExtras(prev => ({ ...prev, servente_elemento_secundario: elem }));
                                                       }}
-                                                      className={`px-2 py-0.5 rounded text-[11px] font-bold uppercase border transition ${estilo}`}
+                                                      className={`px-2 py-0.5 text-[11px] font-bold uppercase border transition-colors ${estilo}`}
                                                     >
                                                       {elem}
                                                     </button>
@@ -1836,7 +1836,7 @@ const AbasPanelInner: React.FC = () => {
                                                         setPoderesExtras(prev => ({ ...prev, monstruoso_elemento: elem }));
                                                       }
                                                     }}
-                                                    className={`px-3 py-1 rounded text-xs font-bold uppercase border transition-colors ${
+                                                    className={`px-3 py-1 text-xs font-bold uppercase border transition-colors ${
                                                       isSelected 
                                                         ? CORES_ELEMENTOS_BOTOES[elem].ativo 
                                                         : isDisabled
@@ -2081,7 +2081,7 @@ const AbasPanelInner: React.FC = () => {
                                                     return { ...prev, servente_elemento_primario: elem, servente_elemento_secundario: sec };
                                                   });
                                                 }}
-                                                className={`px-2 py-0.5 rounded text-[11px] font-bold uppercase border transition ${estilo}`}
+                                                className={`px-2 py-0.5 text-[11px] font-bold uppercase border transition-colors ${estilo}`}
                                               >
                                                 {elem}
                                               </button>
@@ -2122,7 +2122,7 @@ const AbasPanelInner: React.FC = () => {
                                                   e.stopPropagation();
                                                   setPoderesExtras(prev => ({ ...prev, servente_elemento_secundario: elem }));
                                                 }}
-                                                className={`px-2 py-0.5 rounded text-[11px] font-bold uppercase border transition ${estilo}`}
+                                                className={`px-2 py-0.5 text-[11px] font-bold uppercase border transition-colors ${estilo}`}
                                               >
                                                 {elem}
                                               </button>
@@ -2786,7 +2786,7 @@ return (
                                                                 return { ...prev, servente_elemento_primario: elem, servente_elemento_secundario: sec };
                                                               });
                                                             }}
-                                                            className={`px-2 py-0.5 rounded text-[11px] font-bold uppercase border transition ${estilo}`}
+                                                            className={`px-2 py-0.5 text-[11px] font-bold uppercase border transition-colors ${estilo}`}
                                                           >
                                                             {elem}
                                                           </button>
@@ -2826,7 +2826,7 @@ return (
                                                               e.stopPropagation();
                                                               setPoderesExtras(prev => ({ ...prev, servente_elemento_secundario: elem }));
                                                             }}
-                                                            className={`px-2 py-0.5 rounded text-[11px] font-bold uppercase border transition ${estilo}`}
+                                                            className={`px-2 py-0.5 text-[11px] font-bold uppercase border transition-colors ${estilo}`}
                                                           >
                                                             {elem}
                                                           </button>

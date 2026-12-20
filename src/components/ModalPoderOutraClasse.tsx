@@ -74,12 +74,30 @@ export const ModalPoderOutraClasse: React.FC<{ isOpen: boolean; onClose: () => v
 
   const contextoPrereq: ContextoPreRequisitos = useMemo(() => {
     const poderesArray: { nome: string; elemento?: string; categoria?: string; codigoRegra?: number | null; periciaEscolhidaNome?: string }[] = Object.values(poderesHook.poderesEscolhidos).map(p => ({
-      nome: p.nome.toLowerCase(),
+      nome: p.nome.trim().toLowerCase(),
       elemento: p.elemento,
       categoria: p.categoria,
       codigoRegra: p.codigoRegra,
       periciaEscolhidaNome: p.periciaEscolhidaNome
     }));
+
+    if (poderesHook.poderClasse) {
+      poderesArray.push({ nome: poderesHook.poderClasse.Nome.trim().toLowerCase() });
+    }
+    if (origensHook.origemSelecionada?.Nome_Poder) {
+      poderesArray.push({ nome: origensHook.origemSelecionada.Nome_Poder.trim().toLowerCase() });
+    }
+    const nexEfetivoAtual = regras['nex_experiencia'] ? (nivel >= 20 ? 99 : nivel * 5) : nex;
+    if (trilhasHook.trilhaSelecionada) {
+      const t = trilhasHook.trilhaSelecionada;
+      if (nexEfetivoAtual >= 10 && t.Nome_Habilidade_10) poderesArray.push({ nome: t.Nome_Habilidade_10.trim().toLowerCase() });
+      if (nexEfetivoAtual >= 40 && t.Nome_Habilidade_40) poderesArray.push({ nome: t.Nome_Habilidade_40.trim().toLowerCase() });
+      if (nexEfetivoAtual >= 65 && t.Nome_Habilidade_65) poderesArray.push({ nome: t.Nome_Habilidade_65.trim().toLowerCase() });
+      if (nexEfetivoAtual >= 99 && t.Nome_Habilidade_99) poderesArray.push({ nome: t.Nome_Habilidade_99.trim().toLowerCase() });
+    }
+    if (trilhasHook.versatilidadeSelecionada?.Nome_Habilidade_10 && nexEfetivoAtual >= 50) {
+      poderesArray.push({ nome: trilhasHook.versatilidadeSelecionada.Nome_Habilidade_10.trim().toLowerCase() });
+    }
     
     return {
       atributos,
@@ -92,7 +110,7 @@ export const ModalPoderOutraClasse: React.FC<{ isOpen: boolean; onClose: () => v
       rituais: rituaisHook.rituais,
       regras
     };
-  }, [atributos, nex, nivel, periciasHook.pericias, periciasHook.nomesPericias, poderesHook.poderesEscolhidos, rituaisHook.rituaisAprendidos, rituaisHook.rituais, regras]);
+  }, [atributos, nex, nivel, periciasHook.pericias, periciasHook.nomesPericias, poderesHook.poderesEscolhidos, poderesHook.poderClasse, origensHook.origemSelecionada, trilhasHook.trilhaSelecionada, trilhasHook.versatilidadeSelecionada, rituaisHook.rituaisAprendidos, rituaisHook.rituais, regras]);
 
   useEffect(() => {
     if (!isOpen) {

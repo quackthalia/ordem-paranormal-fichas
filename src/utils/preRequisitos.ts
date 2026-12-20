@@ -67,6 +67,20 @@ export function verificarPreRequisitos(
       p => p.categoria === 'paranormais' && p.elemento?.toLowerCase().trim() === elem
     ).length;
 
+  // Verifica se o personagem possui uma habilidade/poder pelo nome, independente da origem
+  // (classe, trilha, versatilidade, dominar habilidade ritualística, origem, extra, etc.)
+  const normalizarNomePoder = (s: string) =>
+    s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\.$/, '').trim();
+
+  const possuiPoderPorNome = (nomeReq: string): boolean => {
+    const alvo = normalizarNomePoder(nomeReq);
+    if (!alvo) return false;
+    return contexto.poderes.some(p => {
+      const atual = normalizarNomePoder(p.nome || '');
+      return atual === alvo || atual.startsWith(`${alvo} (`);
+    });
+  };
+
   // Helper para validar atributo (ex: "Agi 2", "For 2")
   const verificarAtributo = (textoReq: string): { atende: boolean; motivo?: string } => {
     const match = textoReq.match(/(for|agi|int|pre|vig)\s*(\d+)/i);
@@ -201,10 +215,8 @@ export function verificarPreRequisitos(
     case 6:
     case 9: {
       // Exige ter outro poder específico (Ex: "Ataque Especial" ou "Proteção Pesada")
-      // Removemos ponto final no final da string se houver
       const poderRequerido = textoLower.replace(/\.$/, '').trim();
-      const temPoder = contexto.poderes.some(p => p.nome === poderRequerido);
-      if (!temPoder) {
+      if (!possuiPoderPorNome(poderRequerido)) {
         return { atende: false, motivo: texto };
       }
       return { atende: true };
@@ -256,7 +268,7 @@ export function verificarPreRequisitos(
       // Exige 2 poderes (Ex: "Ataque Especial, Casca Grossa")
       const partes = textoLower.split(',').map(p => p.trim().replace(/\.$/, ''));
       for (const poder of partes) {
-        if (!contexto.poderes.some(p => p.nome === poder)) {
+        if (!possuiPoderPorNome(poder)) {
           return { atende: false, motivo: texto };
         }
       }
@@ -276,7 +288,7 @@ export function verificarPreRequisitos(
       
       const partes = textoLower.split(',');
       const ultimo = partes[partes.length - 1].trim().replace(/\.$/, '');
-      if (!contexto.poderes.some(p => p.nome === ultimo)) {
+      if (!possuiPoderPorNome(ultimo)) {
         return { atende: false, motivo: texto };
       }
       
@@ -570,7 +582,7 @@ export function verificarPreRequisitos(
       }
       const partes = textoLower.split(',');
       const ultimo = partes[partes.length - 1].trim().replace(/\.$/, '');
-      if (!contexto.poderes.some(p => p.nome === ultimo)) {
+      if (!possuiPoderPorNome(ultimo)) {
         return { atende: false, motivo: ultimo };
       }
       return { atende: true };
@@ -789,7 +801,7 @@ export function verificarPreRequisitos(
         if (contexto.nex < 30) return { atende: false, motivo: 'NEX 30%' };
       }
       const nomeExigido = textoLower.trim();
-      if (!contexto.poderes.some(p => p.nome === nomeExigido)) {
+      if (!possuiPoderPorNome(nomeExigido)) {
         return { atende: false, motivo: `Poder ${texto}` };
       }
       return { atende: true };

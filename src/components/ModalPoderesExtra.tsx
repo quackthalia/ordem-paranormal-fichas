@@ -99,7 +99,7 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
   const { nex, nivel, regras, atributos, periciasHook, trilhasHook, poderesHook, rituaisHook, origensHook } = useRPG();
   const contextoPrereq = useMemo(() => {
     const poderesArray: { nome: string; elemento?: string; categoria?: string; codigoRegra?: number | null; periciaEscolhidaNome?: string }[] = Object.values(poderesHook.poderesEscolhidos).map(p => ({
-      nome: p.nome.toLowerCase(),
+      nome: p.nome.trim().toLowerCase(),
       elemento: p.elemento,
       categoria: p.categoria,
       codigoRegra: p.codigoRegra,
@@ -107,15 +107,22 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
     }));
     
     if (poderesHook.poderClasse) {
-      poderesArray.push({ nome: poderesHook.poderClasse.Nome.toLowerCase() });
+      poderesArray.push({ nome: poderesHook.poderClasse.Nome.trim().toLowerCase() });
+    }
+    if (origensHook.origemSelecionada?.Nome_Poder) {
+      poderesArray.push({ nome: origensHook.origemSelecionada.Nome_Poder.trim().toLowerCase() });
     }
 
+    const nexEfetivoAtual = regras['nex_experiencia'] ? (nivel >= 20 ? 99 : nivel * 5) : nex;
     if (trilhasHook.trilhaSelecionada) {
       const t = trilhasHook.trilhaSelecionada;
-      if (nex >= 10 && t.Nome_Habilidade_10) poderesArray.push({ nome: t.Nome_Habilidade_10.toLowerCase() });
-      if (nex >= 40 && t.Nome_Habilidade_40) poderesArray.push({ nome: t.Nome_Habilidade_40.toLowerCase() });
-      if (nex >= 65 && t.Nome_Habilidade_65) poderesArray.push({ nome: t.Nome_Habilidade_65.toLowerCase() });
-      if (nex >= 99 && t.Nome_Habilidade_99) poderesArray.push({ nome: t.Nome_Habilidade_99.toLowerCase() });
+      if (nexEfetivoAtual >= 10 && t.Nome_Habilidade_10) poderesArray.push({ nome: t.Nome_Habilidade_10.trim().toLowerCase() });
+      if (nexEfetivoAtual >= 40 && t.Nome_Habilidade_40) poderesArray.push({ nome: t.Nome_Habilidade_40.trim().toLowerCase() });
+      if (nexEfetivoAtual >= 65 && t.Nome_Habilidade_65) poderesArray.push({ nome: t.Nome_Habilidade_65.trim().toLowerCase() });
+      if (nexEfetivoAtual >= 99 && t.Nome_Habilidade_99) poderesArray.push({ nome: t.Nome_Habilidade_99.trim().toLowerCase() });
+    }
+    if (trilhasHook.versatilidadeSelecionada?.Nome_Habilidade_10 && nexEfetivoAtual >= 50) {
+      poderesArray.push({ nome: trilhasHook.versatilidadeSelecionada.Nome_Habilidade_10.trim().toLowerCase() });
     }
 
     return {
@@ -131,7 +138,7 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
       rituais: rituaisHook.rituais,
       regras
     };
-  }, [atributos, nex, nivel, periciasHook.pericias, periciasHook.nomesPericias, poderesHook.poderesEscolhidos, trilhasHook.trilhaSelecionada, rituaisHook.rituaisAprendidos, rituaisHook.rituais, origensHook.origemSelecionada, regras]);
+  }, [atributos, nex, nivel, periciasHook.pericias, periciasHook.nomesPericias, poderesHook.poderesEscolhidos, poderesHook.poderClasse, trilhasHook.trilhaSelecionada, trilhasHook.versatilidadeSelecionada, rituaisHook.rituaisAprendidos, rituaisHook.rituais, origensHook.origemSelecionada, regras]);
 
   const [poderesExpandidos, setPoderesExpandidos] = useState<number[]>([]);
   const scrollContainerRef = useRef<HTMLDivElement>(null);

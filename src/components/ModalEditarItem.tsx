@@ -684,7 +684,7 @@ export function ModalEditarItem({
                     ...(rituaisHook?.rituais || [])
                       .filter(r => Number(r.Circulo_Ritual) === 1)
                       .sort((a, b) => a.Nome_Ritual.localeCompare(b.Nome_Ritual, 'pt-BR'))
-                      .map(r => ({ value: r.Nome_Ritual, label: `${r.Nome_Ritual} (${r.Elemento_Ritual})` }))
+                      .map(r => ({ value: r.Nome_Ritual, label: `${r.Nome_Ritual} (${/^lista$/i.test((r.Elemento_Ritual || '').trim()) ? 'Varia' : r.Elemento_Ritual})` }))
                   ]}
                   wrapperClassName="w-full"
                   className="w-full rounded bg-zinc-900/50 border border-zinc-800 px-3 py-2 text-sm text-zinc-100 outline-none transition-all focus:border-green-500 focus:bg-zinc-900 focus:ring-1 focus:ring-green-500/50 hover:border-zinc-700"

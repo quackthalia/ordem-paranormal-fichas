@@ -974,7 +974,7 @@ export const ModalPoderes: React.FC = () => {
                 if (raMatch) {
                   const dbRitual = contextoPrereq.rituais.find(rt => rt.Codigo_Ritual === raMatch.codigo_ritual);
                   if (dbRitual && dbRitual.Elemento_Ritual) {
-                    elementoDoRitual = dbRitual.Elemento_Ritual;
+                    elementoDoRitual = raMatch.customProps?.normal?.Elemento_Ritual || raMatch.elemento_escolhido || dbRitual.Elemento_Ritual;
                   }
                 }
               }

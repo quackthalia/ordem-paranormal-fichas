@@ -32,7 +32,7 @@ export const ModalAntena: React.FC<ModalAntenaProps> = ({ onFechar, onSelect }) 
       return {
         origem: ra.origem,
         nome: ra.customNome || base?.Nome_Ritual || 'Ritual Desconhecido',
-        elemento: ra.elemento_escolhido || base?.Elemento_Ritual || 'Outros',
+        elemento: ra.customProps?.normal?.Elemento_Ritual || ra.elemento_escolhido || (/^lista$/i.test((base?.Elemento_Ritual || '').trim()) ? 'Varia' : base?.Elemento_Ritual) || 'Outros',
         descricao: ra.customDesc || base?.Descricao_Ritual || '',
         circulo: base?.Circulo_Ritual || 1,
       };

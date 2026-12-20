@@ -57,7 +57,7 @@ export const ModalEscolherRitualAprendido: React.FC<Props> = ({
   rituaisDb = [] 
 }) => {
   const [busca, setBusca] = useState('');
-  const [expandidos, setExpandidos] = useState<number[]>([]);
+  const [expandidos, setExpandidos] = useState<string[]>([]);
 
   useEffect(() => {
     if (isOpen) {
@@ -71,22 +71,28 @@ export const ModalEscolherRitualAprendido: React.FC<Props> = ({
   // Build full ritual objects from rituaisAprendidos
   const rituaisCompletos = React.useMemo(() => {
     if (rituaisAprendidos.length > 0 && rituaisDb.length > 0) {
-      return rituaisAprendidos.map((ra: any) => {
+      return rituaisAprendidos.map((ra: any, idx: number) => {
         const dbRitual = rituaisDb.find(rt => rt.Codigo_Ritual === ra.codigo_ritual);
         if (dbRitual) {
+          const isListaOuVaria = /^(lista|v[aá]ria)$/i.test((dbRitual.Elemento_Ritual || '').trim());
+          const elementoFinal =
+            ra.customProps?.normal?.Elemento_Ritual ||
+            ra.elemento_escolhido ||
+            (isListaOuVaria ? 'Varia' : dbRitual.Elemento_Ritual);
           return {
             ...dbRitual,
             Nome_Ritual: ra.customNome || dbRitual.Nome_Ritual,
-            idAprendido: ra.codigo_ritual // Para a key do loop
+            Elemento_Ritual: elementoFinal,
+            idAprendido: `${ra.codigo_ritual}_${ra.origem || idx}`
           };
         }
         return null;
-      }).filter(Boolean) as (Ritual & { idAprendido: number })[];
+      }).filter(Boolean) as (Ritual & { idAprendido: string })[];
     }
     // Fallback if we only have names (old compatibility)
     return rituaisNomes.map((nome, idx) => ({
       Codigo_Ritual: -idx,
-      idAprendido: -idx,
+      idAprendido: `fallback_${idx}`,
       Nome_Ritual: nome,
       Elemento_Ritual: 'Varia',
       Circulo_Ritual: 1,
@@ -97,7 +103,7 @@ export const ModalEscolherRitualAprendido: React.FC<Props> = ({
       Area_Ritual: '',
       Duracao_Ritual: '',
       Resistencia_Ritual: ''
-    } as Ritual & { idAprendido: number }));
+    } as Ritual & { idAprendido: string }));
   }, [rituaisAprendidos, rituaisDb, rituaisNomes]);
 
   const rituaisFiltrados = rituaisCompletos.filter(ritual => 
@@ -158,7 +164,7 @@ export const ModalEscolherRitualAprendido: React.FC<Props> = ({
     </motion.div>
   );
 
-  function renderRitualCard(ritual: Ritual & { idAprendido: number }) {
+  function renderRitualCard(ritual: Ritual & { idAprendido: string }) {
     const expandido = expandidos.includes(ritual.idAprendido);
     const corElemento = obterCorBadge(ritual.Elemento_Ritual);
 

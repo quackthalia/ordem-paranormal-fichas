@@ -4429,10 +4429,10 @@ return (
                           }
                           if (Number(ritual.Codigo_Ritual) === 70 && temIlusionista10) {
                             if (versao === 'discente') {
-                              const reqDiscente = verificarRequisitoRitual(ritual.Requisito_Discente || '2º círculo', nivel, classe, afinidadeAtiva, afinidadeEscolhida, ritual.Elemento_Ritual);
+                              const reqDiscente = verificarRequisitoRitual(ritual.Requisito_Discente || '2º círculo', nivel, classe, afinidadeAtiva, afinidadeEscolhida, elementoEscolhido);
                               if (reqDiscente.atende) peValor -= 1;
                             } else if (versao === 'verdadeiro') {
-                              const reqVerdadeiro = verificarRequisitoRitual(ritual.Requisito_Verdadeiro || '3º círculo', nivel, classe, afinidadeAtiva, afinidadeEscolhida, ritual.Elemento_Ritual);
+                              const reqVerdadeiro = verificarRequisitoRitual(ritual.Requisito_Verdadeiro || '3º círculo', nivel, classe, afinidadeAtiva, afinidadeEscolhida, elementoEscolhido);
                               if (reqVerdadeiro.atende) peValor -= 2;
                             }
                           }
@@ -4460,7 +4460,7 @@ return (
                           },
                         ];
                         if (!isOrigemKamikaze && ritual.Tem_Discente) {
-                          const req = verificarRequisitoRitual(ritual.Requisito_Discente || '2º círculo', nivel, classe, afinidadeAtiva, afinidadeEscolhida, ritual.Elemento_Ritual);
+                          const req = verificarRequisitoRitual(ritual.Requisito_Discente || '2º círculo', nivel, classe, afinidadeAtiva, afinidadeEscolhida, elementoEscolhido);
                           const isTecerIlusao = Number(ritual.Codigo_Ritual) === 70;
                           versoesDisponiveis.push({ 
                             value: 'discente', 
@@ -4469,8 +4469,8 @@ return (
                           });
                         }
                         if (!isOrigemKamikaze && ritual.Tem_Verdadeiro) {
-                          const req = verificarRequisitoRitual(ritual.Requisito_Verdadeiro || '3º círculo', nivel, classe, afinidadeAtiva, afinidadeEscolhida, ritual.Elemento_Ritual);
-                          const reqDiscente = verificarRequisitoRitual(ritual.Requisito_Discente || '2º círculo', nivel, classe, afinidadeAtiva, afinidadeEscolhida, ritual.Elemento_Ritual);
+                          const req = verificarRequisitoRitual(ritual.Requisito_Verdadeiro || '3º círculo', nivel, classe, afinidadeAtiva, afinidadeEscolhida, elementoEscolhido);
+                          const reqDiscente = verificarRequisitoRitual(ritual.Requisito_Discente || '2º círculo', nivel, classe, afinidadeAtiva, afinidadeEscolhida, elementoEscolhido);
                           const isTecerIlusao = Number(ritual.Codigo_Ritual) === 70;
                           versoesDisponiveis.push({ 
                             value: 'verdadeiro', 

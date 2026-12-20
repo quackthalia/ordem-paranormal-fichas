@@ -55,12 +55,28 @@ export function useRituais(): UseRituaisReturn & {
   const [rituaisAprendidos, setRituaisAprendidos] = useState<import('../types').RitualAprendido[]>([]);
 
   const simbolosRituais = useMemo(() => new Map(simbolosRaw.map(s => [s.codigo, s.urls])), [simbolosRaw]);
+  const rituaisVariaSet = useMemo(() => {
+    const set = new Set<number>();
+    rituais.forEach(r => {
+      const el = (r.Elemento_Ritual || '').trim().toLowerCase();
+      if (el === 'varia' || el === 'vária' || el === 'lista') {
+        set.add(Number(r.Codigo_Ritual));
+      }
+    });
+    return set;
+  }, [rituais]);
+
   const getSimboloUrl = useCallback((codigo: number, elemento?: string) => {
     const urls = simbolosRituais.get(codigo);
     if (!urls) return '';
-    if (elemento && urls[elemento.trim().toLowerCase()]) return urls[elemento.trim().toLowerCase()];
-    return urls.default;
-  }, [simbolosRituais]);
+    const elemKey = elemento ? elemento.trim().toLowerCase() : '';
+    if (rituaisVariaSet.has(codigo)) {
+      if (!elemKey) return '';
+      return urls[elemKey] || '';
+    }
+    if (elemKey && urls[elemKey]) return urls[elemKey];
+    return urls.default || '';
+  }, [simbolosRituais, rituaisVariaSet]);
 
   useEffect(() => {
     let cancelled = false;
@@ -80,10 +96,10 @@ export function useRituais(): UseRituaisReturn & {
           const rituaisNormalized = rituaisRes.data.map(normalizarRitual);
           setRituais(rituaisNormalized);
 
-                    const simbolosTransformados = (simbolosRes.data || [])
-            .filter(row => row.Link_Imagem)
+          const simbolosTransformados = (simbolosRes.data || [])
+            .filter(row => row.Link_Imagem || row.Link_Imagem2 || row.Link_Imagem3 || row.Link_Imagem4)
             .map(row => {
-              const processUrl = (url) => {
+              const processUrl = (url: any) => {
                 if (!url) return '';
                 if (url.includes('dropbox.com')) {
                   return url.replace('www.dropbox.com', 'dl.dropboxusercontent.com').replace(/[?&]dl=[01]/, '');
@@ -95,9 +111,9 @@ export function useRituais(): UseRituaisReturn & {
                 urls: {
                   default: processUrl(row.Link_Imagem),
                   sangue: processUrl(row.Link_Imagem),
-                  morte: processUrl(row.Link_Imagem2 || row.Link_Imagem),
-                  conhecimento: processUrl(row.Link_Imagem3 || row.Link_Imagem),
-                  energia: processUrl(row.Link_Imagem4 || row.Link_Imagem)
+                  morte: processUrl(row.Link_Imagem2),
+                  conhecimento: processUrl(row.Link_Imagem3),
+                  energia: processUrl(row.Link_Imagem4)
                 } 
               };
             });

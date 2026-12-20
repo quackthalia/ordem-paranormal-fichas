@@ -1492,6 +1492,7 @@ const AbasPanelInner: React.FC = () => {
                   value={filtroTipoHabilidade}
                   onChange={setFiltroTipoHabilidade}
                   wrapperClassName="w-[118px] shrink-0"
+                  align="center"
                   unstyled={true}
                   className={`h-7 border px-2.5 text-[11px] font-bold leading-none transition ${
                     filtroTipoHabilidade !== 'todas'

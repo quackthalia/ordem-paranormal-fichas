@@ -1491,8 +1491,7 @@ const AbasPanelInner: React.FC = () => {
                 <CustomSelect
                   value={filtroTipoHabilidade}
                   onChange={setFiltroTipoHabilidade}
-                  wrapperClassName="w-auto shrink-0"
-                  minDropdownWidth={140}
+                  wrapperClassName="w-[118px] shrink-0"
                   unstyled={true}
                   className={`h-7 border px-2.5 text-[11px] font-bold leading-none transition ${
                     filtroTipoHabilidade !== 'todas'

@@ -3044,7 +3044,7 @@ return (
                               <div className="flex items-center gap-3 min-w-0 flex-1">
                                 <span className="text-sm font-bold truncate text-zinc-100">{hab.nome}</span>
                                 {hab.extra && (
-                                  <span className={`shrink-0 inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold tracking-wide ${hab.extra.toLowerCase().includes('ritua') ? 'text-green-400/95' : 'text-amber-200'}`}>
+                                  <span className="shrink-0 inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold tracking-wide text-amber-200">
                                     <span className="text-zinc-600">·</span>
                                     {hab.extra}
                                   </span>

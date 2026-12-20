@@ -1493,7 +1493,7 @@ const AbasPanelInner: React.FC = () => {
                   onChange={setFiltroTipoHabilidade}
                   wrapperClassName="w-auto shrink-0"
                   minDropdownWidth={140}
-                  className={`!rounded-none border px-3 py-1.5 text-xs font-bold transition ${
+                  className={`!h-8 !min-h-0 !py-0 !rounded-none border px-3 text-xs font-bold transition ${
                     filtroTipoHabilidade !== 'todas'
                       ? 'border-green-400 bg-green-950/40 text-green-300'
                       : 'border-green-500/80 bg-[#090a0b] text-zinc-200 hover:border-green-400'
@@ -1510,7 +1510,7 @@ const AbasPanelInner: React.FC = () => {
                   ]}
                 />
               </div>
-              <button onClick={() => setModalExtraAberto(true)} className="whitespace-nowrap border border-green-800/85 bg-[#090a0b] px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-zinc-200 transition hover:border-green-500 hover:text-green-300">+ Adicionar</button>
+              <button onClick={() => setModalExtraAberto(true)} className="h-8 inline-flex items-center whitespace-nowrap border border-green-500 bg-green-500 px-3 text-xs font-extrabold uppercase tracking-wider text-zinc-950 transition hover:border-green-400 hover:bg-green-400">+ Adicionar</button>
             </div>
 
             <div className="flex flex-1 flex-col gap-0 overflow-y-auto pr-1 min-h-0 custom-scrollbar">

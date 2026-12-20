@@ -7,7 +7,7 @@ import { ModalMunicoes } from './ModalMunicoes';
 import { ModalGranadas } from './ModalGranadas';
 import { ModalAntena } from './ModalAntena';
 import { CustomSelect } from '../../components/CustomSelect';
-import { D20HexBadge, COR_TREINO, KIT_TREINO } from './PericiasTable';
+import { D20HexBadge } from './PericiasTable';
 
 const ATRIBUTO_OPTIONS = [
   { label: 'FOR', value: 'FOR' },
@@ -562,7 +562,7 @@ const ArmaCombateCard: React.FC<ArmaCombateCardProps> = React.memo(({ armaInv, e
   const bonusAtaqueStr = bonusAtaque >= 0 ? `+${bonusAtaque}` : `${bonusAtaque}`;
 
   // Cálculo dos dados (d20) para o teste de ataque da arma
-  const { qtdDadosAtaque, isDadosAtaqueNegativo, tooltipDadosAtaque, treinoPericiaAtaque } = (() => {
+  const { qtdDadosAtaque, tooltipDadosAtaque } = (() => {
     let deltaDados = 0;
     const fontes: string[] = [];
     const addDelta = (delta: number, fonte: string) => {
@@ -607,15 +607,12 @@ const ArmaCombateCard: React.FC<ArmaCombateCardProps> = React.memo(({ armaInv, e
     const finalPos = basePos + deltaDados;
     const qtdTotal = finalPos >= 0 ? finalPos + 1 : finalPos;
     const isNeg = qtdTotal < 0;
-    const treino = periciasHook?.pericias?.[pericia]?.treino ?? 0;
     const resumoLabel = isNeg ? `${Math.abs(qtdTotal) + 1}d20 (menor)` : `${qtdTotal}d20`;
     const tooltip = `${resumoLabel} — ${pericia} (${qtdBase} ${atributoDano}${fontes.length > 0 ? `, ${fontes.join(', ')}` : ''})`;
 
     return {
       qtdDadosAtaque: qtdTotal,
-      isDadosAtaqueNegativo: isNeg,
       tooltipDadosAtaque: tooltip,
-      treinoPericiaAtaque: treino,
     };
   })();
 
@@ -736,8 +733,7 @@ const ArmaCombateCard: React.FC<ArmaCombateCardProps> = React.memo(({ armaInv, e
             <span className="inline-flex items-center" onClick={(e) => e.stopPropagation()}>
               <D20HexBadge
                 qtd={qtdDadosAtaque}
-                tintClass={isDadosAtaqueNegativo ? 'bg-red-400' : KIT_TREINO[treinoPericiaAtaque]}
-                corTexto={isDadosAtaqueNegativo ? '!text-red-400' : (COR_TREINO[treinoPericiaAtaque] ?? 'text-white')}
+                corTexto="!text-white"
                 tooltip={tooltipDadosAtaque}
               />
             </span>
@@ -898,7 +894,7 @@ const ArmaCombateCard: React.FC<ArmaCombateCardProps> = React.memo(({ armaInv, e
           }`}>
             <div className="px-2 first:pl-0.5 flex flex-col gap-0.5 min-w-0">
               <span className="text-[9px] font-bold uppercase tracking-[0.14em] text-zinc-500">Ataque</span>
-              <span className={`text-xs font-bold tabular-nums ${bonusAtaque > 0 ? 'text-green-400' : 'text-zinc-100'}`}>{bonusAtaqueStr}</span>
+              <span className="text-xs font-bold tabular-nums text-zinc-100">{bonusAtaqueStr}</span>
             </div>
 
             <div className="px-2 flex flex-col gap-0.5 min-w-0">

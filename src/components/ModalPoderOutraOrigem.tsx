@@ -55,9 +55,10 @@ export const ModalPoderOutraOrigem: React.FC<{ isOpen: boolean; onClose: () => v
   const [escolhendoPericiaId, setEscolhendoPericiaId] = useState<number | null>(null);
 
   const contextoPrereq: ContextoPreRequisitos = useMemo(() => {
-    const poderesArray: { nome: string; elemento?: string; codigoRegra?: number | null; periciaEscolhidaNome?: string }[] = Object.values(poderesHook.poderesEscolhidos).map(p => ({
+    const poderesArray: { nome: string; elemento?: string; categoria?: string; codigoRegra?: number | null; periciaEscolhidaNome?: string }[] = Object.values(poderesHook.poderesEscolhidos).map(p => ({
       nome: p.nome.toLowerCase(),
       elemento: p.elemento,
+      categoria: p.categoria,
       codigoRegra: p.codigoRegra,
       periciaEscolhidaNome: p.periciaEscolhidaNome
     }));

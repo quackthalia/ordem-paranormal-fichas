@@ -9,6 +9,7 @@ export interface ContextoPreRequisitos {
   poderes: { 
     nome: string; 
     elemento?: string; 
+    categoria?: string;
     codigoRegra?: number | null; 
     periciaEscolhidaNome?: string; 
   }[];
@@ -59,6 +60,12 @@ export function verificarPreRequisitos(
 
   const { atributos, nex, pericias, nomesPericias } = contexto;
   const textoLower = texto.toLowerCase();
+
+  // Conta apenas poderes paranormais (categoria === 'paranormais') do elemento especificado
+  const contarPoderesParanormaisElemento = (elem: string): number =>
+    contexto.poderes.filter(
+      p => p.categoria === 'paranormais' && p.elemento?.toLowerCase().trim() === elem
+    ).length;
 
   // Helper para validar atributo (ex: "Agi 2", "For 2")
   const verificarAtributo = (textoReq: string): { atende: boolean; motivo?: string } => {
@@ -374,7 +381,7 @@ export function verificarPreRequisitos(
     }
 
     case 23: {
-      // Dois atributos 2
+      // Dois atributos em valor X (suporta "Int 2, Pre 2" e "Int e Pre 2")
       const regexStr = /(for|agi|int|pre|vig)\s*(\d+)/gi;
       const matches = [...texto.matchAll(regexStr)];
       
@@ -386,10 +393,24 @@ export function verificarPreRequisitos(
             return { atende: false, motivo: `${attrName} ${attrMin}` };
           }
         }
-      } else {
-        return { atende: false, motivo: texto };
+        return { atende: true };
       }
-      return { atende: true };
+
+      const matchConjunto = texto.match(/(for|agi|int|pre|vig)\s*(?:e|,)\s*(for|agi|int|pre|vig)\s*(\d+)/i);
+      if (matchConjunto) {
+        const attr1 = matchConjunto[1].toUpperCase() as keyof Atributos;
+        const attr2 = matchConjunto[2].toUpperCase() as keyof Atributos;
+        const attrMin = parseInt(matchConjunto[3], 10);
+        if (contexto.atributos[attr1] < attrMin) {
+          return { atende: false, motivo: `${attr1} ${attrMin}` };
+        }
+        if (contexto.atributos[attr2] < attrMin) {
+          return { atende: false, motivo: `${attr2} ${attrMin}` };
+        }
+        return { atende: true };
+      }
+
+      return { atende: false, motivo: texto };
     }
 
     case 24: {
@@ -438,7 +459,7 @@ export function verificarPreRequisitos(
     }
 
     case 26: {
-      // Atributo 2, Atributo 2, ter ritual de 1 circulo
+      // Atributo 2, Atributo 2, ter ritual de 1 circulo (suporta "Int 2, Pre 2" e "Int e Pre 2")
       const regexStr = /(for|agi|int|pre|vig)\s*(\d+)/gi;
       const matches = [...texto.matchAll(regexStr)];
       if (matches.length >= 2) {
@@ -447,6 +468,19 @@ export function verificarPreRequisitos(
           const attrMin = parseInt(matches[i][2], 10);
           if (contexto.atributos[attrName] < attrMin) {
             return { atende: false, motivo: `${attrName} ${attrMin}` };
+          }
+        }
+      } else {
+        const matchConjunto = texto.match(/(for|agi|int|pre|vig)\s*(?:e|,)\s*(for|agi|int|pre|vig)\s*(\d+)/i);
+        if (matchConjunto) {
+          const attr1 = matchConjunto[1].toUpperCase() as keyof Atributos;
+          const attr2 = matchConjunto[2].toUpperCase() as keyof Atributos;
+          const attrMin = parseInt(matchConjunto[3], 10);
+          if (contexto.atributos[attr1] < attrMin) {
+            return { atende: false, motivo: `${attr1} ${attrMin}` };
+          }
+          if (contexto.atributos[attr2] < attrMin) {
+            return { atende: false, motivo: `${attr2} ${attrMin}` };
           }
         }
       }
@@ -614,7 +648,7 @@ export function verificarPreRequisitos(
     case 36: {
       // Duplo uso: Origem Artística (para poderes normais) OU "Sangue 1" (para paranormais - BD inconsistente)
       if (textoLower.includes('sangue')) {
-        const qtdSangue = contexto.poderes.filter(p => p.elemento?.toLowerCase().trim() === 'sangue').length;
+        const qtdSangue = contarPoderesParanormaisElemento('sangue');
         if (qtdSangue < 1) return { atende: false, motivo: '1 Poder de Sangue' };
         return { atende: true };
       }
@@ -638,49 +672,49 @@ export function verificarPreRequisitos(
 
     case 38: {
       // Ter 1 outro poder de sangue
-      const qtdSangue = contexto.poderes.filter(p => p.elemento?.toLowerCase().trim() === 'sangue').length;
+      const qtdSangue = contarPoderesParanormaisElemento('sangue');
       if (qtdSangue < 1) return { atende: false, motivo: '1 Poder de Sangue' };
       return { atende: true };
     }
 
     case 39: {
       // Ter 2 outros poderes de Sangue
-      const qtdSangue = contexto.poderes.filter(p => p.elemento?.toLowerCase().trim() === 'sangue').length;
+      const qtdSangue = contarPoderesParanormaisElemento('sangue');
       if (qtdSangue < 2) return { atende: false, motivo: '2 Poderes de Sangue' };
       return { atende: true };
     }
 
     case 40: {
       // Ter 1 outro poder de Conhecimento
-      const qtdConh = contexto.poderes.filter(p => p.elemento?.toLowerCase().trim() === 'conhecimento').length;
+      const qtdConh = contarPoderesParanormaisElemento('conhecimento');
       if (qtdConh < 1) return { atende: false, motivo: '1 Poder de Conhecimento' };
       return { atende: true };
     }
 
     case 41: {
       // Ter 1 outro poder de Energia
-      const qtdEnergia = contexto.poderes.filter(p => p.elemento?.toLowerCase().trim() === 'energia').length;
+      const qtdEnergia = contarPoderesParanormaisElemento('energia');
       if (qtdEnergia < 1) return { atende: false, motivo: '1 Poder de Energia' };
       return { atende: true };
     }
 
     case 42: {
       // Ter 1 outro poder de Morte
-      const qtdMorte = contexto.poderes.filter(p => p.elemento?.toLowerCase().trim() === 'morte').length;
+      const qtdMorte = contarPoderesParanormaisElemento('morte');
       if (qtdMorte < 1) return { atende: false, motivo: '1 Poder de Morte' };
       return { atende: true };
     }
 
     case 43: {
       // Ter outros 2 poderes de Morte
-      const qtdMorte = contexto.poderes.filter(p => p.elemento?.toLowerCase().trim() === 'morte').length;
+      const qtdMorte = contarPoderesParanormaisElemento('morte');
       if (qtdMorte < 2) return { atende: false, motivo: '2 Poderes de Morte' };
       return { atende: true };
     }
 
     case 44: {
       // Ter 2 outros poderes de Energia
-      const qtdEnergia = contexto.poderes.filter(p => p.elemento?.toLowerCase().trim() === 'energia').length;
+      const qtdEnergia = contarPoderesParanormaisElemento('energia');
       if (qtdEnergia < 2) return { atende: false, motivo: '2 Poderes de Energia' };
       return { atende: true };
     }
@@ -704,7 +738,7 @@ export function verificarPreRequisitos(
 
     case 46: {
       // Conhecimento 1, Nível 9 e treinado em 18 (Ocultismo).
-      const qtdConh = contexto.poderes.filter(p => p.elemento?.toLowerCase().trim() === 'conhecimento').length;
+      const qtdConh = contarPoderesParanormaisElemento('conhecimento');
       if (qtdConh < 1) return { atende: false, motivo: '1 Poder de Conhecimento' };
       if (contexto.regras?.['nex_experiencia']) {
         if (contexto.nivel < 9) return { atende: false, motivo: 'Nível 9' };

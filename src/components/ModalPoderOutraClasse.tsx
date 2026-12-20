@@ -13,6 +13,7 @@ import { useRPG } from '../context/RPGContext';
 import { InputOtimizado } from './InputOtimizado';
 import type { Poder } from '../types';
 import { verificarPreRequisitos, formatarTextoPreRequisitos } from '../utils/preRequisitos';
+import { contarElementosEscolhidosDoPoder } from '../hooks/usePoderes';
 import type { ContextoPreRequisitos } from '../utils/preRequisitos';
 import { ModalEscolherRitualAprendido } from './ModalEscolherRitualAprendido';
 
@@ -71,9 +72,10 @@ export const ModalPoderOutraClasse: React.FC<{ isOpen: boolean; onClose: () => v
 
 
   const contextoPrereq: ContextoPreRequisitos = useMemo(() => {
-    const poderesArray: { nome: string; elemento?: string; codigoRegra?: number | null; periciaEscolhidaNome?: string }[] = Object.values(poderesHook.poderesEscolhidos).map(p => ({
+    const poderesArray: { nome: string; elemento?: string; categoria?: string; codigoRegra?: number | null; periciaEscolhidaNome?: string }[] = Object.values(poderesHook.poderesEscolhidos).map(p => ({
       nome: p.nome.toLowerCase(),
       elemento: p.elemento,
+      categoria: p.categoria,
       codigoRegra: p.codigoRegra,
       periciaEscolhidaNome: p.periciaEscolhidaNome
     }));
@@ -241,11 +243,14 @@ export const ModalPoderOutraClasse: React.FC<{ isOpen: boolean; onClose: () => v
                           <span className="text-[0.55rem] text-zinc-400 uppercase font-bold px-1 hidden sm:inline">Elemento:</span>
                           {['Sangue', 'Morte', 'Conhecimento', 'Energia'].map(elem => {
                             const valElem = verificarPreRequisitos(poder as Poder, contextoPrereq, elem);
+                            const porElemento = contarElementosEscolhidosDoPoder(poder.Nome, contextoPrereq.poderes);
+                            const jaEscolhido = (porElemento[elem.toLowerCase()] || 0) >= 1;
+                            const desabilitado = !valElem.atende || jaEscolhido;
                             return (
                               <button
                                 key={elem}
-                                disabled={!valElem.atende}
-                                title={valElem.motivo || ''}
+                                disabled={desabilitado}
+                                title={jaEscolhido ? 'Elemento já escolhido' : (valElem.motivo || '')}
                                 onClick={(e) => { 
                                   e.stopPropagation(); 
                                   setEscolhendoElementoId(null); 
@@ -253,11 +258,11 @@ export const ModalPoderOutraClasse: React.FC<{ isOpen: boolean; onClose: () => v
                                   onClose();
                                 }}
                                 className={`px-1.5 py-0.5 text-[0.55rem] font-bold uppercase transition border ${
-                                  !valElem.atende 
-                                    ? 'bg-zinc-900 border-zinc-800 text-zinc-600 cursor-not-allowed opacity-50'
+                                  desabilitado 
+                                    ? `bg-zinc-900 border-zinc-800 text-zinc-600 cursor-not-allowed opacity-50 ${jaEscolhido ? 'line-through' : ''}`
                                     : 'border-zinc-700 hover:scale-105'
                                 } ${
-                                  valElem.atende ? (() => {
+                                  !desabilitado ? (() => {
                                     const elStr = elem.toLowerCase();
                                     if (elStr.includes('medo')) return 'bg-zinc-200/80 text-zinc-950 px-2';
                                     if (elStr.includes('sangue')) return 'text-red-500 bg-transparent';

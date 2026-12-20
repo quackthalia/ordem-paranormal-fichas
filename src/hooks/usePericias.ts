@@ -47,7 +47,8 @@ export function usePericias(
   bonusVestimentas?: Record<string, number>,
   expertsGratis: string[] = [],
   atributosFinais?: Atributos,
-  inexistirAgiCount: number = 0
+  inexistirAgiCount: number = 0,
+  bonusTreinadasExtra: number = 0
 ): UsePericiasReturn {
   const [pericias, setPericias] = useState<PericiasMap>({});
   const [nomesPericias, setNomesPericias] = useState<Record<number, string>>({});
@@ -474,9 +475,9 @@ export function usePericias(
     
     return {
       ...lim,
-      maxTreinadas: lim.maxTreinadas + extra
+      maxTreinadas: lim.maxTreinadas + extra + bonusTreinadasExtra
     };
-  }, [classe, nivel, atributos, codigoPerRegra]);
+  }, [classe, nivel, atributos, codigoPerRegra, bonusTreinadasExtra]);
 
   const totais = useMemo(() => {
     let totalTreinadasUsadas = 0;

@@ -345,6 +345,56 @@ export function usePoderes(classe: ClasseRPG): UsePoderesReturn {
 
 
 
+const ELEMENTOS_OPCOES_VARIA = ['sangue', 'morte', 'conhecimento', 'energia'] as const;
+
+const normalizarTextoPoder = (s: string) =>
+  s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+
+/**
+ * Conta quantas vezes cada elemento ('sangue' | 'morte' | 'conhecimento' | 'energia')
+ * já foi escolhido para um determinado poder base (ex: "Resistir a <Elemento>", "Sacrificar Veias",
+ * "Especialista em Elemento", etc.).
+ */
+export function contarElementosEscolhidosDoPoder(
+  nomeBasePoder: string,
+  poderes: { nome: string; elemento?: string }[]
+): Record<string, number> {
+  const contagem: Record<string, number> = {};
+  const baseNorm = normalizarTextoPoder(nomeBasePoder);
+  const temPlaceholder = baseNorm.includes('<elemento>');
+  const [prefixo, sufixo] = temPlaceholder ? baseNorm.split('<elemento>') : [baseNorm, ''];
+
+  poderes.forEach(p => {
+    const ownedNorm = normalizarTextoPoder(p.nome || '');
+    let corresponde = false;
+    let elemExtraido = normalizarTextoPoder(p.elemento || '');
+
+    if (temPlaceholder) {
+      if (ownedNorm.startsWith(prefixo) && ownedNorm.endsWith(sufixo)) {
+        corresponde = true;
+        if (!elemExtraido) {
+          elemExtraido = ownedNorm.slice(prefixo.length, sufixo ? -sufixo.length : undefined).trim();
+        }
+      }
+    } else if (ownedNorm === baseNorm || ownedNorm.startsWith(`${baseNorm} (`)) {
+      corresponde = true;
+      if (!elemExtraido) {
+        const match = ownedNorm.match(/\(([^)]+)\)/);
+        if (match) elemExtraido = match[1].trim();
+      }
+    }
+
+    if (corresponde && elemExtraido) {
+      const matchElem = ELEMENTOS_OPCOES_VARIA.find(e => elemExtraido.includes(e));
+      if (matchElem) {
+        contagem[matchElem] = (contagem[matchElem] || 0) + 1;
+      }
+    }
+  });
+
+  return contagem;
+}
+
 export function usePoderesFiltrados(
   listaPoderesUtilidade: Poder[],
   poderesParanormais: PoderParanormal[],
@@ -356,9 +406,10 @@ export function usePoderesFiltrados(
   afinidadeAtiva?: boolean
 ) {
   return useMemo(() => {
+    const listaEscolhidos = Object.values(poderesEscolhidos);
     // Conta quantas vezes cada poder base foi escolhido
     const contagemEscolhidos: Record<string, number> = {};
-    Object.values(poderesEscolhidos).forEach(poder => {
+    listaEscolhidos.forEach(poder => {
       let nomeBase = poder.nome.trim();
       const lower = nomeBase.toLowerCase();
       if (lower.startsWith('aprender ritual')) {
@@ -388,6 +439,23 @@ export function usePoderesFiltrados(
       if (nomeBase === 'Aprender Ritual' || nomeBase === 'Autodidata') {
         const limit = Math.max(0, intelecto);
         return count < limit;
+      }
+
+      // Poderes cujo elemento é "Varia" podem ser pegos várias vezes, desde que em elementos diferentes
+      // (com Afinidade ativa, o elemento de afinidade ainda pode ser pego uma 2ª vez)
+      const isElementoVaria =
+        'Elemento' in p &&
+        typeof p.Elemento === 'string' &&
+        /^v[aá]ria$/i.test(p.Elemento.trim());
+      if (isElementoVaria) {
+        const porElemento = contarElementosEscolhidosDoPoder(nomeBase, listaEscolhidos);
+        return ELEMENTOS_OPCOES_VARIA.some(elem => {
+          const limiteElem =
+            afinidadeAtiva && afinidadeEscolhida && elem === normalizarTextoPoder(afinidadeEscolhida)
+              ? 2
+              : 1;
+          return (porElemento[elem] || 0) < limiteElem;
+        });
       }
 
       // Lógica de Afinidade (se tiver afinidade ativa e o poder for do elemento)

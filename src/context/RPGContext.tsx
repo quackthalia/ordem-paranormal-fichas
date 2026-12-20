@@ -1550,6 +1550,42 @@ const temPossuido = (trilhasHook.trilhaSelecionada?.Codigo_Trilha === 23 && (reg
     return gratis;
   }, [classe, skillCombatente1, skillCombatente2, origensHook.origemSelecionada]);
 
+  // Se a origem fornecer a mesma perícia que a classe já fornece, o agente ganha +1 perícia para treinar (por perícia repetida)
+  const bonusPericiasRepetidasOrigemClasse = useMemo(() => {
+    const setClasse = new Set<string>();
+    if (classe === 'Ocultista') {
+      setClasse.add('vontade');
+      setClasse.add('ocultismo');
+    } else if (classe === 'Combatente') {
+      if (skillCombatente1) setClasse.add(skillCombatente1.trim().toLowerCase());
+      if (skillCombatente2) setClasse.add(skillCombatente2.trim().toLowerCase());
+    }
+    if (setClasse.size === 0 || !origensHook.origemSelecionada) return 0;
+
+    const setOrigem = new Set<string>();
+    const { nome_p1, nome_p2, nome_pesp, Codigo_Per_Regra, escolhaRegra6, Codigo_Origem, elemento_escolhido } = origensHook.origemSelecionada;
+    if (nome_p1 && nome_p1 !== 'null') setOrigem.add(nome_p1.trim().toLowerCase());
+
+    if (Codigo_Origem === 58 && elemento_escolhido) {
+      if (elemento_escolhido === 'Sangue') setOrigem.add('fortitude');
+      else if (elemento_escolhido === 'Morte' || elemento_escolhido === 'Conhecimento') setOrigem.add('vontade');
+      else if (elemento_escolhido === 'Energia') setOrigem.add('reflexos');
+    } else if (Codigo_Per_Regra === 1 || Codigo_Per_Regra === 7) {
+      // Sem segunda perícia básica
+    } else if (Codigo_Per_Regra === 6) {
+      if (escolhaRegra6 === 'p2' && nome_p2 && nome_p2 !== 'null') setOrigem.add(nome_p2.trim().toLowerCase());
+      else if (escolhaRegra6 === 'pesp' && nome_pesp && nome_pesp !== 'null') setOrigem.add(nome_pesp.trim().toLowerCase());
+    } else {
+      if (nome_p2 && nome_p2 !== 'null') setOrigem.add(nome_p2.trim().toLowerCase());
+    }
+
+    let repetidas = 0;
+    setOrigem.forEach(p => {
+      if (setClasse.has(p)) repetidas += 1;
+    });
+    return repetidas;
+  }, [classe, skillCombatente1, skillCombatente2, origensHook.origemSelecionada]);
+
   const jaTinhaSobrevivenciaVersatilidade = useMemo(() => {
     if (periciasGratisSemTrilha.includes('Sobrevivência')) return true;
     if (poderesExtras['cacador_versatilidade_ja_tinha_sobrevivencia'] !== undefined) {
@@ -1692,6 +1728,21 @@ const temPossuido = (trilhasHook.trilhaSelecionada?.Codigo_Trilha === 23 && (reg
     regrasAutomaticasAtivas
   ]);
 
+  const periciaPrincipalTrilha = useMemo(() => {
+    if (!trilhasHook.trilhaSelecionada) return null;
+    const codT = Number(trilhasHook.trilhaSelecionada.Codigo_Trilha);
+    if (codT === 22) return null; // Exorcista tem regra própria em 40% (veterano ou +1d20)
+    if (codT === 16) {
+      return poderesExtras['agente_secreto_pericia'] || null;
+    }
+    const nomePTrilha = trilhasHook.trilhaSelecionada.nome_pericia || trilhasHook.nomePericia(trilhasHook.trilhaSelecionada.Perícia_Trilha);
+    if (!nomePTrilha) return null;
+    // Compatibilidade com fichas antigas de Monstruoso
+    return (codT === 18 || codT === 45) && nomePTrilha === 'Ocultismo'
+      ? 'Fortitude'
+      : nomePTrilha;
+  }, [trilhasHook.trilhaSelecionada, trilhasHook.nomePericia, poderesExtras]);
+
   const veteranasGratis = useMemo(() => {
     const vet: string[] = [];
     if (origensHook.origemSelecionada?.Codigo_Per_Regra === 7) {
@@ -1699,6 +1750,11 @@ const temPossuido = (trilhasHook.trilhaSelecionada?.Codigo_Trilha === 23 && (reg
     }
     if (temExorcista40 && poderesExtras['exorcista_opcao_40'] !== 'dados') {
       vet.push('Religião');
+    }
+    // Perícia da trilha evolui automaticamente para Veterano em 40% (ou Nível 8) sem gastar upgrade
+    const atingiuVetTrilha = regras['nex_experiencia'] ? effectiveNivel >= 8 : effectiveNex >= 40;
+    if (atingiuVetTrilha && periciaPrincipalTrilha && !vet.includes(periciaPrincipalTrilha)) {
+      vet.push(periciaPrincipalTrilha);
     }
     // Regra 68 (Autodidata): Em NEX 30% (ou nível 6), torna-se veterano na perícia escolhida
     const atingiuVetAutodidata = regras['nex_experiencia'] ? effectiveNivel >= 6 : effectiveNex >= 30;
@@ -1710,10 +1766,15 @@ const temPossuido = (trilhasHook.trilhaSelecionada?.Codigo_Trilha === 23 && (reg
       });
     }
     return vet;
-  }, [origensHook.origemSelecionada, temExorcista40, poderesExtras, regras, effectiveNivel, effectiveNex, poderesHook.poderesEscolhidos]);
+  }, [origensHook.origemSelecionada, temExorcista40, poderesExtras, regras, effectiveNivel, effectiveNex, poderesHook.poderesEscolhidos, periciaPrincipalTrilha]);
 
   const expertsGratis = useMemo(() => {
     const exp: string[] = [];
+    // Perícia da trilha evolui automaticamente para Expert em 70% (ou Nível 14) sem gastar upgrade
+    const atingiuExpTrilha = regras['nex_experiencia'] ? effectiveNivel >= 14 : effectiveNex >= 70;
+    if (atingiuExpTrilha && periciaPrincipalTrilha && !exp.includes(periciaPrincipalTrilha)) {
+      exp.push(periciaPrincipalTrilha);
+    }
     if (regrasAutomaticasAtivas.has(114)) {
       [1, 2, 3].forEach(slot => {
         const p = poderesExtras[`regra114_pericia_${slot}`];
@@ -1733,7 +1794,7 @@ const temPossuido = (trilhasHook.trilhaSelecionada?.Codigo_Trilha === 23 && (reg
       });
     }
     return exp;
-  }, [regrasAutomaticasAtivas, poderesExtras, regras, effectiveNivel, effectiveNex, poderesHook.poderesEscolhidos]);
+  }, [regrasAutomaticasAtivas, poderesExtras, regras, effectiveNivel, effectiveNex, poderesHook.poderesEscolhidos, periciaPrincipalTrilha]);
 
   // Sagacidade (+1 INT de maldição), bônus de equipamento (+1 INT) e reduções temporárias (Devorar INT) não alteram a quantidade de perícias aprendidas
   const atributosParaPericias = useMemo(() => ({
@@ -1947,7 +2008,8 @@ const temPossuido = (trilhasHook.trilhaSelecionada?.Codigo_Trilha === 23 && (reg
     bonusPericiasCombinado,
     expertsGratis,
     atributosFinaisParaPericiasBonus,
-    inexistirAgiCount
+    inexistirAgiCount,
+    bonusPericiasRepetidasOrigemClasse
   );
 
   // Sincroniza flag de Ocultismo prévio para fichas que já estavam com Trilha 18 ou 45 selecionada antes da atualização

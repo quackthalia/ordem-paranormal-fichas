@@ -3232,17 +3232,27 @@ return (
                                 )}
 
                                 {hab.subPoder && (
-                                  <div className="mt-4 border-l-2 border-amber-200/80 bg-zinc-900/80 p-3">
-                                    <div className="mb-1.5 flex items-center justify-between">
-                                      <span className="text-sm font-bold text-zinc-100">{hab.subPoder.nome}</span>
-                                      {hab.subPoder.extra && (
-                                        <span className="shrink-0 inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold tracking-wide text-amber-200">
-                                          <span className="text-zinc-600">·</span>
-                                          {hab.subPoder.extra}
+                                  <div className="mt-4 border border-green-900/55 border-l-2 border-l-green-500/80 bg-[#0c0c0f] px-3.5 py-3">
+                                    <div className="mb-2 flex items-center justify-between gap-2">
+                                      <div className="flex items-center gap-2 min-w-0">
+                                        <span className="text-sm font-bold text-zinc-100 truncate">{hab.subPoder.nome}</span>
+                                        {hab.subPoder.extra && (
+                                          <span className="shrink-0 inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold tracking-wide text-amber-200">
+                                            <span className="text-zinc-600">·</span>
+                                            {hab.subPoder.extra}
+                                          </span>
+                                        )}
+                                      </div>
+                                      <span className="status-tag-rough shrink-0 inline-flex items-center bg-white pl-2 pr-3 pt-[5px] pb-[2px] select-none">
+                                        <span className="block font-display text-[9.5px] font-bold uppercase tracking-wider text-zinc-950 leading-none">
+                                          {regras['nex_experiencia'] ? 'NV 8' : '40%'}
                                         </span>
-                                      )}
+                                      </span>
                                     </div>
-                                    <div className="text-xs text-zinc-300">{hab.subPoder.descricao}</div>
+                                    <div
+                                      className="text-xs leading-relaxed text-zinc-400"
+                                      dangerouslySetInnerHTML={{ __html: formatarDescricao(hab.subPoder.descricao) }}
+                                    />
                                   </div>
                                 )}
 
@@ -3845,62 +3855,6 @@ return (
                   className="flex-1 border-b border-zinc-700 bg-transparent py-2 text-zinc-100 outline-none placeholder:text-zinc-600 focus:border-green-700"
                 />
                 <button onClick={() => setModalRituaisExtraAberto(true)} className="whitespace-nowrap rounded border border-zinc-700 bg-zinc-800 px-3 py-2 text-xs font-bold text-zinc-200 transition hover:border-green-800 hover:bg-green-950/40">+ Adicionar</button>
-              </div>
-
-              <div className="mb-4 flex items-center gap-3">
-                <div className="flex-1 border-t border-zinc-800" />
-                <div className="flex items-center gap-2.5" role="group" aria-label="Filtrar rituais por elemento">
-                  {FILTROS_ELEMENTOS_RITUAIS.map(el => {
-                    const ativo = filtrosElementosRituais.includes(el.key);
-                    const temFiltroAtivo = filtrosElementosRituais.length > 0;
-                    const dimmed = temFiltroAtivo && !ativo;
-                    return (
-                      <button
-                        key={el.key}
-                        type="button"
-                        onClick={() =>
-                          setFiltrosElementosRituais(prev =>
-                            prev.includes(el.key) ? prev.filter(item => item !== el.key) : [...prev, el.key]
-                          )
-                        }
-                        title={el.label}
-                        aria-label={`Filtrar por ${el.label}`}
-                        aria-pressed={ativo}
-                        className={`group flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border transition-colors ${
-                          ativo
-                            ? el.activeClass
-                            : dimmed
-                            ? `border-zinc-800/70 bg-zinc-950/70 opacity-35 hover:opacity-85 ${el.dimmedHoverClass}`
-                            : el.idleClass
-                        }`}
-                      >
-                        <span className="flex h-6 w-6 items-center justify-center">
-                          <img
-                            src={el.src}
-                            alt={el.label}
-                            draggable={false}
-                            className={`h-full w-full object-contain select-none transition-opacity ${
-                              ativo ? 'opacity-100' : 'opacity-75 group-hover:opacity-100'
-                            }`}
-                            style={{ transform: `scale(${el.imgScale})` }}
-                          />
-                        </span>
-                      </button>
-                    );
-                  })}
-                  {filtrosElementosRituais.length > 0 && (
-                    <button
-                      type="button"
-                      onClick={() => setFiltrosElementosRituais([])}
-                      title="Limpar filtros"
-                      aria-label="Limpar filtros de elemento"
-                      className="flex h-6 w-6 cursor-pointer items-center justify-center rounded-full border border-zinc-800 bg-zinc-900/70 text-xs leading-none text-zinc-500 transition-colors hover:border-zinc-600 hover:text-zinc-200"
-                    >
-                      &times;
-                    </button>
-                  )}
-                </div>
-                <div className="flex-1 border-t border-zinc-800" />
               </div>
 
               <div className="flex flex-1 flex-col gap-1 overflow-y-auto pr-1 min-h-0 custom-scrollbar">
@@ -5003,7 +4957,7 @@ return (
 
       {/* Corpo do painel conectado continuamente à aba ativa */}
       <div
-        className={`relative z-10 iris-frame iris-right-panel !rounded-t-none !border-t !border-t-green-500/80 flex flex-1 flex-col min-h-0 p-2.5 sm:p-3 xl:p-4 transition-colors ${
+        className={`relative iris-frame iris-right-panel !rounded-t-none !border-t !border-t-green-500/80 flex flex-1 flex-col min-h-0 p-2.5 sm:p-3 xl:p-4 transition-colors ${
           dropZoneTarget === paneId ? '!border-green-500/80 ring-1 ring-green-500/40' : ''
         }`}
       >

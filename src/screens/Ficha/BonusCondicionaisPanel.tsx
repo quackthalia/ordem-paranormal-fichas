@@ -185,7 +185,7 @@ export const BonusCondicionaisPanel: React.FC = () => {
           <span className="text-[10px] leading-none text-green-400" aria-hidden="true">
             ▼
           </span>
-          <span className="text-xs font-bold uppercase tracking-[0.14em] phosphor-text">
+          <span className="text-xs font-bold uppercase tracking-[0.14em]">
             Condicionais
           </span>
           {(condicionaisAuto.length + condicionaisManuais.length) > 0 && (
@@ -257,7 +257,7 @@ export const BonusCondicionaisPanel: React.FC = () => {
           <span className="text-[10px] leading-none text-green-400" aria-hidden="true">
             ▼
           </span>
-          <span className="text-xs font-bold uppercase tracking-[0.14em] phosphor-text">
+          <span className="text-xs font-bold uppercase tracking-[0.14em]">
             Sempre Ativos
           </span>
           {(ativosAuto.length + ativosManuais.length) > 0 && (

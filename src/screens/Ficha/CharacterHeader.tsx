@@ -15,7 +15,9 @@ export const CharacterHeader: React.FC = React.memo(() => {
     setNomeJogador,
     fotoPersonagem,
     setFotoPersonagem,
+    status,
   } = rpg;
+  const { pvAtual, hasPvTemp, pvTempAtual } = status;
   const origemNome = origensHook.origemSelecionada?.Nome || '';
   const trilhaNomeRaw = trilhasHook.trilhaSelecionada?.Nome_Trilha || '';
   const trilhaTrim = trilhaNomeRaw.trim();
@@ -32,6 +34,44 @@ export const CharacterHeader: React.FC = React.memo(() => {
   const [localNomeJogador, setLocalNomeJogador] = useState(nomeJogador || '');
   const [localOrigem, setLocalOrigem] = useState(origemNome);
   const avatarInputRef = useRef<HTMLInputElement>(null);
+  const prevPvRef = useRef<{ pv: number; temp: number } | null>(null);
+  const damageTimerRef = useRef<number | null>(null);
+  const [glitchTick, setGlitchTick] = useState(0);
+
+  useEffect(() => {
+    const atual = pvAtual ?? 0;
+    const temp = pvTempAtual ?? 0;
+
+    if (prevPvRef.current === null) {
+      prevPvRef.current = { pv: atual, temp };
+      return;
+    }
+
+    const tomouDano =
+      atual < prevPvRef.current.pv ||
+      (hasPvTemp && temp < prevPvRef.current.temp);
+
+    prevPvRef.current = { pv: atual, temp };
+
+    if (tomouDano) {
+      setGlitchTick(prev => prev + 1);
+      if (damageTimerRef.current !== null) {
+        window.clearTimeout(damageTimerRef.current);
+      }
+      damageTimerRef.current = window.setTimeout(() => {
+        setGlitchTick(0);
+        damageTimerRef.current = null;
+      }, 290);
+    }
+  }, [pvAtual, hasPvTemp, pvTempAtual]);
+
+  useEffect(() => {
+    return () => {
+      if (damageTimerRef.current !== null) {
+        window.clearTimeout(damageTimerRef.current);
+      }
+    };
+  }, []);
 
   useEffect(() => {
     setLocalNomePersonagem(nomePersonagem || '');
@@ -79,6 +119,22 @@ export const CharacterHeader: React.FC = React.memo(() => {
 
   return (
     <div className="flex w-full items-center gap-2.5 xl:mt-[3px] 2xl:mt-[4px]">
+      {/* Filtro SVG de verde fósforo puro (sem puxar pro ciano/azul) para o efeito de dano no avatar */}
+      <svg className="pointer-events-none absolute h-0 w-0" aria-hidden="true">
+        <defs>
+          <filter id="iris-damage-green" colorInterpolationFilters="sRGB">
+            <feColorMatrix
+              type="matrix"
+              values="
+                0.08 0    0    0 0
+                0    0.96 0    0 0
+                0    0    0.30 0 0
+                0    0    0    1 0
+              "
+            />
+          </filter>
+        </defs>
+      </svg>
       {modalOrigemAberto && <ModalMudarOrigem onClose={() => setModalOrigemAberto(false)} />}
 
       {/* Modal de visualização da foto do personagem */}
@@ -150,14 +206,36 @@ export const CharacterHeader: React.FC = React.memo(() => {
         className="h-[56px] w-[56px] shrink-0 overflow-hidden bg-[#060907] border border-green-500/70 hover:border-green-400 flex items-center justify-center relative group cursor-pointer transition-colors"
       >
         {fotoPersonagem ? (
-          <img
-            src={fotoPersonagem}
-            alt={nomePersonagem || 'Avatar'}
-            className="object-cover w-full h-full transition group-hover:opacity-75"
-          />
+          <>
+            <img
+              src={fotoPersonagem}
+              alt={nomePersonagem || 'Avatar'}
+              className={`object-cover w-full h-full transition-opacity group-hover:opacity-75 ${glitchTick > 0 ? 'avatar-glitch-base' : ''}`}
+            />
+            {glitchTick > 0 && (
+              <React.Fragment key={glitchTick}>
+                <img
+                  src={fotoPersonagem}
+                  alt=""
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 object-cover w-full h-full avatar-glitch-slice-a"
+                />
+                <img
+                  src={fotoPersonagem}
+                  alt=""
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 object-cover w-full h-full avatar-glitch-slice-b"
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute left-0 right-0 h-[2px] bg-green-400/90 shadow-[0_0_6px_rgba(50,235,116,0.95)] avatar-glitch-scanbar"
+                />
+              </React.Fragment>
+            )}
+          </>
         ) : (
           <svg
-            className="h-8 w-8 text-green-500/50 transition group-hover:text-green-400"
+            className={`h-8 w-8 text-green-500/50 transition-colors group-hover:text-green-400 ${glitchTick > 0 ? 'avatar-glitch-base' : ''}`}
             fill="currentColor"
             viewBox="0 0 24 24"
           >

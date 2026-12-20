@@ -14,6 +14,7 @@ import type { Poder, PoderParanormal, Trilha } from '../types';
 import { sortPorElementoENome, calcularNivel } from '../utils/rpgRules';
 import { useRPG } from '../context/RPGContext';
 import { verificarPreRequisitos, formatarTextoPreRequisitos } from '../utils/preRequisitos';
+import { contarElementosEscolhidosDoPoder } from '../hooks/usePoderes';
 
 function formatarDescricao(texto: string): string {
   if (!texto) return '';
@@ -97,9 +98,10 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
 
   const { nex, nivel, regras, atributos, periciasHook, trilhasHook, poderesHook, rituaisHook, origensHook } = useRPG();
   const contextoPrereq = useMemo(() => {
-    const poderesArray: { nome: string; elemento?: string; codigoRegra?: number | null; periciaEscolhidaNome?: string }[] = Object.values(poderesHook.poderesEscolhidos).map(p => ({
+    const poderesArray: { nome: string; elemento?: string; categoria?: string; codigoRegra?: number | null; periciaEscolhidaNome?: string }[] = Object.values(poderesHook.poderesEscolhidos).map(p => ({
       nome: p.nome.toLowerCase(),
       elemento: p.elemento,
+      categoria: p.categoria,
       codigoRegra: p.codigoRegra,
       periciaEscolhidaNome: p.periciaEscolhidaNome
     }));
@@ -672,11 +674,15 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
                         <span className="text-[0.55rem] text-green-400/80 uppercase font-bold px-1 hidden sm:inline">Elemento:</span>
                         {['Sangue', 'Morte', 'Conhecimento', 'Energia'].map(elem => {
                           const valElem = verificarPreRequisitos(poder as Poder, contextoPrereq, elem);
+                          const porElemento = contarElementosEscolhidosDoPoder(poder.Nome, contextoPrereq.poderes);
+                          const elemKey = elem.toLowerCase();
+                          const jaEscolhido = (porElemento[elemKey] || 0) >= 1;
+                          const desabilitado = !valElem.atende || jaEscolhido;
                           return (
                             <button
                               key={elem}
-                              disabled={!valElem.atende}
-                              title={valElem.motivo || ''}
+                              disabled={desabilitado}
+                              title={jaEscolhido ? 'Elemento já escolhido' : (valElem.motivo || '')}
                               onClick={(e) => { 
                                 e.stopPropagation(); 
                                 setEscolhendoElementoId(null); 
@@ -684,11 +690,11 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
                                 onClose(); 
                               }}
                               className={`px-1.5 py-0.5 text-[0.55rem] font-bold uppercase transition border ${
-                                !valElem.atende 
-                                  ? 'border-green-500 hover:scale-105 opacity-80' 
+                                desabilitado 
+                                  ? `bg-zinc-900 border-zinc-800 text-zinc-600 cursor-not-allowed opacity-50 ${jaEscolhido ? 'line-through' : ''}`
                                   : 'border-zinc-700 hover:scale-105'
                               } ${
-                                (() => {
+                                !desabilitado ? (() => {
                                   const elStr = elem.toLowerCase();
                                   if (elStr.includes('medo')) return 'bg-zinc-200/80 text-zinc-950 px-2';
                                   if (elStr.includes('sangue')) return 'text-red-500 bg-transparent';
@@ -696,7 +702,7 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
                                   if (elStr.includes('conhecimento')) return 'text-yellow-500 bg-transparent';
                                   if (elStr.includes('energia')) return 'text-purple-500 bg-transparent';
                                   return 'text-zinc-400 bg-transparent';
-                                })()
+                                })() : ''
                               }`}
                             >
                               {elem}
@@ -756,7 +762,8 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
                         onClick={(e) => {
                           e.stopPropagation();
                           const precisaRitual = (poder as any).Codigo_Regra === 35;
-                          const precisaElemento = poder.Nome.toLowerCase().includes('elemento') || ((poder as any).Descricao && (poder as any).Descricao.toLowerCase().includes('escolha um elemento')) || (poder as any).Codigo_Regra === 34 || (poder as any).Codigo_Regra === 36;
+                          const isElemVaria = ehParanormal && 'Elemento' in poder && typeof poder.Elemento === 'string' && /^v[aá]ria$/i.test(poder.Elemento.trim()) && poder.Nome.toLowerCase() !== 'aprender ritual';
+                          const precisaElemento = isElemVaria || poder.Nome.toLowerCase().includes('elemento') || ((poder as any).Descricao && (poder as any).Descricao.toLowerCase().includes('escolha um elemento')) || (poder as any).Codigo_Regra === 34 || (poder as any).Codigo_Regra === 36;
                           const precisaPericia = poder.Nome.toLowerCase().includes('perícia') || ((poder as any).Descricao && (poder as any).Descricao.toLowerCase().includes('escolha uma perícia')) || (poder as any).Codigo_Regra === 42 || (poder as any).Codigo_Regra === 68;
                           
                           if (precisaRitual) {

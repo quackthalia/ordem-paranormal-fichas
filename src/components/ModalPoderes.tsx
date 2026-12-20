@@ -8,7 +8,7 @@ import {
   TAB_INDICATOR_TRANSITION,
 } from '../utils/modalAnimations';
 import { useRPG } from '../context/RPGContext';
-import { usePoderesFiltrados } from '../hooks/usePoderes';
+import { usePoderesFiltrados, contarElementosEscolhidosDoPoder } from '../hooks/usePoderes';
 import { InputOtimizado } from './InputOtimizado';
 import { CustomSelect } from './CustomSelect';
 import { AutoBadge } from './AutoBadge';
@@ -70,6 +70,9 @@ const PoderCard = React.memo(function PoderCard({
   onToggle,
   onEscolher,
   contextoPrereq,
+  todosPoderesEscolhidos,
+  afinidadeAtiva,
+  afinidadeEscolhida,
 }: {
   poder: { codigo_poder: number; Nome: string; Descricao: string; PreRequisitos: string; Fonte: string; Pre_Codigo?: number | null; Tipo?: string; Classe?: string | null; Codigo_Regra?: number; Automatico?: string | null; };
   ehParanormal: boolean;
@@ -85,6 +88,9 @@ const PoderCard = React.memo(function PoderCard({
   onToggle: () => void;
   onEscolher: (elementoEscolhido?: string, periciaEscolhida?: number) => void;
   contextoPrereq?: ContextoPreRequisitos;
+  todosPoderesEscolhidos?: { nome: string; elemento?: string }[];
+  afinidadeAtiva?: boolean;
+  afinidadeEscolhida?: string | null;
 }) {
   const count = contextoPrereq ? contextoPrereq.poderes.filter(p => p.nome === poder.Nome.toLowerCase()).length : 0;
   
@@ -109,8 +115,13 @@ const PoderCard = React.memo(function PoderCard({
     return ra.customNome || (r ? r.Nome_Ritual : String(ra.codigo_ritual));
   });
 
-  const precisaEscolherElemento = poder.Nome.toLowerCase().includes('elemento') || (poder.Descricao && poder.Descricao.toLowerCase().includes('escolha um elemento')) || poder.Codigo_Regra === 34 || poder.Codigo_Regra === 36;
+  const isElementoVaria = ehParanormal && !!paranormalData?.Elemento && /^v[aá]ria$/i.test(paranormalData.Elemento.trim()) && poder.Nome.toLowerCase() !== 'aprender ritual';
+  const precisaEscolherElemento = isElementoVaria || poder.Nome.toLowerCase().includes('elemento') || (poder.Descricao && poder.Descricao.toLowerCase().includes('escolha um elemento')) || poder.Codigo_Regra === 34 || poder.Codigo_Regra === 36;
   const [escolhendoElemento, setEscolhendoElemento] = useState(false);
+  const elementosJaEscolhidos = useMemo(
+    () => contarElementosEscolhidosDoPoder(poder.Nome, todosPoderesEscolhidos || contextoPrereq?.poderes || []),
+    [poder.Nome, todosPoderesEscolhidos, contextoPrereq?.poderes]
+  );
 
   const bloqueado = !val.atende || (precisaEscolherRitual && rituaisAprendidos.length === 0);
   const blockMotivo = !val.atende ? val.motivo : (precisaEscolherRitual && rituaisAprendidos.length === 0) ? 'Você não possui nenhum ritual aprendido.' : '';
@@ -218,18 +229,22 @@ const PoderCard = React.memo(function PoderCard({
               <span className="text-[0.55rem] text-green-400/80 uppercase font-bold px-1 hidden sm:inline">Elemento:</span>
               {['Sangue', 'Morte', 'Conhecimento', 'Energia'].map(elem => {
                 const valElem = contextoPrereq ? verificarPreRequisitos(poder as Poder, contextoPrereq, elem) : { atende: true };
+                const elemKey = elem.toLowerCase();
+                const limiteElem = ehParanormal && afinidadeAtiva && afinidadeEscolhida?.toLowerCase() === elemKey ? 2 : 1;
+                const jaEscolhido = (elementosJaEscolhidos[elemKey] || 0) >= limiteElem;
+                const desabilitado = !valElem.atende || jaEscolhido;
                 return (
                   <button
                     key={elem}
-                    disabled={!valElem.atende}
-                    title={valElem.motivo || ''}
+                    disabled={desabilitado}
+                    title={jaEscolhido ? 'Elemento já escolhido' : (valElem.motivo || '')}
                     onClick={(e) => { e.stopPropagation(); setEscolhendoElemento(false); onEscolher(elem); }}
                     className={`px-1.5 py-0.5 text-[0.55rem] font-bold uppercase transition border ${
-                      !valElem.atende 
-                        ? 'bg-zinc-900 border-zinc-800 text-zinc-600 cursor-not-allowed opacity-50'
+                      desabilitado 
+                        ? `bg-zinc-900 border-zinc-800 text-zinc-600 cursor-not-allowed opacity-50 ${jaEscolhido ? 'line-through' : ''}`
                         : 'border-zinc-700 hover:scale-105'
                     } ${
-                      valElem.atende ? (() => {
+                      !desabilitado ? (() => {
                         const elStr = elem.toLowerCase();
                         if (elStr.includes('medo')) return 'bg-zinc-200/80 text-zinc-950 px-2';
                         if (elStr.includes('sangue')) return 'text-red-500 bg-transparent';
@@ -367,7 +382,7 @@ export const ModalPoderes: React.FC = () => {
       return null;
     };
 
-    const poderesArray: { nome: string; elemento?: string; codigoRegra?: number | null; periciaEscolhidaNome?: string }[] = Object.entries(poderesHook.poderesEscolhidos)
+    const poderesArray: { nome: string; elemento?: string; categoria?: string; codigoRegra?: number | null; periciaEscolhidaNome?: string }[] = Object.entries(poderesHook.poderesEscolhidos)
       .filter(([key]) => {
         if (String(key) === String(nexModalAberto)) return false;
         if (slotNex !== null) {
@@ -379,6 +394,7 @@ export const ModalPoderes: React.FC = () => {
       .map(([, p]) => ({
         nome: p.nome.toLowerCase(),
         elemento: p.elemento,
+        categoria: p.categoria,
         codigoRegra: p.codigoRegra,
         periciaEscolhidaNome: p.periciaEscolhidaNome
       }));
@@ -828,6 +844,11 @@ export const ModalPoderes: React.FC = () => {
                     Automatico: (poder as any).Automatico,
                   }}
                   contextoPrereq={contextoPrereq}
+                  todosPoderesEscolhidos={Object.entries(poderesHook.poderesEscolhidos)
+                    .filter(([k]) => String(k) !== String(nexModalAberto))
+                    .map(([, pe]) => ({ nome: pe.nome, elemento: pe.elemento }))}
+                  afinidadeAtiva={afinidadeAtiva}
+                  afinidadeEscolhida={afinidadeEscolhida}
                   ehParanormal={!!pp}
                   paranormalData={pp ? {
                     Elemento: pp.Elemento,

@@ -98,12 +98,14 @@ export function D20HexBadge({
   corTexto,
   bloqueada,
   tooltip,
+  numberOffsetClass = '',
 }: {
   qtd: number;
   tintClass?: string;
   corTexto: string;
   bloqueada?: boolean;
   tooltip?: string;
+  numberOffsetClass?: string;
 }) {
   return (
     <span
@@ -129,7 +131,7 @@ export function D20HexBadge({
             }}
           />
         )}
-        <span className="pointer-events-none absolute inset-0 flex items-center justify-center text-[8px] 2xl:text-[9px] font-black tracking-tighter !text-zinc-950 leading-none pt-[0.5px]">
+        <span className={`pointer-events-none absolute inset-0 flex items-center justify-center text-[8px] 2xl:text-[9px] font-black tracking-tighter !text-zinc-950 leading-none pt-[0.5px] ${numberOffsetClass}`}>
           20
         </span>
       </span>
@@ -566,7 +568,7 @@ export const PericiasTable: React.FC = React.memo(() => {
       >
         <div className="overflow-hidden">
           <div className="pb-3">
-            <div className="border border-green-500/35 bg-[#050a06]/85 px-2.5 py-2.5">
+            <div className="border border-green-500/35 bg-zinc-950/85 px-2.5 py-2.5">
               <BonusCondicionaisPanel />
             </div>
           </div>
@@ -628,15 +630,15 @@ export const PericiasTable: React.FC = React.memo(() => {
 
               return (
                 <React.Fragment key={nome}>
-                <tr className={`group/row border-b border-green-950/55 transition-colors hover:bg-green-500/[0.06] ${isPericiaBloqueada ? 'opacity-60 bg-red-950/15 hover:bg-red-950/20' : ''}`}>
+                <tr className={`group/row border-b border-green-950/55 transition-colors hover:bg-white/[0.04] ${isPericiaBloqueada ? 'opacity-60 bg-red-950/15 hover:bg-red-950/20' : ''}`}>
                   <td className="py-2 2xl:py-2.5 whitespace-nowrap">
                     <div className="flex items-center justify-end gap-1.5 2xl:gap-2 pr-0.5 2xl:pr-1">
                       <D20HexBadge
                         qtd={qtdDadosTotal}
-                        tintClass={!isPericiaBloqueada ? (isDadosNegativo ? 'bg-red-400' : KIT_TREINO[dadosPericia.treino]) : undefined}
-                        corTexto={isPericiaBloqueada ? 'text-zinc-600' : (isDadosNegativo ? '!text-red-400' : (COR_TREINO[dadosPericia.treino] ?? 'text-white'))}
+                        corTexto={isPericiaBloqueada ? 'text-zinc-600' : '!text-white'}
                         bloqueada={isPericiaBloqueada}
                         tooltip={tooltipDados}
+                        numberOffsetClass="-translate-x-[1px]"
                       />
                       <span
                         aria-hidden="true"
@@ -647,7 +649,7 @@ export const PericiasTable: React.FC = React.memo(() => {
                   <td className={`pl-1.5 2xl:pl-2 pr-2 2xl:pr-3 py-2 2xl:py-2.5 font-bold text-xs 2xl:text-[13.5px] whitespace-nowrap ${corTexto}`}>
                     <div className="flex items-center gap-1.5">
                       <span 
-                        className={`cursor-pointer transition whitespace-nowrap ${isPericiaBloqueada ? 'cursor-not-allowed hover:text-red-400' : 'hover:underline hover:text-green-400'}`}
+                        className={`cursor-pointer transition whitespace-nowrap ${isPericiaBloqueada ? 'cursor-not-allowed hover:text-red-400' : 'hover:underline hover:text-white'}`}
                         onClick={() => setPericiaAberta({ nome: isPericiaBloqueada ? `${nome} (Bloqueada)` : nome, descricao: isPericiaBloqueada ? 'Esta perícia foi bloqueada pela trilha Vontade Vampírica (Inocência aparente te torna incapaz de usar Intimidação).' : (dadosPericia.descricao || 'Sem descrição..') })}
                         title={isPericiaBloqueada ? 'Incapaz de usar Intimidação (Vontade Vampírica)' : undefined}
                       >
@@ -786,7 +788,7 @@ export const PericiasTable: React.FC = React.memo(() => {
                           }}
                         >
                           <div id="profissao-panel" className="min-h-0" style={{ overflow: 'hidden' }}>
-                            <div className="px-4 py-3 bg-[#050a06]/90 border-l-2 border-green-500/60 flex flex-col">
+                            <div className="px-4 py-3 bg-zinc-950/85 border-l-2 border-green-500/60 flex flex-col">
                               
                               {profissoes.map((prof, idx) => (
                                 <ProfissaoRow 

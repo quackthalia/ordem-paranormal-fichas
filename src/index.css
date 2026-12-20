@@ -41,10 +41,10 @@ html {
 
 body {
   @apply text-zinc-100 antialiased;
-  background-color: #060a07;
+  background-color: #09090b;
   background-image:
-    radial-gradient(ellipse at 50% 0%, rgb(13 110 49 / 0.16), transparent 58%),
-    radial-gradient(ellipse at center, transparent 65%, rgb(2 6 3 / 0.45) 100%);
+    radial-gradient(ellipse at 50% 0%, rgb(13 110 49 / 0.035), transparent 52%),
+    radial-gradient(ellipse at center, transparent 65%, rgb(0 0 0 / 0.45) 100%);
   background-attachment: fixed;
   overflow-x: hidden;
 }
@@ -70,7 +70,9 @@ button {
 }
 
 ::selection {
-  background: rgb(9 176 71 / 0.45);
+  background: var(--color-green-500);
+  color: #09090b;
+  text-shadow: none;
 }
 
 :focus,
@@ -295,19 +297,18 @@ body:has(.fixed.inset-0) {
 }
 
 .phosphor-focus {
-  transition: color 180ms ease, text-shadow 180ms ease, border-color 180ms ease;
+  transition: color 180ms ease, border-color 180ms ease;
 }
 
 .phosphor-focus:hover,
 .phosphor-focus:focus {
-  color: #76f9a6;
-  text-shadow: 0 0 8px rgb(50 235 116 / 0.58);
+  color: #ffffff;
 }
 
 /* Moldura de terminal I.R.I.S. com cantoneiras finas ┌ ┐ └ ┘ */
 .iris-frame {
   border: 1px solid rgb(24 72 41 / 0.58);
-  background-color: rgb(10 14 11 / 0.84);
+  background-color: rgb(15 15 18 / 0.78);
   border-radius: 4px;
   background-image:
     linear-gradient(to right, rgb(50 235 116 / 0.58), rgb(50 235 116 / 0.58)),
@@ -357,9 +358,6 @@ body:has(.fixed.inset-0) {
 
 /* Painel direito de abas: sem cantoneiras superiores (┌ ┐) para não colidir com a linha verde, mantendo as inferiores (└ ┘) */
 .iris-right-panel {
-  contain: layout style;
-  transform: translateZ(0);
-  backface-visibility: hidden;
   background-image:
     linear-gradient(to right, rgb(50 235 116 / 0.58), rgb(50 235 116 / 0.58)),
     linear-gradient(to top, rgb(50 235 116 / 0.58), rgb(50 235 116 / 0.58)),
@@ -582,6 +580,130 @@ body:has(.fixed.inset-0) {
   box-shadow: inset 0 0 120px rgba(127, 29, 29, 0.52);
 }
 
+/* Efeito de dano na foto do personagem: glitch CRT com filtro verde fósforo estourado */
+@keyframes avatar-glitch-base {
+  0% {
+    filter: grayscale(100%) contrast(850%) brightness(120%) url(#iris-damage-green);
+    transform: skewX(-4deg);
+  }
+  20% {
+    filter: grayscale(100%) contrast(900%) brightness(125%) url(#iris-damage-green);
+    transform: skewX(3deg);
+  }
+  42% {
+    filter: grayscale(100%) contrast(850%) brightness(115%) url(#iris-damage-green);
+    transform: skewX(0deg);
+  }
+  64% {
+    filter: grayscale(100%) contrast(900%) brightness(125%) url(#iris-damage-green);
+    transform: skewX(-2deg);
+  }
+  84% {
+    filter: grayscale(100%) contrast(750%) brightness(110%) url(#iris-damage-green);
+    transform: skewX(0deg);
+  }
+  100% {
+    filter: none;
+    transform: none;
+  }
+}
+
+@keyframes avatar-glitch-slice-a {
+  0% {
+    clip-path: inset(10% 0 64% 0);
+    transform: translateX(5px);
+    opacity: 0.95;
+  }
+  25% {
+    clip-path: inset(38% 0 36% 0);
+    transform: translateX(-6px);
+    opacity: 0.95;
+  }
+  50% {
+    clip-path: inset(6% 0 74% 0);
+    transform: translateX(4px);
+    opacity: 0.9;
+  }
+  75% {
+    clip-path: inset(52% 0 22% 0);
+    transform: translateX(-4px);
+    opacity: 0.85;
+  }
+  100% {
+    clip-path: inset(50% 0 50% 0);
+    transform: translateX(0);
+    opacity: 0;
+  }
+}
+
+@keyframes avatar-glitch-slice-b {
+  0% {
+    clip-path: inset(62% 0 12% 0);
+    transform: translateX(-6px);
+    opacity: 0.95;
+  }
+  25% {
+    clip-path: inset(18% 0 58% 0);
+    transform: translateX(5px);
+    opacity: 0.9;
+  }
+  50% {
+    clip-path: inset(70% 0 8% 0);
+    transform: translateX(-5px);
+    opacity: 0.9;
+  }
+  75% {
+    clip-path: inset(28% 0 48% 0);
+    transform: translateX(3px);
+    opacity: 0.8;
+  }
+  100% {
+    clip-path: inset(50% 0 50% 0);
+    transform: translateX(0);
+    opacity: 0;
+  }
+}
+
+@keyframes avatar-glitch-scanbar {
+  0% {
+    top: 14%;
+    opacity: 0.95;
+  }
+  33% {
+    top: 62%;
+    opacity: 0.85;
+  }
+  66% {
+    top: 34%;
+    opacity: 0.9;
+  }
+  100% {
+    top: 86%;
+    opacity: 0;
+  }
+}
+
+.avatar-glitch-base {
+  animation: avatar-glitch-base 280ms steps(1, end) forwards;
+  will-change: transform, filter;
+}
+
+.avatar-glitch-slice-a {
+  filter: grayscale(100%) contrast(950%) brightness(130%) url(#iris-damage-green);
+  animation: avatar-glitch-slice-a 280ms steps(1, end) forwards;
+  will-change: transform, clip-path, opacity;
+}
+
+.avatar-glitch-slice-b {
+  filter: grayscale(100%) contrast(950%) brightness(145%) url(#iris-damage-green);
+  animation: avatar-glitch-slice-b 280ms steps(1, end) forwards;
+  will-change: transform, clip-path, opacity;
+}
+
+.avatar-glitch-scanbar {
+  animation: avatar-glitch-scanbar 280ms steps(1, end) forwards;
+}
+
 /* Visor tático HUD I.R.I.S. — 4 cantoneiras em L verdes nos cantos */
 .iris-hud-card {
   --hud-corner: color-mix(in srgb, var(--color-green-500, #16db65) 75%, transparent);
@@ -631,4 +753,47 @@ body:has(.fixed.inset-0) {
 
 .iris-folder-tab-inner {
   clip-path: polygon(0 0, calc(100% - 9.5px) 0, 100% 9.5px, 100% 100%, 0 100%);
+}
+
+/* ============================================================
+   CURSOR RETRO TERMINAL I.R.I.S. (Green Phosphor #32eb74)
+   ============================================================ */
+:root {
+  --cursor-iris-default: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 22 22'%3E%3Cpolygon points='2,2 17,9 10,11 8,18' fill='%23070b08' stroke='%23ffffff' stroke-width='1.5' stroke-linejoin='miter'/%3E%3C/svg%3E") 2 2, auto;
+  --cursor-iris-pointer: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 22 22'%3E%3Cpolygon points='2,2 17,9 10,11 8,18' fill='%23070b08' stroke='%23ffffff' stroke-width='1.5' stroke-linejoin='miter'/%3E%3C/svg%3E") 2 2, pointer;
+  --cursor-iris-text: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='22' viewBox='0 0 14 22'%3E%3Cg stroke='%23070b08' stroke-width='3.2' stroke-linecap='square'%3E%3Cline x1='7' y1='4' x2='7' y2='18'/%3E%3Cline x1='4.5' y1='4' x2='9.5' y2='4'/%3E%3Cline x1='4.5' y1='18' x2='9.5' y2='18'/%3E%3C/g%3E%3Cg stroke='%23ffffff' stroke-width='1.5' stroke-linecap='square'%3E%3Cline x1='7' y1='4' x2='7' y2='18'/%3E%3Cline x1='4.5' y1='4' x2='9.5' y2='4'/%3E%3Cline x1='4.5' y1='18' x2='9.5' y2='18'/%3E%3C/g%3E%3C/svg%3E") 7 11, text;
+  --cursor-iris-not-allowed: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Crect x='2' y='2' width='16' height='16' fill='%23070b08' stroke='%23ef4444' stroke-width='1.6'/%3E%3Cline x1='6' y1='6' x2='14' y2='14' stroke='%23ef4444' stroke-width='1.8'/%3E%3Cline x1='14' y1='6' x2='6' y2='14' stroke='%23ef4444' stroke-width='1.8'/%3E%3C/svg%3E") 10 10, not-allowed;
+}
+
+html,
+body {
+  cursor: var(--cursor-iris-default);
+}
+
+a,
+button,
+select,
+summary,
+[role="button"],
+.cursor-pointer {
+  cursor: var(--cursor-iris-pointer) !important;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="button"]):not([type="submit"]),
+textarea,
+.cursor-text {
+  cursor: var(--cursor-iris-text) !important;
+}
+
+input[type="checkbox"],
+input[type="radio"],
+label:has(input[type="checkbox"]),
+label:has(input[type="radio"]) {
+  cursor: var(--cursor-iris-pointer) !important;
+}
+
+button:disabled,
+input:disabled,
+.cursor-not-allowed {
+  cursor: var(--cursor-iris-not-allowed) !important;
 }

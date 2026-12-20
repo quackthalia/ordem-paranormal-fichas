@@ -561,10 +561,6 @@ const AtributosFicha = React.memo(function AtributosFicha() {
   };
 
   const renderAtributo = (nome: AtributoKey, posClasses: string) => {
-    const bonusTrilhaVal = bonusTrilhasAtributos ? (bonusTrilhasAtributos[nome] || 0) : 0;
-    const bonusMaldVal = bonusMaldicoes?.atributos?.[nome] || 0;
-    const isGreen = atributosFinais[nome] > (atributos[nome] + bonusAtributos[nome] + bonusTrilhaVal + bonusMaldVal);
-
     return (
       <div key={nome} className={`absolute flex flex-col items-center justify-center ${posClasses}`}>
           <input
@@ -574,7 +570,7 @@ const AtributosFicha = React.memo(function AtributosFicha() {
             value={atributosFinais[nome] === 0 ? '' : atributosFinais[nome]}
             placeholder="0"
             onChange={(e) => handleMudarAtributo(nome, e.target.value)}
-            className={`phosphor-focus relative z-0 w-16 bg-transparent text-center text-[2rem] font-black outline-none placeholder:text-zinc-600 ${isGreen ? 'text-green-400 phosphor-text' : 'text-white'}`}
+            className="phosphor-focus relative z-0 w-16 bg-transparent text-center text-[2rem] font-black text-white outline-none placeholder:text-zinc-600"
           />
       </div>
     );
@@ -582,67 +578,79 @@ const AtributosFicha = React.memo(function AtributosFicha() {
 
   return (
     <div className="mb-0 mt-1 flex flex-col items-center w-full relative iris-corners px-3 pt-2 pb-3">
-      <div className="w-full h-7 mb-2 flex justify-end items-center gap-2.5 z-50 px-1">
-        <AnimatePresence>
-          {opcoesAbertas && (
-            <motion.div
-              initial={{ opacity: 0, x: 10 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: 10 }}
-              transition={{ duration: 0.18, ease: 'easeOut' }}
-              className="flex items-center gap-2.5 whitespace-nowrap"
-            >
-              <label className="flex cursor-pointer items-center gap-1.5 text-[10px] uppercase tracking-wider text-zinc-300 font-bold hover:text-white transition-colors select-none">
-                <input
-                  type="checkbox"
-                  className="cursor-pointer accent-green-600"
-                  checked={regrasAtivasAtributos}
-                  onChange={(e) => setRegrasAtivasAtributos(e.target.checked)}
-                />
-                {regrasAtivasAtributos ? 'Regras Ativas' : 'Modo Livre'}
-              </label>
-              {regrasAtivasAtributos && (
-                <>
-                  <span className="h-3 w-[1px] bg-zinc-800" aria-hidden="true" />
-                  <span className={`text-[10px] uppercase tracking-wider font-bold select-none ${pontosRestantes > 0 ? 'text-green-400' : 'text-zinc-500'}`}>
-                    Disponível: {pontosRestantes}
-                  </span>
-                </>
-              )}
-            </motion.div>
-          )}
-        </AnimatePresence>
-
-        <button
-          type="button"
-          onClick={() => setOpcoesAbertas(!opcoesAbertas)}
-          className={`relative p-1 bg-transparent border-none transition-colors cursor-pointer shrink-0 ${
-            opcoesAbertas ? 'text-green-400' : 'text-zinc-500 hover:text-zinc-200'
-          }`}
-          title="Regras de Atributos"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="15"
-            height="15"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className={`transition-transform duration-300 ${opcoesAbertas ? 'rotate-90' : ''}`}
+      <div className="w-full h-6 mb-2.5 flex items-center justify-between gap-2 z-50 px-0.5 min-w-0">
+        <div className="flex items-center gap-1.5 2xl:gap-2 min-w-0">
+          <button
+            type="button"
+            onClick={() => setOpcoesAbertas(!opcoesAbertas)}
+            className={`relative p-1 bg-transparent border-none transition-colors cursor-pointer shrink-0 ${
+              opcoesAbertas ? 'text-green-400' : 'text-zinc-500 hover:text-green-400'
+            }`}
+            title="Regras de Atributos"
           >
-            <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
-            <circle cx="12" cy="12" r="3" />
-          </svg>
-          {regrasAtivasAtributos && pontosRestantes > 0 && !opcoesAbertas && (
-            <span
-              className="absolute top-0.5 right-0.5 h-1.5 w-1.5 rounded-full bg-green-500 shadow-[0_0_6px_rgba(34,197,94,0.9)]"
-              title={`${pontosRestantes} ponto(s) disponível(is)`}
-            />
-          )}
-        </button>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className={`transition-transform duration-300 ${opcoesAbertas ? 'rotate-90' : ''}`}
+            >
+              <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+            {regrasAtivasAtributos && pontosRestantes > 0 && !opcoesAbertas && (
+              <span
+                className="absolute top-0.5 right-0.5 h-1.5 w-1.5 rounded-full bg-green-400 shadow-[0_0_6px_rgba(74,222,128,0.95)]"
+                title={`${pontosRestantes} ponto(s) disponível(is)`}
+              />
+            )}
+          </button>
+
+          <AnimatePresence>
+            {opcoesAbertas && (
+              <motion.div
+                initial={{ opacity: 0, x: -10 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -10 }}
+                transition={{ duration: 0.18, ease: 'easeOut' }}
+                className="flex items-center gap-2 whitespace-nowrap font-mono"
+              >
+                <button
+                  type="button"
+                  role="checkbox"
+                  aria-checked={regrasAtivasAtributos}
+                  onClick={() => setRegrasAtivasAtributos(!regrasAtivasAtributos)}
+                  className="group inline-flex cursor-pointer items-center gap-1.5 bg-transparent border-none p-0 text-[11px] 2xl:text-xs uppercase tracking-wide text-zinc-200 font-bold hover:text-green-300 transition-colors select-none"
+                >
+                  <span
+                    aria-hidden="true"
+                    className={`flex h-3 w-3 items-center justify-center border transition-colors ${
+                      regrasAtivasAtributos
+                        ? 'border-green-400 bg-[#050b06] shadow-[0_0_6px_rgba(74,222,128,0.4)]'
+                        : 'border-green-800/80 bg-[#050b06] group-hover:border-green-500/80'
+                    }`}
+                  >
+                    {regrasAtivasAtributos && <span className="h-1.5 w-1.5 bg-green-400" />}
+                  </span>
+                  <span>{regrasAtivasAtributos ? 'Regras' : 'Livre'}</span>
+                </button>
+                {regrasAtivasAtributos && (
+                  <>
+                    <span className="text-[11px] text-green-500/45 select-none" aria-hidden="true">//</span>
+                    <span className={`text-[11px] 2xl:text-xs uppercase tracking-wide font-bold select-none tabular-nums ${pontosRestantes > 0 ? 'text-green-400' : 'text-zinc-500'}`}>
+                      Pontos: {pontosRestantes}
+                    </span>
+                  </>
+                )}
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
       </div>
 
       <div className="relative w-full max-w-[328px] pt-6">
@@ -941,7 +949,7 @@ const DefesaPanel = React.memo(function DefesaPanel() {
   return (
     <div className="mt-2 pt-7 relative">
       {/* Linha separatória com brilho verde IRIS */}
-      <div className="pointer-events-none absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-green-500/60 via-zinc-700/70 to-transparent shadow-[0_0_8px_rgba(34,197,94,0.35)]" />
+      <div className="pointer-events-none absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-green-500/75 via-green-800/40 to-transparent" />
 
       <div className="flex items-end justify-between gap-4">
       {/* DEFESA — ESCUDO + BLOCO CHANFRADO DA FÓRMULA + FAIXA BRANCA */}

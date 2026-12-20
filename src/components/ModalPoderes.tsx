@@ -17,7 +17,7 @@ import { ModalEscolherRitualAprendido } from './ModalEscolherRitualAprendido';
 import type { AbaModalPoderes, Poder } from '../types';
 import { verificarPreRequisitos, formatarTextoPreRequisitos } from '../utils/preRequisitos';
 import type { ContextoPreRequisitos } from '../utils/preRequisitos';
-import { sortPorElementoENome, calcularNivel } from '../utils/rpgRules';
+import { sortPorElementoENome, calcularNivel, getElementoButtonHoverClass } from '../utils/rpgRules';
 
 const PATAMARES_COMBATE = [15, 25, 35, 45, 55, 65, 75, 85, 95];
 
@@ -239,14 +239,14 @@ const PoderCard = React.memo(function PoderCard({
                     disabled={desabilitado}
                     title={jaEscolhido ? 'Elemento já escolhido' : (valElem.motivo || '')}
                     onClick={(e) => { e.stopPropagation(); setEscolhendoElemento(false); onEscolher(elem); }}
-                    className={`px-1.5 py-0.5 text-[0.55rem] font-bold uppercase transition border ${
+                    className={`px-1.5 py-0.5 text-[0.55rem] font-bold uppercase transition-colors border ${
                       desabilitado 
                         ? `bg-zinc-900 border-zinc-800 text-zinc-600 cursor-not-allowed opacity-50 ${jaEscolhido ? 'line-through' : ''}`
-                        : 'border-zinc-700 hover:scale-105'
+                        : `border-zinc-700 ${getElementoButtonHoverClass(elem)}`
                     } ${
                       !desabilitado ? (() => {
                         const elStr = elem.toLowerCase();
-                        if (elStr.includes('medo')) return 'bg-zinc-200/80 text-zinc-950 px-2';
+                        if (elStr.includes('medo')) return 'text-zinc-200 bg-transparent px-2';
                         if (elStr.includes('sangue')) return 'text-red-500 bg-transparent';
                         if (elStr.includes('morte')) return 'bg-black/50 text-white px-2';
                         if (elStr.includes('conhecimento')) return 'text-yellow-500 bg-transparent';

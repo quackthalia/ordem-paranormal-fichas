@@ -106,24 +106,24 @@ const FILTROS_ELEMENTOS_RITUAIS = [
 
 const CORES_ELEMENTOS_BOTOES: Record<string, { ativo: string; inativo: string }> = {
   Sangue: {
-    ativo: 'bg-red-950/80 border-red-500 text-red-200 shadow-[0_0_8px_rgba(239,68,68,0.3)]',
-    inativo: 'bg-zinc-900/80 border-red-900/40 text-red-400/80 hover:border-red-600 hover:text-red-300'
+    ativo: 'bg-red-600 border-red-500 text-zinc-950 font-black shadow-[0_0_8px_rgba(239,68,68,0.35)]',
+    inativo: 'bg-zinc-900/80 border-red-900/40 text-red-400/80 hover:bg-red-600 hover:border-red-500 hover:text-zinc-950'
   },
   Morte: {
     ativo: 'bg-black border-zinc-400 text-white shadow-[0_0_8px_rgba(255,255,255,0.2)]',
-    inativo: 'bg-zinc-950 border-zinc-800 text-zinc-400 hover:border-zinc-600 hover:text-zinc-200'
+    inativo: 'bg-zinc-950 border-zinc-800 text-zinc-400 hover:bg-black hover:border-zinc-400 hover:text-white'
   },
   Conhecimento: {
-    ativo: 'bg-amber-950/80 border-amber-500 text-amber-200 shadow-[0_0_8px_rgba(245,158,11,0.3)]',
-    inativo: 'bg-zinc-900/80 border-amber-900/40 text-amber-400/80 hover:border-amber-600 hover:text-amber-300'
+    ativo: 'bg-amber-400 border-amber-300 text-zinc-950 font-black shadow-[0_0_8px_rgba(245,158,11,0.35)]',
+    inativo: 'bg-zinc-900/80 border-amber-900/40 text-amber-400/80 hover:bg-amber-400 hover:border-amber-300 hover:text-zinc-950'
   },
   Energia: {
-    ativo: 'bg-purple-950/80 border-purple-500 text-purple-200 shadow-[0_0_8px_rgba(168,85,247,0.3)]',
-    inativo: 'bg-zinc-900/80 border-purple-900/40 text-purple-400/80 hover:border-purple-600 hover:text-purple-300'
+    ativo: 'bg-purple-500 border-purple-400 text-zinc-950 font-black shadow-[0_0_8px_rgba(168,85,247,0.35)]',
+    inativo: 'bg-zinc-900/80 border-purple-900/40 text-purple-400/80 hover:bg-purple-500 hover:border-purple-400 hover:text-zinc-950'
   },
   Medo: {
     ativo: 'bg-zinc-100 border-white text-zinc-950 font-black shadow-[0_0_10px_rgba(255,255,255,0.5)]',
-    inativo: 'bg-zinc-900/80 border-zinc-600 text-zinc-300 hover:border-zinc-400 hover:text-white'
+    inativo: 'bg-zinc-900/80 border-zinc-600 text-zinc-300 hover:bg-zinc-100 hover:border-white hover:text-zinc-950'
   }
 };
 
@@ -1836,12 +1836,12 @@ const AbasPanelInner: React.FC = () => {
                                                         setPoderesExtras(prev => ({ ...prev, monstruoso_elemento: elem }));
                                                       }
                                                     }}
-                                                    className={`px-3 py-1 rounded text-xs font-bold uppercase border transition ${
+                                                    className={`px-3 py-1 rounded text-xs font-bold uppercase border transition-colors ${
                                                       isSelected 
-                                                        ? 'bg-green-950/60 border-green-600 text-green-300' 
+                                                        ? CORES_ELEMENTOS_BOTOES[elem].ativo 
                                                         : isDisabled
                                                           ? 'opacity-40 cursor-not-allowed bg-zinc-900 border-zinc-800 text-zinc-600'
-                                                          : 'bg-zinc-900 border-zinc-800 text-zinc-400 hover:border-zinc-700 hover:text-zinc-200'
+                                                          : CORES_ELEMENTOS_BOTOES[elem].inativo
                                                     }`}
                                                   >
                                                     {elem}
@@ -5034,7 +5034,7 @@ return (
           elementosPermitidosMap[3] = [elementoLaminaRestrito];
         }
 
-        const idsFiltradosParaAprendizado = (rituaisHook.rituaisAprendidos || []).filter((r: any) => {
+        const rituaisFiltradosParaAprendizado = (rituaisHook.rituaisAprendidos || []).filter((r: any) => {
           if (Number(r.codigo_ritual) === 3 && isLamina) {
             const temNormal = (rituaisHook.rituaisAprendidos || []).some((x: any) => Number(x.codigo_ritual) === 3 && x.origem !== 'trilha_lamina_paranormal');
             if (!temNormal) return false;
@@ -5045,7 +5045,21 @@ return (
             if (!temNormal) return false;
           }
           return true;
-        }).map((r: any) => r.codigo_ritual);
+        });
+
+        const idsFiltradosParaAprendizado = rituaisFiltradosParaAprendizado.map((r: any) => r.codigo_ritual);
+
+        const elementosJaAprendidosPorRitual: Record<number, string[]> = {};
+        rituaisFiltradosParaAprendizado.forEach((r: any) => {
+          const cod = Number(r.codigo_ritual);
+          const elem = String(r.elemento_escolhido || r.elemento || '').trim();
+          if (cod && elem) {
+            if (!elementosJaAprendidosPorRitual[cod]) elementosJaAprendidosPorRitual[cod] = [];
+            if (!elementosJaAprendidosPorRitual[cod].some(e => e.toLowerCase() === elem.toLowerCase())) {
+              elementosJaAprendidosPorRitual[cod].push(elem);
+            }
+          }
+        });
 
         return (
           <>
@@ -5056,6 +5070,7 @@ return (
                 rituais={rituaisHook.rituais || []}
                 rituaisAprendidosIds={idsFiltradosParaAprendizado}
                 elementosPermitidosPorRitual={elementosPermitidosMap}
+                elementosJaAprendidosPorRitual={elementosJaAprendidosPorRitual}
                 onClose={() => setModalRituaisExtraAberto(false)}
                 onSelect={(ritual, elementoVaria) => {
                   const origemExtra = `extra_${Date.now()}_${Math.random().toString(36).substr(2, 5)}`;
@@ -5111,6 +5126,7 @@ return (
                 }
                 rituaisAprendidosIds={idsFiltradosParaAprendizado}
                 elementosPermitidosPorRitual={elementosPermitidosMap}
+                elementosJaAprendidosPorRitual={elementosJaAprendidosPorRitual}
                 onClose={() => setEscolhendoRitualPlaceholder(null)}
                 onSelect={(ritual, elementoVaria) => {
                   const origem = escolhendoRitualPlaceholder.origem;

@@ -1,6 +1,6 @@
 import React, { useState, useMemo , useRef, useEffect} from 'react';
 import type { Ritual, ClasseRPG } from '../types';
-import { sortPorElementoENome, isRitualExclusivoTrilha99 } from '../utils/rpgRules';
+import { sortPorElementoENome, isRitualExclusivoTrilha99, getElementoButtonHoverClass } from '../utils/rpgRules';
 import { Collapse } from './Collapse';
 
 interface ModalRituaisExtraProps {
@@ -10,6 +10,7 @@ interface ModalRituaisExtraProps {
   onSelect: (ritual: Ritual, elemento?: string) => void;
   rituaisAprendidosIds?: number[];
   elementosPermitidosPorRitual?: Record<number, string[]>;
+  elementosJaAprendidosPorRitual?: Record<number, string[]>;
 }
 
 const ELEMENTOS = ['Sangue', 'Morte', 'Conhecimento', 'Energia', 'Medo', 'Varia'];
@@ -66,6 +67,7 @@ export const ModalRituaisExtra: React.FC<ModalRituaisExtraProps> = ({
   onSelect,
   rituaisAprendidosIds = [],
   elementosPermitidosPorRitual = {},
+  elementosJaAprendidosPorRitual = {},
 }) => {
 
   React.useEffect(() => {
@@ -332,19 +334,30 @@ export const ModalRituaisExtra: React.FC<ModalRituaisExtraProps> = ({
                       {isEscolhendo ? (
                         <div className="flex flex-wrap gap-1 items-center bg-zinc-950 p-1.5 rounded border border-zinc-800" onClick={e => e.stopPropagation()}>
                           <span className="text-[0.55rem] text-zinc-500 uppercase font-bold px-1">Elemento:</span>
-                          {(elementosPermitidosPorRitual[codigo] || ['Sangue', 'Morte', 'Conhecimento', 'Energia']).map(elem => (
-                            <button
-                              key={elem}
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                setEscolhendoElementoId(null);
-                                onSelect(ritual, elem);
-                              }}
-                              className="text-[9px] font-bold px-1.5 py-0.5 rounded border border-zinc-600 hover:border-zinc-400"
-                            >
-                              {elem}
-                            </button>
-                          ))}
+                          {(elementosPermitidosPorRitual[codigo] || ['Sangue', 'Morte', 'Conhecimento', 'Energia']).map(elem => {
+                            const jaAprendido = (elementosJaAprendidosPorRitual[codigo] || []).some(
+                              e => e.toLowerCase() === elem.toLowerCase()
+                            );
+                            return (
+                              <button
+                                key={elem}
+                                disabled={jaAprendido}
+                                title={jaAprendido ? 'Elemento já aprendido' : ''}
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  setEscolhendoElementoId(null);
+                                  onSelect(ritual, elem);
+                                }}
+                                className={`text-[9px] font-bold px-1.5 py-0.5 rounded border transition-colors ${
+                                  jaAprendido
+                                    ? 'border-zinc-800 bg-zinc-900 text-zinc-600 line-through opacity-50 cursor-not-allowed'
+                                    : `border-zinc-600 text-zinc-200 ${getElementoButtonHoverClass(elem)}`
+                                }`}
+                              >
+                                {elem}
+                              </button>
+                            );
+                          })}
                         </div>
                       ) : (
                         <button
@@ -477,19 +490,30 @@ export const ModalRituaisExtra: React.FC<ModalRituaisExtraProps> = ({
                       {isEscolhendo ? (
                         <div className="flex flex-wrap gap-1 items-center bg-zinc-950 p-1.5 rounded border border-zinc-800" onClick={e => e.stopPropagation()}>
                           <span className="text-[0.55rem] text-zinc-500 uppercase font-bold px-1">Elemento:</span>
-                          {(elementosPermitidosPorRitual[codigo] || ['Sangue', 'Morte', 'Conhecimento', 'Energia']).map(elem => (
-                            <button
-                              key={elem}
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                setEscolhendoElementoId(null);
-                                onSelect(ritual, elem);
-                              }}
-                              className="text-[9px] font-bold px-1.5 py-0.5 rounded border border-zinc-600 hover:border-zinc-400"
-                            >
-                              {elem}
-                            </button>
-                          ))}
+                          {(elementosPermitidosPorRitual[codigo] || ['Sangue', 'Morte', 'Conhecimento', 'Energia']).map(elem => {
+                            const jaAprendido = (elementosJaAprendidosPorRitual[codigo] || []).some(
+                              e => e.toLowerCase() === elem.toLowerCase()
+                            );
+                            return (
+                              <button
+                                key={elem}
+                                disabled={jaAprendido}
+                                title={jaAprendido ? 'Elemento já aprendido' : ''}
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  setEscolhendoElementoId(null);
+                                  onSelect(ritual, elem);
+                                }}
+                                className={`text-[9px] font-bold px-1.5 py-0.5 rounded border transition-colors ${
+                                  jaAprendido
+                                    ? 'border-zinc-800 bg-zinc-900 text-zinc-600 line-through opacity-50 cursor-not-allowed'
+                                    : `border-zinc-600 text-zinc-200 ${getElementoButtonHoverClass(elem)}`
+                                }`}
+                              >
+                                {elem}
+                              </button>
+                            );
+                          })}
                         </div>
                       ) : (
                         <button

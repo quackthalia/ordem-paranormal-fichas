@@ -14,6 +14,7 @@ import { InputOtimizado } from './InputOtimizado';
 import type { Poder } from '../types';
 import { verificarPreRequisitos, formatarTextoPreRequisitos } from '../utils/preRequisitos';
 import { contarElementosEscolhidosDoPoder } from '../hooks/usePoderes';
+import { getElementoButtonHoverClass } from '../utils/rpgRules';
 import type { ContextoPreRequisitos } from '../utils/preRequisitos';
 import { ModalEscolherRitualAprendido } from './ModalEscolherRitualAprendido';
 
@@ -257,14 +258,14 @@ export const ModalPoderOutraClasse: React.FC<{ isOpen: boolean; onClose: () => v
                                   poderesHook.escolherPoderExtra(poder, elem, undefined, 'extra_regra31');
                                   onClose();
                                 }}
-                                className={`px-1.5 py-0.5 text-[0.55rem] font-bold uppercase transition border ${
+                                className={`px-1.5 py-0.5 text-[0.55rem] font-bold uppercase transition-colors border ${
                                   desabilitado 
                                     ? `bg-zinc-900 border-zinc-800 text-zinc-600 cursor-not-allowed opacity-50 ${jaEscolhido ? 'line-through' : ''}`
-                                    : 'border-zinc-700 hover:scale-105'
+                                    : `border-zinc-700 ${getElementoButtonHoverClass(elem)}`
                                 } ${
                                   !desabilitado ? (() => {
                                     const elStr = elem.toLowerCase();
-                                    if (elStr.includes('medo')) return 'bg-zinc-200/80 text-zinc-950 px-2';
+                                    if (elStr.includes('medo')) return 'text-zinc-200 bg-transparent px-2';
                                     if (elStr.includes('sangue')) return 'text-red-500 bg-transparent';
                                     if (elStr.includes('morte')) return 'bg-black/50 text-white px-2';
                                     if (elStr.includes('conhecimento')) return 'text-yellow-500 bg-transparent';

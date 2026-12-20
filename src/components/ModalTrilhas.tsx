@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { useRPG } from '../context/RPGContext';
 import type { Trilha } from '../types';
-import { calcularNivel } from '../utils/rpgRules';
+import { calcularNivel, getElementoButtonHoverClass } from '../utils/rpgRules';
 import {
   MODAL_BACKDROP_MOTION,
   MODAL_PANEL_MOTION,
@@ -671,7 +671,7 @@ export function ModalTrilhas({
                                       setEscolhendoElementoLamina(null);
                                       prosseguirEscolhaLamina(trilha, elem);
                                     }}
-                                    className="text-[9px] font-bold px-1.5 py-0.5 rounded border border-zinc-600 hover:border-zinc-400 text-zinc-300 hover:text-white"
+                                    className={`text-[9px] font-bold px-1.5 py-0.5 rounded border border-zinc-600 text-zinc-200 transition-colors ${getElementoButtonHoverClass(elem)}`}
                                   >
                                     {elem}
                                   </button>
@@ -848,7 +848,7 @@ export function ModalTrilhas({
                                       setEscolhendoElementoLamina(null);
                                       prosseguirEscolhaLamina(trilha, elem);
                                     }}
-                                    className="text-[9px] font-bold px-1.5 py-0.5 rounded border border-zinc-600 hover:border-zinc-400 text-zinc-300 hover:text-white"
+                                    className={`text-[9px] font-bold px-1.5 py-0.5 rounded border border-zinc-600 text-zinc-200 transition-colors ${getElementoButtonHoverClass(elem)}`}
                                   >
                                     {elem}
                                   </button>

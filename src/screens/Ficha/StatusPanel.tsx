@@ -852,11 +852,11 @@ function BarraStatus({
           </div>
         )}
       </div>
-      {/* VINHETA VERMELHA SUTIL NAS BORDAS DA TELA (MACHUCADO / MORRENDO / MORTO) */}
+      {/* VINHETA VERMELHA SUTIL NAS BORDAS DA TELA (MORRENDO / MORTO) */}
       {titulo === 'Vida' && typeof document !== 'undefined' && createPortal(
         <AnimatePresence>
-          {(isMachucado || isMorrendo) && (() => {
-            const isMorto = Boolean(isMorrendo && morrendoCount >= maxMorrendo);
+          {isMorrendo && (() => {
+            const isMorto = Boolean(morrendoCount >= maxMorrendo);
             const duracaoMorrendo = 3.0 + (morrendoCount / Math.max(1, maxMorrendo - 1)) * 2.8;
             return (
               <motion.div
@@ -872,12 +872,10 @@ function BarraStatus({
                   className={`h-full w-full ${
                     isMorto
                       ? 'morto-screen-vignette'
-                      : isMorrendo
-                      ? 'morrendo-screen-vignette'
-                      : 'machucado-screen-vignette'
+                      : 'morrendo-screen-vignette'
                   }`}
                   style={
-                    isMorrendo && !isMorto
+                    !isMorto
                       ? { animationDuration: `${duracaoMorrendo.toFixed(2)}s` }
                       : undefined
                   }

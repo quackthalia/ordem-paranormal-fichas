@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useRPG } from '../context/RPGContext';
+import { getElementoButtonHoverClass } from '../utils/rpgRules';
 import { InputOtimizado } from './InputOtimizado';
 import type { Origem } from '../types';
 import { Collapse } from './Collapse';
@@ -142,12 +143,12 @@ export const ModalMudarOrigem: React.FC<ModalMudarOrigemProps> = ({ onClose }) =
                                   selecionarOrigem(origem, undefined, elem);
                                   onClose();
                                 }}
-                                className={`rounded px-1.5 py-0.5 text-[0.55rem] font-bold uppercase transition border border-zinc-700 hover:scale-105 ${
+                                className={`rounded px-1.5 py-0.5 text-[0.55rem] font-bold uppercase transition-colors border border-zinc-700 ${
                                   elem === 'Sangue' ? 'text-red-500 bg-transparent' :
                                   elem === 'Morte' ? 'bg-black/50 text-white px-2' :
                                   elem === 'Conhecimento' ? 'text-yellow-500 bg-transparent' :
                                   'text-purple-500 bg-transparent'
-                                }`}
+                                } ${getElementoButtonHoverClass(elem)}`}
                               >
                                 {elem}
                               </button>

@@ -366,6 +366,20 @@ export function obterCorBadge(texto: string): string {
   return '#a1a1aa';
 }
 
+/**
+ * Classes de hover para botões de seleção de elemento: preenche o botão inteiro com a cor do elemento
+ * e deixa o texto preto (ou mantém branco se for Morte).
+ */
+export function getElementoButtonHoverClass(elemento: string): string {
+  const el = (elemento || '').toLowerCase();
+  if (el.includes('sangue')) return 'hover:bg-red-600 hover:border-red-500 hover:text-zinc-950';
+  if (el.includes('morte')) return 'hover:bg-black hover:border-zinc-400 hover:text-white';
+  if (el.includes('conhecimento')) return 'hover:bg-amber-400 hover:border-amber-300 hover:text-zinc-950';
+  if (el.includes('energia')) return 'hover:bg-purple-500 hover:border-purple-400 hover:text-zinc-950';
+  if (el.includes('medo')) return 'hover:bg-zinc-100 hover:border-white hover:text-zinc-950';
+  return 'hover:bg-zinc-200 hover:border-zinc-100 hover:text-zinc-950';
+}
+
 /** Verifica se atende requisito de ritual (Ex: Requer 3º círculo, Afinidade com Morte) */
 export function verificarRequisitoRitual(
   requisito: string,

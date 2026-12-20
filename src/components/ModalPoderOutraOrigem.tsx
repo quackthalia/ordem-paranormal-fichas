@@ -10,6 +10,7 @@ import { supabase } from '../services/supabase';
 import type { Origem } from '../types';
 import { ModalEscolherRitualAprendido } from './ModalEscolherRitualAprendido';
 import type { ContextoPreRequisitos } from '../utils/preRequisitos';
+import { getElementoButtonHoverClass } from '../utils/rpgRules';
 
 function formatarDescricao(texto: string): string {
   if (!texto) return '';
@@ -176,8 +177,12 @@ export const ModalPoderOutraOrigem: React.FC<{ isOpen: boolean; onClose: () => v
                                 poderesHook.escolherPoderExtra({ Id_Poder: -origem.Codigo_Origem, Codigo_Poder: -1, Nome: origem.Nome_Poder, Descricao: origem.Descricao_Poder, Fonte: origem.Fonte, Tipo: 'Geral', Codigo_Regra: origem.Codigo_Regra, origemNome: origem.Nome, origemCodigo: origem.Codigo_Origem } as any, elem, undefined, 'extra_regra32');
                                 onClose();
                               }}
-                              className="px-1.5 py-0.5 text-[0.55rem] font-bold uppercase transition border border-zinc-700 hover:scale-105"
-                              style={{ backgroundColor: elem==='Sangue'?'#7f1d1d':elem==='Morte'?'#000':elem==='Conhecimento'?'#b45309':'#4c1d95', color: elem==='Morte'?'#d4d4d8':'#f4f4f5' }}
+                              className={`px-1.5 py-0.5 text-[0.55rem] font-bold uppercase transition-colors border border-zinc-700 ${
+                                elem === 'Sangue' ? 'text-red-500 bg-transparent' :
+                                elem === 'Morte' ? 'bg-black/50 text-white px-2' :
+                                elem === 'Conhecimento' ? 'text-yellow-500 bg-transparent' :
+                                'text-purple-500 bg-transparent'
+                              } ${getElementoButtonHoverClass(elem)}`}
                             >
                               {elem}
                             </button>

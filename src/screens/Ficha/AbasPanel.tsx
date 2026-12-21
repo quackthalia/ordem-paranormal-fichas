@@ -1486,38 +1486,55 @@ const AbasPanelInner: React.FC = () => {
                 placeholder="Filtrar habilidades..."
                 className="flex-1 min-w-[140px] border-b border-zinc-700/90 bg-transparent py-2 text-zinc-100 outline-none placeholder:text-zinc-500 transition-colors focus:border-green-500"
               />
-              <div className="flex items-center gap-1.5 shrink-0">
-                <span className="text-[0.65rem] font-bold uppercase tracking-wider text-zinc-400">Tipo:</span>
-                <CustomSelect
-                  value={filtroTipoHabilidade}
-                  onChange={setFiltroTipoHabilidade}
-                  wrapperClassName="w-[118px] shrink-0"
-                  align="center"
-                  unstyled={true}
-                  className={`h-7 border px-2.5 text-[11px] font-bold leading-none transition ${
-                    filtroTipoHabilidade !== 'todas'
-                      ? 'border-green-400 bg-green-950/40 text-green-300'
-                      : 'border-green-500/80 bg-[#090a0b] text-zinc-200 hover:border-green-400'
-                  }`}
-                  options={[
-                    { value: 'todas', label: 'Todos' },
-                    { value: 'classe', label: 'Classe' },
-                    { value: 'origem', label: 'Origem' },
-                    { value: 'trilha', label: 'Trilha' },
-                    { value: 'utilidade', label: 'Utilidade' },
-                    { value: 'combate', label: 'Combate' },
-                    { value: 'gerais', label: 'Geral' },
-                    { value: 'paranormais', label: 'Paranormais' },
-                  ]}
-                />
+              <div className="flex items-center gap-2 shrink-0">
+                <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-zinc-300">Tipo:</span>
+                <div className="relative inline-flex">
+                  <div
+                    aria-hidden="true"
+                    className="iris-retro-plate pointer-events-none absolute inset-0 translate-x-[2.5px] translate-y-[2.5px] opacity-80"
+                  />
+                  <CustomSelect
+                    value={filtroTipoHabilidade}
+                    onChange={setFiltroTipoHabilidade}
+                    wrapperClassName="relative z-10 w-[118px] shrink-0"
+                    align="center"
+                    unstyled={true}
+                    className={`h-7 border-[1.5px] px-2.5 font-mono text-[11px] font-bold leading-none transition ${
+                      filtroTipoHabilidade !== 'todas'
+                        ? 'border-white bg-[#060b07] text-green-300'
+                        : 'border-white/90 bg-[#060b07] text-white hover:border-green-300'
+                    }`}
+                    options={[
+                      { value: 'todas', label: 'Todos' },
+                      { value: 'classe', label: 'Classe' },
+                      { value: 'origem', label: 'Origem' },
+                      { value: 'trilha', label: 'Trilha' },
+                      { value: 'utilidade', label: 'Utilidade' },
+                      { value: 'combate', label: 'Combate' },
+                      { value: 'gerais', label: 'Geral' },
+                      { value: 'paranormais', label: 'Paranormais' },
+                    ]}
+                  />
+                </div>
               </div>
-              <button onClick={() => setModalExtraAberto(true)} className="h-7 inline-flex items-center whitespace-nowrap border border-green-500 bg-green-500 px-2.5 text-[11px] font-extrabold uppercase tracking-wider leading-none text-zinc-950 transition hover:border-green-400 hover:bg-green-400">+ Adicionar</button>
+              <div className="relative inline-flex shrink-0 transition-transform duration-150 hover:-translate-x-[1px] hover:-translate-y-[1px]">
+                <div
+                  aria-hidden="true"
+                  className="iris-retro-plate pointer-events-none absolute inset-0 translate-x-[2.5px] translate-y-[2.5px]"
+                />
+                <button
+                  onClick={() => setModalExtraAberto(true)}
+                  className="relative z-10 h-7 inline-flex items-center whitespace-nowrap border-[1.5px] border-white bg-green-500 px-3 font-mono text-[11px] font-black uppercase tracking-wider leading-none text-zinc-950 transition hover:bg-green-400 cursor-pointer"
+                >
+                  + Adicionar
+                </button>
+              </div>
             </div>
 
             <div className="flex flex-1 flex-col gap-0 overflow-y-auto pr-1 min-h-0 custom-scrollbar">
               {ordemCategorias
                 .filter(cat => filtroTipoHabilidade === 'todas' || cat === filtroTipoHabilidade)
-                .map(categoria => {
+                .map((categoria, catIdx) => {
                 const itensDaCategoria = habilidadesFiltradas.filter(h => h.categoria === categoria);
                 if (itensDaCategoria.length === 0) return null;
 
@@ -1542,14 +1559,33 @@ const AbasPanelInner: React.FC = () => {
                   });
                 }
 
+                const tabVariant = catIdx % 2 === 0 ? 'status-tab-rough-1' : 'status-tab-rough-2';
+
                 return (
                   <div key={categoria} className="mb-5">
-                    <div className="mb-2.5 flex items-center gap-2">
-                      <span className="font-mono text-xs font-bold text-green-400 leading-none select-none shrink-0" aria-hidden="true">&gt;</span>
-                      <span className="font-display text-[11.5px] uppercase tracking-[0.16em] text-white translate-y-[1px] shrink-0">
-                        {rotuloCategoria[categoria]}
-                      </span>
-                      <div className="h-[2px] flex-1 bg-gradient-to-r from-green-500/75 via-green-800/40 to-transparent" />
+                    <div className="mb-3 flex items-end">
+                      <div className="relative shrink-0">
+                        <div
+                          aria-hidden="true"
+                          className={`${tabVariant} iris-retro-plate pointer-events-none absolute inset-0 translate-x-[3px] translate-y-[3px]`}
+                        />
+                        <div className={`${tabVariant} relative z-10 bg-white pl-3 pr-6 pt-1 pb-[3px] select-none flex items-center`}>
+                          <span className="block translate-y-[1.5px] font-display text-[11px] font-bold uppercase tracking-[0.14em] text-zinc-950 leading-tight">
+                            {rotuloCategoria[categoria]}
+                          </span>
+                        </div>
+                      </div>
+                      <div className="ml-1 flex items-end gap-1 pb-[1px] select-none pointer-events-none shrink-0" aria-hidden="true">
+                        <span
+                          className="block h-[18px] w-[13px] iris-retro-plate"
+                          style={{ clipPath: 'polygon(0 0, 58% 0, 100% 100%, 42% 100%)' }}
+                        />
+                        <span
+                          className="block h-[13px] w-[9px] iris-retro-plate-soft"
+                          style={{ clipPath: 'polygon(0 0, 58% 0, 100% 100%, 42% 100%)' }}
+                        />
+                      </div>
+                      <div className="ml-2 mb-[2px] h-[2px] flex-1 bg-gradient-to-r from-green-500/75 via-green-800/40 to-transparent" />
                     </div>
 
                     <div className="flex flex-col gap-2.5">

@@ -492,14 +492,14 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
                   }`}
                 >
                   <div
-                    className={`h-full w-full combat-card-inner border-l-[3px] border-l-green-500/85 transition-colors duration-200 ${
+                    className={`h-full w-full combat-card-inner transition-colors duration-200 ${
                       estaExpandido
                         ? 'bg-[#0c120e]'
                         : 'bg-[#090c0a] group-hover:bg-[#0c120e]'
                     }`}
                   />
                 </div>
-                <div className="relative z-10 flex flex-col p-3.5 pl-4">
+                <div className="relative z-10 flex flex-col p-3.5">
                 <div
                   onClick={() => toggleExpandir(codigo)}
                   className="flex cursor-pointer items-center justify-between gap-3 transition"
@@ -640,14 +640,14 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
                   }`}
                 >
                   <div
-                    className={`h-full w-full combat-card-inner border-l-[3px] border-l-green-500/85 transition-colors duration-200 ${
+                    className={`h-full w-full combat-card-inner transition-colors duration-200 ${
                       estaExpandido
                         ? 'bg-[#0c120e]'
                         : 'bg-[#090c0a] group-hover:bg-[#0c120e]'
                     }`}
                   />
                 </div>
-                <div className={`relative z-10 flex flex-1 flex-col p-3.5 pl-4 overflow-hidden ${estaExpandido ? 'max-h-[3000px]' : 'max-h-[168px]'}`}>
+                <div className="relative z-10 flex flex-1 flex-col p-3.5 overflow-hidden">
                 <div
                   className="flex items-start justify-between gap-3 mb-2"
                 >

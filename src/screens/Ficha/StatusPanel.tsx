@@ -692,10 +692,10 @@ function BarraStatus({
                     type="button"
                     onClick={() => aplicarAjuste(-1)}
                     disabled={!temValorValido}
-                    className={`flex h-6 w-6 items-center justify-center border-r border-white/25 text-sm font-black transition select-none ${
+                    className={`flex h-6 w-7 items-center justify-center border-r border-white/50 text-base font-black leading-none transition select-none ${
                       temValorValido
-                        ? 'bg-red-600/30 text-red-300 hover:bg-red-500 hover:text-white cursor-pointer'
-                        : 'text-red-400/60 cursor-not-allowed'
+                        ? 'bg-red-600 text-white hover:bg-red-500 cursor-pointer'
+                        : 'bg-red-950/90 text-red-300 cursor-not-allowed'
                     }`}
                     title="Reduzir (ou tecla -)"
                   >
@@ -720,10 +720,10 @@ function BarraStatus({
                     type="button"
                     onClick={() => aplicarAjuste(1)}
                     disabled={!temValorValido}
-                    className={`flex h-6 w-6 items-center justify-center border-l border-white/25 text-sm font-black transition select-none ${
+                    className={`flex h-6 w-7 items-center justify-center border-l border-white/50 text-base font-black leading-none transition select-none ${
                       temValorValido
-                        ? 'bg-green-600/35 text-green-300 hover:bg-green-500 hover:text-zinc-950 cursor-pointer'
-                        : 'text-green-400/60 cursor-not-allowed'
+                        ? 'bg-green-500 text-zinc-950 hover:bg-green-400 cursor-pointer'
+                        : 'bg-green-950/90 text-green-300 cursor-not-allowed'
                     }`}
                     title="Adicionar (ou tecla +)"
                   >

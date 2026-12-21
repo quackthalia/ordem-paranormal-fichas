@@ -1534,7 +1534,7 @@ const AbasPanelInner: React.FC = () => {
             <div className="flex flex-1 flex-col gap-0 overflow-y-auto pr-1 min-h-0 custom-scrollbar">
               {ordemCategorias
                 .filter(cat => filtroTipoHabilidade === 'todas' || cat === filtroTipoHabilidade)
-                .map((categoria, catIdx) => {
+                .map(categoria => {
                 const itensDaCategoria = habilidadesFiltradas.filter(h => h.categoria === categoria);
                 if (itensDaCategoria.length === 0) return null;
 
@@ -1559,33 +1559,27 @@ const AbasPanelInner: React.FC = () => {
                   });
                 }
 
-                const tabVariant = catIdx % 2 === 0 ? 'status-tab-rough-1' : 'status-tab-rough-2';
-
                 return (
                   <div key={categoria} className="mb-5">
-                    <div className="mb-3 flex items-end">
-                      <div className="relative shrink-0">
-                        <div
-                          aria-hidden="true"
-                          className={`${tabVariant} iris-retro-plate pointer-events-none absolute inset-0 translate-x-[3px] translate-y-[3px]`}
-                        />
-                        <div className={`${tabVariant} relative z-10 bg-white pl-3 pr-6 pt-1 pb-[3px] select-none flex items-center`}>
-                          <span className="block translate-y-[1.5px] font-display text-[11px] font-bold uppercase tracking-[0.14em] text-zinc-950 leading-tight">
-                            {rotuloCategoria[categoria]}
-                          </span>
-                        </div>
-                      </div>
-                      <div className="ml-1 flex items-end gap-1 pb-[1px] select-none pointer-events-none shrink-0" aria-hidden="true">
+                    <div className="mb-2.5 flex items-center gap-2">
+                      {/* Barra dupla diagonal verde CRT (assinatura visual Persona × Fósforo Verde sem poluir com tag branca) */}
+                      <div className="flex items-end gap-[3px] shrink-0 select-none pointer-events-none" aria-hidden="true">
                         <span
-                          className="block h-[18px] w-[13px] iris-retro-plate"
-                          style={{ clipPath: 'polygon(0 0, 58% 0, 100% 100%, 42% 100%)' }}
+                          className="block h-[14px] w-[8px] iris-retro-plate"
+                          style={{ clipPath: 'polygon(30% 0, 100% 0, 70% 100%, 0 100%)' }}
                         />
                         <span
-                          className="block h-[13px] w-[9px] iris-retro-plate-soft"
-                          style={{ clipPath: 'polygon(0 0, 58% 0, 100% 100%, 42% 100%)' }}
+                          className="block h-[10px] w-[5px] iris-retro-plate-soft"
+                          style={{ clipPath: 'polygon(30% 0, 100% 0, 70% 100%, 0 100%)' }}
                         />
                       </div>
-                      <div className="ml-2 mb-[2px] h-[2px] flex-1 bg-gradient-to-r from-green-500/75 via-green-800/40 to-transparent" />
+                      <span className="font-display text-[12px] font-bold uppercase tracking-[0.18em] text-white translate-y-[1px] shrink-0">
+                        {rotuloCategoria[categoria]}
+                      </span>
+                      <span className="font-mono text-[10px] font-bold text-green-400/80 tabular-nums shrink-0">
+                        [{itensDaCategoria.length}]
+                      </span>
+                      <div className="h-[2px] flex-1 bg-gradient-to-r from-green-500/75 via-green-800/35 to-transparent" />
                     </div>
 
                     <div className="flex flex-col gap-2.5">

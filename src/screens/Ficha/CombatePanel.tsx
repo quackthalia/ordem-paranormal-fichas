@@ -685,35 +685,59 @@ const ArmaCombateCard: React.FC<ArmaCombateCardProps> = React.memo(({ armaInv, e
             )}
             
             {(arma['Improvisada?'] || modsAtivas.some((m: any) => m?.Nome_Modif?.trim().toLowerCase() === 'apocalíptica' || m?.Nome_Modif?.trim().toLowerCase() === 'apocaliptica')) && (
-                <span className="relative group/imp cursor-help">
+                <span className="relative group/imp inline-flex items-center cursor-help shrink-0">
                   <span className="text-sm text-orange-400">🔨</span>
-                  <span className="absolute left-full top-0 -mt-1 ml-2 opacity-0 invisible group-hover/imp:opacity-100 group-hover/imp:visible transition-all duration-300 group-hover/imp:delay-500 delay-0 w-52 p-2 bg-[#080d0a] border border-green-900/80 text-xs text-zinc-200 z-50 text-center shadow-lg pointer-events-none">
-                    Arma improvisada: Sofre -1d20 em testes de ataque com essa arma.
-                  </span>
+                  <div className="pointer-events-none absolute left-full top-1/2 z-50 ml-2 w-56 -translate-y-1/2 whitespace-normal font-sans font-normal opacity-0 invisible transition-all duration-200 delay-0 group-hover/imp:opacity-100 group-hover/imp:visible group-hover/imp:delay-300">
+                    <div className="border border-green-500/45 bg-[#060b07]/95 p-3 text-left text-xs leading-relaxed text-zinc-300 shadow-[0_0_20px_rgba(0,0,0,0.85)] backdrop-blur-md">
+                      <p className="mb-1 font-mono font-bold uppercase tracking-wider text-green-400 text-[0.65rem]">
+                        Arma Improvisada
+                      </p>
+                      <p>Sofre -1d20 em testes de ataque com essa arma.</p>
+                    </div>
+                    <div className="absolute top-1/2 -left-1.5 h-3 w-3 -translate-y-1/2 rotate-45 border-b border-l border-green-500/45 bg-[#060b07]" />
+                  </div>
                 </span>
               )}
               {arma['Agil?'] && (
-              <span className="relative group/agil cursor-help">
+              <span className="relative group/agil inline-flex items-center cursor-help shrink-0">
                 <Zap color="#facc15" className="h-3.5 w-3.5 text-yellow-400 inline-block align-middle -translate-y-[1.5px] shrink-0" strokeWidth={2.2} />
-                <span className="absolute left-full top-0 -mt-1 ml-2 opacity-0 invisible group-hover/agil:opacity-100 group-hover/agil:visible transition-all duration-300 group-hover/agil:delay-500 delay-0 w-52 p-2 bg-[#080d0a] border border-green-900/80 text-xs text-zinc-200 z-50 text-center shadow-lg pointer-events-none">
-                  Permite que você aplique sua Agilidade em vez de sua Força em testes de ataque e rolagens de dano.
-                </span>
+                <div className="pointer-events-none absolute left-full top-1/2 z-50 ml-2 w-56 -translate-y-1/2 whitespace-normal font-sans font-normal opacity-0 invisible transition-all duration-200 delay-0 group-hover/agil:opacity-100 group-hover/agil:visible group-hover/agil:delay-300">
+                  <div className="border border-green-500/45 bg-[#060b07]/95 p-3 text-left text-xs leading-relaxed text-zinc-300 shadow-[0_0_20px_rgba(0,0,0,0.85)] backdrop-blur-md">
+                    <p className="mb-1 font-mono font-bold uppercase tracking-wider text-green-400 text-[0.65rem]">
+                      Ágil
+                    </p>
+                    <p>Permite que você aplique sua Agilidade em vez de sua Força em testes de ataque e rolagens de dano.</p>
+                  </div>
+                  <div className="absolute top-1/2 -left-1.5 h-3 w-3 -translate-y-1/2 rotate-45 border-b border-l border-green-500/45 bg-[#060b07]" />
+                </div>
               </span>
             )}
             {automatica && (
-              <span className="relative group/auto cursor-help">
+              <span className="relative group/auto inline-flex items-center cursor-help shrink-0">
                 <span className="text-sm text-blue-400">🔄</span>
-                <span className="absolute left-full top-0 -mt-1 ml-2 opacity-0 invisible group-hover/auto:opacity-100 group-hover/auto:visible transition-all duration-300 group-hover/auto:delay-500 delay-0 w-52 p-2 bg-[#080d0a] border border-green-900/80 text-xs text-zinc-200 z-50 text-center shadow-lg pointer-events-none">
-                  Pode disparar rajadas. Quando dispara uma rajada, você sofre -1d20 no teste de ataque, mas causa 1 dado de dano adicional do mesmo tipo.
-                </span>
+                <div className="pointer-events-none absolute left-full top-1/2 z-50 ml-2 w-56 -translate-y-1/2 whitespace-normal font-sans font-normal opacity-0 invisible transition-all duration-200 delay-0 group-hover/auto:opacity-100 group-hover/auto:visible group-hover/auto:delay-300">
+                  <div className="border border-green-500/45 bg-[#060b07]/95 p-3 text-left text-xs leading-relaxed text-zinc-300 shadow-[0_0_20px_rgba(0,0,0,0.85)] backdrop-blur-md">
+                    <p className="mb-1 font-mono font-bold uppercase tracking-wider text-green-400 text-[0.65rem]">
+                      Automática
+                    </p>
+                    <p>Pode disparar rajadas. Quando dispara uma rajada, você sofre -1d20 no teste de ataque, mas causa 1 dado de dano adicional do mesmo tipo.</p>
+                  </div>
+                  <div className="absolute top-1/2 -left-1.5 h-3 w-3 -translate-y-1/2 rotate-45 border-b border-l border-green-500/45 bg-[#060b07]" />
+                </div>
               </span>
             )}
             {!hasProficiencia && (
-              <span className="relative group/prof cursor-help">
+              <span className="relative group/prof inline-flex items-center cursor-help shrink-0">
                 <TriangleAlert color="#facc15" className="h-3.5 w-3.5 text-yellow-400 inline-block align-middle -translate-y-[1.5px] shrink-0" strokeWidth={2.2} />
-                <span className="absolute left-full top-0 -mt-1 ml-2 opacity-0 invisible group-hover/prof:opacity-100 group-hover/prof:visible transition-all duration-300 group-hover/prof:delay-500 delay-0 w-52 p-2 bg-[#080d0a] border border-green-900/80 text-xs text-zinc-200 z-50 text-center shadow-lg pointer-events-none">
-                  Você não possui proficiência com esta arma, recebendo -2d20 em testes de ataque com ela.
-                </span>
+                <div className="pointer-events-none absolute left-full top-1/2 z-50 ml-2 w-56 -translate-y-1/2 whitespace-normal font-sans font-normal opacity-0 invisible transition-all duration-200 delay-0 group-hover/prof:opacity-100 group-hover/prof:visible group-hover/prof:delay-300">
+                  <div className="border border-green-500/45 bg-[#060b07]/95 p-3 text-left text-xs leading-relaxed text-zinc-300 shadow-[0_0_20px_rgba(0,0,0,0.85)] backdrop-blur-md">
+                    <p className="mb-1 font-mono font-bold uppercase tracking-wider text-green-400 text-[0.65rem]">
+                      Sem Proficiência
+                    </p>
+                    <p>Você não possui proficiência com esta arma, recebendo -2d20 em testes de ataque com ela.</p>
+                  </div>
+                  <div className="absolute top-1/2 -left-1.5 h-3 w-3 -translate-y-1/2 rotate-45 border-b border-l border-green-500/45 bg-[#060b07]" />
+                </div>
               </span>
             )}
 

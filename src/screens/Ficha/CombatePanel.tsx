@@ -639,30 +639,21 @@ const ArmaCombateCard: React.FC<ArmaCombateCardProps> = React.memo(({ armaInv, e
   };
 
   return (
-    <div className="group/card relative flex flex-col transition-transform duration-150 hover:-translate-x-[1px] hover:-translate-y-[1px]">
-      {/* Placa de sombra verde CRT deslocada (estética Persona × Fósforo Verde) */}
+    <div className="group/card relative flex flex-col">
+      {/* Fundo e borda chanfrados em camada separada para não cortar tooltips/dropdowns */}
       <div
         aria-hidden="true"
-        className={`pointer-events-none absolute inset-0 combat-card-outer iris-retro-plate translate-x-[4px] translate-y-[4px] transition-opacity duration-200 ${
+        className={`pointer-events-none absolute inset-0 combat-card-outer p-[1px] transition-colors duration-200 ${
           estaExpandida
-            ? 'opacity-100'
-            : 'opacity-80 group-hover/card:opacity-100'
-        }`}
-      />
-      {/* Fundo e borda branca chanfrada em camada separada para não cortar tooltips/dropdowns */}
-      <div
-        aria-hidden="true"
-        className={`pointer-events-none absolute inset-0 combat-card-outer p-[2px] transition-colors duration-200 ${
-          estaExpandida
-            ? 'bg-white'
-            : 'bg-white/90 group-hover/card:bg-white'
+            ? 'bg-green-500/85'
+            : 'bg-green-800/80 group-hover/card:bg-green-500/75'
         }`}
       >
         <div
           className={`h-full w-full combat-card-inner transition-colors duration-200 ${
             estaExpandida
-              ? 'bg-[#080f0a]'
-              : 'bg-[#060b07] group-hover/card:bg-[#080f0a]'
+              ? 'bg-[#101113]'
+              : 'bg-[#090a0b] group-hover/card:bg-[#101113]'
           }`}
         />
       </div>
@@ -1174,14 +1165,20 @@ export const CombatePanel: React.FC = React.memo(() => {
   const renderWeaponList = (lista: ArmaInventario[], titulo: string, tabVariant: 'status-tab-rough-1' | 'status-tab-rough-2') => {
     if (lista.length === 0) return null;
     return (
-      <div className="flex flex-col gap-3.5 pr-1">
-        <div className="flex items-end mt-1 mb-0.5">
-          <div className={`${tabVariant} relative z-10 bg-white pl-3 pr-6 pt-1 pb-[3px] select-none flex items-center shrink-0`}>
-            <h3 className="block translate-y-[1.5px] font-display text-[11px] font-bold text-zinc-950 uppercase tracking-[0.14em] leading-tight">
-              {titulo}
-            </h3>
+      <div className="flex flex-col gap-2.5">
+        <div className="flex items-end mt-1 mb-1">
+          <div className="relative shrink-0">
+            <div
+              aria-hidden="true"
+              className={`${tabVariant} iris-retro-plate pointer-events-none absolute inset-0 translate-x-[3px] translate-y-[3px]`}
+            />
+            <div className={`${tabVariant} relative z-10 bg-white pl-3 pr-6 pt-1 pb-[3px] select-none flex items-center`}>
+              <h3 className="block translate-y-[1.5px] font-display text-[11px] font-bold text-zinc-950 uppercase tracking-[0.14em] leading-tight">
+                {titulo}
+              </h3>
+            </div>
           </div>
-          <div className="-ml-3 flex items-end gap-1 pb-[2px] select-none pointer-events-none shrink-0" aria-hidden="true">
+          <div className="-ml-2.5 flex items-end gap-1 pb-[1px] select-none pointer-events-none shrink-0" aria-hidden="true">
             <span
               className="block h-[18px] w-[13px] iris-retro-plate"
               style={{ clipPath: 'polygon(0 0, 58% 0, 100% 100%, 42% 100%)' }}

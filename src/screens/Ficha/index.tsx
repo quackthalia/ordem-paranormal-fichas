@@ -747,8 +747,8 @@ const AtributosFicha = React.memo(function AtributosFicha() {
               )}
             </div>
           </div>
-          <div className="status-tab-rough-2 -mt-5 translate-x-[1px] relative z-20 bg-white pl-4 pr-4.5 py-[1.5px] select-none flex items-center justify-center shadow-[2px_2px_0_#060a07]">
-            <span className="block translate-y-[1.5px] font-display text-[11px] font-bold uppercase tracking-[0.16em] text-zinc-950 leading-tight">
+          <div className="status-tag-hex -mt-4 -translate-x-[1px] relative z-20 bg-white px-3.5 py-[2px] select-none flex items-center justify-center">
+            <span className="block translate-y-[1px] font-display text-[11px] font-bold uppercase tracking-[0.16em] text-zinc-950 leading-tight">
               NEX
             </span>
           </div>
@@ -810,8 +810,8 @@ const AtributosFicha = React.memo(function AtributosFicha() {
                 />
               </div>
             </div>
-            <div className="status-tab-rough-mirror -mt-5 -translate-x-[3px] relative z-20 bg-white pl-5 pr-3.5 py-[1.5px] select-none flex items-center justify-center shadow-[2px_2px_0_#060a07]">
-              <span className="block translate-y-[1.5px] font-display text-[11px] font-bold uppercase tracking-[0.16em] text-zinc-950 leading-tight">
+            <div className="status-tag-hex -mt-4 -translate-x-[1px] relative z-20 bg-white px-3.5 py-[2px] select-none flex items-center justify-center">
+              <span className="block translate-y-[1px] font-display text-[11px] font-bold uppercase tracking-[0.16em] text-zinc-950 leading-tight">
                 NVL
               </span>
             </div>

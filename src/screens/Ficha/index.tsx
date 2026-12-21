@@ -467,11 +467,29 @@ export const FichaScreen: React.FC = () => {
             <div className="flex flex-1 md:flex-[0.92] xl:flex-[0.92] flex-col pb-10 min-w-0">
               <div className="iris-frame flex flex-1 flex-col px-3.5 xl:px-4 pt-2.5 pb-5 min-w-0">
                 <AtributosFicha />
-                <div className="my-4 border-t border-green-500/25" />
+
+                <div className="my-4 flex items-center gap-2 select-none" aria-hidden="true">
+                  <span className="font-mono text-[9.5px] font-bold uppercase tracking-[0.18em] text-green-500/75">
+                    // Status
+                  </span>
+                  <div className="h-px flex-1 bg-gradient-to-r from-green-500/45 via-green-900/40 to-transparent" />
+                </div>
                 <StatusPanel />
-                <div className="my-4 border-t border-green-500/25" />
+
+                <div className="my-4 flex items-center gap-2 select-none" aria-hidden="true">
+                  <span className="font-mono text-[9.5px] font-bold uppercase tracking-[0.18em] text-green-500/75">
+                    // Defesa
+                  </span>
+                  <div className="h-px flex-1 bg-gradient-to-r from-green-500/45 via-green-900/40 to-transparent" />
+                </div>
                 <DefesaPanel />
-                <div className="my-4 border-t border-green-500/25" />
+
+                <div className="my-4 flex items-center gap-2 select-none" aria-hidden="true">
+                  <span className="font-mono text-[9.5px] font-bold uppercase tracking-[0.18em] text-green-500/75">
+                    // Proteções
+                  </span>
+                  <div className="h-px flex-1 bg-gradient-to-r from-green-500/45 via-green-900/40 to-transparent" />
+                </div>
                 <ProtecoesPanel />
               </div>
             </div>
@@ -581,8 +599,7 @@ const AtributosFicha = React.memo(function AtributosFicha() {
 
   return (
     <div className="flex flex-col items-center w-full relative">
-      {/* Barra superior de Atributos: Engrenagem de Regras à esquerda | Módulos digitais NEX / NVL à direita */}
-      <div className="w-full mb-2 flex items-center justify-between gap-2 z-50 px-0.5 min-w-0">
+      <div className="w-full h-6 mb-2.5 flex items-center justify-between gap-2 z-50 px-0.5 min-w-0">
         <div className="flex items-center gap-1.5 2xl:gap-2 min-w-0">
           <button
             type="button"
@@ -655,18 +672,38 @@ const AtributosFicha = React.memo(function AtributosFicha() {
             )}
           </AnimatePresence>
         </div>
+      </div>
 
-        {/* Módulos digitais NEX e NVL */}
-        <div className="flex items-center gap-1.5 shrink-0 font-mono">
-          <div className="flex items-stretch border border-green-500/50 bg-[#050a06]">
-            <span className="flex items-center bg-green-500 px-1.5 text-[9.5px] font-black uppercase tracking-wider text-zinc-950 select-none">
-              NEX
-            </span>
-            <div className="flex items-center justify-center min-w-[42px] px-1.5 py-0.5">
+      <div className="relative w-full max-w-[328px] pt-6">
+        <div className="absolute top-0 -left-[3%] z-40 flex items-center gap-1.5">
+          <span className="font-display text-sm uppercase tracking-[0.12em] text-green-400 leading-none select-none phosphor-text">
+            NEX
+          </span>
+          <div className="relative isolate w-[46px] h-[50px] flex items-center justify-center group drop-shadow-[0_0_8px_rgba(17,212,88,0.28)]">
+            <img
+              src="/d20-hex.png"
+              alt="NEX"
+              className="pointer-events-none absolute inset-0 h-full w-full object-contain block transition group-hover:brightness-110"
+            />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 mix-blend-multiply bg-green-400"
+              style={{
+                maskImage: 'url(/d20-hex.png)',
+                WebkitMaskImage: 'url(/d20-hex.png)',
+                maskSize: 'contain',
+                WebkitMaskSize: 'contain',
+                maskRepeat: 'no-repeat',
+                WebkitMaskRepeat: 'no-repeat',
+                maskPosition: 'center',
+                WebkitMaskPosition: 'center',
+              }}
+            />
+            <div className="relative z-10 flex items-center justify-center w-full h-full">
               {regras['nex_experiencia'] ? (() => {
                 const nexExibido = nexDraft !== null ? nexDraft : String(nex);
                 return (
-                  <label className="flex items-center justify-center cursor-text">
+                  <label className="flex items-center justify-center w-full h-full cursor-text">
                     <input
                       type="text"
                       inputMode="numeric"
@@ -690,9 +727,9 @@ const AtributosFicha = React.memo(function AtributosFicha() {
                         setNexDraft(null);
                       }}
                       style={{ width: `${Math.max(1, nexExibido.length)}ch` }}
-                      className="bg-transparent p-0 text-center text-xs font-extrabold leading-none text-green-300 outline-none"
+                      className="bg-transparent p-0 text-center text-xs font-black leading-none !text-zinc-950 outline-none"
                     />
-                    <span className="text-[11px] font-bold leading-none text-green-400/80 select-none">%</span>
+                    <span className="text-xs font-black leading-none !text-zinc-950 select-none">%</span>
                   </label>
                 );
               })() : (
@@ -706,19 +743,37 @@ const AtributosFicha = React.memo(function AtributosFicha() {
                   minDropdownWidth={76}
                   hideIcon={true}
                   unstyled={true}
-                  wrapperClassName="w-full flex items-center justify-center"
-                  className="w-full text-center font-mono text-xs font-extrabold !text-green-300 hover:!text-green-200 cursor-pointer"
+                  wrapperClassName="w-full h-full flex items-center justify-center"
+                  className="w-full h-full text-center text-xs font-black !text-zinc-950 hover:!text-green-700 cursor-pointer"
                 />
               )}
             </div>
           </div>
+        </div>
 
-          {regras['nex_experiencia'] && (
-            <div className="flex items-stretch border border-green-500/50 bg-[#050a06]">
-              <span className="flex items-center bg-zinc-200 px-1.5 text-[9.5px] font-black uppercase tracking-wider text-zinc-950 select-none">
-                NVL
-              </span>
-              <div className="flex items-center justify-center min-w-[32px] px-1 py-0.5">
+        {regras['nex_experiencia'] && (
+          <div className="absolute top-0 -right-[3%] z-40 flex items-center gap-1.5">
+            <div className="relative isolate w-[46px] h-[50px] flex items-center justify-center group drop-shadow-[0_0_8px_rgba(17,212,88,0.28)]">
+              <img
+                src="/d20-hex.png"
+                alt="Nível"
+                className="pointer-events-none absolute inset-0 h-full w-full object-contain block -scale-x-100 transition group-hover:brightness-110"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 -scale-x-100 mix-blend-multiply bg-green-400"
+                style={{
+                  maskImage: 'url(/d20-hex.png)',
+                  WebkitMaskImage: 'url(/d20-hex.png)',
+                  maskSize: 'contain',
+                  WebkitMaskSize: 'contain',
+                  maskRepeat: 'no-repeat',
+                  WebkitMaskRepeat: 'no-repeat',
+                  maskPosition: 'center',
+                  WebkitMaskPosition: 'center',
+                }}
+              />
+              <div className="relative z-10 flex items-center justify-center w-full h-full">
                 <CustomSelect
                   value={(NIVEL_OPTIONS.includes(nivel) ? nivel : Math.max(1, nivel)).toString()}
                   onChange={(val) => {
@@ -729,18 +784,19 @@ const AtributosFicha = React.memo(function AtributosFicha() {
                   minDropdownWidth={68}
                   hideIcon={true}
                   unstyled={true}
-                  wrapperClassName="w-full flex items-center justify-center"
-                  className="w-full text-center font-mono text-xs font-extrabold !text-white hover:!text-green-300 cursor-pointer"
+                  wrapperClassName="w-full h-full flex items-center justify-center"
+                  className="w-full h-full text-center text-xs font-black !text-zinc-950 hover:!text-zinc-900 cursor-pointer"
                 />
               </div>
             </div>
-          )}
-        </div>
-      </div>
+            <span className="font-display text-sm uppercase tracking-[0.12em] text-green-400 leading-none select-none phosphor-text">
+              NVL
+            </span>
+          </div>
+        )}
 
-      <div className="relative w-full max-w-[300px]">
         <div className="relative w-full aspect-square">
-          <img src="/images/atributos-bg.png" alt="Atributos" className="w-full h-full object-contain pointer-events-none drop-shadow-[0_0_20px_rgba(17,212,88,0.08)]" />
+          <img src="/images/atributos-bg.png" alt="Atributos" className="w-full h-full object-contain pointer-events-none drop-shadow-[0_0_20px_rgba(255,255,255,0.05)]" />
           
           {renderAtributo('AGI', 'top-[16%] left-[50%] -translate-x-1/2 -translate-y-1/2')}
           {renderAtributo('INT', 'top-[36%] right-[19%] translate-x-1/2 -translate-y-1/2')}
@@ -940,103 +996,186 @@ const DefesaPanel = React.memo(function DefesaPanel() {
   const bonusDefesaRegra4 = qtdRegra4 > 0 ? qtdRegra4 * 2 : (regrasAutomaticasAtivas.has(4) ? 2 : 0);
 
   return (
-    <div className="flex flex-col border border-green-500/35 bg-[#050a06]">
-      {/* Grade tática de 3 células: DEFESA | BLOQUEIO | ESQUIVA */}
-      <div className="grid grid-cols-3 divide-x divide-green-900/70">
-        {/* DEFESA (destaque principal) */}
-        <div className="flex flex-col items-center justify-center bg-green-500/[0.08] px-2 py-2.5">
-          <span className="font-mono text-[9.5px] font-bold uppercase tracking-[0.16em] text-green-400 select-none">
-            Defesa
-          </span>
-          <span className="mt-0.5 font-mono text-2xl font-black leading-none text-white tabular-nums phosphor-text select-none">
+    <div className="relative">
+      <div className="flex items-end justify-between gap-2.5">
+      {/* DEFESA — ESCUDO + BLOCO CHANFRADO DA FÓRMULA + FAIXA BRANCA */}
+      <div className="relative flex flex-1 min-w-0 items-end group">
+        {/* Escudo sobreposto à esquerda alcançando do topo até o final do bloco */}
+        <div className="relative z-20 -mb-1 flex h-[76px] w-[66px] shrink-0 items-center justify-center drop-shadow-[0_0_8px_rgba(17,212,88,0.16)] transition-all duration-200 group-hover:drop-shadow-[0_0_12px_rgba(50,235,116,0.45)]">
+          <svg
+            viewBox="0 0 60 68"
+            className="pointer-events-none absolute inset-0 h-full w-full"
+            fill="none"
+          >
+            <path
+              d="M30 2 L56 10 L53.5 38 C51.5 51.5 41 60.5 30 65.5 C19 60.5 8.5 51.5 6.5 38 L4 10 Z"
+              fill="#060b07"
+              stroke="rgba(255,255,255,0.88)"
+              strokeWidth="2"
+              strokeLinejoin="miter"
+            />
+            <path
+              d="M30 7 L51 13.5 L49 37 C47.3 48.2 38.8 55.8 30 60 C21.2 55.8 12.7 48.2 11 37 L9 13.5 Z"
+              fill="none"
+              stroke="#11d458"
+              strokeOpacity="0.32"
+              strokeWidth="1"
+              strokeLinejoin="miter"
+            />
+          </svg>
+          <span className="relative z-10 -mt-1 font-mono text-2xl font-black text-white select-none transition-all duration-200 group-hover:text-green-300 group-hover:drop-shadow-[0_0_8px_rgba(50,235,116,0.65)]">
             {defesaTotal}
           </span>
         </div>
 
-        {/* BLOQUEIO */}
-        <div className="flex flex-col items-center justify-center px-2 py-2.5 transition-colors hover:bg-green-500/[0.05]">
-          <span className="font-mono text-[9.5px] font-bold uppercase tracking-[0.16em] text-zinc-400 select-none">
-            Bloqueio
-          </span>
-          <input
-            type="number"
-            onKeyDown={bloquearLetras}
-            value={bloqueio || ''}
-            placeholder="0"
-            onChange={e => { bloqueioOverride.current = true; setBloqueio(Math.max(0, Number(e.target.value))); }}
-            className="phosphor-focus mt-0.5 w-14 bg-transparent text-center font-mono text-xl font-black leading-none text-white tabular-nums outline-none"
-          />
-        </div>
-
-        {/* ESQUIVA */}
-        <div className="flex flex-col items-center justify-center px-2 py-2.5 transition-colors hover:bg-green-500/[0.05]">
-          <span className="font-mono text-[9.5px] font-bold uppercase tracking-[0.16em] text-zinc-400 select-none">
-            Esquiva
-          </span>
-          <input
-            type="number"
-            onKeyDown={bloquearLetras}
-            value={esquiva || ''}
-            placeholder="0"
-            onChange={e => { esquivaOverride.current = true; setEsquiva(Math.max(0, Number(e.target.value))); }}
-            className="phosphor-focus mt-0.5 w-14 bg-transparent text-center font-mono text-xl font-black leading-none text-white tabular-nums outline-none"
-          />
+        {/* Bloco chanfrado + aba branca DEFESA saindo atrás do escudo */}
+        <div className="relative -ml-9 flex flex-1 min-w-0 flex-col">
+          <div className="relative z-0 flex items-end">
+            <div className="status-tab-rough-1 -mb-[6px] bg-white pl-12 pr-8 pt-1 pb-[6px] select-none flex items-center">
+              <span className="block translate-y-[2px] font-display text-[13px] font-bold uppercase tracking-[0.15em] text-zinc-950 leading-tight">
+                Defesa
+              </span>
+            </div>
+          </div>
+          <div className="relative z-10 drop-shadow-[0_0_8px_rgba(17,212,88,0.14)]">
+            <div className="chamfer-bar-outer p-[1.5px] bg-white/80 flex">
+              <div className="chamfer-bar-inner flex flex-1 items-center gap-1 whitespace-nowrap bg-[#060a07] pl-9 pr-2 pt-3 pb-5 font-mono text-[11px] 2xl:text-xs text-zinc-200">
+                <span className="font-semibold text-zinc-300">= 10 + AGI +</span>
+                <div className="relative flex flex-col items-center">
+                  <input
+                    type="number"
+                    onKeyDown={bloquearLetras}
+                    value={defEquip || ''}
+                    placeholder="0"
+                    title="Defesa de equipamento"
+                    onChange={e => setDefEquip(Math.max(0, Number(e.target.value)))}
+                    className="phosphor-focus w-6 2xl:w-7 border-b border-green-500/50 bg-transparent text-center font-mono font-bold text-white outline-none transition focus:border-green-400"
+                  />
+                  <span className="absolute top-full font-mono text-[8px] uppercase tracking-wider text-green-500/70 mt-0.5">Equip.</span>
+                </div>
+                <span className="font-semibold text-zinc-300">+</span>
+                <div className="relative flex flex-col items-center">
+                  <input
+                    type="number"
+                    onKeyDown={bloquearLetras}
+                    value={(() => {
+                      const defOutrosBonusRegra = bonusDefesaRegra4 + (regrasAutomaticasAtivas.has(12) ? 2 : 0) + (regrasAutomaticasAtivas.has(136) ? 3 : 0) + (defOutrosBonusRegra72 || 0) + (defOutrosBonusRegra107 || 0);
+                      const temProtecaoPesada = protecoesHook?.protecoesInventario.some(p => p.equipado && p.protecao.Proficiencia?.toLowerCase().includes('pesada')) || bonusVestimentas?.temProtecaoPesada || false;
+                      const bonusRegra21 = (regrasAutomaticasAtivas.has(21) && temProtecaoPesada) ? 2 : 0;
+                      const temProtecaoLeve = protecoesHook?.protecoesInventario.some(p => p.equipado && p.protecao.Proficiencia?.toLowerCase().includes('leve')) || bonusVestimentas?.temProtecaoLeve || false;
+                      const bonusRegra25 = (regrasAutomaticasAtivas.has(25) && temProtecaoLeve) ? 2 : 0;
+                      const isMachucado = status.pvAtual !== null && status.pvMax > 0 && status.pvAtual <= Math.floor(status.pvMax / 2);
+                      const temInquebravel = trilhasHook.trilhaSelecionada?.Codigo_Trilha === 5 && (regras['nex_experiencia'] ? (nivel >= 20) : (nex >= 99));
+                      const bonusTrilha5 = (temInquebravel && isMachucado) ? 5 : 0;
+                      const bonusDefesa34 = bonusDefesaTrilha34 || 0;
+                      const bonusVamp = defOutrosBonusVampiro || 0;
+                      return defOutros + defOutrosBonusRegra + bonusRegra21 + bonusRegra25 + bonusTrilha5 + bonusDefesa34 + bonusVamp + totalDefesaProtecoes + (bonusVestimentas?.defesa || 0) + (bonusMaldicoes?.defesa || 0) || '';
+                    })()}
+                    placeholder="0"
+                    title="Outros bônus de defesa"
+                    onChange={e => {
+                      const valDigitado = Math.max(0, Number(e.target.value));
+                      const defOutrosBonusRegra = bonusDefesaRegra4 + (regrasAutomaticasAtivas.has(12) ? 2 : 0) + (regrasAutomaticasAtivas.has(136) ? 3 : 0) + (defOutrosBonusRegra72 || 0) + (defOutrosBonusRegra107 || 0);
+                      const temProtecaoPesada = protecoesHook?.protecoesInventario.some(p => p.equipado && p.protecao.Proficiencia?.toLowerCase().includes('pesada')) || bonusVestimentas?.temProtecaoPesada || false;
+                      const bonusRegra21 = (regrasAutomaticasAtivas.has(21) && temProtecaoPesada) ? 2 : 0;
+                      const temProtecaoLeve = protecoesHook?.protecoesInventario.some(p => p.equipado && p.protecao.Proficiencia?.toLowerCase().includes('leve')) || bonusVestimentas?.temProtecaoLeve || false;
+                      const bonusRegra25 = (regrasAutomaticasAtivas.has(25) && temProtecaoLeve) ? 2 : 0;
+                      const isMachucado = status.pvAtual !== null && status.pvMax > 0 && status.pvAtual <= Math.floor(status.pvMax / 2);
+                      const temInquebravel = trilhasHook.trilhaSelecionada?.Codigo_Trilha === 5 && (regras['nex_experiencia'] ? (nivel >= 20) : (nex >= 99));
+                      const bonusTrilha5 = (temInquebravel && isMachucado) ? 5 : 0;
+                      const bonusDefesa34 = bonusDefesaTrilha34 || 0;
+                      const bonusVamp = defOutrosBonusVampiro || 0;
+                      setDefOutros(Math.max(0, valDigitado - defOutrosBonusRegra - bonusRegra21 - bonusRegra25 - bonusTrilha5 - bonusDefesa34 - bonusVamp - totalDefesaProtecoes - (bonusVestimentas?.defesa || 0) - (bonusMaldicoes?.defesa || 0)));
+                    }}
+                    className="phosphor-focus w-7 border-b border-green-500/50 bg-transparent text-center font-mono font-bold text-white outline-none transition focus:border-green-400"
+                  />
+                  <span className="absolute top-full font-mono text-[8px] uppercase tracking-wider text-green-500/70 mt-0.5">Outros</span>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
-      {/* Fórmula integrada no rodapé do módulo */}
-      <div className="flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1 border-t border-green-900/70 bg-[#070e09] px-2.5 py-2 font-mono text-[11px] text-zinc-300">
-        <span className="text-zinc-400 select-none">10 + AGI +</span>
-        <label className="inline-flex items-baseline gap-1">
-          <input
-            type="number"
-            onKeyDown={bloquearLetras}
-            value={defEquip || ''}
-            placeholder="0"
-            title="Defesa de equipamento"
-            onChange={e => setDefEquip(Math.max(0, Number(e.target.value)))}
-            className="phosphor-focus w-7 border-b border-green-500/55 bg-transparent text-center font-mono text-xs font-bold text-white outline-none transition focus:border-green-400"
-          />
-          <span className="text-[9px] uppercase tracking-wider text-green-500/75 select-none">Eq</span>
-        </label>
-        <span className="text-zinc-500 select-none">+</span>
-        <label className="inline-flex items-baseline gap-1">
-          <input
-            type="number"
-            onKeyDown={bloquearLetras}
-            value={(() => {
-              const defOutrosBonusRegra = bonusDefesaRegra4 + (regrasAutomaticasAtivas.has(12) ? 2 : 0) + (regrasAutomaticasAtivas.has(136) ? 3 : 0) + (defOutrosBonusRegra72 || 0) + (defOutrosBonusRegra107 || 0);
-              const temProtecaoPesada = protecoesHook?.protecoesInventario.some(p => p.equipado && p.protecao.Proficiencia?.toLowerCase().includes('pesada')) || bonusVestimentas?.temProtecaoPesada || false;
-              const bonusRegra21 = (regrasAutomaticasAtivas.has(21) && temProtecaoPesada) ? 2 : 0;
-              const temProtecaoLeve = protecoesHook?.protecoesInventario.some(p => p.equipado && p.protecao.Proficiencia?.toLowerCase().includes('leve')) || bonusVestimentas?.temProtecaoLeve || false;
-              const bonusRegra25 = (regrasAutomaticasAtivas.has(25) && temProtecaoLeve) ? 2 : 0;
-              const isMachucado = status.pvAtual !== null && status.pvMax > 0 && status.pvAtual <= Math.floor(status.pvMax / 2);
-              const temInquebravel = trilhasHook.trilhaSelecionada?.Codigo_Trilha === 5 && (regras['nex_experiencia'] ? (nivel >= 20) : (nex >= 99));
-              const bonusTrilha5 = (temInquebravel && isMachucado) ? 5 : 0;
-              const bonusDefesa34 = bonusDefesaTrilha34 || 0;
-              const bonusVamp = defOutrosBonusVampiro || 0;
-              return defOutros + defOutrosBonusRegra + bonusRegra21 + bonusRegra25 + bonusTrilha5 + bonusDefesa34 + bonusVamp + totalDefesaProtecoes + (bonusVestimentas?.defesa || 0) + (bonusMaldicoes?.defesa || 0) || '';
-            })()}
-            placeholder="0"
-            title="Outros bônus de defesa"
-            onChange={e => {
-              const valDigitado = Math.max(0, Number(e.target.value));
-              const defOutrosBonusRegra = bonusDefesaRegra4 + (regrasAutomaticasAtivas.has(12) ? 2 : 0) + (regrasAutomaticasAtivas.has(136) ? 3 : 0) + (defOutrosBonusRegra72 || 0) + (defOutrosBonusRegra107 || 0);
-              const temProtecaoPesada = protecoesHook?.protecoesInventario.some(p => p.equipado && p.protecao.Proficiencia?.toLowerCase().includes('pesada')) || bonusVestimentas?.temProtecaoPesada || false;
-              const bonusRegra21 = (regrasAutomaticasAtivas.has(21) && temProtecaoPesada) ? 2 : 0;
-              const temProtecaoLeve = protecoesHook?.protecoesInventario.some(p => p.equipado && p.protecao.Proficiencia?.toLowerCase().includes('leve')) || bonusVestimentas?.temProtecaoLeve || false;
-              const bonusRegra25 = (regrasAutomaticasAtivas.has(25) && temProtecaoLeve) ? 2 : 0;
-              const isMachucado = status.pvAtual !== null && status.pvMax > 0 && status.pvAtual <= Math.floor(status.pvMax / 2);
-              const temInquebravel = trilhasHook.trilhaSelecionada?.Codigo_Trilha === 5 && (regras['nex_experiencia'] ? (nivel >= 20) : (nex >= 99));
-              const bonusTrilha5 = (temInquebravel && isMachucado) ? 5 : 0;
-              const bonusDefesa34 = bonusDefesaTrilha34 || 0;
-              const bonusVamp = defOutrosBonusVampiro || 0;
-              setDefOutros(Math.max(0, valDigitado - defOutrosBonusRegra - bonusRegra21 - bonusRegra25 - bonusTrilha5 - bonusDefesa34 - bonusVamp - totalDefesaProtecoes - (bonusVestimentas?.defesa || 0) - (bonusMaldicoes?.defesa || 0)));
-            }}
-            className="phosphor-focus w-7 border-b border-green-500/55 bg-transparent text-center font-mono text-xs font-bold text-white outline-none transition focus:border-green-400"
-          />
-          <span className="text-[9px] uppercase tracking-wider text-green-500/75 select-none">Out</span>
-        </label>
+      {/* BLOQUEIO E ESQUIVA — BEM PRÓXIMOS ENTRE SI */}
+      <div className="flex shrink-0 items-end gap-1.5">
+        {/* BLOQUEIO — OCTÓGONO */}
+        <div className="flex flex-col items-center group">
+          <div className="relative flex h-[58px] w-[58px] items-center justify-center drop-shadow-[0_0_8px_rgba(17,212,88,0.14)] transition-all duration-200 group-hover:drop-shadow-[0_0_12px_rgba(50,235,116,0.45)]">
+            <svg
+              viewBox="0 0 48 48"
+              className="pointer-events-none absolute inset-0 h-full w-full"
+              fill="none"
+            >
+              <polygon
+                points="14,2 34,2 46,14 46,34 34,46 14,46 2,34 2,14"
+                fill="#060b07"
+                stroke="rgba(255,255,255,0.88)"
+                strokeWidth="2"
+              />
+              <polygon
+                points="16,6 32,6 42,16 42,32 32,42 16,42 6,32 6,16"
+                fill="none"
+                stroke="#11d458"
+                strokeOpacity="0.32"
+                strokeWidth="1"
+              />
+            </svg>
+            <input
+              type="number"
+              onKeyDown={bloquearLetras}
+              value={bloqueio || ''}
+              placeholder="0"
+              onChange={e => { bloqueioOverride.current = true; setBloqueio(Math.max(0, Number(e.target.value))); }}
+              className="phosphor-focus relative z-10 w-12 bg-transparent text-center font-mono text-xl font-black text-white outline-none"
+            />
+          </div>
+          <div className="status-tab-rough-2 -mt-2.5 ml-1.5 relative z-20 bg-white pl-2 pr-4 py-[2px] select-none flex items-center">
+            <span className="block translate-y-[2px] font-display text-[11px] font-bold uppercase tracking-wider text-zinc-950 leading-tight">
+              Bloqueio
+            </span>
+          </div>
+        </div>
+
+        {/* ESQUIVA — PARALELOGRAMO */}
+        <div className="flex flex-col items-center group">
+          <div className="relative flex h-[58px] w-[64px] items-center justify-center drop-shadow-[0_0_8px_rgba(17,212,88,0.14)] transition-all duration-200 group-hover:drop-shadow-[0_0_12px_rgba(50,235,116,0.45)]">
+            <svg
+              viewBox="0 0 54 48"
+              preserveAspectRatio="none"
+              className="pointer-events-none absolute inset-0 h-full w-full"
+              fill="none"
+            >
+              <polygon
+                points="11,2 53,2 43,46 1,46"
+                fill="#060b07"
+                stroke="rgba(255,255,255,0.88)"
+                strokeWidth="2"
+              />
+              <polygon
+                points="14,6 48.5,6 40,42 5.5,42"
+                fill="none"
+                stroke="#11d458"
+                strokeOpacity="0.32"
+                strokeWidth="1"
+              />
+            </svg>
+            <input
+              type="number"
+              onKeyDown={bloquearLetras}
+              value={esquiva || ''}
+              placeholder="0"
+              onChange={e => { esquivaOverride.current = true; setEsquiva(Math.max(0, Number(e.target.value))); }}
+              className="phosphor-focus relative z-10 w-12 bg-transparent text-center font-mono text-xl font-black text-white outline-none"
+            />
+          </div>
+          <div className="status-tab-rough-3 -mt-2.5 -translate-x-1 relative z-20 bg-white pl-2.5 pr-4 py-[2px] select-none flex items-center">
+            <span className="block translate-y-[2px] font-display text-[11px] font-bold uppercase tracking-wider text-zinc-950 leading-tight">
+              Esquiva
+            </span>
+          </div>
+        </div>
+      </div>
       </div>
     </div>
   );

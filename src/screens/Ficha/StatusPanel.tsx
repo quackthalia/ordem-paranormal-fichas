@@ -5,6 +5,61 @@ import { useRPG } from '../../context/RPGContext';
 import { NEX_OPTIONS, CORES_ELEMENTOS, obterElementoOpressor } from '../../utils/rpgRules';
 import { ModalAfinidade } from '../../components/ModalAfinidade';
 
+const AFINIDADE_THEMES: Record<string, {
+  points: string;
+  shadowPoints: string;
+  scanLight: string;
+  scanDark: string;
+  tint: string;
+  textAccent: string;
+}> = {
+  sangue: {
+    // Recorte visceral com presas/rasgos no topo e base
+    points: '4,6 28,6 35,2 43,7 79,7 87,2 94,6 118,6 114,21 118,36 92,36 85,40 77,35 45,35 37,40 30,36 4,36 8,21',
+    shadowPoints: '8,10 32,10 39,6 47,11 83,11 91,6 98,10 122,10 118,25 122,40 96,40 89,44 81,39 49,39 41,44 34,40 8,40 12,25',
+    scanLight: '#dc2626',
+    scanDark: '#5c0d0d',
+    tint: 'rgba(220, 38, 38, 0.22)',
+    textAccent: '#fca5a5',
+  },
+  morte: {
+    // Monólito ampulheta com cintura comprimida (distorção do tempo)
+    points: '2,4 118,4 109,21 118,38 2,38 11,21',
+    shadowPoints: '6,8 122,8 113,25 122,42 6,42 15,25',
+    scanLight: '#a1a1aa',
+    scanDark: '#27272a',
+    tint: 'rgba(161, 161, 170, 0.16)',
+    textAccent: '#e4e4e7',
+  },
+  conhecimento: {
+    // Tabuleta/sigilo arquitetônico com degraus geométricos precisos
+    points: '12,3 108,3 108,8 117,8 117,34 108,34 108,39 12,39 12,34 3,34 3,8 12,8',
+    shadowPoints: '16,7 112,7 112,12 121,12 121,38 112,38 112,43 16,43 16,38 7,38 7,12 16,12',
+    scanLight: '#eab308',
+    scanDark: '#6b4704',
+    tint: 'rgba(234, 179, 8, 0.18)',
+    textAccent: '#fde047',
+  },
+  energia: {
+    // Prisma caótico inclinado com corte elétrico/glitch nas laterais
+    points: '14,3 118,3 110,17 116,20 105,39 2,39 10,25 4,22',
+    shadowPoints: '18,7 122,7 114,21 120,24 109,43 6,43 14,29 8,26',
+    scanLight: '#a855f7',
+    scanDark: '#4c1d95',
+    tint: 'rgba(168, 85, 247, 0.22)',
+    textAccent: '#d8b4fe',
+  },
+};
+
+const AFINIDADE_FALLBACK = {
+  points: '10,3 110,3 118,21 110,39 10,39 2,21',
+  shadowPoints: '14,7 114,7 122,25 114,43 14,43 6,25',
+  scanLight: '#0ec452',
+  scanDark: '#065a24',
+  tint: 'rgba(17, 212, 88, 0.16)',
+  textAccent: '#86efac',
+};
+
 export const StatusPanel: React.FC = React.memo(() => {
   const {
     status,
@@ -168,51 +223,90 @@ export const StatusPanel: React.FC = React.memo(() => {
           </div>
         )}
 
-        {/* AFINIDADE */}
-        {afinidadeAtiva && afinidadeEscolhida && (
-          <div className="flex flex-col items-center gap-1.5">
-            <div 
-              className="group relative flex h-9 cursor-help items-center justify-center border px-3 font-mono text-xs font-bold uppercase tracking-wider text-zinc-100 transition"
-              style={{
-                borderColor: CORES_ELEMENTOS[afinidadeEscolhida.toLowerCase()] || '#888',
-                backgroundColor: `${CORES_ELEMENTOS[afinidadeEscolhida.toLowerCase()] || '#888'}38`,
-                color: '#ffffff'
-              }}
-            >
-              {afinidadeEscolhida}
-              <button 
-                className="absolute -right-2 -top-2 flex h-5 w-5 items-center justify-center border border-green-500/60 bg-[#060b07] text-xs text-zinc-300 opacity-0 transition hover:bg-green-500 hover:text-zinc-950 group-hover:opacity-100 cursor-pointer"
-                onClick={(e) => { 
-                  e.stopPropagation(); 
-                  setAfinidadeEscolhida(null); 
-                  const nexElementais = [60, 75, 90];
-                  nexElementais.forEach(n => {
-                    const chave = n + 1000;
-                    if (poderesHook.poderesEscolhidos[chave]) {
-                      poderesHook.removerPoder(chave);
-                    }
-                  });
-                }}
-                title="Trocar Afinidade"
-              >
-                &#8634;
-              </button>
-              {/* TOOLTIP */}
-              <div className="pointer-events-none absolute left-1/2 top-full z-50 mt-2 w-72 -translate-x-1/2 border border-green-500/45 bg-[#060b07]/95 p-3 text-left font-sans text-xs font-normal text-zinc-300 opacity-0 shadow-[0_8px_24px_rgba(0,0,0,0.85)] backdrop-blur-md transition-opacity group-hover:opacity-100">
-                <div className="mb-2 border-b border-green-950/80 pb-2">
-                  <strong className="font-mono text-green-400">Você está conectado à entidade de {afinidadeEscolhida}</strong>
+        {/* AFINIDADE — FORMATO DINÂMICO POR ELEMENTO (PERSONA × CRT) */}
+        {afinidadeAtiva && afinidadeEscolhida && (() => {
+          const elKey = afinidadeEscolhida.toLowerCase();
+          const afTema = AFINIDADE_THEMES[elKey] || AFINIDADE_FALLBACK;
+          return (
+            <div className="group relative flex flex-col items-center">
+              <div className="relative flex h-[42px] min-w-[106px] cursor-help items-center justify-center px-5 transition-transform duration-150 group-hover:-translate-x-[1px] group-hover:-translate-y-[1px]">
+                <svg
+                  viewBox="0 0 124 46"
+                  preserveAspectRatio="none"
+                  className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
+                  fill="none"
+                >
+                  <defs>
+                    <pattern id={`iris-scan-afin-${elKey}`} width="4" height="3" patternUnits="userSpaceOnUse">
+                      <rect width="4" height="2" fill={afTema.scanLight} />
+                      <rect y="2" width="4" height="1" fill={afTema.scanDark} />
+                    </pattern>
+                  </defs>
+                  {/* Placa de sombra CRT na cor do elemento */}
+                  <polygon
+                    points={afTema.shadowPoints}
+                    fill={`url(#iris-scan-afin-${elKey})`}
+                  />
+                  {/* Corpo preto + tint sutil do elemento + contorno branco forte */}
+                  <polygon
+                    points={afTema.points}
+                    fill="#060b07"
+                  />
+                  <polygon
+                    points={afTema.points}
+                    fill={afTema.tint}
+                    stroke="#ffffff"
+                    strokeWidth="2.2"
+                    strokeLinejoin="miter"
+                  />
+                </svg>
+
+                <span className="relative z-10 -translate-x-[1px] -translate-y-[1px] font-mono text-[11px] font-black uppercase tracking-wider text-white select-none">
+                  {afinidadeEscolhida}
+                </span>
+
+                <button
+                  className="absolute -right-1.5 -top-1.5 z-30 flex h-5 w-5 items-center justify-center border border-white bg-[#060b07] text-xs font-bold text-white opacity-0 transition hover:bg-green-500 hover:border-green-400 hover:text-zinc-950 group-hover:opacity-100 cursor-pointer"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setAfinidadeEscolhida(null);
+                    const nexElementais = [60, 75, 90];
+                    nexElementais.forEach(n => {
+                      const chave = n + 1000;
+                      if (poderesHook.poderesEscolhidos[chave]) {
+                        poderesHook.removerPoder(chave);
+                      }
+                    });
+                  }}
+                  title="Trocar Afinidade"
+                >
+                  &#8634;
+                </button>
+
+                {/* TOOLTIP */}
+                <div className="pointer-events-none absolute left-1/2 top-full z-50 mt-3 w-72 -translate-x-1/2 border border-green-500/45 bg-[#060b07]/95 p-3 text-left font-sans text-xs font-normal text-zinc-300 opacity-0 shadow-[0_8px_24px_rgba(0,0,0,0.85)] backdrop-blur-md transition-opacity group-hover:opacity-100">
+                  <div className="mb-2 border-b border-green-950/80 pb-2">
+                    <strong className="font-mono" style={{ color: afTema.textAccent }}>
+                      Você está conectado à entidade de {afinidadeEscolhida}
+                    </strong>
+                  </div>
+                  <ul className="flex list-disc flex-col gap-2 pl-4">
+                    <li>Não precisa de componentes ritualísticos para conjurar rituais deste elemento.</li>
+                    <li>Pode aprender rituais que exigem afinidade com este elemento.</li>
+                    <li>Recebe +2d20 em testes contra efeitos de {afinidadeEscolhida}. Sofre -2d20 em testes contra efeitos de {obterElementoOpressor(afinidadeEscolhida)}.</li>
+                    <li>Pode escolher poderes paranormais deste elemento uma segunda vez para receber o benefício listado na linha "Afinidade".</li>
+                  </ul>
                 </div>
-                <ul className="flex list-disc flex-col gap-2 pl-4">
-                  <li>Não precisa de componentes ritualísticos para conjurar rituais deste elemento.</li>
-                  <li>Pode aprender rituais que exigem afinidade com este elemento.</li>
-                  <li>Recebe +2d20 em testes contra efeitos de {afinidadeEscolhida}. Sofre -2d20 em testes contra efeitos de {obterElementoOpressor(afinidadeEscolhida)}.</li>
-                  <li>Pode escolher poderes paranormais deste elemento uma segunda vez para receber o benefício listado na linha "Afinidade".</li>
-                </ul>
+              </div>
+
+              <div className="status-tag-attr -mt-2 relative z-20 bg-white px-2.5 py-[1px] select-none flex items-center justify-center">
+                <span className="block translate-y-[1.5px] font-display text-[10px] font-bold uppercase tracking-[0.14em] text-zinc-950 leading-tight">
+                  Afinidade
+                </span>
               </div>
             </div>
-            <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-green-500/75">Afinidade</span>
-          </div>
-        )}
+          );
+        })()}
 
         {/* DESLOCAMENTO — SETA DE VELOCIDADE ESTILO PERSONA × FÓSFORO VERDE */}
         <div

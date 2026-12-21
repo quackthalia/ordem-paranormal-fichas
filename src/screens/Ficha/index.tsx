@@ -655,14 +655,28 @@ const AtributosFicha = React.memo(function AtributosFicha() {
 
       <div className="relative w-full max-w-[328px] pt-6">
         <div className="absolute top-0 -left-[3%] z-40 flex items-center gap-1.5">
-          <span className="font-display text-sm uppercase tracking-[0.12em] text-zinc-100 leading-none select-none">
+          <span className="font-display text-sm uppercase tracking-[0.12em] text-green-400 leading-none select-none phosphor-text">
             NEX
           </span>
-          <div className="relative w-[46px] h-[50px] flex items-center justify-center group">
+          <div className="relative isolate w-[46px] h-[50px] flex items-center justify-center group drop-shadow-[0_0_8px_rgba(17,212,88,0.28)]">
             <img
               src="/d20-hex.png"
               alt="NEX"
-              className="pointer-events-none absolute inset-0 h-full w-full object-contain block transition group-hover:brightness-95"
+              className="pointer-events-none absolute inset-0 h-full w-full object-contain block transition group-hover:brightness-110"
+            />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 mix-blend-multiply bg-green-400"
+              style={{
+                maskImage: 'url(/d20-hex.png)',
+                WebkitMaskImage: 'url(/d20-hex.png)',
+                maskSize: 'contain',
+                WebkitMaskSize: 'contain',
+                maskRepeat: 'no-repeat',
+                WebkitMaskRepeat: 'no-repeat',
+                maskPosition: 'center',
+                WebkitMaskPosition: 'center',
+              }}
             />
             <div className="relative z-10 flex items-center justify-center w-full h-full">
               {regras['nex_experiencia'] ? (() => {
@@ -718,11 +732,25 @@ const AtributosFicha = React.memo(function AtributosFicha() {
 
         {regras['nex_experiencia'] && (
           <div className="absolute top-0 -right-[3%] z-40 flex items-center gap-1.5">
-            <div className="relative w-[46px] h-[50px] flex items-center justify-center group">
+            <div className="relative isolate w-[46px] h-[50px] flex items-center justify-center group drop-shadow-[0_0_8px_rgba(17,212,88,0.28)]">
               <img
                 src="/d20-hex.png"
                 alt="Nível"
-                className="pointer-events-none absolute inset-0 h-full w-full object-contain block -scale-x-100 transition group-hover:brightness-95"
+                className="pointer-events-none absolute inset-0 h-full w-full object-contain block -scale-x-100 transition group-hover:brightness-110"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 -scale-x-100 mix-blend-multiply bg-green-400"
+                style={{
+                  maskImage: 'url(/d20-hex.png)',
+                  WebkitMaskImage: 'url(/d20-hex.png)',
+                  maskSize: 'contain',
+                  WebkitMaskSize: 'contain',
+                  maskRepeat: 'no-repeat',
+                  WebkitMaskRepeat: 'no-repeat',
+                  maskPosition: 'center',
+                  WebkitMaskPosition: 'center',
+                }}
               />
               <div className="relative z-10 flex items-center justify-center w-full h-full">
                 <CustomSelect
@@ -736,11 +764,11 @@ const AtributosFicha = React.memo(function AtributosFicha() {
                   hideIcon={true}
                   unstyled={true}
                   wrapperClassName="w-full h-full flex items-center justify-center"
-                  className="w-full h-full text-center text-xs font-black !text-zinc-950 hover:!text-green-700 cursor-pointer"
+                  className="w-full h-full text-center text-xs font-black !text-zinc-950 hover:!text-zinc-900 cursor-pointer"
                 />
               </div>
             </div>
-            <span className="font-display text-sm uppercase tracking-[0.12em] text-zinc-100 leading-none select-none">
+            <span className="font-display text-sm uppercase tracking-[0.12em] text-green-400 leading-none select-none phosphor-text">
               NVL
             </span>
           </div>
@@ -955,7 +983,7 @@ const DefesaPanel = React.memo(function DefesaPanel() {
       {/* DEFESA — ESCUDO + BLOCO CHANFRADO DA FÓRMULA + FAIXA BRANCA */}
       <div className="relative flex flex-1 min-w-0 items-end group">
         {/* Escudo sobreposto à esquerda alcançando do topo até o final do bloco */}
-        <div className="relative z-20 -mb-1 flex h-[80px] w-[70px] shrink-0 items-center justify-center drop-shadow-[0_0_8px_rgba(34,197,94,0.18)] transition-all duration-200 group-hover:drop-shadow-[0_0_10px_rgba(34,197,94,0.45)]">
+        <div className="relative z-20 -mb-1 flex h-[80px] w-[70px] shrink-0 items-center justify-center drop-shadow-[0_0_8px_rgba(17,212,88,0.24)] transition-all duration-200 group-hover:drop-shadow-[0_0_12px_rgba(50,235,116,0.5)]">
           <svg
             viewBox="0 0 60 68"
             className="pointer-events-none absolute inset-0 h-full w-full"
@@ -963,13 +991,21 @@ const DefesaPanel = React.memo(function DefesaPanel() {
           >
             <path
               d="M30 2 L56 10 L53.5 38 C51.5 51.5 41 60.5 30 65.5 C19 60.5 8.5 51.5 6.5 38 L4 10 Z"
-              fill="#09090b"
-              stroke="white"
+              fill="#060b07"
+              stroke="#11d458"
               strokeWidth="2.2"
               strokeLinejoin="miter"
             />
+            <path
+              d="M30 7 L51 13.5 L49 37 C47.3 48.2 38.8 55.8 30 60 C21.2 55.8 12.7 48.2 11 37 L9 13.5 Z"
+              fill="none"
+              stroke="#32eb74"
+              strokeOpacity="0.25"
+              strokeWidth="1"
+              strokeLinejoin="miter"
+            />
           </svg>
-          <span className="relative z-10 -mt-1 text-2xl font-black text-white select-none transition-all duration-200 group-hover:text-green-200 group-hover:drop-shadow-[0_0_8px_rgba(74,222,128,0.6)]">
+          <span className="relative z-10 -mt-1 font-mono text-2xl font-black text-white select-none transition-all duration-200 group-hover:text-green-300 group-hover:drop-shadow-[0_0_8px_rgba(50,235,116,0.65)]">
             {defesaTotal}
           </span>
         </div>
@@ -983,8 +1019,8 @@ const DefesaPanel = React.memo(function DefesaPanel() {
               </span>
             </div>
           </div>
-          <div className="relative z-10 drop-shadow-[0_0_8px_rgba(34,197,94,0.14)]">
-            <div className="chamfer-bar-outer p-[1.5px] bg-white flex">
+          <div className="relative z-10 drop-shadow-[0_0_8px_rgba(17,212,88,0.18)]">
+            <div className="chamfer-bar-outer p-[1.5px] bg-green-500/85 flex">
               <div className="chamfer-bar-inner flex flex-1 items-center gap-1 whitespace-nowrap bg-[#060a07] pl-10 pr-3 pt-3 pb-5 font-mono text-xs text-zinc-200">
                 <span className="font-semibold text-zinc-300">= 10 + AGI +</span>
                 <div className="relative flex flex-col items-center">
@@ -1045,9 +1081,9 @@ const DefesaPanel = React.memo(function DefesaPanel() {
 
       {/* BLOQUEIO E ESQUIVA — BEM PRÓXIMOS ENTRE SI */}
       <div className="flex shrink-0 items-end gap-1.5">
-        {/* BLOQUEIO — OCTÓGONO LIMPO */}
+        {/* BLOQUEIO — OCTÓGONO FÓSFORO VERDE */}
         <div className="flex flex-col items-center group">
-          <div className="relative flex h-[60px] w-[60px] items-center justify-center drop-shadow-[0_0_8px_rgba(34,197,94,0.16)] transition-all duration-200 group-hover:drop-shadow-[0_0_10px_rgba(34,197,94,0.45)]">
+          <div className="relative flex h-[60px] w-[60px] items-center justify-center drop-shadow-[0_0_8px_rgba(17,212,88,0.22)] transition-all duration-200 group-hover:drop-shadow-[0_0_12px_rgba(50,235,116,0.5)]">
             <svg
               viewBox="0 0 48 48"
               className="pointer-events-none absolute inset-0 h-full w-full"
@@ -1055,9 +1091,16 @@ const DefesaPanel = React.memo(function DefesaPanel() {
             >
               <polygon
                 points="14,2 34,2 46,14 46,34 34,46 14,46 2,34 2,14"
-                fill="#09090b"
-                stroke="white"
+                fill="#060b07"
+                stroke="#11d458"
                 strokeWidth="2"
+              />
+              <polygon
+                points="16,6 32,6 42,16 42,32 32,42 16,42 6,32 6,16"
+                fill="none"
+                stroke="#32eb74"
+                strokeOpacity="0.24"
+                strokeWidth="1"
               />
             </svg>
             <input
@@ -1066,7 +1109,7 @@ const DefesaPanel = React.memo(function DefesaPanel() {
               value={bloqueio || ''}
               placeholder="0"
               onChange={e => { bloqueioOverride.current = true; setBloqueio(Math.max(0, Number(e.target.value))); }}
-              className="phosphor-focus relative z-10 w-12 bg-transparent text-center text-xl font-black text-white outline-none"
+              className="phosphor-focus relative z-10 w-12 bg-transparent text-center font-mono text-xl font-black text-white outline-none"
             />
           </div>
           <div className="status-tab-rough-2 -mt-2.5 ml-1.5 relative z-20 bg-white pl-2 pr-4 py-[2px] select-none flex items-center">
@@ -1076,9 +1119,9 @@ const DefesaPanel = React.memo(function DefesaPanel() {
           </div>
         </div>
 
-        {/* ESQUIVA — PARALELOGRAMO LIMPO */}
+        {/* ESQUIVA — PARALELOGRAMO FÓSFORO VERDE */}
         <div className="flex flex-col items-center group">
-          <div className="relative flex h-[60px] w-[66px] items-center justify-center drop-shadow-[0_0_8px_rgba(34,197,94,0.16)] transition-all duration-200 group-hover:drop-shadow-[0_0_10px_rgba(34,197,94,0.45)]">
+          <div className="relative flex h-[60px] w-[66px] items-center justify-center drop-shadow-[0_0_8px_rgba(17,212,88,0.22)] transition-all duration-200 group-hover:drop-shadow-[0_0_12px_rgba(50,235,116,0.5)]">
             <svg
               viewBox="0 0 54 48"
               preserveAspectRatio="none"
@@ -1087,9 +1130,16 @@ const DefesaPanel = React.memo(function DefesaPanel() {
             >
               <polygon
                 points="11,2 53,2 43,46 1,46"
-                fill="#09090b"
-                stroke="white"
+                fill="#060b07"
+                stroke="#11d458"
                 strokeWidth="2"
+              />
+              <polygon
+                points="14,6 48.5,6 40,42 5.5,42"
+                fill="none"
+                stroke="#32eb74"
+                strokeOpacity="0.24"
+                strokeWidth="1"
               />
             </svg>
             <input
@@ -1098,7 +1148,7 @@ const DefesaPanel = React.memo(function DefesaPanel() {
               value={esquiva || ''}
               placeholder="0"
               onChange={e => { esquivaOverride.current = true; setEsquiva(Math.max(0, Number(e.target.value))); }}
-              className="phosphor-focus relative z-10 w-12 bg-transparent text-center text-xl font-black text-white outline-none"
+              className="phosphor-focus relative z-10 w-12 bg-transparent text-center font-mono text-xl font-black text-white outline-none"
             />
           </div>
           <div className="status-tab-rough-3 -mt-2.5 -translate-x-1 relative z-20 bg-white pl-2.5 pr-4 py-[2px] select-none flex items-center">

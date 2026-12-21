@@ -472,31 +472,33 @@ export const FichaScreen: React.FC = () => {
 
               {/* Janela retrô unificada: Defesa + Proteções */}
               <div className="mt-2 flex flex-1 flex-col iris-frame !rounded-none">
-                {/* Barra de título estilo janela/navegador antigo */}
-                <div className="flex items-center justify-between gap-2 border-b border-green-500/50 bg-[#08130b] px-2.5 py-1 select-none">
+                {/* Barra de título estilo janela/navegador antigo (verde sólida) */}
+                <div className="flex items-center justify-between gap-2 bg-green-500 px-2.5 py-1 text-zinc-950 select-none">
                   <div className="flex items-center gap-1.5 min-w-0">
-                    <span className="h-2 w-2 bg-green-500 shrink-0" aria-hidden="true" />
-                    <span className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-green-400 truncate">
+                    <span className="h-2 w-2 bg-zinc-950 shrink-0" aria-hidden="true" />
+                    <span className="font-mono text-[10px] font-extrabold uppercase tracking-[0.16em] text-zinc-950 truncate">
                       Defesa // Proteções
                     </span>
                   </div>
                   <div className="flex items-center gap-1 shrink-0" aria-hidden="true">
-                    <span className="flex h-3.5 w-3.5 items-center justify-center border border-green-500/55 bg-[#050a06] font-mono text-[9px] leading-none text-green-400/80">
+                    <span className="flex h-3.5 w-3.5 items-center justify-center border border-zinc-950/65 bg-green-500 font-mono text-[9px] font-black leading-none text-zinc-950">
                       _
                     </span>
-                    <span className="flex h-3.5 w-3.5 items-center justify-center border border-green-500/55 bg-[#050a06] font-mono text-[8px] leading-none text-green-400/80">
+                    <span className="flex h-3.5 w-3.5 items-center justify-center border border-zinc-950/65 bg-green-500 font-mono text-[8px] font-black leading-none text-zinc-950">
                       □
                     </span>
-                    <span className="flex h-3.5 w-3.5 items-center justify-center border border-green-500/55 bg-[#050a06] font-mono text-[9px] leading-none text-green-400/80">
+                    <span className="flex h-3.5 w-3.5 items-center justify-center border border-zinc-950/65 bg-green-500 font-mono text-[9px] font-black leading-none text-zinc-950">
                       ×
                     </span>
                   </div>
                 </div>
 
-                <div className="flex flex-1 flex-col px-3.5 pt-4 pb-5">
+                <div className="flex flex-1 flex-col px-2.5 pt-4 pb-5">
                   <DefesaPanel />
                   <div className="my-4 border-t border-green-950/75" />
-                  <ProtecoesPanel />
+                  <div className="flex flex-1 flex-col px-1">
+                    <ProtecoesPanel />
+                  </div>
                 </div>
               </div>
             </div>
@@ -1004,11 +1006,11 @@ const DefesaPanel = React.memo(function DefesaPanel() {
 
   return (
     <div className="relative">
-      <div className="flex items-end justify-between gap-4">
+      <div className="flex items-end justify-between gap-2">
       {/* DEFESA — ESCUDO + BLOCO CHANFRADO DA FÓRMULA + FAIXA BRANCA */}
       <div className="relative flex flex-1 min-w-0 items-end group">
         {/* Escudo sobreposto à esquerda alcançando do topo até o final do bloco */}
-        <div className="relative z-20 -mb-1 flex h-[80px] w-[70px] shrink-0 items-center justify-center drop-shadow-[0_0_8px_rgba(17,212,88,0.24)] transition-all duration-200 group-hover:drop-shadow-[0_0_12px_rgba(50,235,116,0.5)]">
+        <div className="relative z-20 -mb-1 flex h-[76px] w-[64px] shrink-0 items-center justify-center drop-shadow-[0_0_8px_rgba(17,212,88,0.24)] transition-all duration-200 group-hover:drop-shadow-[0_0_12px_rgba(50,235,116,0.5)]">
           <svg
             viewBox="0 0 60 68"
             className="pointer-events-none absolute inset-0 h-full w-full"
@@ -1046,7 +1048,7 @@ const DefesaPanel = React.memo(function DefesaPanel() {
           </div>
           <div className="relative z-10 drop-shadow-[0_0_8px_rgba(17,212,88,0.18)]">
             <div className="chamfer-bar-outer p-[1.5px] bg-green-500/85 flex">
-              <div className="chamfer-bar-inner flex flex-1 items-center gap-1 whitespace-nowrap bg-[#060a07] pl-10 pr-3 pt-3 pb-5 font-mono text-xs text-zinc-200">
+              <div className="chamfer-bar-inner flex flex-1 items-center gap-1 whitespace-nowrap bg-[#060a07] pl-9 pr-2 pt-3 pb-5 font-mono text-[11px] 2xl:text-xs text-zinc-200">
                 <span className="font-semibold text-zinc-300">= 10 + AGI +</span>
                 <div className="relative flex flex-col items-center">
                   <input
@@ -1056,7 +1058,7 @@ const DefesaPanel = React.memo(function DefesaPanel() {
                     placeholder="0"
                     title="Defesa de equipamento"
                     onChange={e => setDefEquip(Math.max(0, Number(e.target.value)))}
-                    className="phosphor-focus w-7 border-b border-green-500/50 bg-transparent text-center font-mono font-bold text-white outline-none transition focus:border-green-400"
+                    className="phosphor-focus w-6 2xl:w-7 border-b border-green-500/50 bg-transparent text-center font-mono font-bold text-white outline-none transition focus:border-green-400"
                   />
                   <span className="absolute top-full font-mono text-[8px] uppercase tracking-wider text-green-500/70 mt-0.5">Equip.</span>
                 </div>
@@ -1105,10 +1107,10 @@ const DefesaPanel = React.memo(function DefesaPanel() {
       </div>
 
       {/* BLOQUEIO E ESQUIVA — BEM PRÓXIMOS ENTRE SI */}
-      <div className="flex shrink-0 items-end gap-1.5">
+      <div className="flex shrink-0 items-end gap-1">
         {/* BLOQUEIO — OCTÓGONO FÓSFORO VERDE */}
         <div className="flex flex-col items-center group">
-          <div className="relative flex h-[60px] w-[60px] items-center justify-center drop-shadow-[0_0_8px_rgba(17,212,88,0.22)] transition-all duration-200 group-hover:drop-shadow-[0_0_12px_rgba(50,235,116,0.5)]">
+          <div className="relative flex h-[56px] w-[56px] items-center justify-center drop-shadow-[0_0_8px_rgba(17,212,88,0.22)] transition-all duration-200 group-hover:drop-shadow-[0_0_12px_rgba(50,235,116,0.5)]">
             <svg
               viewBox="0 0 48 48"
               className="pointer-events-none absolute inset-0 h-full w-full"
@@ -1146,7 +1148,7 @@ const DefesaPanel = React.memo(function DefesaPanel() {
 
         {/* ESQUIVA — PARALELOGRAMO FÓSFORO VERDE */}
         <div className="flex flex-col items-center group">
-          <div className="relative flex h-[60px] w-[66px] items-center justify-center drop-shadow-[0_0_8px_rgba(17,212,88,0.22)] transition-all duration-200 group-hover:drop-shadow-[0_0_12px_rgba(50,235,116,0.5)]">
+          <div className="relative flex h-[56px] w-[62px] items-center justify-center drop-shadow-[0_0_8px_rgba(17,212,88,0.22)] transition-all duration-200 group-hover:drop-shadow-[0_0_12px_rgba(50,235,116,0.5)]">
             <svg
               viewBox="0 0 54 48"
               preserveAspectRatio="none"
@@ -1643,10 +1645,11 @@ function BadgeBlock({
   return (
     <div className="flex flex-col">
       <div className="flex items-center gap-2.5">
-        <span className="min-w-36 font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-zinc-200">
-          <span className="text-green-500/75 mr-1 select-none" aria-hidden="true">›</span>
-          {titulo}
-        </span>
+        <div className="w-[132px] shrink-0">
+          <span className="status-tag-attr block w-full bg-zinc-100 px-2 py-[3.5px] text-center font-mono text-[10px] font-extrabold uppercase tracking-[0.1em] text-zinc-950 leading-none select-none">
+            {titulo}
+          </span>
+        </div>
         <input
           type="text"
           value={inputValue}
@@ -1662,7 +1665,7 @@ function BadgeBlock({
         />
       </div>
       <AnimatedHeight>
-        <div className={`flex flex-wrap gap-2 pl-[154px] transition-[padding] duration-200 ${todosItens.length > 0 ? 'pt-2.5' : 'pt-0'}`}>
+        <div className={`flex flex-wrap gap-2 pl-[142px] transition-[padding] duration-200 ${todosItens.length > 0 ? 'pt-2.5' : 'pt-0'}`}>
           <AnimatePresence mode="popLayout">
             {todosItens.map(item => {
               const cor = obterCorBadge(item.text);

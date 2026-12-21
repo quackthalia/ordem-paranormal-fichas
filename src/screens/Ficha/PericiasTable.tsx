@@ -693,7 +693,7 @@ export const PericiasTable: React.FC = React.memo(() => {
                         className={`relative cursor-pointer transition whitespace-nowrap ${
                           isPericiaBloqueada
                             ? 'cursor-not-allowed hover:text-red-400'
-                            : 'hover:text-white after:content-[""] after:pointer-events-none after:absolute after:left-0 after:right-0 after:-bottom-[2px] after:h-[1.5px] after:bg-green-400 after:shadow-[0_0_6px_rgba(50,235,116,0.85)] after:opacity-0 hover:after:opacity-100 after:transition-opacity after:duration-150'
+                            : 'hover:text-white after:content-[""] after:pointer-events-none after:absolute after:left-0 after:right-0 after:-bottom-[2px] after:h-[1.5px] after:bg-green-400 after:opacity-0 hover:after:opacity-100 after:transition-opacity after:duration-150'
                         }`}
                         onClick={() => setPericiaAberta({ nome: isPericiaBloqueada ? `${nome} (Bloqueada)` : nome, descricao: isPericiaBloqueada ? 'Esta perícia foi bloqueada pela trilha Vontade Vampírica (Inocência aparente te torna incapaz de usar Intimidação).' : (dadosPericia.descricao || 'Sem descrição..') })}
                         title={isPericiaBloqueada ? 'Incapaz de usar Intimidação (Vontade Vampírica)' : undefined}

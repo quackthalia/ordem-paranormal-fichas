@@ -671,7 +671,7 @@ export const PericiasTable: React.FC = React.memo(() => {
 
               return (
                 <React.Fragment key={nome}>
-                <tr className={`group/row border-b border-green-950/60 transition-colors ${isPericiaBloqueada ? 'opacity-60 bg-red-950/15 hover:bg-red-950/20 hover:border-b-red-500/70' : 'hover:bg-green-500/[0.08] hover:border-b-green-400'}`}>
+                <tr className={`group/row border-b border-green-950/60 transition-colors hover:bg-green-500/[0.08] ${isPericiaBloqueada ? 'opacity-60 bg-red-950/15 hover:bg-red-950/20' : ''}`}>
                   <td className="py-2 2xl:py-2.5 whitespace-nowrap">
                     <div className="flex items-center justify-end gap-1.5 2xl:gap-2 pr-0.5 2xl:pr-1">
                       <D20HexBadge
@@ -690,7 +690,11 @@ export const PericiasTable: React.FC = React.memo(() => {
                   <td className={`pl-1.5 2xl:pl-2 pr-2 2xl:pr-3 py-2 2xl:py-2.5 font-bold text-xs 2xl:text-[13.5px] whitespace-nowrap ${corTexto}`}>
                     <div className="flex items-center gap-1.5">
                       <span 
-                        className={`cursor-pointer transition whitespace-nowrap ${isPericiaBloqueada ? 'cursor-not-allowed hover:text-red-400' : 'hover:underline hover:text-white'}`}
+                        className={`relative cursor-pointer transition whitespace-nowrap ${
+                          isPericiaBloqueada
+                            ? 'cursor-not-allowed hover:text-red-400'
+                            : 'hover:text-white after:content-[""] after:pointer-events-none after:absolute after:left-0 after:right-0 after:-bottom-[2px] after:h-[1.5px] after:bg-green-400 after:shadow-[0_0_6px_rgba(50,235,116,0.85)] after:opacity-0 hover:after:opacity-100 after:transition-opacity after:duration-150'
+                        }`}
                         onClick={() => setPericiaAberta({ nome: isPericiaBloqueada ? `${nome} (Bloqueada)` : nome, descricao: isPericiaBloqueada ? 'Esta perícia foi bloqueada pela trilha Vontade Vampírica (Inocência aparente te torna incapaz de usar Intimidação).' : (dadosPericia.descricao || 'Sem descrição..') })}
                         title={isPericiaBloqueada ? 'Incapaz de usar Intimidação (Vontade Vampírica)' : undefined}
                       >

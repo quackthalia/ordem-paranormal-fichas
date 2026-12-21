@@ -234,7 +234,7 @@ const ProfissaoRow = React.memo(({ prof, idx, editingProfIndex, setEditingProfIn
       }`}
     >
       {/* Coluna 1 (gutter d20): botão remover + indicador discreto › de sub-item */}
-      <td className="py-1.5 2xl:py-2 whitespace-nowrap">
+      <td className="w-px py-1.5 2xl:py-2 whitespace-nowrap">
         <div className="flex items-center justify-end gap-1.5 pr-1.5 2xl:pr-2">
           {!isTrilhaProf && (
             <button
@@ -285,15 +285,15 @@ const ProfissaoRow = React.memo(({ prof, idx, editingProfIndex, setEditingProfIn
       </td>
 
       {/* Coluna 3 (Dados): vazia para manter alinhamento exato das colunas à direita */}
-      <td className="px-1 2xl:px-2 py-1.5 2xl:py-2 text-center" />
+      <td className="px-1 @[430px]:px-2 @[500px]:px-2.5 py-1.5 2xl:py-2 text-center" />
 
       {/* Coluna 4 (Bônus) */}
-      <td className={`px-1 2xl:px-2 py-1.5 2xl:py-2 text-center font-mono tabular-nums font-bold text-xs 2xl:text-[13.5px] whitespace-nowrap ${COR_TREINO[prof.treino] ?? 'text-white'}`}>
+      <td className={`px-1 @[430px]:px-2 @[500px]:px-2.5 py-1.5 2xl:py-2 text-center font-mono tabular-nums font-bold text-xs 2xl:text-[13.5px] whitespace-nowrap ${COR_TREINO[prof.treino] ?? 'text-white'}`}>
         {totalProf > 0 ? `+${totalProf}` : totalProf}
       </td>
 
       {/* Coluna 5 (Treino) */}
-      <td className="px-1 2xl:px-2 py-1.5 2xl:py-2 text-center">
+      <td className="px-1 @[430px]:px-2 @[500px]:px-2.5 py-1.5 2xl:py-2 text-center">
         <div className="flex justify-center">
           <CustomSelect
             value={String(prof.treino)}
@@ -341,7 +341,7 @@ const ProfissaoRow = React.memo(({ prof, idx, editingProfIndex, setEditingProfIn
       </td>
 
       {/* Coluna 6 (Outros) */}
-      <td className="pl-1 pr-2.5 2xl:pl-2 2xl:pr-3.5 py-1.5 2xl:py-2 text-center">
+      <td className="pl-1 pr-2.5 @[430px]:pl-2 @[430px]:pr-3.5 @[500px]:pl-2.5 @[500px]:pr-4 py-1.5 2xl:py-2 text-center">
         <input
           type="number"
           value={localOutros}
@@ -483,7 +483,7 @@ export const PericiasTable: React.FC = React.memo(() => {
   ]);
 
   return (
-    <div className="relative iris-frame pt-2.5 pb-3.5 px-3.5 xl:pt-3 xl:pb-4 xl:px-4 2xl:pt-3.5 2xl:pb-5 2xl:px-5 flex flex-col h-full flex-1 min-w-0">
+    <div className="@container relative iris-frame pt-2.5 pb-3.5 px-3.5 xl:pt-3 xl:pb-4 xl:px-4 2xl:pt-3.5 2xl:pb-5 2xl:px-5 flex flex-col h-full flex-1 min-w-0">
       {/* Sub-barra superior: Engrenagem (expande inline) à esquerda | Switch retrô Modificadores à direita */}
       <div className="w-full h-6 mb-2.5 2xl:mb-3 flex items-center justify-between gap-2 px-0.5 min-w-0">
         <div className="flex items-center gap-1.5 2xl:gap-2 min-w-0">
@@ -619,19 +619,19 @@ export const PericiasTable: React.FC = React.memo(() => {
         <table className="w-full border-collapse text-white">
           <thead className="status-tag-attr bg-white">
             <tr className="font-mono text-[11px] 2xl:text-xs uppercase tracking-[0.08em] 2xl:tracking-[0.12em] text-zinc-950">
-              <th colSpan={2} className="pl-2 pr-1 2xl:pr-2 py-1.5 2xl:py-[7px] text-center w-full font-black leading-none select-none">
+              <th colSpan={2} className="pl-2 pr-1 @[430px]:pr-2 py-1.5 2xl:py-[7px] text-center font-black leading-none select-none">
                 Perícia
               </th>
-              <th className="px-1 2xl:px-2 py-1.5 2xl:py-[7px] text-center whitespace-nowrap font-black leading-none select-none">
+              <th className="px-1 @[430px]:px-2 @[500px]:px-2.5 py-1.5 2xl:py-[7px] text-center whitespace-nowrap font-black leading-none select-none">
                 Dados
               </th>
-              <th className="px-1 2xl:px-2 py-1.5 2xl:py-[7px] text-center whitespace-nowrap font-black leading-none select-none">
+              <th className="px-1 @[430px]:px-2 @[500px]:px-2.5 py-1.5 2xl:py-[7px] text-center whitespace-nowrap font-black leading-none select-none">
                 Bônus
               </th>
-              <th className="px-1 2xl:px-2 py-1.5 2xl:py-[7px] text-center whitespace-nowrap font-black leading-none select-none">
+              <th className="px-1 @[430px]:px-2 @[500px]:px-2.5 py-1.5 2xl:py-[7px] text-center whitespace-nowrap font-black leading-none select-none">
                 Treino
               </th>
-              <th className="pl-1 pr-2.5 2xl:pl-2 2xl:pr-3.5 py-1.5 2xl:py-[7px] text-center whitespace-nowrap font-black leading-none select-none">
+              <th className="pl-1 pr-2.5 @[430px]:pl-2 @[430px]:pr-3.5 @[500px]:pl-2.5 @[500px]:pr-4 py-1.5 2xl:py-[7px] text-center whitespace-nowrap font-black leading-none select-none">
                 Outros
               </th>
             </tr>
@@ -672,7 +672,7 @@ export const PericiasTable: React.FC = React.memo(() => {
               return (
                 <React.Fragment key={nome}>
                 <tr className={`group/row border-b border-green-950/60 transition-colors hover:bg-green-500/[0.08] ${isPericiaBloqueada ? 'opacity-60 bg-red-950/15 hover:bg-red-950/20' : ''}`}>
-                  <td className="py-2 2xl:py-2.5 whitespace-nowrap">
+                  <td className="w-px py-2 2xl:py-2.5 whitespace-nowrap">
                     <div className="flex items-center justify-end gap-1.5 2xl:gap-2 pr-0.5 2xl:pr-1">
                       <D20HexBadge
                         qtd={qtdDadosTotal}
@@ -744,7 +744,7 @@ export const PericiasTable: React.FC = React.memo(() => {
                     </div>
                   </td>
 
-                  <td className="px-1 2xl:px-2 py-2 2xl:py-2.5 text-center font-mono text-xs 2xl:text-sm">
+                  <td className="px-1 @[430px]:px-2 @[500px]:px-2.5 py-2 2xl:py-2.5 text-center font-mono text-xs 2xl:text-sm">
                     {(() => {
                       const estiloAttr = ATRIBUTO_BLOCO_TREINO[dadosPericia.treino] ?? ATRIBUTO_BLOCO_TREINO[0];
                       return (
@@ -786,11 +786,11 @@ export const PericiasTable: React.FC = React.memo(() => {
                     })()}
                   </td>
 
-                  <td className={`px-1 2xl:px-2 py-2 2xl:py-2.5 text-center font-mono tabular-nums font-bold text-xs 2xl:text-[13.5px] whitespace-nowrap ${corTexto}`}>
+                  <td className={`px-1 @[430px]:px-2 @[500px]:px-2.5 py-2 2xl:py-2.5 text-center font-mono tabular-nums font-bold text-xs 2xl:text-[13.5px] whitespace-nowrap ${corTexto}`}>
                     {totalBonus > 0 ? `+${totalBonus}` : totalBonus}
                   </td>
 
-                  <td className="px-1 2xl:px-2 py-2 2xl:py-2.5 text-center">
+                  <td className="px-1 @[430px]:px-2 @[500px]:px-2.5 py-2 2xl:py-2.5 text-center">
                     <div className="flex justify-center">
                       <CustomSelect
                         value={String(dadosPericia.treino)}
@@ -812,7 +812,7 @@ export const PericiasTable: React.FC = React.memo(() => {
                     </div>
                   </td>
 
-                  <td className="pl-1 pr-2.5 2xl:pl-2 2xl:pr-3.5 py-2 2xl:py-2.5 text-center">
+                  <td className="pl-1 pr-2.5 @[430px]:pl-2 @[430px]:pr-3.5 @[500px]:pl-2.5 @[500px]:pr-4 py-2 2xl:py-2.5 text-center">
                     <input
                       type="number"
                       onKeyDown={bloquearLetras}

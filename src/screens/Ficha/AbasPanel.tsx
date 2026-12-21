@@ -1486,49 +1486,32 @@ const AbasPanelInner: React.FC = () => {
                 placeholder="Filtrar habilidades..."
                 className="flex-1 min-w-[140px] border-b border-zinc-700/90 bg-transparent py-2 text-zinc-100 outline-none placeholder:text-zinc-500 transition-colors focus:border-green-500"
               />
-              <div className="flex items-center gap-2 shrink-0">
-                <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-zinc-300">Tipo:</span>
-                <div className="relative inline-flex">
-                  <div
-                    aria-hidden="true"
-                    className="iris-retro-plate pointer-events-none absolute inset-0 translate-x-[2.5px] translate-y-[2.5px] opacity-80"
-                  />
-                  <CustomSelect
-                    value={filtroTipoHabilidade}
-                    onChange={setFiltroTipoHabilidade}
-                    wrapperClassName="relative z-10 w-[118px] shrink-0"
-                    align="center"
-                    unstyled={true}
-                    className={`h-7 border-[1.5px] px-2.5 font-mono text-[11px] font-bold leading-none transition ${
-                      filtroTipoHabilidade !== 'todas'
-                        ? 'border-white bg-[#060b07] text-green-300'
-                        : 'border-white/90 bg-[#060b07] text-white hover:border-green-300'
-                    }`}
-                    options={[
-                      { value: 'todas', label: 'Todos' },
-                      { value: 'classe', label: 'Classe' },
-                      { value: 'origem', label: 'Origem' },
-                      { value: 'trilha', label: 'Trilha' },
-                      { value: 'utilidade', label: 'Utilidade' },
-                      { value: 'combate', label: 'Combate' },
-                      { value: 'gerais', label: 'Geral' },
-                      { value: 'paranormais', label: 'Paranormais' },
-                    ]}
-                  />
-                </div>
-              </div>
-              <div className="relative inline-flex shrink-0 transition-transform duration-150 hover:-translate-x-[1px] hover:-translate-y-[1px]">
-                <div
-                  aria-hidden="true"
-                  className="iris-retro-plate pointer-events-none absolute inset-0 translate-x-[2.5px] translate-y-[2.5px]"
+              <div className="flex items-center gap-1.5 shrink-0">
+                <span className="text-[0.65rem] font-bold uppercase tracking-wider text-zinc-400">Tipo:</span>
+                <CustomSelect
+                  value={filtroTipoHabilidade}
+                  onChange={setFiltroTipoHabilidade}
+                  wrapperClassName="w-[118px] shrink-0"
+                  align="center"
+                  unstyled={true}
+                  className={`h-7 border px-2.5 text-[11px] font-bold leading-none transition ${
+                    filtroTipoHabilidade !== 'todas'
+                      ? 'border-green-400 bg-green-950/40 text-green-300'
+                      : 'border-green-500/80 bg-[#090a0b] text-zinc-200 hover:border-green-400'
+                  }`}
+                  options={[
+                    { value: 'todas', label: 'Todos' },
+                    { value: 'classe', label: 'Classe' },
+                    { value: 'origem', label: 'Origem' },
+                    { value: 'trilha', label: 'Trilha' },
+                    { value: 'utilidade', label: 'Utilidade' },
+                    { value: 'combate', label: 'Combate' },
+                    { value: 'gerais', label: 'Geral' },
+                    { value: 'paranormais', label: 'Paranormais' },
+                  ]}
                 />
-                <button
-                  onClick={() => setModalExtraAberto(true)}
-                  className="relative z-10 h-7 inline-flex items-center whitespace-nowrap border-[1.5px] border-white bg-green-500 px-3 font-mono text-[11px] font-black uppercase tracking-wider leading-none text-zinc-950 transition hover:bg-green-400 cursor-pointer"
-                >
-                  + Adicionar
-                </button>
               </div>
+              <button onClick={() => setModalExtraAberto(true)} className="h-7 inline-flex items-center whitespace-nowrap border border-green-500 bg-green-500 px-2.5 text-[11px] font-extrabold uppercase tracking-wider leading-none text-zinc-950 transition hover:border-green-400 hover:bg-green-400">+ Adicionar</button>
             </div>
 
             <div className="flex flex-1 flex-col gap-0 overflow-y-auto pr-1 min-h-0 custom-scrollbar">
@@ -1573,7 +1556,7 @@ const AbasPanelInner: React.FC = () => {
                           style={{ clipPath: 'polygon(30% 0, 100% 0, 70% 100%, 0 100%)' }}
                         />
                       </div>
-                      <span className="font-display text-[12px] font-bold uppercase tracking-[0.18em] text-white translate-y-[1px] shrink-0">
+                      <span className="font-display text-[12px] uppercase tracking-[0.18em] text-white translate-y-[1px] shrink-0">
                         {rotuloCategoria[categoria]}
                       </span>
                       <span className="font-mono text-[10px] font-bold text-green-400/80 tabular-nums shrink-0">
@@ -3088,9 +3071,15 @@ return (
                                     {hab.elemento}
                                   </span>
                                 )}
-                                <span className="status-tag-rough inline-flex items-center bg-white pl-2 pr-3 pt-[5px] pb-[2px] select-none">
-                                  <span className="block font-display text-[9.5px] font-bold uppercase tracking-wider text-zinc-950 leading-none">
-                                    {hab.tipo}
+                                <span className="relative inline-flex shrink-0">
+                                  <span
+                                    aria-hidden="true"
+                                    className="status-tag-rough iris-retro-plate pointer-events-none absolute inset-0 translate-x-[2.5px] translate-y-[2.5px]"
+                                  />
+                                  <span className="status-tag-rough relative z-10 inline-flex items-center bg-white pl-2 pr-3 pt-[5px] pb-[2px] select-none">
+                                    <span className="block font-display text-[9.5px] font-bold uppercase tracking-wider text-zinc-950 leading-none">
+                                      {hab.tipo}
+                                    </span>
                                   </span>
                                 </span>
                                 <span className={`text-[10px] transition-transform ${estaExpandida ? 'rotate-180 text-green-400' : 'text-zinc-500'}`}>▼</span>
@@ -3274,9 +3263,15 @@ return (
                                           </span>
                                         )}
                                       </div>
-                                      <span className="status-tag-rough shrink-0 inline-flex items-center bg-white pl-2 pr-3 pt-[5px] pb-[2px] select-none">
-                                        <span className="block font-display text-[9.5px] font-bold uppercase tracking-wider text-zinc-950 leading-none">
-                                          {regras['nex_experiencia'] ? 'NV 8' : '40%'}
+                                      <span className="relative inline-flex shrink-0">
+                                        <span
+                                          aria-hidden="true"
+                                          className="status-tag-rough iris-retro-plate pointer-events-none absolute inset-0 translate-x-[2.5px] translate-y-[2.5px]"
+                                        />
+                                        <span className="status-tag-rough relative z-10 inline-flex items-center bg-white pl-2 pr-3 pt-[5px] pb-[2px] select-none">
+                                          <span className="block font-display text-[9.5px] font-bold uppercase tracking-wider text-zinc-950 leading-none">
+                                            {regras['nex_experiencia'] ? 'NV 8' : '40%'}
+                                          </span>
                                         </span>
                                       </span>
                                     </div>

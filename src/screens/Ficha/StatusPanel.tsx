@@ -96,190 +96,143 @@ export const StatusPanel: React.FC = React.memo(() => {
 
   return (
     <div>
-      {/* LINHA: PE/TURNO + PP/TURNO + AFINIDADE + DESLOCAMENTO */}
-      <div className="relative mb-4 flex flex-wrap items-center justify-between gap-4 border-b border-green-500/20 pb-4">
-        {/* PE/TURNO — LOSANGO DE ENERGIA */}
-        <div className="group flex flex-col items-center">
-          <div className="relative flex h-[62px] w-[68px] items-center justify-center drop-shadow-[0_0_8px_rgba(17,212,88,0.14)] transition-all duration-200 group-hover:drop-shadow-[0_0_12px_rgba(50,235,116,0.45)]">
-            <svg
-              viewBox="0 0 68 62"
-              className="pointer-events-none absolute inset-0 h-full w-full"
-              fill="none"
-            >
-              <polygon
-                points="34,2 66,31 34,60 2,31"
-                fill="#060b07"
-                stroke="rgba(255,255,255,0.88)"
-                strokeWidth="2"
-                strokeLinejoin="miter"
-              />
-              <polygon
-                points="34,8 59,31 34,54 9,31"
-                fill="none"
-                stroke="#11d458"
-                strokeOpacity="0.32"
-                strokeWidth="1"
-                strokeLinejoin="miter"
-              />
-            </svg>
-            <span className="relative z-10 font-mono text-xl font-black text-white select-none transition-all duration-200 group-hover:text-green-300 group-hover:drop-shadow-[0_0_8px_rgba(50,235,116,0.65)]">
+      {/* LINHA DE TELEMETRIA: PE/TURNO • PP/TURNO • DESLOCAMENTO */}
+      <div className="mb-4 flex flex-col gap-2.5">
+        <div
+          className={`grid border border-green-500/35 bg-[#050a06] divide-x divide-green-900/70 ${
+            ppMax > 0 ? 'grid-cols-3' : 'grid-cols-2'
+          }`}
+        >
+          {/* PE/TURNO */}
+          <div className="group flex flex-col items-center justify-center px-2.5 py-2 transition-colors hover:bg-green-500/[0.06]">
+            <span className="font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-green-400/80 select-none">
+              PE / Turno
+            </span>
+            <span className="mt-0.5 font-mono text-2xl font-black leading-none text-white tabular-nums transition-colors group-hover:text-green-300">
               {peTurno}
             </span>
           </div>
-          <div className="status-tab-rough-2 -mt-2.5 ml-1.5 relative z-20 bg-white pl-2.5 pr-4 py-[2px] select-none flex items-center">
-            <span className="block translate-y-[2px] font-display text-[11px] font-bold uppercase tracking-wider text-zinc-950 leading-tight">
-              PE/Turno
-            </span>
-          </div>
-        </div>
 
-        {ppMax > 0 && (
-          <div className="group flex flex-col items-center">
-            <div className="relative flex h-[62px] w-[68px] items-center justify-center drop-shadow-[0_0_8px_rgba(45,212,191,0.2)] transition-all duration-200 group-hover:drop-shadow-[0_0_10px_rgba(45,212,191,0.5)]">
-              <svg
-                viewBox="0 0 68 62"
-                className="pointer-events-none absolute inset-0 h-full w-full"
-                fill="none"
-              >
-                <polygon
-                  points="34,2 66,31 34,60 2,31"
-                  fill="#09090b"
-                  stroke="#2dd4bf"
-                  strokeWidth="2"
-                  strokeLinejoin="miter"
-                />
-              </svg>
-              <span className="relative z-10 text-xl font-black text-teal-300 select-none">
+          {/* PP/TURNO (quando ativo) */}
+          {ppMax > 0 && (
+            <div className="group flex flex-col items-center justify-center px-2.5 py-2 transition-colors hover:bg-teal-500/[0.06]">
+              <span className="font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-teal-400/85 select-none">
+                PP / Turno
+              </span>
+              <span className="mt-0.5 font-mono text-2xl font-black leading-none text-teal-300 tabular-nums">
                 {ppTurno}
               </span>
             </div>
-            <div className="status-tab-rough-3 -mt-2.5 ml-1.5 relative z-20 bg-white pl-2.5 pr-4 py-[2px] select-none flex items-center">
-              <span className="block translate-y-[2px] font-display text-[11px] font-bold uppercase tracking-wider text-teal-800 leading-tight">
-                PP/Turno
-              </span>
-            </div>
-          </div>
-        )}
+          )}
 
-        {/* AFINIDADE */}
-        {afinidadeAtiva && afinidadeEscolhida && (
-          <div className="flex flex-col items-center gap-1.5">
-            <div 
-              className="group relative flex h-9 cursor-help items-center justify-center border px-3 font-mono text-xs font-bold uppercase tracking-wider text-zinc-100 transition"
-              style={{
-                borderColor: CORES_ELEMENTOS[afinidadeEscolhida.toLowerCase()] || '#888',
-                backgroundColor: `${CORES_ELEMENTOS[afinidadeEscolhida.toLowerCase()] || '#888'}38`,
-                color: '#ffffff'
-              }}
-            >
-              {afinidadeEscolhida}
-              <button 
-                className="absolute -right-2 -top-2 flex h-5 w-5 items-center justify-center border border-green-500/60 bg-[#060b07] text-xs text-zinc-300 opacity-0 transition hover:bg-green-500 hover:text-zinc-950 group-hover:opacity-100 cursor-pointer"
-                onClick={(e) => { 
-                  e.stopPropagation(); 
-                  setAfinidadeEscolhida(null); 
-                  const nexElementais = [60, 75, 90];
-                  nexElementais.forEach(n => {
-                    const chave = n + 1000;
-                    if (poderesHook.poderesEscolhidos[chave]) {
-                      poderesHook.removerPoder(chave);
-                    }
-                  });
-                }}
-                title="Trocar Afinidade"
-              >
-                &#8634;
-              </button>
-              {/* TOOLTIP */}
-              <div className="pointer-events-none absolute left-1/2 top-full z-50 mt-2 w-72 -translate-x-1/2 border border-green-500/45 bg-[#060b07]/95 p-3 text-left font-sans text-xs font-normal text-zinc-300 opacity-0 shadow-[0_8px_24px_rgba(0,0,0,0.85)] backdrop-blur-md transition-opacity group-hover:opacity-100">
-                <div className="mb-2 border-b border-green-950/80 pb-2">
-                  <strong className="font-mono text-green-400">Você está conectado à entidade de {afinidadeEscolhida}</strong>
-                </div>
-                <ul className="flex list-disc flex-col gap-2 pl-4">
-                  <li>Não precisa de componentes ritualísticos para conjurar rituais deste elemento.</li>
-                  <li>Pode aprender rituais que exigem afinidade com este elemento.</li>
-                  <li>Recebe +2d20 em testes contra efeitos de {afinidadeEscolhida}. Sofre -2d20 em testes contra efeitos de {obterElementoOpressor(afinidadeEscolhida)}.</li>
-                  <li>Pode escolher poderes paranormais deste elemento uma segunda vez para receber o benefício listado na linha "Afinidade".</li>
-                </ul>
-              </div>
-            </div>
-            <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-green-500/75">Afinidade</span>
-          </div>
-        )}
-
-        {/* DESLOCAMENTO — SETA DE VELOCIDADE COM RASTRO CHEVRON */}
-        <div
-          title={sobrecarregado ? 'Sobrecarregado: –3m de deslocamento' : undefined}
-          className="group ml-auto flex flex-col items-start"
-        >
-          <div className="relative z-20 flex w-full items-end justify-center pl-0.5">
-            <div className={`status-tab-rough-1 -mb-[2px] pl-5 pr-6 pt-1 pb-[3px] select-none flex items-center justify-center ${sobrecarregado ? 'bg-red-500' : 'bg-white'}`}>
-              <span className={`block translate-y-[1px] font-display text-[11px] font-bold uppercase tracking-wider leading-tight ${sobrecarregado ? 'text-white' : 'text-zinc-950'}`}>
-                Deslocamento
-              </span>
-            </div>
-          </div>
-          <div className="relative z-10 flex items-center">
-            {/* Rastro chevron de velocidade à esquerda */}
-            <svg
-              viewBox="0 0 18 44"
-              className={`-mr-2 h-[44px] w-[18px] shrink-0 transition-all duration-200 ${
-                sobrecarregado
-                  ? 'opacity-35 text-red-500'
-                  : 'text-green-500/75 group-hover:text-green-400 group-hover:-translate-x-0.5'
+          {/* DESLOCAMENTO */}
+          <div
+            title={sobrecarregado ? 'Sobrecarregado: –3m de deslocamento' : undefined}
+            className={`group flex flex-col items-center justify-center px-2.5 py-2 transition-colors ${
+              sobrecarregado ? 'bg-red-950/25' : 'hover:bg-green-500/[0.06]'
+            }`}
+          >
+            <span
+              className={`font-mono text-[9px] font-bold uppercase tracking-[0.16em] select-none ${
+                sobrecarregado ? 'text-red-400' : 'text-green-400/80'
               }`}
-              fill="none"
             >
-              <polyline
-                points="3,3 14,22 3,41"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="square"
-                strokeLinejoin="miter"
-              />
-            </svg>
-            <div className={`transition-all duration-200 ${
-              sobrecarregado
-                ? 'drop-shadow-[0_0_8px_rgba(239,68,68,0.28)] group-hover:drop-shadow-[0_0_10px_rgba(239,68,68,0.5)]'
-                : 'drop-shadow-[0_0_8px_rgba(17,212,88,0.14)] group-hover:drop-shadow-[0_0_12px_rgba(50,235,116,0.45)]'
-            }`}>
-              <div className={`speed-arrow-outer py-[1.5px] pl-[2.5px] pr-[2.5px] transition-colors ${sobrecarregado ? 'bg-red-500' : 'bg-white/85'}`}>
-                <div className="speed-arrow-inner flex h-[41px] items-center justify-center bg-[#060b07] pl-5 pr-6 font-mono font-black">
-                  <div className="inline-flex items-baseline">
-                    <input
-                      type="number"
-                      value={deslocamentoTotalM}
-                      onChange={(e) => {
-                        const totalM = Number(e.target.value);
-                        const m = totalM - bonusDeslocTotal;
-                        setDeslocM(m);
-                        setDeslocQ(Math.floor(m / 1.5));
-                      }}
-                      className={`w-7 bg-transparent text-right text-lg font-black leading-none outline-none transition-colors ${sobrecarregado ? 'text-red-400 focus:text-red-300' : 'text-white phosphor-focus'}`}
-                    />
-                    <span className={`ml-0.5 text-xs font-bold leading-none ${sobrecarregado ? 'text-red-400/75' : 'text-green-400/85'}`}>m</span>
-                  </div>
-                  <span className="mx-2 h-4 w-[1.5px] rotate-[18deg] bg-green-900/80" aria-hidden="true" />
-                  <div className="inline-flex items-baseline">
-                    <input
-                      type="number"
-                      value={Math.max(0, deslocQ + Math.floor(bonusDeslocTotal / 1.5))}
-                      onChange={(e) => {
-                        const bonusDeslocQ = Math.floor(bonusDeslocTotal / 1.5);
-                        const totalQ = Number(e.target.value);
-                        const q = totalQ - bonusDeslocQ;
-                        setDeslocQ(q);
-                        setDeslocM(q * 1.5);
-                      }}
-                      className={`w-6 bg-transparent text-right text-lg font-black leading-none outline-none transition-colors ${sobrecarregado ? 'text-red-400 focus:text-red-300' : 'text-white phosphor-focus'}`}
-                    />
-                    <span className={`ml-0.5 text-xs font-bold leading-none ${sobrecarregado ? 'text-red-400/75' : 'text-green-400/85'}`}>q</span>
-                  </div>
-                </div>
+              {sobrecarregado ? 'Sobrecarregado' : 'Deslocamento'}
+            </span>
+            <div className="mt-0.5 flex items-baseline justify-center font-mono font-black">
+              <div className="inline-flex items-baseline">
+                <input
+                  type="number"
+                  value={deslocamentoTotalM}
+                  onChange={(e) => {
+                    const totalM = Number(e.target.value);
+                    const m = totalM - bonusDeslocTotal;
+                    setDeslocM(m);
+                    setDeslocQ(Math.floor(m / 1.5));
+                  }}
+                  className={`w-7 bg-transparent text-right text-xl font-black leading-none outline-none tabular-nums transition-colors ${
+                    sobrecarregado ? 'text-red-400 focus:text-red-300' : 'text-white phosphor-focus'
+                  }`}
+                />
+                <span className={`ml-0.5 text-[11px] font-bold leading-none ${sobrecarregado ? 'text-red-400/75' : 'text-green-400/80'}`}>
+                  m
+                </span>
+              </div>
+              <span className="mx-1.5 font-mono text-xs text-green-500/40 select-none" aria-hidden="true">
+                //
+              </span>
+              <div className="inline-flex items-baseline">
+                <input
+                  type="number"
+                  value={Math.max(0, deslocQ + Math.floor(bonusDeslocTotal / 1.5))}
+                  onChange={(e) => {
+                    const bonusDeslocQ = Math.floor(bonusDeslocTotal / 1.5);
+                    const totalQ = Number(e.target.value);
+                    const q = totalQ - bonusDeslocQ;
+                    setDeslocQ(q);
+                    setDeslocM(q * 1.5);
+                  }}
+                  className={`w-6 bg-transparent text-right text-xl font-black leading-none outline-none tabular-nums transition-colors ${
+                    sobrecarregado ? 'text-red-400 focus:text-red-300' : 'text-white phosphor-focus'
+                  }`}
+                />
+                <span className={`ml-0.5 text-[11px] font-bold leading-none ${sobrecarregado ? 'text-red-400/75' : 'text-green-400/80'}`}>
+                  q
+                </span>
               </div>
             </div>
           </div>
         </div>
+
+        {/* AFINIDADE (faixa dedicada quando ativa) */}
+        {afinidadeAtiva && afinidadeEscolhida && (
+          <div
+            className="group relative flex cursor-help items-center justify-between border px-3 py-1.5 font-mono transition"
+            style={{
+              borderColor: CORES_ELEMENTOS[afinidadeEscolhida.toLowerCase()] || '#888',
+              backgroundColor: `${CORES_ELEMENTOS[afinidadeEscolhida.toLowerCase()] || '#888'}24`,
+            }}
+          >
+            <div className="flex items-center gap-2 min-w-0">
+              <span className="text-[9.5px] font-bold uppercase tracking-[0.16em] text-zinc-400 select-none">
+                Afinidade //
+              </span>
+              <span className="text-xs font-extrabold uppercase tracking-wider text-white truncate">
+                {afinidadeEscolhida}
+              </span>
+            </div>
+            <button
+              type="button"
+              className="flex h-5 w-5 shrink-0 items-center justify-center border border-white/25 bg-black/50 text-xs text-zinc-300 transition hover:border-green-400 hover:bg-green-500 hover:text-zinc-950 cursor-pointer"
+              onClick={(e) => {
+                e.stopPropagation();
+                setAfinidadeEscolhida(null);
+                const nexElementais = [60, 75, 90];
+                nexElementais.forEach(n => {
+                  const chave = n + 1000;
+                  if (poderesHook.poderesEscolhidos[chave]) {
+                    poderesHook.removerPoder(chave);
+                  }
+                });
+              }}
+              title="Trocar Afinidade"
+            >
+              &#8634;
+            </button>
+            {/* TOOLTIP */}
+            <div className="pointer-events-none absolute left-1/2 top-full z-50 mt-2 w-72 -translate-x-1/2 border border-green-500/45 bg-[#060b07]/95 p-3 text-left font-sans text-xs font-normal text-zinc-300 opacity-0 shadow-[0_8px_24px_rgba(0,0,0,0.85)] backdrop-blur-md transition-opacity group-hover:opacity-100">
+              <div className="mb-2 border-b border-green-950/80 pb-2">
+                <strong className="font-mono text-green-400">Você está conectado à entidade de {afinidadeEscolhida}</strong>
+              </div>
+              <ul className="flex list-disc flex-col gap-2 pl-4">
+                <li>Não precisa de componentes ritualísticos para conjurar rituais deste elemento.</li>
+                <li>Pode aprender rituais que exigem afinidade com este elemento.</li>
+                <li>Recebe +2d20 em testes contra efeitos de {afinidadeEscolhida}. Sofre -2d20 em testes contra efeitos de {obterElementoOpressor(afinidadeEscolhida)}.</li>
+                <li>Pode escolher poderes paranormais deste elemento uma segunda vez para receber o benefício listado na linha "Afinidade".</li>
+              </ul>
+            </div>
+          </div>
+        )}
       </div>
 
       {/* BARRAS DE STATUS — Switch retrô estilo GLOW para Alterar */}
@@ -315,7 +268,7 @@ export const StatusPanel: React.FC = React.memo(() => {
           <span>Alterar</span>
         </button>
       </div>
-      <div className="mb-4 flex flex-col gap-6">
+      <div className="mb-1 flex flex-col gap-4">
         {/* VIDA — usa a função com temporário */}
         <BarraStatus
           titulo="Vida"
@@ -509,39 +462,39 @@ interface BarraStatusProps {
 }
 
 const btnSeta =
-  'px-2 py-0.5 rounded text-lg font-bold text-white/90 transition select-none hover:text-white hover:bg-black/20 active:scale-95 bg-transparent border-none';
+  'px-1.5 py-0.5 font-mono text-base font-bold text-white/80 transition select-none hover:text-green-300 hover:bg-black/30 active:scale-95 bg-transparent border-none cursor-pointer';
 
 interface StatusBarTheme {
   preenchimento: string;
   tempPreenchimento: string;
-  tabClass: string;
+  tagBg: string;
 }
 
 const STATUS_BAR_THEMES: Record<string, StatusBarTheme> = {
   Vida: {
-    preenchimento: 'bg-red-700/80',
+    preenchimento: 'bg-red-600/80',
     tempPreenchimento: 'bg-red-500/45',
-    tabClass: 'status-tab-rough-1',
+    tagBg: 'bg-red-600 text-white',
   },
   Sanidade: {
-    preenchimento: 'bg-zinc-400/55',
+    preenchimento: 'bg-zinc-400/50',
     tempPreenchimento: 'bg-zinc-300/35',
-    tabClass: 'status-tab-rough-2',
+    tagBg: 'bg-zinc-200 text-zinc-950',
   },
   Esforço: {
-    preenchimento: 'bg-amber-600/80',
+    preenchimento: 'bg-amber-500/75',
     tempPreenchimento: 'bg-amber-400/45',
-    tabClass: 'status-tab-rough-3',
+    tagBg: 'bg-amber-400 text-zinc-950',
   },
   Possessão: {
-    preenchimento: 'bg-teal-600/80',
+    preenchimento: 'bg-teal-500/75',
     tempPreenchimento: 'bg-teal-400/45',
-    tabClass: 'status-tab-rough-2',
+    tagBg: 'bg-teal-400 text-zinc-950',
   },
   Determinação: {
-    preenchimento: 'bg-purple-600/80',
+    preenchimento: 'bg-purple-500/75',
     tempPreenchimento: 'bg-purple-400/45',
-    tabClass: 'status-tab-rough-1',
+    tagBg: 'bg-purple-400 text-zinc-950',
   },
 };
 
@@ -616,26 +569,26 @@ function BarraStatus({
     return false;
   };
   return (
-    <div className="relative">
-      {/* CABEÇALHO */}
-      <div className="relative z-0 flex h-8 items-end justify-between">
-        <div className="flex items-end gap-2">
-          <div className={`${tema.tabClass} -ml-2.5 -mb-[6px] bg-white pl-3 pr-7 pt-1 pb-[6px] select-none flex items-center`}>
-            <span className="block translate-y-[2px] font-display text-[13px] font-bold uppercase tracking-[0.12em] text-zinc-950 leading-tight">
-              {titulo}
-            </span>
-          </div>
+    <div className="relative flex flex-col gap-1">
+      {/* CABEÇALHO DO BIO-MONITOR */}
+      <div className="flex min-h-[22px] items-center justify-between gap-2">
+        <div className="flex items-center gap-2 min-w-0">
+          <span
+            className={`px-2 py-[2.5px] font-mono text-[10px] font-black uppercase tracking-[0.16em] leading-none select-none shrink-0 ${tema.tagBg}`}
+          >
+            {titulo}
+          </span>
           <AnimatePresence>
             {isMachucado && !modoAjuste && (
               <motion.div
-                initial={{ opacity: 0, x: -8, scale: 0.94 }}
-                animate={{ opacity: 1, x: 0, scale: 1 }}
-                exit={{ opacity: 0, x: -8, scale: 0.94 }}
-                transition={{ duration: 0.2, ease: 'easeOut' }}
-                className="status-tab-rough-2 -ml-3.5 -mb-[6px] bg-red-600 pl-3 pr-5 pt-0.5 pb-[6px] select-none flex items-center gap-1.5 drop-shadow-[0_0_8px_rgba(239,68,68,0.55)]"
+                initial={{ opacity: 0, x: -6 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -6 }}
+                transition={{ duration: 0.18, ease: 'easeOut' }}
+                className="flex items-center gap-1.5 border border-red-500/70 bg-red-950/60 px-1.5 py-[2px] select-none"
               >
-                <span className="h-1.5 w-1.5 rounded-full bg-white animate-pulse shrink-0" aria-hidden="true" />
-                <span className="block translate-y-[1.5px] font-display text-[10px] font-bold uppercase tracking-[0.14em] text-white leading-tight">
+                <span className="h-1.5 w-1.5 bg-red-400 animate-pulse shrink-0" aria-hidden="true" />
+                <span className="font-mono text-[9.5px] font-bold uppercase tracking-[0.14em] text-red-300 leading-none">
                   Machucado
                 </span>
               </motion.div>
@@ -650,13 +603,13 @@ function BarraStatus({
                 animate={{ opacity: 1, scale: 1, x: 0 }}
                 exit={{ opacity: 0, scale: 0.92, x: -8 }}
                 transition={{ duration: 0.18, ease: "easeOut" }}
-                className="mb-1 flex items-center overflow-hidden border border-green-500/55 bg-[#060b07] font-mono shadow-md"
+                className="flex items-center overflow-hidden border border-green-500/55 bg-[#060b07] font-mono shadow-md"
               >
                 <button
                   type="button"
                   onClick={() => aplicarAjuste(-1)}
                   disabled={!temValorValido}
-                  className={`flex h-6 w-6 items-center justify-center border-r border-green-950/80 text-sm font-bold transition select-none ${
+                  className={`flex h-5 w-5 items-center justify-center border-r border-green-950/80 text-xs font-bold transition select-none ${
                     temValorValido
                       ? 'text-red-400 hover:bg-red-950/60 hover:text-red-300 cursor-pointer'
                       : 'text-zinc-600 cursor-not-allowed'
@@ -677,14 +630,14 @@ function BarraStatus({
                   }}
                   value={ajusteValor}
                   onChange={(e) => setAjusteValor(e.target.value)}
-                  className="h-6 w-11 bg-transparent text-center font-mono text-xs font-bold text-white outline-none placeholder:text-zinc-600 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                  className="h-5 w-10 bg-transparent text-center font-mono text-xs font-bold text-white outline-none placeholder:text-zinc-600 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                   placeholder="0"
                 />
                 <button
                   type="button"
                   onClick={() => aplicarAjuste(1)}
                   disabled={!temValorValido}
-                  className={`flex h-6 w-6 items-center justify-center border-l border-green-950/80 text-sm font-bold transition select-none ${
+                  className={`flex h-5 w-5 items-center justify-center border-l border-green-950/80 text-xs font-bold transition select-none ${
                     temValorValido
                       ? 'text-green-400 hover:bg-green-950/60 hover:text-green-300 cursor-pointer'
                       : 'text-zinc-600 cursor-not-allowed'
@@ -698,7 +651,7 @@ function BarraStatus({
           </AnimatePresence>
         </div>
 
-        {/* LADO DIREITO: + TEMPORÁRIO (checkbox retrô de fósforo verde) */}
+        {/* LADO DIREITO: + TEMP (checkbox retrô de fósforo verde) */}
         {setHasTemp && (
           <button
             type="button"
@@ -712,7 +665,7 @@ function BarraStatus({
                 setTempMax(0);
               }
             }}
-            className={`group mb-1 inline-flex cursor-pointer items-center gap-1.5 bg-transparent border-none p-0 font-mono text-[10.5px] font-bold uppercase tracking-wider transition-colors select-none ${
+            className={`group inline-flex cursor-pointer items-center gap-1.5 bg-transparent border-none p-0 font-mono text-[10px] font-bold uppercase tracking-wider transition-colors select-none shrink-0 ${
               hasTemp ? 'text-green-400' : 'text-zinc-400 hover:text-green-300'
             }`}
           >
@@ -731,15 +684,15 @@ function BarraStatus({
         )}
       </div>
 
-      {/* CORPO */}
-      <div className={`relative z-10 flex w-full overflow-visible ${isMachucado ? 'machucado-bar-glow' : 'drop-shadow-[0_0_8px_rgba(34,197,94,0.14)]'}`}>
+      {/* BARRA DE BIO-MONITOR SEGMENTADA */}
+      <div className={`relative z-10 flex w-full overflow-visible ${isMachucado ? 'machucado-bar-glow' : ''}`}>
         {isMorrendo ? (
           <div
-            className={`chamfer-bar-outer p-[1.5px] bg-white/80 transition-all duration-300 ease-out ${hasTemp ? 'w-[71.5%]' : 'w-full'}`}
+            className={`border border-green-500/60 bg-[#050906] transition-all duration-300 ease-out ${hasTemp ? 'w-[71.5%]' : 'w-full'}`}
           >
-            <div className="chamfer-bar-inner relative flex items-center justify-between overflow-hidden bg-[#060b07] px-3.5 py-2.5">
-              {/* Círculos de turnos morrendo */}
-              <div className="flex items-center gap-2">
+            <div className="relative flex items-center justify-between overflow-hidden px-3 py-2">
+              {/* LEDs quadrados de turnos morrendo */}
+              <div className="flex items-center gap-1.5">
                 {Array.from({ length: maxMorrendo }).map((_, i) => {
                   const isMarked = i < morrendoCount;
                   return (
@@ -748,9 +701,9 @@ function BarraStatus({
                       type="button"
                       title={titulo === 'Sanidade' ? `Rodada ${i + 1} enlouquecendo` : `Turno ${i + 1} morrendo`}
                       onClick={() => onToggleMorrendo?.(i)}
-                      className={`h-5 w-5 rounded-full border-2 transition-colors flex items-center justify-center cursor-pointer ${
+                      className={`h-4 w-4 border-2 transition-colors flex items-center justify-center cursor-pointer ${
                         isMarked
-                          ? 'border-zinc-300 bg-zinc-300'
+                          ? 'border-red-400 bg-red-500'
                           : 'border-zinc-600 bg-transparent hover:border-zinc-400'
                       }`}
                     />
@@ -758,40 +711,42 @@ function BarraStatus({
                 })}
               </div>
 
-              {/* Botão CURAR / RECUPERAR */}
+              {/* Botão CURAR / ESTABILIZAR */}
               <button
                 type="button"
                 onClick={onCurarMorrendo}
-                className="absolute left-1/2 -translate-x-1/2 border border-green-400 bg-green-500 px-3 py-1 font-mono text-[10px] font-extrabold uppercase tracking-wider text-zinc-950 transition hover:bg-green-400 cursor-pointer"
+                className="absolute left-1/2 -translate-x-1/2 border border-green-400 bg-green-500 px-3 py-0.5 font-mono text-[10px] font-extrabold uppercase tracking-wider text-zinc-950 transition hover:bg-green-400 cursor-pointer"
               >
                 {titulo === 'Sanidade' ? 'Estabilizar' : 'Curar'}
               </button>
 
-              {/* Valor Atual / Max (0/94) */}
-              <div className="flex items-center gap-1 font-bold text-lg text-white select-none">
+              {/* Valor Atual / Max */}
+              <div className="flex items-center gap-1 font-mono font-bold text-base text-white select-none tabular-nums">
                 <span>0</span>
-                <span className="text-lg text-white/90 font-normal">/</span>
+                <span className="text-zinc-500 font-normal">/</span>
                 <span>{valorMax}</span>
               </div>
             </div>
           </div>
         ) : (
           <div
-            className={`chamfer-bar-outer p-[1.5px] transition-all duration-300 ease-out ${isMachucado ? 'bg-red-500' : 'bg-white/80'} ${hasTemp ? 'w-[71.5%]' : 'w-full'}`}
+            className={`border transition-all duration-300 ease-out ${
+              isMachucado ? 'border-red-500/85' : 'border-green-500/40'
+            } bg-[#050906] ${hasTemp ? 'w-[71.5%]' : 'w-full'}`}
           >
-            <div className="chamfer-bar-inner relative flex items-center justify-between overflow-hidden bg-[#070c08] p-2.5">
-              {/* Preenchimento sólido proporcional */}
+            <div className="relative flex items-center justify-between overflow-hidden px-2 py-2">
+              {/* Preenchimento proporcional */}
               <div
                 className={`pointer-events-none absolute inset-y-0 left-0 transition-all duration-300 ease-out ${tema.preenchimento}`}
                 style={{ width: `${percentual}%` }}
               />
-              {/* Régua sutil de bio-monitor (marcações a cada 10%) */}
+              {/* Malha segmentada estilo barra LED/CRT */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-[5px] z-[1]"
+                className="pointer-events-none absolute inset-0 z-[1]"
                 style={{
                   backgroundImage:
-                    'repeating-linear-gradient(to right, transparent 0%, transparent calc(10% - 1px), rgba(6, 10, 7, 0.55) calc(10% - 1px), rgba(6, 10, 7, 0.55) 10%)',
+                    'repeating-linear-gradient(to right, transparent 0px, transparent 6px, rgba(5, 9, 6, 0.42) 6px, rgba(5, 9, 6, 0.42) 8px)',
                 }}
               />
 
@@ -806,7 +761,7 @@ function BarraStatus({
                   <path
                     d="M 0 22 L 58 22 L 66 22 L 72 17 L 78 24 L 84 6 L 91 34 L 97 19 L 103 22 L 178 22 L 186 22 L 192 17 L 198 24 L 204 6 L 211 34 L 217 19 L 223 22 L 320 22"
                     fill="none"
-                    stroke="rgba(248, 113, 113, 0.55)"
+                    stroke="rgba(248, 113, 113, 0.65)"
                     strokeWidth="1.6"
                     strokeLinecap="round"
                     strokeLinejoin="round"
@@ -819,22 +774,22 @@ function BarraStatus({
                 <button onClick={() => alterarStatus(-5)} className={btnSeta} title="-5">«</button>
                 <button onClick={() => alterarStatus(-1)} className={btnSeta} title="-1">‹</button>
               </div>
-              <div className="relative z-10 flex items-center gap-1 shrink-0">
+              <div className="relative z-10 flex items-center gap-1 font-mono tabular-nums shrink-0 drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]">
                 <input
                   type="number"
                   onKeyDown={bloquearLetras}
                   value={valorAtual}
                   onChange={(e) => setValorAtual(Math.max(0, Math.min(valorMax, Number(e.target.value))))}
-                  className="phosphor-focus w-9 bg-transparent text-center text-lg font-bold text-white outline-none"
+                  className="phosphor-focus w-9 bg-transparent text-center text-base font-black text-white outline-none"
                   title={`Editar ${titulo} Atual`}
                 />
-                <span className="text-lg text-white/90">/</span>
+                <span className="text-sm text-white/75">/</span>
                 <input
                   type="number"
                   onKeyDown={bloquearLetras}
                   value={valorMax}
                   onChange={(e) => setValorMax(Math.max(1, Number(e.target.value)))}
-                  className="phosphor-focus w-11 bg-transparent text-center text-lg font-bold text-white outline-none"
+                  className="phosphor-focus w-10 bg-transparent text-center text-base font-black text-white outline-none"
                   title={`Editar ${titulo} Máxima`}
                 />
               </div>
@@ -849,30 +804,37 @@ function BarraStatus({
         {/* TEMPORÁRIO */}
         {setTempAtual && setTempMax && (
           <div 
-            className={`transition-all duration-300 ease-out overflow-hidden flex items-stretch ${hasTemp ? 'w-[28.5%] pl-2.5 opacity-100 translate-x-0' : 'w-0 pl-0 opacity-0 translate-x-4'}`}
+            className={`transition-all duration-300 ease-out overflow-hidden flex items-stretch ${hasTemp ? 'w-[28.5%] pl-2 opacity-100 translate-x-0' : 'w-0 pl-0 opacity-0 translate-x-4'}`}
           >
-            <div className="chamfer-bar-outer p-[1.5px] bg-white/80 w-full min-w-[80px] flex">
-              <div className="chamfer-bar-inner relative flex w-full items-center justify-center gap-1 bg-[#070c08] p-2.5 whitespace-nowrap overflow-hidden">
-                {/* Preenchimento sólido proporcional do Temporário */}
+            <div className="border border-green-500/40 bg-[#050906] w-full min-w-[78px] flex">
+              <div className="relative flex w-full items-center justify-center gap-1 px-2 py-2 whitespace-nowrap overflow-hidden font-mono tabular-nums">
                 <div
                   className={`pointer-events-none absolute inset-y-0 left-0 transition-all duration-300 ease-out ${tema.tempPreenchimento}`}
                   style={{ width: `${percentualTemp}%` }}
                 />
-                <div className="relative z-10 flex items-center gap-1">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 z-[1]"
+                  style={{
+                    backgroundImage:
+                      'repeating-linear-gradient(to right, transparent 0px, transparent 6px, rgba(5, 9, 6, 0.42) 6px, rgba(5, 9, 6, 0.42) 8px)',
+                  }}
+                />
+                <div className="relative z-10 flex items-center gap-0.5 drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]">
                   <input
                     type="number"
                     onKeyDown={bloquearLetras}
                     value={tempAtual}
                     onChange={(e) => setTempAtual(Math.max(0, Number(e.target.value)))}
-                    className="w-8 bg-transparent text-center font-bold text-white outline-none shrink-0"
+                    className="w-7 bg-transparent text-center text-sm font-black text-white outline-none shrink-0"
                   />
-                  <span className="text-white/90 shrink-0">/</span>
+                  <span className="text-xs text-white/75 shrink-0">/</span>
                   <input
                     type="number"
                     onKeyDown={bloquearLetras}
                     value={tempMax}
                     onChange={(e) => setTempMax(Math.max(0, Number(e.target.value)))}
-                    className="w-8 bg-transparent text-center font-bold text-white outline-none shrink-0"
+                    className="w-7 bg-transparent text-center text-sm font-black text-white outline-none shrink-0"
                   />
                 </div>
               </div>

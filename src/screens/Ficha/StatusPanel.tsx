@@ -133,7 +133,7 @@ export const StatusPanel: React.FC = React.memo(() => {
               {peTurno}
             </span>
           </div>
-          <div className="status-tab-rough-2 -mt-3 ml-1 relative z-20 -rotate-[2deg] bg-white pl-2.5 pr-4 py-[2px] select-none flex items-center shadow-[3px_3px_0_#060a07]">
+          <div className="status-tab-rough-2 -mt-3 ml-1 relative z-20 bg-white pl-2.5 pr-4 py-[2px] select-none flex items-center shadow-[3px_3px_0_#060a07]">
             <span className="block translate-y-[2px] font-display text-[11px] font-bold uppercase tracking-wider text-zinc-950 leading-tight">
               PE/Turno
             </span>
@@ -638,7 +638,7 @@ function BarraStatus({
       {/* CABEÇALHO */}
       <div className="relative z-0 flex h-8 items-end justify-between">
         <div className="flex items-end gap-2">
-          <div className={`${tema.tabClass} -ml-2.5 -mb-[6px] -rotate-[1.5deg] bg-white pl-3 pr-7 pt-1 pb-[6px] select-none flex items-center relative z-10`}>
+          <div className={`${tema.tabClass} -ml-2.5 -mb-[6px] bg-white pl-3 pr-7 pt-1 pb-[6px] select-none flex items-center relative z-10`}>
             <span className="block translate-y-[2px] font-display text-[13px] font-bold uppercase tracking-[0.12em] text-zinc-950 leading-tight">
               {titulo}
             </span>

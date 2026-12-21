@@ -747,7 +747,7 @@ const AtributosFicha = React.memo(function AtributosFicha() {
               )}
             </div>
           </div>
-          <div className="status-tab-rough-2 -mt-3.5 translate-x-[1px] -rotate-[2.5deg] relative z-20 bg-white pl-4 pr-4.5 py-[1.5px] select-none flex items-center justify-center shadow-[2px_2px_0_#060a07]">
+          <div className="status-tab-rough-2 -mt-3.5 translate-x-[1px] relative z-20 bg-white pl-4 pr-4.5 py-[1.5px] select-none flex items-center justify-center shadow-[2px_2px_0_#060a07]">
             <span className="block translate-y-[1.5px] font-display text-[11px] font-bold uppercase tracking-[0.16em] text-zinc-950 leading-tight">
               NEX
             </span>
@@ -807,7 +807,7 @@ const AtributosFicha = React.memo(function AtributosFicha() {
                 />
               </div>
             </div>
-            <div className="status-tab-rough-3 -mt-3.5 translate-x-[1px] rotate-[2deg] relative z-20 bg-white pl-4 pr-4.5 py-[1.5px] select-none flex items-center justify-center shadow-[2px_2px_0_#060a07]">
+            <div className="status-tab-rough-3 -mt-3.5 translate-x-[1px] relative z-20 bg-white pl-4 pr-4.5 py-[1.5px] select-none flex items-center justify-center shadow-[2px_2px_0_#060a07]">
               <span className="block translate-y-[1.5px] font-display text-[11px] font-bold uppercase tracking-[0.16em] text-zinc-950 leading-tight">
                 NVL
               </span>
@@ -1058,7 +1058,7 @@ const DefesaPanel = React.memo(function DefesaPanel() {
         {/* Bloco chanfrado + aba branca DEFESA saindo atrás do escudo */}
         <div className="relative -ml-9 flex flex-1 min-w-0 flex-col">
           <div className="relative z-0 flex items-end">
-            <div className="status-tab-rough-1 -mb-[6px] -rotate-[1deg] bg-white pl-12 pr-8 pt-1 pb-[6px] select-none flex items-center">
+            <div className="status-tab-rough-1 -mb-[6px] bg-white pl-12 pr-8 pt-1 pb-[6px] select-none flex items-center">
               <span className="block translate-y-[2px] font-display text-[13px] font-bold uppercase tracking-[0.15em] text-zinc-950 leading-tight">
                 Defesa
               </span>
@@ -1174,7 +1174,7 @@ const DefesaPanel = React.memo(function DefesaPanel() {
               className="phosphor-focus relative z-10 -translate-x-[1.5px] -translate-y-[1.5px] w-12 bg-transparent text-center font-mono text-xl font-black text-white outline-none"
             />
           </div>
-          <div className="status-tab-rough-2 -mt-3 ml-1 relative z-20 -rotate-[2deg] bg-white pl-2 pr-4 py-[2px] select-none flex items-center shadow-[2px_2px_0_#060a07]">
+          <div className="status-tab-rough-2 -mt-3 ml-1 relative z-20 bg-white pl-2 pr-4 py-[2px] select-none flex items-center shadow-[2px_2px_0_#060a07]">
             <span className="block translate-y-[2px] font-display text-[11px] font-bold uppercase tracking-wider text-zinc-950 leading-tight">
               Bloqueio
             </span>
@@ -1216,7 +1216,7 @@ const DefesaPanel = React.memo(function DefesaPanel() {
               className="phosphor-focus relative z-10 -translate-x-[1.5px] -translate-y-[1.5px] w-12 bg-transparent text-center font-mono text-xl font-black text-white outline-none"
             />
           </div>
-          <div className="status-tab-rough-3 -mt-3 -translate-x-1 relative z-20 rotate-[1.5deg] bg-white pl-2.5 pr-4 py-[2px] select-none flex items-center shadow-[2px_2px_0_#060a07]">
+          <div className="status-tab-rough-3 -mt-3 -translate-x-1 relative z-20 bg-white pl-2.5 pr-4 py-[2px] select-none flex items-center shadow-[2px_2px_0_#060a07]">
             <span className="block translate-y-[2px] font-display text-[11px] font-bold uppercase tracking-wider text-zinc-950 leading-tight">
               Esquiva
             </span>

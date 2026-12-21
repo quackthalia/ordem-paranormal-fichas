@@ -996,11 +996,11 @@ const DefesaPanel = React.memo(function DefesaPanel() {
 
   return (
     <div className="relative">
-      <div className="flex flex-nowrap items-end justify-between gap-1.5 @[390px]:gap-3.5">
+      <div className="flex flex-nowrap items-end justify-between gap-1.5 @[420px]:gap-2">
       {/* DEFESA — ESCUDO + BLOCO CHANFRADO DA FÓRMULA + FAIXA BRANCA */}
       <div className="relative flex min-w-0 items-end group">
         {/* Escudo sobreposto à esquerda com placa de sombra sólida verde (vibe Persona) */}
-        <div className="relative z-20 -mb-2.5 @[390px]:-mb-2 flex h-[66px] w-[56px] @[390px]:h-[82px] @[390px]:w-[72px] shrink-0 items-center justify-center transition-transform duration-150 group-hover:-translate-x-[1px] group-hover:-translate-y-[1px]">
+        <div className="relative z-20 -mb-2.5 @[420px]:-mb-2 flex h-[66px] w-[56px] @[420px]:h-[76px] @[420px]:w-[66px] shrink-0 items-center justify-center transition-transform duration-150 group-hover:-translate-x-[1px] group-hover:-translate-y-[1px]">
           <svg
             viewBox="0 0 64 72"
             className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
@@ -1026,26 +1026,26 @@ const DefesaPanel = React.memo(function DefesaPanel() {
               strokeLinejoin="miter"
             />
           </svg>
-          <span className="relative z-10 -mt-1.5 @[390px]:-mt-2 -ml-[2px] @[390px]:-ml-1 font-mono text-lg @[390px]:text-2xl font-black text-white select-none transition-colors group-hover:text-green-300">
+          <span className="relative z-10 -mt-1.5 @[420px]:-mt-2 -ml-[2px] @[420px]:-ml-1 font-mono text-lg @[420px]:text-2xl font-black text-white select-none transition-colors group-hover:text-green-300">
             {defesaTotal}
           </span>
         </div>
 
         {/* Bloco chanfrado + aba branca DEFESA saindo atrás do escudo */}
-        <div className="relative -ml-6 @[390px]:-ml-9 flex min-w-0 flex-col">
-          <div className="relative z-0 flex items-end pl-2 @[390px]:pl-3">
-            <div className="status-tab-rough-1 -mb-[6px] bg-white pl-6 @[390px]:pl-10 pr-5 @[390px]:pr-8 pt-1 pb-[6px] select-none flex items-center">
-              <span className="block translate-y-[2px] font-display text-[11px] @[390px]:text-[13px] font-bold uppercase tracking-[0.12em] @[390px]:tracking-[0.15em] text-zinc-950 leading-tight">
+        <div className="relative -ml-6 @[420px]:-ml-8 flex min-w-0 flex-col">
+          <div className="relative z-0 flex items-end pl-2 @[420px]:pl-3">
+            <div className="status-tab-rough-1 -mb-[6px] bg-white pl-6 @[420px]:pl-9 pr-5 @[420px]:pr-7 pt-1 pb-[6px] select-none flex items-center">
+              <span className="block translate-y-[2px] font-display text-[11px] @[420px]:text-[12.5px] font-bold uppercase tracking-[0.12em] @[420px]:tracking-[0.15em] text-zinc-950 leading-tight">
                 Defesa
               </span>
             </div>
-            <div className="-ml-3 @[390px]:-ml-4 -mb-[6px] flex items-end gap-1 pb-[3px] select-none pointer-events-none" aria-hidden="true">
+            <div className="-ml-3 @[420px]:-ml-4 -mb-[6px] flex items-end gap-1 pb-[3px] select-none pointer-events-none" aria-hidden="true">
               <span
-                className="block h-[15px] w-[10px] @[390px]:h-[19px] @[390px]:w-[14px] iris-retro-plate"
+                className="block h-[15px] w-[10px] @[420px]:h-[18px] @[420px]:w-[13px] iris-retro-plate"
                 style={{ clipPath: 'polygon(0 0, 58% 0, 100% 100%, 42% 100%)' }}
               />
               <span
-                className="block h-[11px] w-[7px] @[390px]:h-[14px] @[390px]:w-[9px] iris-retro-plate-soft"
+                className="block h-[11px] w-[7px] @[420px]:h-[13px] @[420px]:w-[9px] iris-retro-plate-soft"
                 style={{ clipPath: 'polygon(0 0, 58% 0, 100% 100%, 42% 100%)' }}
               />
             </div>
@@ -1053,12 +1053,12 @@ const DefesaPanel = React.memo(function DefesaPanel() {
           <div className="relative z-10">
             <div
               aria-hidden="true"
-              className="chamfer-bar-outer pointer-events-none absolute inset-0 translate-x-[3px] translate-y-[3px] @[390px]:translate-x-[4px] @[390px]:translate-y-[4px] iris-retro-plate"
+              className="chamfer-bar-outer pointer-events-none absolute inset-0 translate-x-[3px] translate-y-[3px] @[420px]:translate-x-[4px] @[420px]:translate-y-[4px] iris-retro-plate"
             />
             <div className="chamfer-bar-outer relative z-10 p-[2px] bg-white flex">
-              <div className="chamfer-bar-inner flex items-center gap-0.5 @[390px]:gap-1 whitespace-nowrap bg-[#060a07] pl-6 @[390px]:pl-9 pr-3 @[390px]:pr-4 pt-2 @[390px]:pt-3 pb-4 @[390px]:pb-5 font-mono text-[9.5px] @[390px]:text-[11px] 2xl:text-xs text-white">
+              <div className="chamfer-bar-inner flex items-center gap-0.5 whitespace-nowrap bg-[#060a07] pl-6 @[420px]:pl-8 pr-2.5 @[420px]:pr-3 pt-2 @[420px]:pt-2.5 pb-4 @[420px]:pb-4.5 font-mono text-[9.5px] @[420px]:text-[11px] text-white">
                 <span className="font-bold text-white">= 10 + AGI +</span>
-                <div className="relative flex flex-col items-center mx-0.5 @[390px]:mx-1">
+                <div className="relative flex flex-col items-center mx-0.5">
                   <input
                     type="number"
                     onKeyDown={bloquearLetras}
@@ -1066,12 +1066,12 @@ const DefesaPanel = React.memo(function DefesaPanel() {
                     placeholder="0"
                     title="Defesa de equipamento"
                     onChange={e => setDefEquip(Math.max(0, Number(e.target.value)))}
-                    className="phosphor-focus w-6 @[390px]:w-7 2xl:w-8 border-b border-green-400/80 bg-transparent text-center font-mono font-bold text-white placeholder:text-zinc-200 outline-none transition focus:border-green-300"
+                    className="phosphor-focus w-5 @[420px]:w-6 border-b border-green-400/80 bg-transparent text-center font-mono font-bold text-white placeholder:text-zinc-200 outline-none transition focus:border-green-300"
                   />
-                  <span className="absolute top-full font-mono text-[7.5px] @[390px]:text-[8.5px] font-bold uppercase tracking-wider text-green-300 mt-0.5">Equip.</span>
+                  <span className="absolute top-full font-mono text-[7px] @[420px]:text-[8px] font-bold uppercase tracking-wider text-green-300 mt-0.5">Equip.</span>
                 </div>
-                <span className="font-bold text-white mx-0.5 @[390px]:mx-1">+</span>
-                <div className="relative flex flex-col items-center mx-0.5 @[390px]:mx-1">
+                <span className="font-bold text-white mx-0.5">+</span>
+                <div className="relative flex flex-col items-center mx-0.5">
                   <input
                     type="number"
                     onKeyDown={bloquearLetras}
@@ -1104,9 +1104,9 @@ const DefesaPanel = React.memo(function DefesaPanel() {
                       const bonusVamp = defOutrosBonusVampiro || 0;
                       setDefOutros(Math.max(0, valDigitado - defOutrosBonusRegra - bonusRegra21 - bonusRegra25 - bonusTrilha5 - bonusDefesa34 - bonusVamp - totalDefesaProtecoes - (bonusVestimentas?.defesa || 0) - (bonusMaldicoes?.defesa || 0)));
                     }}
-                    className="phosphor-focus w-6 @[390px]:w-7 2xl:w-8 border-b border-green-400/80 bg-transparent text-center font-mono font-bold text-white placeholder:text-zinc-200 outline-none transition focus:border-green-300"
+                    className="phosphor-focus w-5 @[420px]:w-6 border-b border-green-400/80 bg-transparent text-center font-mono font-bold text-white placeholder:text-zinc-200 outline-none transition focus:border-green-300"
                   />
-                  <span className="absolute top-full font-mono text-[7.5px] @[390px]:text-[8.5px] font-bold uppercase tracking-wider text-green-300 mt-0.5">Outros</span>
+                  <span className="absolute top-full font-mono text-[7px] @[420px]:text-[8px] font-bold uppercase tracking-wider text-green-300 mt-0.5">Outros</span>
                 </div>
               </div>
             </div>
@@ -1115,10 +1115,10 @@ const DefesaPanel = React.memo(function DefesaPanel() {
       </div>
 
       {/* BLOQUEIO E ESQUIVA — BEM PRÓXIMOS ENTRE SI (VIBE PERSONA) */}
-      <div className="flex shrink-0 items-end gap-1 @[390px]:gap-2">
+      <div className="flex shrink-0 items-end gap-1 @[420px]:gap-1.5">
         {/* BLOQUEIO — OCTÓGONO */}
         <div className="flex flex-col items-center group">
-          <div className="relative flex h-[46px] w-[46px] @[390px]:h-[62px] @[390px]:w-[62px] items-center justify-center transition-transform duration-150 group-hover:-translate-x-[1px] group-hover:-translate-y-[1px]">
+          <div className="relative flex h-[46px] w-[46px] @[420px]:h-[56px] @[420px]:w-[56px] items-center justify-center transition-transform duration-150 group-hover:-translate-x-[1px] group-hover:-translate-y-[1px]">
             <svg
               viewBox="0 0 52 52"
               className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
@@ -1147,11 +1147,11 @@ const DefesaPanel = React.memo(function DefesaPanel() {
               value={bloqueio || ''}
               placeholder="0"
               onChange={e => { bloqueioOverride.current = true; setBloqueio(Math.max(0, Number(e.target.value))); }}
-              className="phosphor-focus relative z-10 -translate-x-[1.5px] -translate-y-[1.5px] w-10 @[390px]:w-12 bg-transparent text-center font-mono text-lg @[390px]:text-xl font-black text-white outline-none"
+              className="phosphor-focus relative z-10 -translate-x-[1.5px] -translate-y-[1.5px] w-10 @[420px]:w-11 bg-transparent text-center font-mono text-lg @[420px]:text-xl font-black text-white outline-none"
             />
           </div>
-          <div className="status-tab-rough-2 -mt-2.5 @[390px]:-mt-3 ml-1 relative z-20 bg-white pl-2 @[390px]:pl-2.5 pr-4 @[390px]:pr-[22px] py-[1.5px] @[390px]:py-[2px] select-none flex items-center shadow-[2px_2px_0_#060a07]">
-            <span className="block translate-y-[2px] font-display text-[9px] @[390px]:text-[10.5px] font-bold uppercase tracking-wider text-zinc-950 leading-tight">
+          <div className="status-tab-rough-2 -mt-2.5 @[420px]:-mt-3 ml-1 relative z-20 bg-white pl-1.5 @[420px]:pl-2 pr-3.5 @[420px]:pr-[18px] py-[1.5px] @[420px]:py-[2px] select-none flex items-center shadow-[2px_2px_0_#060a07]">
+            <span className="block translate-y-[2px] font-display text-[9px] @[420px]:text-[10px] font-bold uppercase tracking-wider text-zinc-950 leading-tight">
               Bloqueio
             </span>
           </div>
@@ -1159,7 +1159,7 @@ const DefesaPanel = React.memo(function DefesaPanel() {
 
         {/* ESQUIVA — PARALELOGRAMO */}
         <div className="flex flex-col items-center group">
-          <div className="relative flex h-[46px] w-[50px] @[390px]:h-[62px] @[390px]:w-[68px] items-center justify-center transition-transform duration-150 group-hover:-translate-x-[1px] group-hover:-translate-y-[1px]">
+          <div className="relative flex h-[46px] w-[50px] @[420px]:h-[56px] @[420px]:w-[62px] items-center justify-center transition-transform duration-150 group-hover:-translate-x-[1px] group-hover:-translate-y-[1px]">
             <svg
               viewBox="0 0 58 52"
               preserveAspectRatio="none"
@@ -1189,11 +1189,11 @@ const DefesaPanel = React.memo(function DefesaPanel() {
               value={esquiva || ''}
               placeholder="0"
               onChange={e => { esquivaOverride.current = true; setEsquiva(Math.max(0, Number(e.target.value))); }}
-              className="phosphor-focus relative z-10 -translate-x-[1.5px] -translate-y-[1.5px] w-10 @[390px]:w-12 bg-transparent text-center font-mono text-lg @[390px]:text-xl font-black text-white outline-none"
+              className="phosphor-focus relative z-10 -translate-x-[1.5px] -translate-y-[1.5px] w-10 @[420px]:w-11 bg-transparent text-center font-mono text-lg @[420px]:text-xl font-black text-white outline-none"
             />
           </div>
-          <div className="status-tab-rough-3 -mt-2.5 @[390px]:-mt-3 -translate-x-1 relative z-20 bg-white pl-2 @[390px]:pl-2.5 pr-4 @[390px]:pr-[22px] py-[1.5px] @[390px]:py-[2px] select-none flex items-center shadow-[2px_2px_0_#060a07]">
-            <span className="block translate-y-[2px] font-display text-[9px] @[390px]:text-[10.5px] font-bold uppercase tracking-wider text-zinc-950 leading-tight">
+          <div className="status-tab-rough-3 -mt-2.5 @[420px]:-mt-3 -translate-x-1 relative z-20 bg-white pl-1.5 @[420px]:pl-2 pr-3.5 @[420px]:pr-[18px] py-[1.5px] @[420px]:py-[2px] select-none flex items-center shadow-[2px_2px_0_#060a07]">
+            <span className="block translate-y-[2px] font-display text-[9px] @[420px]:text-[10px] font-bold uppercase tracking-wider text-zinc-950 leading-tight">
               Esquiva
             </span>
           </div>

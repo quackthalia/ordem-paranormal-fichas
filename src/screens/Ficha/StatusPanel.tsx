@@ -72,6 +72,7 @@ export const StatusPanel: React.FC = React.memo(() => {
     nex,
     setNex,
     bloquearLetras,
+    deslocQ, setDeslocQ, setDeslocM,
     regras,
     afinidadeEscolhida, setAfinidadeEscolhida,
     afinidadeAtiva,
@@ -83,6 +84,9 @@ export const StatusPanel: React.FC = React.memo(() => {
     bonusMaldicoes,
     ppMax,
     ppTurno,
+    bonusDeslocTotal,
+    deslocamentoTotalM,
+    sobrecarregado,
     poderesExtras,
     setPoderesExtras,
     necrosarForCount,
@@ -152,17 +156,105 @@ export const StatusPanel: React.FC = React.memo(() => {
 
   return (
     <div>
-      {/* LINHA: PE/TURNO + PP/TURNO + AFINIDADE (CENTRALIZADA) */}
-      <div className={`relative z-30 mb-5 pb-5 ${
-        afinidadeAtiva && afinidadeEscolhida && ppMax === 0
-          ? 'grid grid-cols-[1fr_auto_1fr] items-end gap-2'
-          : 'flex flex-wrap items-end justify-start gap-5'
-      }`}>
+      {/* AFINIDADE — DESTAQUE CENTRAL PRÓPRIO SOB OS ATRIBUTOS (QUANDO ATIVA) */}
+      {afinidadeAtiva && afinidadeEscolhida && (() => {
+        const elKey = afinidadeEscolhida.toLowerCase();
+        const afTema = AFINIDADE_THEMES[elKey] || AFINIDADE_FALLBACK;
+        return (
+          <div className="relative z-40 mb-4 flex justify-center">
+            <div className="group relative flex flex-col items-center">
+              {/* Etiqueta AFINIDADE em cima */}
+              <div className="status-tag-attr -mb-[5px] relative z-0 bg-white px-3 pt-[2px] pb-[4px] select-none flex items-center justify-center">
+                <span className="block translate-y-[1px] font-display text-[10.5px] font-bold uppercase tracking-[0.16em] text-zinc-950 leading-tight">
+                  Afinidade
+                </span>
+              </div>
+
+              <div
+                className="relative z-10 flex h-[50px] min-w-[132px] cursor-help items-center justify-center px-6 transition-transform duration-150 group-hover:-translate-x-[1px] group-hover:-translate-y-[1px]"
+                style={{ filter: `drop-shadow(0 0 12px ${afTema.glow})` }}
+              >
+                <svg
+                  viewBox="0 0 124 46"
+                  preserveAspectRatio="none"
+                  className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
+                  fill="none"
+                >
+                  <defs>
+                    <pattern id={`iris-scan-afin-${elKey}`} width="4" height="3" patternUnits="userSpaceOnUse">
+                      <rect width="4" height="2" fill={afTema.scanLight} />
+                      <rect y="2" width="4" height="1" fill={afTema.scanDark} />
+                    </pattern>
+                  </defs>
+                  <polygon
+                    points={afTema.shadowPoints}
+                    fill={`url(#iris-scan-afin-${elKey})`}
+                  />
+                  <polygon
+                    points={afTema.points}
+                    fill="#060b07"
+                  />
+                  <polygon
+                    points={afTema.points}
+                    fill={afTema.tint}
+                    stroke="#ffffff"
+                    strokeWidth="2.4"
+                    strokeLinejoin="miter"
+                  />
+                </svg>
+
+                <span
+                  className="relative z-10 -translate-x-[1px] -translate-y-[1px] font-mono text-[13px] font-black uppercase tracking-[0.15em] text-white select-none"
+                  style={{ textShadow: `0 0 10px ${afTema.glow}` }}
+                >
+                  {afinidadeEscolhida}
+                </span>
+
+                <button
+                  className="absolute -right-1.5 -top-1.5 z-30 flex h-5 w-5 items-center justify-center border border-white bg-[#060b07] text-xs font-bold text-white opacity-0 transition hover:bg-green-500 hover:border-green-400 hover:text-zinc-950 group-hover:opacity-100 cursor-pointer"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setAfinidadeEscolhida(null);
+                    const nexElementais = [60, 75, 90];
+                    nexElementais.forEach(n => {
+                      const chave = n + 1000;
+                      if (poderesHook.poderesEscolhidos[chave]) {
+                        poderesHook.removerPoder(chave);
+                      }
+                    });
+                  }}
+                  title="Trocar Afinidade"
+                >
+                  &#8634;
+                </button>
+              </div>
+
+              {/* TOOLTIP */}
+              <div className="pointer-events-none absolute left-1/2 top-full z-[60] mt-3 w-72 -translate-x-1/2 border border-green-500/45 bg-[#060b07]/95 p-3 text-left font-sans text-xs font-normal text-zinc-300 opacity-0 shadow-[0_8px_24px_rgba(0,0,0,0.85)] backdrop-blur-md transition-opacity group-hover:opacity-100">
+                <div className="mb-2 border-b border-green-950/80 pb-2">
+                  <strong className="font-mono" style={{ color: afTema.textAccent }}>
+                    Você está conectado à entidade de {afinidadeEscolhida}
+                  </strong>
+                </div>
+                <ul className="flex list-disc flex-col gap-2 pl-4">
+                  <li>Não precisa de componentes ritualísticos para conjurar rituais deste elemento.</li>
+                  <li>Pode aprender rituais que exigem afinidade com este elemento.</li>
+                  <li>Recebe +2d20 em testes contra efeitos de {afinidadeEscolhida}. Sofre -2d20 em testes contra efeitos de {obterElementoOpressor(afinidadeEscolhida)}.</li>
+                  <li>Pode escolher poderes paranormais deste elemento uma segunda vez para receber o benefício listado na linha "Afinidade".</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        );
+      })()}
+
+      {/* LINHA: PE/TURNO (+ PP/TURNO) + DESLOCAMENTO EQUILIBRADOS */}
+      <div className="relative z-30 mb-5 flex flex-wrap items-end justify-between gap-3 pb-5">
         {/* Separador com degradê verde I.R.I.S. */}
         <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-green-500/75 via-green-800/40 to-transparent" />
 
         {/* PE/TURNO — LOSANGO ESTILO PERSONA × FÓSFORO VERDE */}
-        <div className="group justify-self-start flex flex-col items-center">
+        <div className="group flex flex-col items-center">
           <div className="relative flex h-[54px] w-[60px] items-center justify-center transition-transform duration-150 group-hover:-translate-x-[1px] group-hover:-translate-y-[1px]">
             <svg
               viewBox="0 0 74 68"
@@ -228,97 +320,88 @@ export const StatusPanel: React.FC = React.memo(() => {
           </div>
         )}
 
-        {/* AFINIDADE — DESTAQUE CENTRAL COM TAG NO TOPO E BRILHO DO ELEMENTO */}
-        {afinidadeAtiva && afinidadeEscolhida && (() => {
-          const elKey = afinidadeEscolhida.toLowerCase();
-          const afTema = AFINIDADE_THEMES[elKey] || AFINIDADE_FALLBACK;
-          return (
-            <div className="group relative z-40 justify-self-center mb-[3px] flex flex-col items-center">
-              {/* Etiqueta AFINIDADE em cima */}
-              <div className="status-tag-attr -mb-[5px] relative z-0 bg-white px-3 pt-[2px] pb-[4px] select-none flex items-center justify-center">
-                <span className="block translate-y-[1px] font-display text-[10.5px] font-bold uppercase tracking-[0.16em] text-zinc-950 leading-tight">
-                  Afinidade
-                </span>
-              </div>
-
+        {/* DESLOCAMENTO — SETA DE VELOCIDADE PAREADA COM PE/TURNO */}
+        <div
+          title={sobrecarregado ? 'Sobrecarregado: –3m de deslocamento' : undefined}
+          className="group mb-[2px] flex flex-col items-start"
+        >
+          <div className="relative z-0 flex w-full items-end justify-center pl-2.5">
+            <div className={`status-tab-rough-1 -mb-[5px] pl-4 pr-5 pt-1 pb-[5px] select-none flex items-center justify-center ${sobrecarregado ? 'bg-red-500' : 'bg-white'}`}>
+              <span className={`block translate-y-[1px] font-display text-[11px] font-bold uppercase tracking-wider leading-tight ${sobrecarregado ? 'text-white' : 'text-zinc-950'}`}>
+                Deslocamento
+              </span>
+            </div>
+          </div>
+          <div className="relative z-10 flex items-center">
+            <svg
+              viewBox="0 0 26 44"
+              className={`-mr-2 h-[44px] w-[26px] shrink-0 transition-all duration-200 ${
+                sobrecarregado
+                  ? 'opacity-40 text-red-500'
+                  : 'text-green-600 group-hover:text-green-500 group-hover:-translate-x-1'
+              }`}
+              fill="none"
+            >
+              <polyline
+                points="2,6 11,22 2,38"
+                stroke="currentColor"
+                strokeOpacity="0.45"
+                strokeWidth="2.2"
+                strokeLinecap="square"
+                strokeLinejoin="miter"
+              />
+              <polyline
+                points="10,3 21,22 10,41"
+                stroke="currentColor"
+                strokeWidth="2.6"
+                strokeLinecap="square"
+                strokeLinejoin="miter"
+              />
+            </svg>
+            <div className="relative transition-transform duration-150 group-hover:-translate-x-[1px] group-hover:-translate-y-[1px]">
               <div
-                className="relative z-10 flex h-[50px] min-w-[122px] cursor-help items-center justify-center px-6 transition-transform duration-150 group-hover:-translate-x-[1px] group-hover:-translate-y-[1px]"
-                style={{ filter: `drop-shadow(0 0 12px ${afTema.glow})` }}
-              >
-                <svg
-                  viewBox="0 0 124 46"
-                  preserveAspectRatio="none"
-                  className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
-                  fill="none"
-                >
-                  <defs>
-                    <pattern id={`iris-scan-afin-${elKey}`} width="4" height="3" patternUnits="userSpaceOnUse">
-                      <rect width="4" height="2" fill={afTema.scanLight} />
-                      <rect y="2" width="4" height="1" fill={afTema.scanDark} />
-                    </pattern>
-                  </defs>
-                  {/* Placa de sombra CRT na cor do elemento */}
-                  <polygon
-                    points={afTema.shadowPoints}
-                    fill={`url(#iris-scan-afin-${elKey})`}
-                  />
-                  {/* Corpo preto + tint vibrante do elemento + contorno branco forte */}
-                  <polygon
-                    points={afTema.points}
-                    fill="#060b07"
-                  />
-                  <polygon
-                    points={afTema.points}
-                    fill={afTema.tint}
-                    stroke="#ffffff"
-                    strokeWidth="2.4"
-                    strokeLinejoin="miter"
-                  />
-                </svg>
-
-                <span
-                  className="relative z-10 -translate-x-[1px] -translate-y-[1px] font-mono text-[12.5px] font-black uppercase tracking-[0.14em] text-white select-none"
-                  style={{ textShadow: `0 0 10px ${afTema.glow}` }}
-                >
-                  {afinidadeEscolhida}
-                </span>
-
-                <button
-                  className="absolute -right-1.5 -top-1.5 z-30 flex h-5 w-5 items-center justify-center border border-white bg-[#060b07] text-xs font-bold text-white opacity-0 transition hover:bg-green-500 hover:border-green-400 hover:text-zinc-950 group-hover:opacity-100 cursor-pointer"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setAfinidadeEscolhida(null);
-                    const nexElementais = [60, 75, 90];
-                    nexElementais.forEach(n => {
-                      const chave = n + 1000;
-                      if (poderesHook.poderesEscolhidos[chave]) {
-                        poderesHook.removerPoder(chave);
-                      }
-                    });
-                  }}
-                  title="Trocar Afinidade"
-                >
-                  &#8634;
-                </button>
-              </div>
-
-              {/* TOOLTIP (fora do wrapper com transform para não quebrar z-index) */}
-              <div className="pointer-events-none absolute left-1/2 top-full z-[60] mt-3 w-72 -translate-x-1/2 border border-green-500/45 bg-[#060b07]/95 p-3 text-left font-sans text-xs font-normal text-zinc-300 opacity-0 shadow-[0_8px_24px_rgba(0,0,0,0.85)] backdrop-blur-md transition-opacity group-hover:opacity-100">
-                <div className="mb-2 border-b border-green-950/80 pb-2">
-                  <strong className="font-mono" style={{ color: afTema.textAccent }}>
-                    Você está conectado à entidade de {afinidadeEscolhida}
-                  </strong>
+                aria-hidden="true"
+                className={`speed-arrow-outer pointer-events-none absolute inset-0 translate-x-[4px] translate-y-[4px] ${
+                  sobrecarregado ? 'bg-red-600' : 'iris-retro-plate'
+                }`}
+              />
+              <div className={`speed-arrow-outer relative z-10 py-[2px] pl-[2.5px] pr-[2.5px] transition-colors ${sobrecarregado ? 'bg-red-500' : 'bg-white'}`}>
+                <div className="speed-arrow-inner flex h-[41px] items-center justify-center bg-[#060b07] pl-5 pr-6 font-mono font-black">
+                  <div className="inline-flex items-baseline">
+                    <input
+                      type="number"
+                      value={deslocamentoTotalM}
+                      onChange={(e) => {
+                        const totalM = Number(e.target.value);
+                        const m = totalM - bonusDeslocTotal;
+                        setDeslocM(m);
+                        setDeslocQ(Math.floor(m / 1.5));
+                      }}
+                      className={`w-7 bg-transparent text-right text-lg font-black leading-none outline-none transition-colors ${sobrecarregado ? 'text-red-400 focus:text-red-300' : 'text-white phosphor-focus'}`}
+                    />
+                    <span className={`ml-0.5 text-xs font-bold leading-none ${sobrecarregado ? 'text-red-400/75' : 'text-green-400/85'}`}>m</span>
+                  </div>
+                  <span className="mx-2 h-4 w-[1.5px] rotate-[18deg] bg-green-900/80" aria-hidden="true" />
+                  <div className="inline-flex items-baseline">
+                    <input
+                      type="number"
+                      value={Math.max(0, deslocQ + Math.floor(bonusDeslocTotal / 1.5))}
+                      onChange={(e) => {
+                        const bonusDeslocQ = Math.floor(bonusDeslocTotal / 1.5);
+                        const totalQ = Number(e.target.value);
+                        const q = totalQ - bonusDeslocQ;
+                        setDeslocQ(q);
+                        setDeslocM(q * 1.5);
+                      }}
+                      className={`w-6 bg-transparent text-right text-lg font-black leading-none outline-none transition-colors ${sobrecarregado ? 'text-red-400 focus:text-red-300' : 'text-white phosphor-focus'}`}
+                    />
+                    <span className={`ml-0.5 text-xs font-bold leading-none ${sobrecarregado ? 'text-red-400/75' : 'text-green-400/85'}`}>q</span>
+                  </div>
                 </div>
-                <ul className="flex list-disc flex-col gap-2 pl-4">
-                  <li>Não precisa de componentes ritualísticos para conjurar rituais deste elemento.</li>
-                  <li>Pode aprender rituais que exigem afinidade com este elemento.</li>
-                  <li>Recebe +2d20 em testes contra efeitos de {afinidadeEscolhida}. Sofre -2d20 em testes contra efeitos de {obterElementoOpressor(afinidadeEscolhida)}.</li>
-                  <li>Pode escolher poderes paranormais deste elemento uma segunda vez para receber o benefício listado na linha "Afinidade".</li>
-                </ul>
               </div>
             </div>
-          );
-        })()}
+          </div>
+        </div>
       </div>
 
       {/* BARRAS DE STATUS — Switch retrô estilo GLOW para Alterar */}

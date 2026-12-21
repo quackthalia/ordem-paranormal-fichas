@@ -479,7 +479,13 @@ export const PericiasTable: React.FC = React.memo(() => {
   ]);
 
   return (
-    <div className="relative iris-frame pt-2.5 pb-3.5 px-3.5 xl:pt-3 xl:pb-4 xl:px-4 2xl:pt-3.5 2xl:pb-5 2xl:px-5 flex flex-col h-full flex-1 min-w-0">
+    <div className="relative flex flex-col h-full flex-1 min-w-0">
+      {/* Placa de sombra verde CRT deslocada (estética Persona × Fósforo Verde) */}
+      <div
+        aria-hidden="true"
+        className="iris-retro-plate pointer-events-none absolute inset-0 translate-x-[5px] translate-y-[5px]"
+      />
+      <div className="relative z-10 border-[2px] border-white bg-[#060b07] pt-2.5 pb-3.5 px-3.5 xl:pt-3 xl:pb-4 xl:px-4 2xl:pt-3.5 2xl:pb-5 2xl:px-5 flex flex-col h-full flex-1 min-w-0">
       {/* Sub-barra superior: Engrenagem (expande inline) à esquerda | Switch retrô Modificadores à direita */}
       <div className="w-full h-6 mb-2.5 2xl:mb-3 flex items-center justify-between gap-2 px-0.5 min-w-0">
         <div className="flex items-center gap-1.5 2xl:gap-2 min-w-0">
@@ -565,7 +571,7 @@ export const PericiasTable: React.FC = React.memo(() => {
           aria-checked={modificadoresAberto}
           onClick={() => setModificadoresAberto(prev => !prev)}
           className={`group inline-flex items-center gap-2 bg-transparent border-none p-0 font-mono text-[11px] 2xl:text-xs font-bold uppercase tracking-wider transition-colors duration-200 select-none cursor-pointer shrink-0 ${
-            modificadoresAberto ? 'text-green-400' : 'text-zinc-400 hover:text-green-300'
+            modificadoresAberto ? 'text-green-300' : 'text-zinc-200 hover:text-green-300'
           }`}
           title="Mostrar/ocultar Modificadores de Dados"
         >
@@ -574,14 +580,14 @@ export const PericiasTable: React.FC = React.memo(() => {
             className={`relative flex h-3.5 w-7 items-center border p-[2px] transition-colors duration-200 ${
               modificadoresAberto
                 ? 'border-green-400 bg-[#050d07] shadow-[0_0_8px_rgba(74,222,128,0.45)]'
-                : 'border-green-800/80 bg-[#050a06] group-hover:border-green-500/80'
+                : 'border-green-600/80 bg-[#050a06] group-hover:border-green-400'
             }`}
           >
             <span
               className={`h-full w-2.5 transition-all duration-200 ${
                 modificadoresAberto
                   ? 'translate-x-3 bg-green-400 shadow-[0_0_6px_rgba(74,222,128,0.9)]'
-                  : 'translate-x-0 bg-green-700/70 group-hover:bg-green-500/80'
+                  : 'translate-x-0 bg-green-500/80 group-hover:bg-green-400'
               }`}
             />
           </span>
@@ -596,9 +602,15 @@ export const PericiasTable: React.FC = React.memo(() => {
         }`}
       >
         <div className="overflow-hidden">
-          <div className="pb-3">
-            <div className="border border-green-500/35 bg-zinc-950/85 px-2.5 py-2.5">
-              <BonusCondicionaisPanel />
+          <div className="pb-3.5 pr-[4px]">
+            <div className="relative">
+              <div
+                aria-hidden="true"
+                className="iris-retro-plate pointer-events-none absolute inset-0 translate-x-[3px] translate-y-[3px]"
+              />
+              <div className="relative z-10 border-[1.5px] border-white/85 bg-[#060b07] px-2.5 py-2.5">
+                <BonusCondicionaisPanel />
+              </div>
             </div>
           </div>
         </div>
@@ -607,7 +619,7 @@ export const PericiasTable: React.FC = React.memo(() => {
       {/* TABELA */}
       <div className="w-full flex-1 min-w-0">
         <table className="w-full border-collapse text-white">
-          <thead className="status-tag-attr bg-zinc-100">
+          <thead className="status-tag-attr bg-white">
             <tr className="font-mono text-[11px] 2xl:text-xs uppercase tracking-[0.08em] 2xl:tracking-[0.12em] text-zinc-950">
               <th colSpan={2} className="pl-2 pr-1 2xl:pr-2 py-1.5 2xl:py-[7px] text-center w-full font-black leading-none select-none">
                 Perícia
@@ -628,7 +640,9 @@ export const PericiasTable: React.FC = React.memo(() => {
           </thead>
           <tbody>
             <tr aria-hidden="true">
-              <td colSpan={6} className="h-2 p-0 border-0" />
+              <td colSpan={6} className="p-0 border-0 pt-[3px] pb-1.5">
+                <div className="h-[3px] w-full iris-retro-plate opacity-85" />
+              </td>
             </tr>
             {Object.entries(pericias)
                 .sort((a, b) => a[1].id - b[1].id)
@@ -659,7 +673,7 @@ export const PericiasTable: React.FC = React.memo(() => {
 
               return (
                 <React.Fragment key={nome}>
-                <tr className={`group/row border-b border-green-950/55 transition-colors hover:bg-white/[0.04] ${isPericiaBloqueada ? 'opacity-60 bg-red-950/15 hover:bg-red-950/20' : ''}`}>
+                <tr className={`group/row border-b border-green-950/60 transition-colors hover:bg-green-500/[0.08] ${isPericiaBloqueada ? 'opacity-60 bg-red-950/15 hover:bg-red-950/20' : ''}`}>
                   <td className="py-2 2xl:py-2.5 whitespace-nowrap">
                     <div className="flex items-center justify-end gap-1.5 2xl:gap-2 pr-0.5 2xl:pr-1">
                       <D20HexBadge
@@ -853,34 +867,39 @@ export const PericiasTable: React.FC = React.memo(() => {
         </table>
       </div>
 
+      </div>
+
       {/* MODAL DE DESCRIÇÃO DA PERÍCIA */}
       {periciaAberta && (
         <div 
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4"
           onClick={() => setPericiaAberta(null)}
         >
-          <div 
-            className="iris-frame w-full max-w-md bg-[#070b08] p-5 shadow-2xl relative"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-start justify-between gap-3 mb-4 pb-3 border-b border-green-950/80">
-              <div className="status-tab-rough-1 bg-zinc-100 pl-3 pr-5 pt-1 pb-[4px] inline-flex items-center">
-                <h4 className="text-sm sm:text-base font-display font-bold uppercase tracking-widest text-zinc-950 leading-none">
-                  {periciaAberta.nome}
-                </h4>
-              </div>
-              <button 
-                onClick={() => setPericiaAberta(null)}
-                className="flex h-7 w-7 shrink-0 items-center justify-center border border-green-900/60 bg-[#0b110d] text-zinc-400 hover:border-green-500/70 hover:text-green-300 transition cursor-pointer"
-                title="Fechar"
-              >
-                ✕
-              </button>
-            </div>
-            <div 
-              className="max-h-[60vh] overflow-y-auto custom-scrollbar text-sm text-zinc-200 leading-relaxed"
-              dangerouslySetInnerHTML={{ __html: formatarDescricaoHTML(periciaAberta.descricao) }}
+          <div className="relative w-full max-w-md" onClick={(e) => e.stopPropagation()}>
+            <div
+              aria-hidden="true"
+              className="iris-retro-plate pointer-events-none absolute inset-0 translate-x-[5px] translate-y-[5px]"
             />
+            <div className="relative z-10 border-[2px] border-white bg-[#060b07] p-5">
+              <div className="flex items-start justify-between gap-3 mb-4 pb-3 border-b border-green-950/80">
+                <div className="status-tab-rough-1 bg-white pl-3 pr-5 pt-1 pb-[4px] inline-flex items-center">
+                  <h4 className="text-sm sm:text-base font-display font-bold uppercase tracking-widest text-zinc-950 leading-none">
+                    {periciaAberta.nome}
+                  </h4>
+                </div>
+                <button 
+                  onClick={() => setPericiaAberta(null)}
+                  className="flex h-7 w-7 shrink-0 items-center justify-center border border-white/60 bg-[#060b07] text-zinc-200 hover:border-green-400 hover:bg-green-500 hover:text-zinc-950 transition cursor-pointer"
+                  title="Fechar"
+                >
+                  ✕
+                </button>
+              </div>
+              <div 
+                className="max-h-[60vh] overflow-y-auto custom-scrollbar text-sm text-zinc-200 leading-relaxed"
+                dangerouslySetInnerHTML={{ __html: formatarDescricaoHTML(periciaAberta.descricao) }}
+              />
+            </div>
           </div>
         </div>
       )}

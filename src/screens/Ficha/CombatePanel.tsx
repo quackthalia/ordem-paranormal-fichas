@@ -1178,7 +1178,7 @@ export const CombatePanel: React.FC = React.memo(() => {
               </h3>
             </div>
           </div>
-          <div className="-ml-2.5 flex items-end gap-1 pb-[1px] select-none pointer-events-none shrink-0" aria-hidden="true">
+          <div className="ml-1 flex items-end gap-1 pb-[1px] select-none pointer-events-none shrink-0" aria-hidden="true">
             <span
               className="block h-[18px] w-[13px] iris-retro-plate"
               style={{ clipPath: 'polygon(0 0, 58% 0, 100% 100%, 42% 100%)' }}

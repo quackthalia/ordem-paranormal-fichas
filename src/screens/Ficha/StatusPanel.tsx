@@ -97,7 +97,10 @@ export const StatusPanel: React.FC = React.memo(() => {
   return (
     <div>
       {/* LINHA: PE/TURNO + PP/TURNO + AFINIDADE + DESLOCAMENTO */}
-      <div className="relative mb-4 flex flex-wrap items-center justify-between gap-4 border-b border-green-500/20 pb-4">
+      <div className="relative mb-5 flex flex-wrap items-center justify-between gap-4 pb-5">
+        {/* Separador com degradê verde I.R.I.S. */}
+        <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-green-500/75 via-green-800/40 to-transparent" />
+
         {/* PE/TURNO — LOSANGO DE ENERGIA */}
         <div className="group flex flex-col items-center">
           <div className="relative flex h-[62px] w-[68px] items-center justify-center drop-shadow-[0_0_8px_rgba(17,212,88,0.14)] transition-all duration-200 group-hover:drop-shadow-[0_0_12px_rgba(50,235,116,0.45)]">
@@ -220,20 +223,28 @@ export const StatusPanel: React.FC = React.memo(() => {
             </div>
           </div>
           <div className="relative z-10 flex items-center">
-            {/* Rastro chevron de velocidade à esquerda */}
+            {/* Rastro duplo de chevrons de velocidade à esquerda */}
             <svg
-              viewBox="0 0 18 44"
-              className={`-mr-2 h-[44px] w-[18px] shrink-0 transition-all duration-200 ${
+              viewBox="0 0 26 44"
+              className={`-mr-2 h-[44px] w-[26px] shrink-0 transition-all duration-200 ${
                 sobrecarregado
-                  ? 'opacity-35 text-red-500'
+                  ? 'opacity-30 text-red-500'
                   : 'text-green-500/75 group-hover:text-green-400 group-hover:-translate-x-0.5'
               }`}
               fill="none"
             >
               <polyline
-                points="3,3 14,22 3,41"
+                points="2,6 11,22 2,38"
                 stroke="currentColor"
-                strokeWidth="2"
+                strokeOpacity="0.45"
+                strokeWidth="1.8"
+                strokeLinecap="square"
+                strokeLinejoin="miter"
+              />
+              <polyline
+                points="10,3 21,22 10,41"
+                stroke="currentColor"
+                strokeWidth="2.1"
                 strokeLinecap="square"
                 strokeLinejoin="miter"
               />
@@ -625,6 +636,11 @@ function BarraStatus({
               {titulo}
             </span>
           </div>
+          {!modoAjuste && !isMachucado && !isMorrendo && (
+            <span className="mb-1 -ml-1 font-mono text-[10px] font-bold tabular-nums text-green-500/70 select-none">
+              {Math.round(percentual)}%
+            </span>
+          )}
           <AnimatePresence>
             {isMachucado && !modoAjuste && (
               <motion.div

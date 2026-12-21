@@ -463,35 +463,14 @@ export const FichaScreen: React.FC = () => {
           <CharacterHeader />
           
           <div className="flex flex-col md:flex-row w-full justify-between gap-4 xl:gap-5 2xl:gap-7 min-w-0">
-            {/* COLUNA ESQUERDA: Painel único contínuo (Atributos + Status + Defesa + Proteções) */}
-            <div className="flex flex-1 md:flex-[0.92] xl:flex-[0.92] flex-col pb-10 min-w-0">
-              <div className="iris-frame flex flex-1 flex-col px-3.5 xl:px-4 pt-2.5 pb-5 min-w-0">
-                <AtributosFicha />
-
-                <div className="my-4 flex items-center gap-2 select-none" aria-hidden="true">
-                  <span className="font-mono text-[9.5px] font-bold uppercase tracking-[0.18em] text-green-500/75">
-                    // Status
-                  </span>
-                  <div className="h-px flex-1 bg-gradient-to-r from-green-500/45 via-green-900/40 to-transparent" />
-                </div>
+            {/* COLUNA ESQUERDA: Atributos + Status + Defesa + Proteções (aberta e solta no canvas) */}
+            <div className="flex flex-1 md:flex-[0.92] xl:flex-[0.92] flex-col gap-3 pb-10 min-w-0">
+              <AtributosFicha />
+              <div className="mt-2">
                 <StatusPanel />
-
-                <div className="my-4 flex items-center gap-2 select-none" aria-hidden="true">
-                  <span className="font-mono text-[9.5px] font-bold uppercase tracking-[0.18em] text-green-500/75">
-                    // Defesa
-                  </span>
-                  <div className="h-px flex-1 bg-gradient-to-r from-green-500/45 via-green-900/40 to-transparent" />
-                </div>
-                <DefesaPanel />
-
-                <div className="my-4 flex items-center gap-2 select-none" aria-hidden="true">
-                  <span className="font-mono text-[9.5px] font-bold uppercase tracking-[0.18em] text-green-500/75">
-                    // Proteções
-                  </span>
-                  <div className="h-px flex-1 bg-gradient-to-r from-green-500/45 via-green-900/40 to-transparent" />
-                </div>
-                <ProtecoesPanel />
               </div>
+              <DefesaPanel />
+              <ProtecoesPanel />
             </div>
 
             {/* COLUNA MEIO: Perícias */}
@@ -597,8 +576,12 @@ const AtributosFicha = React.memo(function AtributosFicha() {
     );
   };
 
+  const nexPct = Math.max(0, Math.min(100, nex));
+  const nivelPct = Math.max(0, Math.min(100, (nivel / 20) * 100));
+  const hexPerimeter = 160;
+
   return (
-    <div className="flex flex-col items-center w-full relative">
+    <div className="mb-0 mt-1 flex flex-col items-center w-full relative iris-corners px-3 pt-2 pb-3">
       <div className="w-full h-6 mb-2.5 flex items-center justify-between gap-2 z-50 px-0.5 min-w-0">
         <div className="flex items-center gap-1.5 2xl:gap-2 min-w-0">
           <button
@@ -674,36 +657,47 @@ const AtributosFicha = React.memo(function AtributosFicha() {
         </div>
       </div>
 
-      <div className="relative w-full max-w-[328px] pt-6">
-        <div className="absolute top-0 -left-[3%] z-40 flex items-center gap-1.5">
-          <span className="font-display text-sm uppercase tracking-[0.12em] text-green-400 leading-none select-none phosphor-text">
-            NEX
-          </span>
-          <div className="relative isolate w-[46px] h-[50px] flex items-center justify-center group drop-shadow-[0_0_8px_rgba(17,212,88,0.28)]">
-            <img
-              src="/d20-hex.png"
-              alt="NEX"
-              className="pointer-events-none absolute inset-0 h-full w-full object-contain block transition group-hover:brightness-110"
-            />
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 mix-blend-multiply bg-green-400"
-              style={{
-                maskImage: 'url(/d20-hex.png)',
-                WebkitMaskImage: 'url(/d20-hex.png)',
-                maskSize: 'contain',
-                WebkitMaskSize: 'contain',
-                maskRepeat: 'no-repeat',
-                WebkitMaskRepeat: 'no-repeat',
-                maskPosition: 'center',
-                WebkitMaskPosition: 'center',
-              }}
-            />
+      <div className="relative w-full max-w-[336px] pt-7">
+        {/* HEXÁGONO ESCULTURAL DE NEX COM ANEL DE PROGRESSO EM FÓSFORO VERDE */}
+        <div className="absolute -top-1 -left-[2%] z-40 flex flex-col items-center group">
+          <div className="relative w-[58px] h-[62px] flex items-center justify-center drop-shadow-[0_0_8px_rgba(17,212,88,0.2)] transition-all duration-200 group-hover:drop-shadow-[0_0_12px_rgba(50,235,116,0.5)]">
+            <svg
+              viewBox="0 0 56 62"
+              className="pointer-events-none absolute inset-0 h-full w-full"
+              fill="none"
+            >
+              {/* Corpo do hexágono */}
+              <polygon
+                points="28,3 52,17 52,45 28,59 4,45 4,17"
+                fill="#060b07"
+                stroke="rgba(255,255,255,0.22)"
+                strokeWidth="2"
+                strokeLinejoin="miter"
+              />
+              {/* Anel de progresso dinâmico do NEX (preenche conforme o NEX sobe de 0% a 99%) */}
+              <polygon
+                points="28,3 52,17 52,45 28,59 4,45 4,17"
+                fill="none"
+                stroke="#11d458"
+                strokeWidth="2.4"
+                strokeLinejoin="miter"
+                strokeDasharray={hexPerimeter}
+                strokeDashoffset={hexPerimeter - (hexPerimeter * nexPct) / 100}
+                className="transition-all duration-500 ease-out"
+              />
+              {/* Filete interno sutil */}
+              <polygon
+                points="28,9 46.5,20 46.5,42 28,53 9.5,42 9.5,20"
+                fill="none"
+                stroke="rgba(255,255,255,0.16)"
+                strokeWidth="1"
+              />
+            </svg>
             <div className="relative z-10 flex items-center justify-center w-full h-full">
               {regras['nex_experiencia'] ? (() => {
                 const nexExibido = nexDraft !== null ? nexDraft : String(nex);
                 return (
-                  <label className="flex items-center justify-center w-full h-full cursor-text">
+                  <label className="flex items-center justify-center w-full h-full cursor-text font-mono">
                     <input
                       type="text"
                       inputMode="numeric"
@@ -727,9 +721,9 @@ const AtributosFicha = React.memo(function AtributosFicha() {
                         setNexDraft(null);
                       }}
                       style={{ width: `${Math.max(1, nexExibido.length)}ch` }}
-                      className="bg-transparent p-0 text-center text-xs font-black leading-none !text-zinc-950 outline-none"
+                      className="bg-transparent p-0 text-center font-mono text-sm font-black leading-none text-white outline-none"
                     />
-                    <span className="text-xs font-black leading-none !text-zinc-950 select-none">%</span>
+                    <span className="font-mono text-[10px] font-bold leading-none text-green-400 select-none">%</span>
                   </label>
                 );
               })() : (
@@ -744,35 +738,51 @@ const AtributosFicha = React.memo(function AtributosFicha() {
                   hideIcon={true}
                   unstyled={true}
                   wrapperClassName="w-full h-full flex items-center justify-center"
-                  className="w-full h-full text-center text-xs font-black !text-zinc-950 hover:!text-green-700 cursor-pointer"
+                  className="w-full h-full text-center font-mono text-[13px] font-black !text-white hover:!text-green-300 cursor-pointer"
                 />
               )}
             </div>
           </div>
+          <div className="status-tab-rough-2 -mt-2.5 relative z-20 bg-white pl-2.5 pr-3.5 py-[1.5px] select-none flex items-center">
+            <span className="block translate-y-[1.5px] font-display text-[10.5px] font-bold uppercase tracking-[0.14em] text-zinc-950 leading-tight">
+              NEX
+            </span>
+          </div>
         </div>
 
+        {/* HEXÁGONO ESCULTURAL DE NÍVEL (quando NEX & Experiência ativo) */}
         {regras['nex_experiencia'] && (
-          <div className="absolute top-0 -right-[3%] z-40 flex items-center gap-1.5">
-            <div className="relative isolate w-[46px] h-[50px] flex items-center justify-center group drop-shadow-[0_0_8px_rgba(17,212,88,0.28)]">
-              <img
-                src="/d20-hex.png"
-                alt="Nível"
-                className="pointer-events-none absolute inset-0 h-full w-full object-contain block -scale-x-100 transition group-hover:brightness-110"
-              />
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 -scale-x-100 mix-blend-multiply bg-green-400"
-                style={{
-                  maskImage: 'url(/d20-hex.png)',
-                  WebkitMaskImage: 'url(/d20-hex.png)',
-                  maskSize: 'contain',
-                  WebkitMaskSize: 'contain',
-                  maskRepeat: 'no-repeat',
-                  WebkitMaskRepeat: 'no-repeat',
-                  maskPosition: 'center',
-                  WebkitMaskPosition: 'center',
-                }}
-              />
+          <div className="absolute -top-1 -right-[2%] z-40 flex flex-col items-center group">
+            <div className="relative w-[58px] h-[62px] flex items-center justify-center drop-shadow-[0_0_8px_rgba(17,212,88,0.2)] transition-all duration-200 group-hover:drop-shadow-[0_0_12px_rgba(50,235,116,0.5)]">
+              <svg
+                viewBox="0 0 56 62"
+                className="pointer-events-none absolute inset-0 h-full w-full"
+                fill="none"
+              >
+                <polygon
+                  points="28,3 52,17 52,45 28,59 4,45 4,17"
+                  fill="#060b07"
+                  stroke="rgba(255,255,255,0.22)"
+                  strokeWidth="2"
+                  strokeLinejoin="miter"
+                />
+                <polygon
+                  points="28,3 52,17 52,45 28,59 4,45 4,17"
+                  fill="none"
+                  stroke="#32eb74"
+                  strokeWidth="2.4"
+                  strokeLinejoin="miter"
+                  strokeDasharray={hexPerimeter}
+                  strokeDashoffset={hexPerimeter - (hexPerimeter * nivelPct) / 100}
+                  className="transition-all duration-500 ease-out"
+                />
+                <polygon
+                  points="28,9 46.5,20 46.5,42 28,53 9.5,42 9.5,20"
+                  fill="none"
+                  stroke="rgba(255,255,255,0.16)"
+                  strokeWidth="1"
+                />
+              </svg>
               <div className="relative z-10 flex items-center justify-center w-full h-full">
                 <CustomSelect
                   value={(NIVEL_OPTIONS.includes(nivel) ? nivel : Math.max(1, nivel)).toString()}
@@ -785,18 +795,20 @@ const AtributosFicha = React.memo(function AtributosFicha() {
                   hideIcon={true}
                   unstyled={true}
                   wrapperClassName="w-full h-full flex items-center justify-center"
-                  className="w-full h-full text-center text-xs font-black !text-zinc-950 hover:!text-zinc-900 cursor-pointer"
+                  className="w-full h-full text-center font-mono text-sm font-black !text-white hover:!text-green-300 cursor-pointer"
                 />
               </div>
             </div>
-            <span className="font-display text-sm uppercase tracking-[0.12em] text-green-400 leading-none select-none phosphor-text">
-              NVL
-            </span>
+            <div className="status-tab-rough-3 -mt-2.5 relative z-20 bg-white pl-2.5 pr-3.5 py-[1.5px] select-none flex items-center">
+              <span className="block translate-y-[1.5px] font-display text-[10.5px] font-bold uppercase tracking-[0.14em] text-zinc-950 leading-tight">
+                NVL
+              </span>
+            </div>
           </div>
         )}
 
         <div className="relative w-full aspect-square">
-          <img src="/images/atributos-bg.png" alt="Atributos" className="w-full h-full object-contain pointer-events-none drop-shadow-[0_0_20px_rgba(255,255,255,0.05)]" />
+          <img src="/images/atributos-bg.png" alt="Atributos" className="w-full h-full object-contain pointer-events-none drop-shadow-[0_0_20px_rgba(17,212,88,0.08)]" />
           
           {renderAtributo('AGI', 'top-[16%] left-[50%] -translate-x-1/2 -translate-y-1/2')}
           {renderAtributo('INT', 'top-[36%] right-[19%] translate-x-1/2 -translate-y-1/2')}
@@ -996,12 +1008,15 @@ const DefesaPanel = React.memo(function DefesaPanel() {
   const bonusDefesaRegra4 = qtdRegra4 > 0 ? qtdRegra4 * 2 : (regrasAutomaticasAtivas.has(4) ? 2 : 0);
 
   return (
-    <div className="relative">
-      <div className="flex items-end justify-between gap-2.5">
+    <div className="mt-2 pt-6 relative">
+      {/* Linha separatória com brilho verde IRIS */}
+      <div className="pointer-events-none absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-green-500/75 via-green-800/40 to-transparent" />
+
+      <div className="flex items-end justify-between gap-3.5">
       {/* DEFESA — ESCUDO + BLOCO CHANFRADO DA FÓRMULA + FAIXA BRANCA */}
       <div className="relative flex flex-1 min-w-0 items-end group">
         {/* Escudo sobreposto à esquerda alcançando do topo até o final do bloco */}
-        <div className="relative z-20 -mb-1 flex h-[76px] w-[66px] shrink-0 items-center justify-center drop-shadow-[0_0_8px_rgba(17,212,88,0.16)] transition-all duration-200 group-hover:drop-shadow-[0_0_12px_rgba(50,235,116,0.45)]">
+        <div className="relative z-20 -mb-1 flex h-[80px] w-[70px] shrink-0 items-center justify-center drop-shadow-[0_0_8px_rgba(17,212,88,0.18)] transition-all duration-200 group-hover:drop-shadow-[0_0_12px_rgba(50,235,116,0.48)]">
           <svg
             viewBox="0 0 60 68"
             className="pointer-events-none absolute inset-0 h-full w-full"
@@ -1101,7 +1116,7 @@ const DefesaPanel = React.memo(function DefesaPanel() {
       <div className="flex shrink-0 items-end gap-1.5">
         {/* BLOQUEIO — OCTÓGONO */}
         <div className="flex flex-col items-center group">
-          <div className="relative flex h-[58px] w-[58px] items-center justify-center drop-shadow-[0_0_8px_rgba(17,212,88,0.14)] transition-all duration-200 group-hover:drop-shadow-[0_0_12px_rgba(50,235,116,0.45)]">
+          <div className="relative flex h-[60px] w-[60px] items-center justify-center drop-shadow-[0_0_8px_rgba(17,212,88,0.16)] transition-all duration-200 group-hover:drop-shadow-[0_0_12px_rgba(50,235,116,0.48)]">
             <svg
               viewBox="0 0 48 48"
               className="pointer-events-none absolute inset-0 h-full w-full"
@@ -1139,7 +1154,7 @@ const DefesaPanel = React.memo(function DefesaPanel() {
 
         {/* ESQUIVA — PARALELOGRAMO */}
         <div className="flex flex-col items-center group">
-          <div className="relative flex h-[58px] w-[64px] items-center justify-center drop-shadow-[0_0_8px_rgba(17,212,88,0.14)] transition-all duration-200 group-hover:drop-shadow-[0_0_12px_rgba(50,235,116,0.45)]">
+          <div className="relative flex h-[60px] w-[66px] items-center justify-center drop-shadow-[0_0_8px_rgba(17,212,88,0.16)] transition-all duration-200 group-hover:drop-shadow-[0_0_12px_rgba(50,235,116,0.48)]">
             <svg
               viewBox="0 0 54 48"
               preserveAspectRatio="none"
@@ -1470,7 +1485,7 @@ const ProtecoesPanel = React.memo(function ProtecoesPanel() {
   }
 
   return (
-    <div className="flex flex-1 w-full flex-col gap-4">
+    <div className="mt-5 flex w-full flex-col gap-4 iris-corners px-3.5 pt-3.5 pb-6">
       <BadgeBlock titulo="Proteção" itens={protecoes} setItens={setProtecoes} itensExtras={protecoesExtras} />
 
       <BadgeBlock titulo="Resistências" itens={resistencias} setItens={setResistencias} itensExtras={resistenciasExtras} />

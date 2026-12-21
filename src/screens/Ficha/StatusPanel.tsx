@@ -295,18 +295,19 @@ export const StatusPanel: React.FC = React.memo(() => {
                 </button>
               </div>
 
-              {/* TOOLTIP */}
-              <div className="pointer-events-none absolute left-1/2 top-full z-[60] mt-3 w-72 -translate-x-1/2 border border-green-500/45 bg-[#060b07]/95 p-3 text-left font-sans text-xs font-normal text-zinc-300 opacity-0 shadow-[0_8px_24px_rgba(0,0,0,0.85)] backdrop-blur-md transition-opacity group-hover:opacity-100">
-                <div className="mb-2 border-b border-green-950/80 pb-2">
-                  <strong className="font-mono" style={{ color: afTema.textAccent }}>
-                    Você está conectado à entidade de {afinidadeEscolhida}
-                  </strong>
+              {/* TOOLTIP COMPACTO COM DELAY NO HOVER */}
+              <div
+                className="pointer-events-none absolute left-1/2 top-full z-[60] mt-2.5 w-60 -translate-x-1/2 border border-white/75 bg-[#060b07] p-2.5 text-left font-mono text-[10.5px] leading-snug text-zinc-200 opacity-0 transition-opacity duration-200 delay-0 group-hover:opacity-100 group-hover:delay-500"
+                style={{ boxShadow: `3px 3px 0 ${afTema.scanDark}` }}
+              >
+                <div className="mb-1.5 border-b border-white/15 pb-1.5 font-bold uppercase tracking-wider text-[10px]" style={{ color: afTema.textAccent }}>
+                  Entidade // {afinidadeEscolhida}
                 </div>
-                <ul className="flex list-disc flex-col gap-2 pl-4">
-                  <li>Não precisa de componentes ritualísticos para conjurar rituais deste elemento.</li>
-                  <li>Pode aprender rituais que exigem afinidade com este elemento.</li>
-                  <li>Recebe +2d20 em testes contra efeitos de {afinidadeEscolhida}. Sofre -2d20 em testes contra efeitos de {obterElementoOpressor(afinidadeEscolhida)}.</li>
-                  <li>Pode escolher poderes paranormais deste elemento uma segunda vez para receber o benefício listado na linha "Afinidade".</li>
+                <ul className="flex flex-col gap-1 text-zinc-300">
+                  <li className="flex gap-1.5"><span style={{ color: afTema.textAccent }}>›</span><span>Conjura rituais deste elemento sem componentes.</span></li>
+                  <li className="flex gap-1.5"><span style={{ color: afTema.textAccent }}>›</span><span>Pode aprender rituais que exigem afinidade.</span></li>
+                  <li className="flex gap-1.5"><span style={{ color: afTema.textAccent }}>›</span><span>+2d20 contra {afinidadeEscolhida}; -2d20 contra {obterElementoOpressor(afinidadeEscolhida)}.</span></li>
+                  <li className="flex gap-1.5"><span style={{ color: afTema.textAccent }}>›</span><span>Pode escolher poderes deste elemento 2× (benefício de Afinidade).</span></li>
                 </ul>
               </div>
             </div>

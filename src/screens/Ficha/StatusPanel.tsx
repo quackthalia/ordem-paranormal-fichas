@@ -188,9 +188,9 @@ export const StatusPanel: React.FC = React.memo(() => {
             </div>
           </div>
 
-          {/* PE/TURNO — LOSANGO CLÁSSICO COM PLACA VERDE CRT */}
+          {/* PE/TURNO — LOSANGO CLÁSSICO MENOR COM PLACA VERDE CRT */}
           <div className="group flex flex-col items-center">
-            <div className="relative flex h-[64px] w-[70px] items-center justify-center transition-transform duration-150 group-hover:-translate-x-[1px] group-hover:-translate-y-[1px]">
+            <div className="relative flex h-[52px] w-[58px] items-center justify-center transition-transform duration-150 group-hover:-translate-x-[1px] group-hover:-translate-y-[1px]">
               <svg
                 viewBox="0 0 74 68"
                 className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
@@ -210,16 +210,16 @@ export const StatusPanel: React.FC = React.memo(() => {
                   points="34,2 66,31 34,60 2,31"
                   fill="#060b07"
                   stroke="#ffffff"
-                  strokeWidth="2.4"
+                  strokeWidth="2.6"
                   strokeLinejoin="miter"
                 />
               </svg>
-              <span className="relative z-10 -translate-x-[2px] -translate-y-[2px] font-mono text-xl font-black text-white select-none transition-colors group-hover:text-green-300">
+              <span className="relative z-10 -translate-x-[2px] -translate-y-[2px] font-mono text-lg font-black text-white select-none transition-colors group-hover:text-green-300">
                 {peTurno}
               </span>
             </div>
-            <div className="status-tab-rough-2 -mt-3.5 ml-1 relative z-20 bg-white pl-2.5 pr-4 py-[1.5px] select-none flex items-center shadow-[2px_2px_0_#060a07]">
-              <span className="block translate-y-[1.5px] font-display text-[11px] font-bold uppercase tracking-wider text-zinc-950 leading-tight">
+            <div className="status-tab-rough-2 -mt-2.5 ml-0.5 relative z-20 bg-white pl-2 pr-3.5 py-[1px] select-none flex items-center shadow-[2px_2px_0_#060a07]">
+              <span className="block translate-y-[1px] font-display text-[10px] font-bold uppercase tracking-wider text-zinc-950 leading-tight">
                 PE/Turno
               </span>
             </div>

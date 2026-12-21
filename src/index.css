@@ -441,6 +441,26 @@ body:has(.fixed.inset-0) {
   );
 }
 
+/* Aba branca espelhada (recorte diagonal na esquerda — usada em NVL no canto direito) */
+.status-tab-rough-mirror {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  clip-path: polygon(
+    16px 1px,
+    34% 0px,
+    38% 2px,
+    76% 0px,
+    calc(100% - 2px) 2px,
+    100% 34%,
+    calc(100% - 3px) 54%,
+    calc(100% - 1px) 78%,
+    calc(100% - 2px) 100%,
+    0px 100%,
+    11px 52%,
+    9px 44%
+  );
+}
+
 /* Mini etiqueta branca rasgada proporcional para tags compactas */
 .status-tag-rough {
   clip-path: polygon(

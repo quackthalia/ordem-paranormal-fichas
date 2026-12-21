@@ -754,7 +754,7 @@ const AtributosFicha = React.memo(function AtributosFicha() {
           </div>
         </div>
 
-        {/* PENTÁGONO DE PATENTE / NÍVEL (VIBE PERSONA + ANEL DE PROGRESSO VERDE) */}
+        {/* HEXÁGONO ESCULTURAL DE NÍVEL (VIBE PERSONA + ANEL DE PROGRESSO VERDE) */}
         {regras['nex_experiencia'] && (
           <div className="absolute -top-1 -right-[2%] z-40 flex flex-col items-center group">
             <div className="relative w-[60px] h-[64px] flex items-center justify-center transition-transform duration-150 group-hover:-translate-x-[1px] group-hover:-translate-y-[1px]">
@@ -769,14 +769,14 @@ const AtributosFicha = React.memo(function AtributosFicha() {
                     <rect y="2" width="4" height="1" fill="#065a24" />
                   </pattern>
                 </defs>
-                {/* Placa de sombra sólida verde com scanlines CRT (pentágono de patente) */}
+                {/* Placa de sombra sólida verde com scanlines CRT */}
                 <polygon
-                  points="32,7 57,20 57,59 7,59 7,20"
+                  points="32,7 56,21 56,49 32,63 8,49 8,21"
                   fill="url(#iris-scan-nvl)"
                 />
-                {/* Corpo do pentágono de nível */}
+                {/* Corpo do hexágono */}
                 <polygon
-                  points="28,3 53,16 53,55 3,55 3,16"
+                  points="28,3 52,17 52,45 28,59 4,45 4,17"
                   fill="#060b07"
                   stroke="#ffffff"
                   strokeWidth="2.2"
@@ -784,17 +784,17 @@ const AtributosFicha = React.memo(function AtributosFicha() {
                 />
                 {/* Anel de progresso dinâmico do Nível */}
                 <polygon
-                  points="28,3 53,16 53,55 3,55 3,16"
+                  points="28,3 52,17 52,45 28,59 4,45 4,17"
                   fill="none"
                   stroke="#11d458"
                   strokeWidth="2.6"
                   strokeLinejoin="miter"
-                  strokeDasharray={184.4}
-                  strokeDashoffset={184.4 - (184.4 * nivelPct) / 100}
+                  strokeDasharray={hexPerimeter}
+                  strokeDashoffset={hexPerimeter - (hexPerimeter * nivelPct) / 100}
                   className="transition-all duration-500 ease-out"
                 />
               </svg>
-              <div className="relative z-10 -translate-x-[2px] translate-y-[1px] flex items-center justify-center w-full h-full">
+              <div className="relative z-10 -translate-x-[2px] -translate-y-[2px] flex items-center justify-center w-full h-full">
                 <CustomSelect
                   value={(NIVEL_OPTIONS.includes(nivel) ? nivel : Math.max(1, nivel)).toString()}
                   onChange={(val) => {
@@ -810,7 +810,7 @@ const AtributosFicha = React.memo(function AtributosFicha() {
                 />
               </div>
             </div>
-            <div className="status-tab-rough-3 -mt-3.5 translate-x-[1px] relative z-20 bg-white pl-4 pr-4.5 py-[1.5px] select-none flex items-center justify-center shadow-[2px_2px_0_#060a07]">
+            <div className="status-tab-rough-mirror -mt-3.5 translate-x-[1px] relative z-20 bg-white pl-4.5 pr-4 py-[1.5px] select-none flex items-center justify-center shadow-[2px_2px_0_#060a07]">
               <span className="block translate-y-[1.5px] font-display text-[11px] font-bold uppercase tracking-[0.16em] text-zinc-950 leading-tight">
                 NVL
               </span>

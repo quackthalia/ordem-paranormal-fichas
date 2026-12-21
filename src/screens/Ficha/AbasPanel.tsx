@@ -3074,7 +3074,7 @@ return (
                                 <span className="relative inline-flex shrink-0">
                                   <span
                                     aria-hidden="true"
-                                    className="status-tag-rough iris-retro-plate pointer-events-none absolute inset-0 translate-x-[2.5px] translate-y-[2.5px]"
+                                    className="status-tag-rough bg-green-600 pointer-events-none absolute inset-0 translate-x-[3px] translate-y-[3px]"
                                   />
                                   <span className="status-tag-rough relative z-10 inline-flex items-center bg-white pl-2 pr-3 pt-[5px] pb-[2px] select-none">
                                     <span className="block font-display text-[9.5px] font-bold uppercase tracking-wider text-zinc-950 leading-none">
@@ -3266,7 +3266,7 @@ return (
                                       <span className="relative inline-flex shrink-0">
                                         <span
                                           aria-hidden="true"
-                                          className="status-tag-rough iris-retro-plate pointer-events-none absolute inset-0 translate-x-[2.5px] translate-y-[2.5px]"
+                                          className="status-tag-rough bg-green-600 pointer-events-none absolute inset-0 translate-x-[3px] translate-y-[3px]"
                                         />
                                         <span className="status-tag-rough relative z-10 inline-flex items-center bg-white pl-2 pr-3 pt-[5px] pb-[2px] select-none">
                                           <span className="block font-display text-[9.5px] font-bold uppercase tracking-wider text-zinc-950 leading-none">

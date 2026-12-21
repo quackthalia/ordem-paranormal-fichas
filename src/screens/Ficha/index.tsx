@@ -464,7 +464,7 @@ export const FichaScreen: React.FC = () => {
           
           <div className="flex flex-col md:flex-row w-full justify-between gap-4 xl:gap-5 2xl:gap-7 min-w-0">
             {/* COLUNA ESQUERDA: Atributos + Status + (Defesa & Proteções unificados) */}
-            <div className="@container flex flex-1 md:flex-[0.95] xl:flex-[0.95] flex-col gap-3 pb-10 min-w-0">
+            <div className="@container flex flex-1 md:flex-[0.86] xl:flex-[0.86] 2xl:flex-[0.92] flex-col gap-3 pb-10 min-w-0">
               <AtributosFicha />
               <div className="mt-2">
                 <StatusPanel />
@@ -476,7 +476,7 @@ export const FichaScreen: React.FC = () => {
             </div>
 
             {/* COLUNA MEIO: Perícias */}
-            <div className="flex flex-1 md:flex-[1.05] xl:flex-[1.05] md:min-w-[340px] xl:min-w-[360px] 2xl:min-w-[445px] flex-col pb-10 min-w-0">
+            <div className="flex flex-1 md:flex-[1.14] xl:flex-[1.14] 2xl:flex-[1.08] md:min-w-[390px] 2xl:min-w-[445px] flex-col pb-10 min-w-0">
               <PericiasTable />
             </div>
           </div>
@@ -572,7 +572,7 @@ const AtributosFicha = React.memo(function AtributosFicha() {
             value={atributosFinais[nome] === 0 ? '' : atributosFinais[nome]}
             placeholder="0"
             onChange={(e) => handleMudarAtributo(nome, e.target.value)}
-            className="phosphor-focus relative z-0 w-16 bg-transparent text-center text-[2rem] font-black text-white outline-none placeholder:text-zinc-600"
+            className="phosphor-focus relative z-0 w-14 2xl:w-16 bg-transparent text-center text-[1.65rem] 2xl:text-[2rem] font-black text-white outline-none placeholder:text-zinc-600"
           />
       </div>
     );
@@ -655,10 +655,10 @@ const AtributosFicha = React.memo(function AtributosFicha() {
         </div>
       </div>
 
-      <div className="relative w-full max-w-[336px] pt-7">
-        {/* HEXÁGONO ESCULTURAL DE NEX (VIBE PERSONA + ANEL DE PROGRESSO VERDE) */}
-        <div className="absolute top-2 -left-[2%] z-40 flex flex-col items-center group">
-          <div className="relative w-[60px] h-[64px] flex items-center justify-center transition-transform duration-150 group-hover:-translate-x-[1px] group-hover:-translate-y-[1px]">
+      <div className="relative w-full max-w-[272px] 2xl:max-w-[336px] pt-5 2xl:pt-7">
+        {/* HEXÁGONO ESCULTURAL DE NEX (VIBE PERSONA) */}
+        <div className="absolute top-1 2xl:top-2 -left-[4%] 2xl:-left-[2%] z-40 flex flex-col items-center group">
+          <div className="relative w-[52px] h-[56px] 2xl:w-[60px] 2xl:h-[64px] flex items-center justify-center transition-transform duration-150 group-hover:-translate-x-[1px] group-hover:-translate-y-[1px]">
             <svg
               viewBox="0 0 60 66"
               className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
@@ -741,10 +741,10 @@ const AtributosFicha = React.memo(function AtributosFicha() {
           </div>
         </div>
 
-        {/* HEXÁGONO ESCULTURAL DE NÍVEL (VIBE PERSONA + ANEL DE PROGRESSO VERDE) */}
+        {/* HEXÁGONO ESCULTURAL DE NÍVEL (VIBE PERSONA) */}
         {regras['nex_experiencia'] && (
-          <div className="absolute top-2 -right-[2%] z-40 flex flex-col items-center group">
-            <div className="relative w-[60px] h-[64px] flex items-center justify-center transition-transform duration-150 group-hover:-translate-x-[1px] group-hover:-translate-y-[1px]">
+          <div className="absolute top-1 2xl:top-2 -right-[4%] 2xl:-right-[2%] z-40 flex flex-col items-center group">
+            <div className="relative w-[52px] h-[56px] 2xl:w-[60px] 2xl:h-[64px] flex items-center justify-center transition-transform duration-150 group-hover:-translate-x-[1px] group-hover:-translate-y-[1px]">
               <svg
                 viewBox="0 0 60 66"
                 className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"

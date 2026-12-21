@@ -461,19 +461,26 @@ body:has(.fixed.inset-0) {
   );
 }
 
-/* Etiqueta branca compacta chanfrada e simétrica (sem pontas) para hexágonos NEX e NVL */
-.status-tag-hex {
+/* Variação 2 de etiqueta rasgada equilibrada (sem rampa torta) */
+.status-tag-attr-2 {
   transform: translateZ(0);
   backface-visibility: hidden;
   clip-path: polygon(
-    4px 0px,
-    calc(100% - 4px) 0px,
-    100% 4px,
-    100% calc(100% - 4px),
-    calc(100% - 4px) 100%,
-    4px 100%,
-    0px calc(100% - 4px),
-    0px 4px
+    1px 2px,
+    22% 0.5px,
+    26% 2px,
+    64% 0px,
+    68% 1.5px,
+    calc(100% - 1px) 0.5px,
+    calc(100% - 2px) 42%,
+    100% 58%,
+    calc(100% - 1px) 98%,
+    72% 100%,
+    68% 98%,
+    24% 100%,
+    1px 98.5%,
+    0px 54%,
+    2px 38%
   );
 }
 

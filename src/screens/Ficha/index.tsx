@@ -666,10 +666,16 @@ const AtributosFicha = React.memo(function AtributosFicha() {
               className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
               fill="none"
             >
-              {/* Placa de sombra sólida verde deslocada */}
+              <defs>
+                <pattern id="iris-scan-nex" width="4" height="3" patternUnits="userSpaceOnUse">
+                  <rect width="4" height="2" fill="#0ec452" />
+                  <rect y="2" width="4" height="1" fill="#065a24" />
+                </pattern>
+              </defs>
+              {/* Placa de sombra sólida verde com scanlines CRT */}
               <polygon
                 points="32,7 56,21 56,49 32,63 8,49 8,21"
-                fill="#09b047"
+                fill="url(#iris-scan-nex)"
               />
               {/* Corpo do hexágono */}
               <polygon
@@ -757,9 +763,15 @@ const AtributosFicha = React.memo(function AtributosFicha() {
                 className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
                 fill="none"
               >
+                <defs>
+                  <pattern id="iris-scan-nvl" width="4" height="3" patternUnits="userSpaceOnUse">
+                    <rect width="4" height="2" fill="#0ec452" />
+                    <rect y="2" width="4" height="1" fill="#065a24" />
+                  </pattern>
+                </defs>
                 <polygon
                   points="32,7 56,21 56,49 32,63 8,49 8,21"
-                  fill="#09b047"
+                  fill="url(#iris-scan-nvl)"
                 />
                 <polygon
                   points="28,3 52,17 52,45 28,59 4,45 4,17"
@@ -1018,10 +1030,16 @@ const DefesaPanel = React.memo(function DefesaPanel() {
             className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
             fill="none"
           >
-            {/* Placa de sombra sólida verde deslocada */}
+            <defs>
+              <pattern id="iris-scan-defesa" width="4" height="3" patternUnits="userSpaceOnUse">
+                <rect width="4" height="2" fill="#0ec452" />
+                <rect y="2" width="4" height="1" fill="#065a24" />
+              </pattern>
+            </defs>
+            {/* Placa de sombra sólida verde com scanlines CRT */}
             <path
               d="M34 6 L60 14 L57.5 42 C55.5 55.5 45 64.5 34 69.5 C23 64.5 12.5 55.5 10.5 42 L8 14 Z"
-              fill="#09b047"
+              fill="url(#iris-scan-defesa)"
             />
             {/* Corpo principal preto com contorno branco forte */}
             <path
@@ -1047,11 +1065,11 @@ const DefesaPanel = React.memo(function DefesaPanel() {
             </div>
             <div className="-ml-4 -mb-[6px] flex items-end gap-1 pb-[3px] select-none pointer-events-none" aria-hidden="true">
               <span
-                className="block h-[19px] w-[14px] bg-green-600"
+                className="block h-[19px] w-[14px] iris-retro-plate"
                 style={{ clipPath: 'polygon(0 0, 58% 0, 100% 100%, 42% 100%)' }}
               />
               <span
-                className="block h-[14px] w-[9px] bg-green-600/55"
+                className="block h-[14px] w-[9px] iris-retro-plate-soft"
                 style={{ clipPath: 'polygon(0 0, 58% 0, 100% 100%, 42% 100%)' }}
               />
             </div>
@@ -1059,7 +1077,7 @@ const DefesaPanel = React.memo(function DefesaPanel() {
           <div className="relative z-10">
             <div
               aria-hidden="true"
-              className="chamfer-bar-outer pointer-events-none absolute inset-0 translate-x-[4px] translate-y-[4px] bg-green-600"
+              className="chamfer-bar-outer pointer-events-none absolute inset-0 translate-x-[4px] translate-y-[4px] iris-retro-plate"
             />
             <div className="chamfer-bar-outer relative z-10 p-[2px] bg-white flex">
               <div className="chamfer-bar-inner flex flex-1 items-center gap-1 whitespace-nowrap bg-[#060a07] pl-9 pr-2 pt-3 pb-5 font-mono text-[11px] 2xl:text-xs text-zinc-200">
@@ -1130,9 +1148,15 @@ const DefesaPanel = React.memo(function DefesaPanel() {
               className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
               fill="none"
             >
+              <defs>
+                <pattern id="iris-scan-bloqueio" width="4" height="3" patternUnits="userSpaceOnUse">
+                  <rect width="4" height="2" fill="#0ec452" />
+                  <rect y="2" width="4" height="1" fill="#065a24" />
+                </pattern>
+              </defs>
               <polygon
                 points="17.5,5.5 37.5,5.5 49.5,17.5 49.5,37.5 37.5,49.5 17.5,49.5 5.5,37.5 5.5,17.5"
-                fill="#09b047"
+                fill="url(#iris-scan-bloqueio)"
               />
               <polygon
                 points="14,2 34,2 46,14 46,34 34,46 14,46 2,34 2,14"
@@ -1166,9 +1190,15 @@ const DefesaPanel = React.memo(function DefesaPanel() {
               className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
               fill="none"
             >
+              <defs>
+                <pattern id="iris-scan-esquiva" width="4" height="3" patternUnits="userSpaceOnUse">
+                  <rect width="4" height="2" fill="#0ec452" />
+                  <rect y="2" width="4" height="1" fill="#065a24" />
+                </pattern>
+              </defs>
               <polygon
                 points="14.5,5.5 56.5,5.5 46.5,49.5 4.5,49.5"
-                fill="#09b047"
+                fill="url(#iris-scan-esquiva)"
               />
               <polygon
                 points="11,2 53,2 43,46 1,46"

@@ -755,6 +755,29 @@ body:has(.fixed.inset-0) {
   clip-path: polygon(0 0, calc(100% - 9.5px) 0, 100% 9.5px, 100% 100%, 0 100%);
 }
 
+/* Placa de sombra deslocada Persona × CRT (fósforo verde com scanlines horizontais) */
+.iris-retro-plate {
+  background-color: #0ec452;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    #0ec452 0px,
+    #0ec452 2px,
+    #065a24 2px,
+    #065a24 3px
+  );
+}
+
+.iris-retro-plate-soft {
+  background-color: rgba(14, 196, 82, 0.55);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(14, 196, 82, 0.55) 0px,
+    rgba(14, 196, 82, 0.55) 2px,
+    rgba(6, 90, 36, 0.55) 2px,
+    rgba(6, 90, 36, 0.55) 3px
+  );
+}
+
 /* ============================================================
    CURSOR RETRO TERMINAL I.R.I.S. (Green Phosphor #32eb74)
    ============================================================ */

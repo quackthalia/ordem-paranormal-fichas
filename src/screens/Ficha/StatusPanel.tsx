@@ -109,10 +109,16 @@ export const StatusPanel: React.FC = React.memo(() => {
               className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
               fill="none"
             >
-              {/* Placa de sombra sólida verde deslocada (vibe Persona) */}
+              <defs>
+                <pattern id="iris-scan-pe" width="4" height="3" patternUnits="userSpaceOnUse">
+                  <rect width="4" height="2" fill="#0ec452" />
+                  <rect y="2" width="4" height="1" fill="#065a24" />
+                </pattern>
+              </defs>
+              {/* Placa de sombra sólida verde com scanlines CRT (vibe Persona × Retrô) */}
               <polygon
                 points="38,6 70,35 38,64 6,35"
-                fill="#09b047"
+                fill="url(#iris-scan-pe)"
               />
               {/* Corpo principal preto com borda branca grossa */}
               <polygon
@@ -248,11 +254,11 @@ export const StatusPanel: React.FC = React.memo(() => {
               />
             </svg>
             <div className="relative transition-transform duration-150 group-hover:-translate-x-[1px] group-hover:-translate-y-[1px]">
-              {/* Placa de sombra sólida verde deslocada atrás da seta */}
+              {/* Placa de sombra sólida verde com scanlines CRT atrás da seta */}
               <div
                 aria-hidden="true"
                 className={`speed-arrow-outer pointer-events-none absolute inset-0 translate-x-[4px] translate-y-[4px] ${
-                  sobrecarregado ? 'bg-red-600' : 'bg-green-600'
+                  sobrecarregado ? 'bg-red-600' : 'iris-retro-plate'
                 }`}
               />
               <div className={`speed-arrow-outer relative z-10 py-[2px] pl-[2.5px] pr-[2.5px] transition-colors ${sobrecarregado ? 'bg-red-500' : 'bg-white'}`}>
@@ -641,11 +647,11 @@ function BarraStatus({
           {!modoAjuste && !isMachucado && (
             <div className="-ml-4 -mb-[6px] flex items-end gap-1 pb-[3px] select-none pointer-events-none" aria-hidden="true">
               <span
-                className="block h-[20px] w-[15px] bg-green-600"
+                className="block h-[20px] w-[15px] iris-retro-plate"
                 style={{ clipPath: 'polygon(0 0, 58% 0, 100% 100%, 42% 100%)' }}
               />
               <span
-                className="block h-[15px] w-[10px] bg-green-600/55"
+                className="block h-[15px] w-[10px] iris-retro-plate-soft"
                 style={{ clipPath: 'polygon(0 0, 58% 0, 100% 100%, 42% 100%)' }}
               />
             </div>
@@ -810,7 +816,7 @@ function BarraStatus({
             <div
               aria-hidden="true"
               className={`chamfer-bar-outer pointer-events-none absolute inset-0 translate-x-[4px] translate-y-[4px] transition-colors duration-300 ${
-                isMachucado ? 'bg-red-600' : 'bg-green-600'
+                isMachucado ? 'bg-red-600' : 'iris-retro-plate'
               }`}
             />
             <div
@@ -828,7 +834,7 @@ function BarraStatus({
                 className="pointer-events-none absolute inset-0 z-[1]"
                 style={{
                   backgroundImage:
-                    'repeating-linear-gradient(to right, transparent 0px, transparent 24px, rgba(5, 9, 6, 0.42) 24px, rgba(5, 9, 6, 0.42) 26px)',
+                    'repeating-linear-gradient(to right, transparent 0px, transparent 24px, rgba(5, 9, 6, 0.42) 24px, rgba(5, 9, 6, 0.42) 26px), repeating-linear-gradient(to bottom, transparent 0px, transparent 2px, rgba(4, 12, 6, 0.22) 2px, rgba(4, 12, 6, 0.22) 3px)',
                 }}
               />
 
@@ -901,7 +907,7 @@ function BarraStatus({
                   className="pointer-events-none absolute inset-0 z-[1]"
                   style={{
                     backgroundImage:
-                      'repeating-linear-gradient(to right, transparent 0px, transparent 24px, rgba(5, 9, 6, 0.42) 24px, rgba(5, 9, 6, 0.42) 26px)',
+                      'repeating-linear-gradient(to right, transparent 0px, transparent 24px, rgba(5, 9, 6, 0.42) 24px, rgba(5, 9, 6, 0.42) 26px), repeating-linear-gradient(to bottom, transparent 0px, transparent 2px, rgba(4, 12, 6, 0.22) 2px, rgba(4, 12, 6, 0.22) 3px)',
                   }}
                 />
                 <div className="relative z-10 flex items-center gap-1 font-mono tabular-nums">

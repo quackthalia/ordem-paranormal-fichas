@@ -113,7 +113,7 @@ export function D20HexBadge({
 }) {
   return (
     <span
-      className={`inline-flex items-center gap-0.5 font-bold text-xs 2xl:text-sm leading-none select-none ${corTexto}`}
+      className={`inline-flex items-center gap-0.5 font-bold text-[12px] 2xl:text-sm leading-none select-none ${corTexto}`}
       title={tooltip || `${qtd}d20`}
     >
       <span className="tabular-nums">{qtd}</span>
@@ -285,11 +285,11 @@ const ProfissaoRow = React.memo(({ prof, idx, editingProfIndex, setEditingProfIn
             }}
             onBlur={commitNome}
             placeholder="Nome da profissão..."
-            className="w-full border-b border-green-500/70 bg-transparent px-0.5 py-0 text-xs 2xl:text-[13.5px] font-semibold text-zinc-100 placeholder:text-zinc-500 outline-none focus:border-green-400 min-w-0"
+            className="w-full border-b border-green-500/70 bg-transparent px-0.5 py-0 text-[12px] 2xl:text-[13.5px] font-semibold text-zinc-100 placeholder:text-zinc-500 outline-none focus:border-green-400 min-w-0"
           />
         ) : (
           <span
-            className={`block text-xs 2xl:text-[13.5px] font-semibold truncate ${COR_TREINO[prof.treino] ?? 'text-white'} ${
+            className={`block text-[12px] 2xl:text-[13.5px] font-semibold truncate ${COR_TREINO[prof.treino] ?? 'text-white'} ${
               !isTrilhaProf ? 'cursor-pointer hover:underline' : ''
             }`}
             onClick={() => !isTrilhaProf && setEditingProfIndex(idx)}
@@ -303,7 +303,7 @@ const ProfissaoRow = React.memo(({ prof, idx, editingProfIndex, setEditingProfIn
       <td className="px-1 @[430px]:px-2 @[500px]:px-2.5 py-1.5 2xl:py-2 text-center" />
 
       {/* Coluna 4 (Bônus) */}
-      <td className={`px-1 @[430px]:px-2 @[500px]:px-2.5 py-1.5 2xl:py-2 text-center font-mono tabular-nums font-bold text-xs 2xl:text-[13.5px] whitespace-nowrap ${COR_TREINO[prof.treino] ?? 'text-white'}`}>
+      <td className={`px-1 @[430px]:px-2 @[500px]:px-2.5 py-1.5 2xl:py-2 text-center font-mono tabular-nums font-bold text-[12px] 2xl:text-[13.5px] whitespace-nowrap ${COR_TREINO[prof.treino] ?? 'text-white'}`}>
         {totalProf > 0 ? `+${totalProf}` : totalProf}
       </td>
 
@@ -349,7 +349,7 @@ const ProfissaoRow = React.memo(({ prof, idx, editingProfIndex, setEditingProfIn
             wrapperClassName="w-8 2xl:w-10"
             minDropdownWidth={56}
             unstyled={true}
-            className={`cursor-pointer border-b bg-transparent text-center font-mono tabular-nums font-bold outline-none !px-0 py-0.5 text-xs 2xl:text-[13.5px] ${COR_TREINO[prof.treino] ?? 'text-zinc-400'} ${BORDA_TREINO[prof.treino] ?? 'border-zinc-600'}`}
+            className={`cursor-pointer border-b bg-transparent text-center font-mono tabular-nums font-bold outline-none !px-0 py-0.5 text-[12px] 2xl:text-[13.5px] ${COR_TREINO[prof.treino] ?? 'text-zinc-400'} ${BORDA_TREINO[prof.treino] ?? 'border-zinc-600'}`}
             hideIcon={true}
           />
         </div>
@@ -368,7 +368,7 @@ const ProfissaoRow = React.memo(({ prof, idx, editingProfIndex, setEditingProfIn
               commitOutros((e.target as HTMLInputElement).value);
             }
           }}
-          className={`phosphor-focus w-7 2xl:w-9 border-b bg-transparent text-center font-mono tabular-nums font-bold outline-none text-xs 2xl:text-[13.5px] ${COR_TREINO[prof.treino] ?? 'text-zinc-400'} ${BORDA_TREINO[prof.treino] ?? 'border-zinc-600'}`}
+          className={`phosphor-focus w-7 2xl:w-9 border-b bg-transparent text-center font-mono tabular-nums font-bold outline-none text-[12px] 2xl:text-[13.5px] ${COR_TREINO[prof.treino] ?? 'text-zinc-400'} ${BORDA_TREINO[prof.treino] ?? 'border-zinc-600'}`}
         />
       </td>
     </tr>
@@ -701,7 +701,7 @@ export const PericiasTable: React.FC = React.memo(() => {
                       />
                     </div>
                   </td>
-                  <td className={`pl-1.5 2xl:pl-2 pr-2 2xl:pr-3 py-2 2xl:py-2.5 font-bold text-xs 2xl:text-[13.5px] whitespace-nowrap ${corTexto}`}>
+                  <td className={`pl-1.5 2xl:pl-2 pr-2 2xl:pr-3 py-2 2xl:py-2.5 font-bold text-[12px] 2xl:text-[13.5px] whitespace-nowrap ${corTexto}`}>
                     <div className="flex items-center gap-1.5">
                       <span 
                         className={`relative cursor-pointer transition whitespace-nowrap ${
@@ -758,7 +758,7 @@ export const PericiasTable: React.FC = React.memo(() => {
                     </div>
                   </td>
 
-                  <td className="px-1 @[430px]:px-2 @[500px]:px-2.5 py-2 2xl:py-2.5 text-center font-mono text-xs 2xl:text-sm">
+                  <td className="px-1 @[430px]:px-2 @[500px]:px-2.5 py-2 2xl:py-2.5 text-center font-mono text-[12px] 2xl:text-sm">
                     {(() => {
                       const estiloAttr = ATRIBUTO_BLOCO_TREINO[dadosPericia.treino] ?? ATRIBUTO_BLOCO_TREINO[0];
                       return (
@@ -782,7 +782,7 @@ export const PericiasTable: React.FC = React.memo(() => {
                               wrapperClassName="w-8 2xl:w-9"
                               minDropdownWidth={68}
                               unstyled={true}
-                              className={`cursor-pointer bg-transparent text-center font-mono font-extrabold outline-none !px-0 text-xs 2xl:text-[13px] tracking-wider ${
+                              className={`cursor-pointer bg-transparent text-center font-mono font-extrabold outline-none !px-0 text-[12px] 2xl:text-[13px] tracking-wider ${
                                 isPericiaBloqueada ? '!text-zinc-500' : estiloAttr.text
                               }`}
                               hideIcon={true}
@@ -800,7 +800,7 @@ export const PericiasTable: React.FC = React.memo(() => {
                     })()}
                   </td>
 
-                  <td className={`px-1 @[430px]:px-2 @[500px]:px-2.5 py-2 2xl:py-2.5 text-center font-mono tabular-nums font-bold text-xs 2xl:text-[13.5px] whitespace-nowrap ${corTexto}`}>
+                  <td className={`px-1 @[430px]:px-2 @[500px]:px-2.5 py-2 2xl:py-2.5 text-center font-mono tabular-nums font-bold text-[12px] 2xl:text-[13.5px] whitespace-nowrap ${corTexto}`}>
                     {totalBonus > 0 ? `+${totalBonus}` : totalBonus}
                   </td>
 
@@ -814,7 +814,7 @@ export const PericiasTable: React.FC = React.memo(() => {
                         wrapperClassName="w-8 2xl:w-10"
                         minDropdownWidth={56}
                         unstyled={true}
-                        className={`cursor-pointer border-b bg-transparent text-center font-mono tabular-nums font-bold outline-none !px-0 py-0.5 text-xs 2xl:text-[13.5px] ${corTexto} ${corBorda}`}
+                        className={`cursor-pointer border-b bg-transparent text-center font-mono tabular-nums font-bold outline-none !px-0 py-0.5 text-[12px] 2xl:text-[13.5px] ${corTexto} ${corBorda}`}
                         hideIcon={true}
                         options={[
                           { value: '0', label: '0' },
@@ -836,7 +836,7 @@ export const PericiasTable: React.FC = React.memo(() => {
                         const bonusInternosHook = (periciasHook.bonusRegra40?.[nome] || 0) + (periciasHook.bonusVestimentas?.[nome] || 0) + (periciasHook.bonusAtributoDinamico?.[nome] || 0);
                         handleMudarPericia(nome, 'outros', Math.max(0, Number(e.target.value) - bonusRegra8 - bonusRegra13 - bonusRegra14 - bonusRegra25 - bonusTrilha4 - bonusTrilha7 - bonusMonstruoso10 - bonusInternosHook));
                       }}
-                      className={`phosphor-focus w-7 2xl:w-9 border-b bg-transparent text-center font-mono tabular-nums font-bold outline-none text-xs 2xl:text-[13.5px] ${corTexto} ${corBorda}`}
+                      className={`phosphor-focus w-7 2xl:w-9 border-b bg-transparent text-center font-mono tabular-nums font-bold outline-none text-[12px] 2xl:text-[13.5px] ${corTexto} ${corBorda}`}
                     />
                   </td>
                 </tr>

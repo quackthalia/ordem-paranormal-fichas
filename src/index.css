@@ -35,6 +35,18 @@ html {
   overflow-x: hidden;
 }
 
+@media (max-width: 1535px) {
+  html {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 1279px) {
+  html {
+    font-size: 13.5px;
+  }
+}
+
 :root {
   color-scheme: dark;
 }

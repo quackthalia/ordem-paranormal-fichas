@@ -261,7 +261,7 @@ export const CharacterHeader: React.FC = React.memo(() => {
             value={localNomePersonagem}
             onChange={e => setLocalNomePersonagem(e.target.value)}
             onBlur={() => setNomePersonagem(localNomePersonagem)}
-            className="flex-1 min-w-0 bg-transparent text-sm sm:text-[15px] font-extrabold tracking-tight text-zinc-950 placeholder:text-zinc-950/45 outline-none focus:bg-black/10 px-0.5 transition-colors leading-tight"
+            className="flex-1 min-w-0 bg-transparent text-sm sm:text-[0.9375rem] font-extrabold tracking-tight text-zinc-950 placeholder:text-zinc-950/45 outline-none focus:bg-black/10 px-0.5 transition-colors leading-tight"
           />
           <div className="flex items-baseline gap-1.5 shrink-0">
             <span className="font-mono text-[8.5px] font-bold uppercase tracking-wider text-zinc-950/65 select-none">

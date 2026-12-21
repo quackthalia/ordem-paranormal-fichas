@@ -1024,7 +1024,7 @@ const DefesaPanel = React.memo(function DefesaPanel() {
       {/* DEFESA — ESCUDO + BLOCO CHANFRADO DA FÓRMULA + FAIXA BRANCA */}
       <div className="relative flex flex-1 min-w-0 items-end group">
         {/* Escudo sobreposto à esquerda com placa de sombra sólida verde (vibe Persona) */}
-        <div className="relative z-20 -mb-1 flex h-[82px] w-[72px] shrink-0 items-center justify-center transition-transform duration-150 group-hover:-translate-x-[1px] group-hover:-translate-y-[1px]">
+        <div className="relative z-20 -mb-3.5 flex h-[84px] w-[74px] shrink-0 items-center justify-center transition-transform duration-150 group-hover:-translate-x-[1px] group-hover:-translate-y-[1px]">
           <svg
             viewBox="0 0 64 72"
             className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
@@ -1080,8 +1080,8 @@ const DefesaPanel = React.memo(function DefesaPanel() {
               className="chamfer-bar-outer pointer-events-none absolute inset-0 translate-x-[4px] translate-y-[4px] iris-retro-plate"
             />
             <div className="chamfer-bar-outer relative z-10 p-[2px] bg-white flex">
-              <div className="chamfer-bar-inner flex flex-1 items-center gap-1 whitespace-nowrap bg-[#060a07] pl-9 pr-2 pt-3 pb-5 font-mono text-[11px] 2xl:text-xs text-zinc-200">
-                <span className="font-semibold text-zinc-300">= 10 + AGI +</span>
+              <div className="chamfer-bar-inner flex flex-1 items-center gap-1 whitespace-nowrap bg-[#060a07] pl-9 pr-2 pt-3 pb-5 font-mono text-[11px] 2xl:text-xs text-white">
+                <span className="font-bold text-white">= 10 + AGI +</span>
                 <div className="relative flex flex-col items-center">
                   <input
                     type="number"
@@ -1090,11 +1090,11 @@ const DefesaPanel = React.memo(function DefesaPanel() {
                     placeholder="0"
                     title="Defesa de equipamento"
                     onChange={e => setDefEquip(Math.max(0, Number(e.target.value)))}
-                    className="phosphor-focus w-6 2xl:w-7 border-b border-green-500/50 bg-transparent text-center font-mono font-bold text-white outline-none transition focus:border-green-400"
+                    className="phosphor-focus w-6 2xl:w-7 border-b border-green-400/80 bg-transparent text-center font-mono font-bold text-white placeholder:text-zinc-200 outline-none transition focus:border-green-300"
                   />
-                  <span className="absolute top-full font-mono text-[8px] uppercase tracking-wider text-green-500/70 mt-0.5">Equip.</span>
+                  <span className="absolute top-full font-mono text-[9px] font-bold uppercase tracking-wider text-green-300 mt-0.5">Equip.</span>
                 </div>
-                <span className="font-semibold text-zinc-300">+</span>
+                <span className="font-bold text-white">+</span>
                 <div className="relative flex flex-col items-center">
                   <input
                     type="number"
@@ -1128,9 +1128,9 @@ const DefesaPanel = React.memo(function DefesaPanel() {
                       const bonusVamp = defOutrosBonusVampiro || 0;
                       setDefOutros(Math.max(0, valDigitado - defOutrosBonusRegra - bonusRegra21 - bonusRegra25 - bonusTrilha5 - bonusDefesa34 - bonusVamp - totalDefesaProtecoes - (bonusVestimentas?.defesa || 0) - (bonusMaldicoes?.defesa || 0)));
                     }}
-                    className="phosphor-focus w-7 border-b border-green-500/50 bg-transparent text-center font-mono font-bold text-white outline-none transition focus:border-green-400"
+                    className="phosphor-focus w-7 border-b border-green-400/80 bg-transparent text-center font-mono font-bold text-white placeholder:text-zinc-200 outline-none transition focus:border-green-300"
                   />
-                  <span className="absolute top-full font-mono text-[8px] uppercase tracking-wider text-green-500/70 mt-0.5">Outros</span>
+                  <span className="absolute top-full font-mono text-[9px] font-bold uppercase tracking-wider text-green-300 mt-0.5">Outros</span>
                 </div>
               </div>
             </div>

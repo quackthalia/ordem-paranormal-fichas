@@ -1024,7 +1024,7 @@ const DefesaPanel = React.memo(function DefesaPanel() {
       {/* DEFESA — ESCUDO + BLOCO CHANFRADO DA FÓRMULA + FAIXA BRANCA */}
       <div className="relative flex flex-1 min-w-0 items-end group">
         {/* Escudo sobreposto à esquerda com placa de sombra sólida verde (vibe Persona) */}
-        <div className="relative z-20 -mb-3.5 flex h-[84px] w-[74px] shrink-0 items-center justify-center transition-transform duration-150 group-hover:-translate-x-[1px] group-hover:-translate-y-[1px]">
+        <div className="relative z-20 -mb-2 flex h-[82px] w-[72px] shrink-0 items-center justify-center transition-transform duration-150 group-hover:-translate-x-[1px] group-hover:-translate-y-[1px]">
           <svg
             viewBox="0 0 64 72"
             className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"

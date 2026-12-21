@@ -463,14 +463,16 @@ export const FichaScreen: React.FC = () => {
           <CharacterHeader />
           
           <div className="flex flex-col md:flex-row w-full justify-between gap-4 xl:gap-5 2xl:gap-7 min-w-0">
-            {/* COLUNA ESQUERDA: Atributos + Status + Defesa + Proteções (aberta e solta no canvas) */}
+            {/* COLUNA ESQUERDA: Atributos + Status + (Defesa & Proteções unificados) */}
             <div className="flex flex-1 md:flex-[0.92] xl:flex-[0.92] flex-col gap-3 pb-10 min-w-0">
               <AtributosFicha />
               <div className="mt-2">
                 <StatusPanel />
               </div>
-              <DefesaPanel />
-              <ProtecoesPanel />
+              <div className="mt-1 flex flex-1 flex-col iris-corners px-3.5 pt-4 pb-5">
+                <DefesaPanel />
+                <ProtecoesPanel />
+              </div>
             </div>
 
             {/* COLUNA MEIO: Perícias */}
@@ -581,7 +583,7 @@ const AtributosFicha = React.memo(function AtributosFicha() {
   const hexPerimeter = 160;
 
   return (
-    <div className="mb-0 mt-1 flex flex-col items-center w-full relative iris-corners px-3 pt-2 pb-3">
+    <div className="mb-0 mt-0 flex flex-col items-center w-full relative iris-corners px-3 pt-2.5 pb-3">
       <div className="w-full h-6 mb-2.5 flex items-center justify-between gap-2 z-50 px-0.5 min-w-0">
         <div className="flex items-center gap-1.5 2xl:gap-2 min-w-0">
           <button
@@ -1019,10 +1021,7 @@ const DefesaPanel = React.memo(function DefesaPanel() {
   const bonusDefesaRegra4 = qtdRegra4 > 0 ? qtdRegra4 * 2 : (regrasAutomaticasAtivas.has(4) ? 2 : 0);
 
   return (
-    <div className="mt-2 pt-6 relative">
-      {/* Linha separatória com brilho verde IRIS */}
-      <div className="pointer-events-none absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-green-500/75 via-green-800/40 to-transparent" />
-
+    <div className="relative">
       <div className="flex items-end justify-between gap-3.5">
       {/* DEFESA — ESCUDO + BLOCO CHANFRADO DA FÓRMULA + FAIXA BRANCA */}
       <div className="relative flex flex-1 min-w-0 items-end group">
@@ -1520,7 +1519,7 @@ const ProtecoesPanel = React.memo(function ProtecoesPanel() {
   }
 
   return (
-    <div className="mt-5 flex w-full flex-col gap-4 iris-corners px-3.5 pt-3.5 pb-6">
+    <div className="mt-5 pt-4 border-t border-green-950/70 flex w-full flex-col gap-4">
       <BadgeBlock titulo="Proteção" itens={protecoes} setItens={setProtecoes} itensExtras={protecoesExtras} />
 
       <BadgeBlock titulo="Resistências" itens={resistencias} setItens={setResistencias} itensExtras={resistenciasExtras} />

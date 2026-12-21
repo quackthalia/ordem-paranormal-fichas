@@ -11,52 +11,58 @@ const AFINIDADE_THEMES: Record<string, {
   scanLight: string;
   scanDark: string;
   tint: string;
+  glow: string;
   textAccent: string;
 }> = {
   sangue: {
     // Recorte visceral com presas/rasgos no topo e base
     points: '4,6 28,6 35,2 43,7 79,7 87,2 94,6 118,6 114,21 118,36 92,36 85,40 77,35 45,35 37,40 30,36 4,36 8,21',
-    shadowPoints: '8,10 32,10 39,6 47,11 83,11 91,6 98,10 122,10 118,25 122,40 96,40 89,44 81,39 49,39 41,44 34,40 8,40 12,25',
-    scanLight: '#dc2626',
-    scanDark: '#5c0d0d',
-    tint: 'rgba(220, 38, 38, 0.22)',
+    shadowPoints: '9,11 33,11 40,7 48,12 84,12 92,7 99,11 123,11 119,26 123,41 97,41 90,45 82,40 50,40 42,45 35,41 9,41 13,26',
+    scanLight: '#ef4444',
+    scanDark: '#6b0f0f',
+    tint: 'rgba(220, 38, 38, 0.34)',
+    glow: 'rgba(239, 68, 68, 0.38)',
     textAccent: '#fca5a5',
   },
   morte: {
     // Monólito ampulheta com cintura comprimida (distorção do tempo)
     points: '2,4 118,4 109,21 118,38 2,38 11,21',
-    shadowPoints: '6,8 122,8 113,25 122,42 6,42 15,25',
-    scanLight: '#a1a1aa',
+    shadowPoints: '7,9 123,9 114,26 123,43 7,43 16,26',
+    scanLight: '#d4d4d8',
     scanDark: '#27272a',
-    tint: 'rgba(161, 161, 170, 0.16)',
+    tint: 'rgba(161, 161, 170, 0.24)',
+    glow: 'rgba(212, 212, 216, 0.32)',
     textAccent: '#e4e4e7',
   },
   conhecimento: {
     // Tabuleta/sigilo arquitetônico com degraus geométricos precisos
     points: '12,3 108,3 108,8 117,8 117,34 108,34 108,39 12,39 12,34 3,34 3,8 12,8',
-    shadowPoints: '16,7 112,7 112,12 121,12 121,38 112,38 112,43 16,43 16,38 7,38 7,12 16,12',
-    scanLight: '#eab308',
-    scanDark: '#6b4704',
-    tint: 'rgba(234, 179, 8, 0.18)',
+    shadowPoints: '17,8 113,8 113,13 122,13 122,39 113,39 113,44 17,44 17,39 8,39 8,13 17,13',
+    scanLight: '#facc15',
+    scanDark: '#714904',
+    tint: 'rgba(234, 179, 8, 0.30)',
+    glow: 'rgba(250, 204, 21, 0.35)',
     textAccent: '#fde047',
   },
   energia: {
     // Prisma caótico inclinado com corte elétrico/glitch nas laterais
     points: '14,3 118,3 110,17 116,20 105,39 2,39 10,25 4,22',
-    shadowPoints: '18,7 122,7 114,21 120,24 109,43 6,43 14,29 8,26',
-    scanLight: '#a855f7',
-    scanDark: '#4c1d95',
-    tint: 'rgba(168, 85, 247, 0.22)',
-    textAccent: '#d8b4fe',
+    shadowPoints: '19,8 123,8 115,22 121,25 110,44 7,44 15,30 9,27',
+    scanLight: '#c084fc',
+    scanDark: '#581c87',
+    tint: 'rgba(168, 85, 247, 0.34)',
+    glow: 'rgba(192, 132, 252, 0.42)',
+    textAccent: '#e9d5ff',
   },
 };
 
 const AFINIDADE_FALLBACK = {
   points: '10,3 110,3 118,21 110,39 10,39 2,21',
-  shadowPoints: '14,7 114,7 122,25 114,43 14,43 6,25',
+  shadowPoints: '15,8 115,8 123,26 115,44 15,44 7,26',
   scanLight: '#0ec452',
   scanDark: '#065a24',
-  tint: 'rgba(17, 212, 88, 0.16)',
+  tint: 'rgba(17, 212, 88, 0.24)',
+  glow: 'rgba(17, 212, 88, 0.34)',
   textAccent: '#86efac',
 };
 
@@ -151,13 +157,17 @@ export const StatusPanel: React.FC = React.memo(() => {
 
   return (
     <div>
-      {/* LINHA: PE/TURNO + PP/TURNO + AFINIDADE + DESLOCAMENTO */}
-      <div className="relative z-30 mb-5 flex flex-wrap items-end justify-between gap-3 pb-5">
+      {/* LINHA: PE/TURNO + PP/TURNO + AFINIDADE (CENTRALIZADA) + DESLOCAMENTO */}
+      <div className={`relative z-30 mb-5 pb-5 ${
+        afinidadeAtiva && afinidadeEscolhida && ppMax === 0
+          ? 'grid grid-cols-[1fr_auto_1fr] items-end gap-2'
+          : 'flex flex-wrap items-end justify-between gap-3'
+      }`}>
         {/* Separador com degradê verde I.R.I.S. */}
         <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-green-500/75 via-green-800/40 to-transparent" />
 
         {/* PE/TURNO — LOSANGO ESTILO PERSONA × FÓSFORO VERDE */}
-        <div className="group flex flex-col items-center">
+        <div className="group justify-self-start flex flex-col items-center">
           <div className="relative flex h-[54px] w-[60px] items-center justify-center transition-transform duration-150 group-hover:-translate-x-[1px] group-hover:-translate-y-[1px]">
             <svg
               viewBox="0 0 74 68"
@@ -223,13 +233,23 @@ export const StatusPanel: React.FC = React.memo(() => {
           </div>
         )}
 
-        {/* AFINIDADE — FORMATO DINÂMICO POR ELEMENTO (PERSONA × CRT) */}
+        {/* AFINIDADE — DESTAQUE CENTRAL COM TAG NO TOPO E BRILHO DO ELEMENTO */}
         {afinidadeAtiva && afinidadeEscolhida && (() => {
           const elKey = afinidadeEscolhida.toLowerCase();
           const afTema = AFINIDADE_THEMES[elKey] || AFINIDADE_FALLBACK;
           return (
-            <div className="group relative z-40 flex flex-col items-center">
-              <div className="relative flex h-[46px] min-w-[106px] cursor-help items-center justify-center px-5 transition-transform duration-150 group-hover:-translate-x-[1px] group-hover:-translate-y-[1px]">
+            <div className="group relative z-40 justify-self-center mb-[3px] flex flex-col items-center">
+              {/* Etiqueta AFINIDADE em cima */}
+              <div className="status-tag-attr -mb-[5px] relative z-0 bg-white px-3 pt-[2px] pb-[4px] select-none flex items-center justify-center">
+                <span className="block translate-y-[1px] font-display text-[10.5px] font-bold uppercase tracking-[0.16em] text-zinc-950 leading-tight">
+                  Afinidade
+                </span>
+              </div>
+
+              <div
+                className="relative z-10 flex h-[50px] min-w-[122px] cursor-help items-center justify-center px-6 transition-transform duration-150 group-hover:-translate-x-[1px] group-hover:-translate-y-[1px]"
+                style={{ filter: `drop-shadow(0 0 12px ${afTema.glow})` }}
+              >
                 <svg
                   viewBox="0 0 124 46"
                   preserveAspectRatio="none"
@@ -247,7 +267,7 @@ export const StatusPanel: React.FC = React.memo(() => {
                     points={afTema.shadowPoints}
                     fill={`url(#iris-scan-afin-${elKey})`}
                   />
-                  {/* Corpo preto + tint sutil do elemento + contorno branco forte */}
+                  {/* Corpo preto + tint vibrante do elemento + contorno branco forte */}
                   <polygon
                     points={afTema.points}
                     fill="#060b07"
@@ -256,12 +276,15 @@ export const StatusPanel: React.FC = React.memo(() => {
                     points={afTema.points}
                     fill={afTema.tint}
                     stroke="#ffffff"
-                    strokeWidth="2.2"
+                    strokeWidth="2.4"
                     strokeLinejoin="miter"
                   />
                 </svg>
 
-                <span className="relative z-10 -translate-x-[1px] -translate-y-[1px] font-mono text-[11px] font-black uppercase tracking-wider text-white select-none">
+                <span
+                  className="relative z-10 -translate-x-[1px] -translate-y-[1px] font-mono text-[12.5px] font-black uppercase tracking-[0.14em] text-white select-none"
+                  style={{ textShadow: `0 0 10px ${afTema.glow}` }}
+                >
                   {afinidadeEscolhida}
                 </span>
 
@@ -284,14 +307,8 @@ export const StatusPanel: React.FC = React.memo(() => {
                 </button>
               </div>
 
-              <div className="status-tag-attr -mt-2.5 relative z-20 bg-white px-2.5 py-[2px] select-none flex items-center justify-center">
-                <span className="block translate-y-[1.5px] font-display text-[10.5px] font-bold uppercase tracking-[0.14em] text-zinc-950 leading-tight">
-                  Afinidade
-                </span>
-              </div>
-
               {/* TOOLTIP (fora do wrapper com transform para não quebrar z-index) */}
-              <div className="pointer-events-none absolute left-1/2 top-full z-[60] mt-2 w-72 -translate-x-1/2 border border-green-500/45 bg-[#060b07]/95 p-3 text-left font-sans text-xs font-normal text-zinc-300 opacity-0 shadow-[0_8px_24px_rgba(0,0,0,0.85)] backdrop-blur-md transition-opacity group-hover:opacity-100">
+              <div className="pointer-events-none absolute left-1/2 top-full z-[60] mt-3 w-72 -translate-x-1/2 border border-green-500/45 bg-[#060b07]/95 p-3 text-left font-sans text-xs font-normal text-zinc-300 opacity-0 shadow-[0_8px_24px_rgba(0,0,0,0.85)] backdrop-blur-md transition-opacity group-hover:opacity-100">
                 <div className="mb-2 border-b border-green-950/80 pb-2">
                   <strong className="font-mono" style={{ color: afTema.textAccent }}>
                     Você está conectado à entidade de {afinidadeEscolhida}
@@ -308,18 +325,11 @@ export const StatusPanel: React.FC = React.memo(() => {
           );
         })()}
 
-        {/* DESLOCAMENTO — SETA DE VELOCIDADE ESTILO PERSONA × FÓSFORO VERDE */}
+        {/* DESLOCAMENTO — SETA DE VELOCIDADE COM TAG EMBAIXO */}
         <div
           title={sobrecarregado ? 'Sobrecarregado: –3m de deslocamento' : undefined}
-          className="group mb-[2px] flex flex-col items-start"
+          className="group justify-self-end flex flex-col items-center"
         >
-          <div className="relative z-0 flex w-full items-end justify-center pl-2.5">
-            <div className={`status-tab-rough-1 -mb-[5px] pl-4 pr-5 pt-1 pb-[5px] select-none flex items-center justify-center ${sobrecarregado ? 'bg-red-500' : 'bg-white'}`}>
-              <span className={`block translate-y-[1px] font-display text-[11px] font-bold uppercase tracking-wider leading-tight ${sobrecarregado ? 'text-white' : 'text-zinc-950'}`}>
-                Deslocamento
-              </span>
-            </div>
-          </div>
           <div className="relative z-10 flex items-center">
             {/* Rastro duplo de chevrons de velocidade à esquerda */}
             <svg
@@ -389,6 +399,14 @@ export const StatusPanel: React.FC = React.memo(() => {
                   </div>
                 </div>
               </div>
+            </div>
+          </div>
+          {/* Etiqueta DESLOCAMENTO embaixo da seta (alinhada com PE/Turno) */}
+          <div className="relative z-20 -mt-1.5 flex w-full items-start justify-center pl-2.5">
+            <div className={`status-tab-rough-1 px-4 py-[2px] select-none flex items-center justify-center shadow-[2px_2px_0_#060a07] ${sobrecarregado ? 'bg-red-500' : 'bg-white'}`}>
+              <span className={`block translate-y-[1.5px] font-display text-[11px] font-bold uppercase tracking-wider leading-tight ${sobrecarregado ? 'text-white' : 'text-zinc-950'}`}>
+                Deslocamento
+              </span>
             </div>
           </div>
         </div>

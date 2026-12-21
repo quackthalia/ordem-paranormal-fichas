@@ -160,16 +160,16 @@ export const StatusPanel: React.FC = React.memo(() => {
         {afinidadeAtiva && afinidadeEscolhida && (
           <div className="flex flex-col items-center gap-1.5">
             <div 
-              className="group relative flex h-9 cursor-help items-center justify-center rounded border px-3 text-xs font-bold uppercase tracking-wider text-zinc-100 transition"
+              className="group relative flex h-9 cursor-help items-center justify-center border px-3 font-mono text-xs font-bold uppercase tracking-wider text-zinc-100 transition"
               style={{
                 borderColor: CORES_ELEMENTOS[afinidadeEscolhida.toLowerCase()] || '#888',
-                backgroundColor: `${CORES_ELEMENTOS[afinidadeEscolhida.toLowerCase()] || '#888'}40`,
+                backgroundColor: `${CORES_ELEMENTOS[afinidadeEscolhida.toLowerCase()] || '#888'}38`,
                 color: '#ffffff'
               }}
             >
               {afinidadeEscolhida}
               <button 
-                className="absolute -right-2 -top-2 flex h-5 w-5 items-center justify-center rounded-full bg-zinc-800 text-xs text-zinc-400 opacity-0 transition hover:bg-green-900 hover:text-white group-hover:opacity-100"
+                className="absolute -right-2 -top-2 flex h-5 w-5 items-center justify-center border border-green-500/60 bg-[#060b07] text-xs text-zinc-300 opacity-0 transition hover:bg-green-500 hover:text-zinc-950 group-hover:opacity-100 cursor-pointer"
                 onClick={(e) => { 
                   e.stopPropagation(); 
                   setAfinidadeEscolhida(null); 
@@ -186,9 +186,9 @@ export const StatusPanel: React.FC = React.memo(() => {
                 &#8634;
               </button>
               {/* TOOLTIP */}
-              <div className="pointer-events-none absolute left-1/2 top-full z-50 mt-2 w-72 -translate-x-1/2 rounded border border-zinc-700 bg-zinc-950 p-3 text-left text-xs font-normal text-zinc-300 opacity-0 shadow-xl transition-opacity group-hover:opacity-100">
-                <div className="mb-2 border-b border-zinc-800 pb-2">
-                  <strong className="text-zinc-100">Você está conectado à entidade de {afinidadeEscolhida}</strong>
+              <div className="pointer-events-none absolute left-1/2 top-full z-50 mt-2 w-72 -translate-x-1/2 border border-green-500/45 bg-[#060b07]/95 p-3 text-left font-sans text-xs font-normal text-zinc-300 opacity-0 shadow-[0_8px_24px_rgba(0,0,0,0.85)] backdrop-blur-md transition-opacity group-hover:opacity-100">
+                <div className="mb-2 border-b border-green-950/80 pb-2">
+                  <strong className="font-mono text-green-400">Você está conectado à entidade de {afinidadeEscolhida}</strong>
                 </div>
                 <ul className="flex list-disc flex-col gap-2 pl-4">
                   <li>Não precisa de componentes ritualísticos para conjurar rituais deste elemento.</li>
@@ -198,7 +198,7 @@ export const StatusPanel: React.FC = React.memo(() => {
                 </ul>
               </div>
             </div>
-            <span className="text-xs font-bold uppercase tracking-wider text-zinc-400">Afinidade</span>
+            <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-green-500/75">Afinidade</span>
           </div>
         )}
 
@@ -277,36 +277,37 @@ export const StatusPanel: React.FC = React.memo(() => {
         </div>
       </div>
 
-      {/* BARRAS DE STATUS */}
+      {/* BARRAS DE STATUS — Switch retrô estilo GLOW para Alterar */}
       <div className="mb-3 flex items-center justify-start">
         <button
           type="button"
+          role="switch"
+          aria-checked={modoAjuste}
           onClick={() => setModoAjuste(prev => !prev)}
-          className={`group ml-1 inline-flex items-center gap-1.5 bg-transparent border-none p-0 text-[11px] font-semibold uppercase tracking-widest transition-colors duration-200 select-none cursor-pointer ${
+          className={`group ml-0.5 inline-flex items-center gap-2 bg-transparent border-none p-0 font-mono text-[11px] font-bold uppercase tracking-wider transition-colors duration-200 select-none cursor-pointer ${
             modoAjuste
-              ? 'text-zinc-200 hover:text-white'
-              : 'text-zinc-500 hover:text-zinc-200'
+              ? 'text-green-400'
+              : 'text-zinc-400 hover:text-green-300'
           }`}
           title={modoAjuste ? 'Fechar ajuste rápido (Esc)' : 'Reduzir ou adicionar pontos rapidamente'}
         >
-          {modoAjuste ? (
-            <>
-              <svg className="h-3 w-3 text-zinc-400 transition-colors group-hover:text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-                <line x1="18" y1="6" x2="6" y2="18" />
-                <line x1="6" y1="6" x2="18" y2="18" />
-              </svg>
-              <span>Fechar</span>
-            </>
-          ) : (
-            <>
-              <svg className="h-3.5 w-3.5 text-zinc-500 transition-colors group-hover:text-green-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M12 4v8" />
-                <path d="M8 8h8" />
-                <path d="M8 18h8" />
-              </svg>
-              <span>Alterar</span>
-            </>
-          )}
+          <span
+            aria-hidden="true"
+            className={`relative flex h-3.5 w-7 items-center border p-[2px] transition-colors duration-200 ${
+              modoAjuste
+                ? 'border-green-400 bg-[#050d07] shadow-[0_0_8px_rgba(74,222,128,0.45)]'
+                : 'border-green-800/80 bg-[#050a06] group-hover:border-green-500/80'
+            }`}
+          >
+            <span
+              className={`h-full w-2.5 transition-all duration-200 ${
+                modoAjuste
+                  ? 'translate-x-3 bg-green-400 shadow-[0_0_6px_rgba(74,222,128,0.9)]'
+                  : 'translate-x-0 bg-green-700/70 group-hover:bg-green-500/80'
+              }`}
+            />
+          </span>
+          <span>Alterar</span>
         </button>
       </div>
       <div className="mb-4 flex flex-col gap-6">
@@ -346,31 +347,31 @@ export const StatusPanel: React.FC = React.memo(() => {
 
         {/* UI Regra 53 (Sangue Ruim) */}
         {regrasAutomaticasAtivas.has(53) && pvAtual !== null && pvAtual <= Math.floor(pvMax / 2) && (
-          <div className="mt-2 flex flex-col items-center gap-2.5 rounded-lg border border-red-900/50 bg-zinc-900/80 p-3 shadow-[0_0_10px_rgba(153,27,27,0.1)]">
-            <span className="text-[10px] font-bold text-red-500 uppercase tracking-widest text-center">
+          <div className="mt-2 flex flex-col items-center gap-2.5 border border-red-900/60 bg-[#080506] p-3">
+            <span className="font-mono text-[10px] font-bold text-red-400 uppercase tracking-widest text-center">
               Sangue Fervente (Machucado)
             </span>
             {!escolhaRegra53 ? (
               <div className="flex w-full gap-2">
                 <button
                   onClick={() => setEscolhaRegra53('FOR')}
-                  className="flex-1 rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-xs font-bold text-zinc-400 transition hover:border-red-900 hover:text-red-500 hover:bg-red-950/20"
+                  className="flex-1 border border-zinc-800 bg-[#060a07] px-3 py-2 font-mono text-xs font-bold text-zinc-300 transition hover:border-red-700 hover:text-red-400 hover:bg-red-950/25 cursor-pointer"
                 >
                   + FORÇA
                 </button>
                 <button
                   onClick={() => setEscolhaRegra53('AGI')}
-                  className="flex-1 rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-xs font-bold text-zinc-400 transition hover:border-red-900 hover:text-red-500 hover:bg-red-950/20"
+                  className="flex-1 border border-zinc-800 bg-[#060a07] px-3 py-2 font-mono text-xs font-bold text-zinc-300 transition hover:border-red-700 hover:text-red-400 hover:bg-red-950/25 cursor-pointer"
                 >
                   + AGILIDADE
                 </button>
               </div>
             ) : (
-              <div className="flex w-full items-center justify-between rounded-md border border-red-900/30 bg-red-950/20 px-4 py-2">
+              <div className="flex w-full items-center justify-between border border-red-900/40 bg-red-950/20 px-4 py-2 font-mono">
                 <span className="text-xs font-bold text-red-400 uppercase tracking-wider">
                   Bônus Ativo:
                 </span>
-                <span className="text-sm font-bold text-red-500">
+                <span className="text-sm font-bold text-red-400">
                   +{regrasAutomaticasAtivas.has(54) ? 2 : 1} {escolhaRegra53 === 'FOR' ? 'Força' : 'Agilidade'}
                 </span>
               </div>
@@ -644,13 +645,13 @@ function BarraStatus({
                 animate={{ opacity: 1, scale: 1, x: 0 }}
                 exit={{ opacity: 0, scale: 0.92, x: -8 }}
                 transition={{ duration: 0.18, ease: "easeOut" }}
-                className="mb-1 flex items-center overflow-hidden rounded-md border border-zinc-700/80 bg-zinc-950/90 shadow-md"
+                className="mb-1 flex items-center overflow-hidden border border-green-500/55 bg-[#060b07] font-mono shadow-md"
               >
                 <button
                   type="button"
                   onClick={() => aplicarAjuste(-1)}
                   disabled={!temValorValido}
-                  className={`flex h-6 w-6 items-center justify-center border-r border-zinc-800 text-sm font-bold transition select-none ${
+                  className={`flex h-6 w-6 items-center justify-center border-r border-green-950/80 text-sm font-bold transition select-none ${
                     temValorValido
                       ? 'text-red-400 hover:bg-red-950/60 hover:text-red-300 cursor-pointer'
                       : 'text-zinc-600 cursor-not-allowed'
@@ -671,16 +672,16 @@ function BarraStatus({
                   }}
                   value={ajusteValor}
                   onChange={(e) => setAjusteValor(e.target.value)}
-                  className="h-6 w-11 bg-transparent text-center text-xs font-bold text-white outline-none placeholder:text-zinc-600 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                  className="h-6 w-11 bg-transparent text-center font-mono text-xs font-bold text-white outline-none placeholder:text-zinc-600 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                   placeholder="0"
                 />
                 <button
                   type="button"
                   onClick={() => aplicarAjuste(1)}
                   disabled={!temValorValido}
-                  className={`flex h-6 w-6 items-center justify-center border-l border-zinc-800 text-sm font-bold transition select-none ${
+                  className={`flex h-6 w-6 items-center justify-center border-l border-green-950/80 text-sm font-bold transition select-none ${
                     temValorValido
-                      ? 'text-emerald-400 hover:bg-emerald-950/60 hover:text-emerald-300 cursor-pointer'
+                      ? 'text-green-400 hover:bg-green-950/60 hover:text-green-300 cursor-pointer'
                       : 'text-zinc-600 cursor-not-allowed'
                   }`}
                   title="Adicionar (ou tecla +)"
@@ -692,23 +693,36 @@ function BarraStatus({
           </AnimatePresence>
         </div>
 
-        {/* LADO DIREITO: + TEMPORÁRIO */}
+        {/* LADO DIREITO: + TEMPORÁRIO (checkbox retrô de fósforo verde) */}
         {setHasTemp && (
-          <label className="mb-1 flex cursor-pointer items-center gap-1.5 text-xs text-zinc-400 transition hover:text-zinc-200">
-            <input
-              type="checkbox"
-              className="accent-green-600"
-              checked={hasTemp}
-              onChange={(e) => {
-                setHasTemp(e.target.checked);
-                if (!e.target.checked && setTempAtual && setTempMax) {
-                  setTempAtual(0);
-                  setTempMax(0);
-                }
-              }}
-            />
-            + Temporário
-          </label>
+          <button
+            type="button"
+            role="checkbox"
+            aria-checked={Boolean(hasTemp)}
+            onClick={() => {
+              const next = !hasTemp;
+              setHasTemp(next);
+              if (!next && setTempAtual && setTempMax) {
+                setTempAtual(0);
+                setTempMax(0);
+              }
+            }}
+            className={`group mb-1 inline-flex cursor-pointer items-center gap-1.5 bg-transparent border-none p-0 font-mono text-[10.5px] font-bold uppercase tracking-wider transition-colors select-none ${
+              hasTemp ? 'text-green-400' : 'text-zinc-400 hover:text-green-300'
+            }`}
+          >
+            <span
+              aria-hidden="true"
+              className={`flex h-3 w-3 items-center justify-center border transition-colors ${
+                hasTemp
+                  ? 'border-green-400 bg-[#050b06] shadow-[0_0_6px_rgba(74,222,128,0.4)]'
+                  : 'border-green-800/80 bg-[#050b06] group-hover:border-green-500/80'
+              }`}
+            >
+              {hasTemp && <span className="h-1.5 w-1.5 bg-green-400" />}
+            </span>
+            <span>+ Temp</span>
+          </button>
         )}
       </div>
 
@@ -743,7 +757,7 @@ function BarraStatus({
               <button
                 type="button"
                 onClick={onCurarMorrendo}
-                className="absolute left-1/2 -translate-x-1/2 rounded bg-green-950/70 px-3 py-1 text-[0.65rem] font-bold uppercase tracking-wider text-green-400 transition hover:bg-green-900/70 hover:text-green-300 cursor-pointer"
+                className="absolute left-1/2 -translate-x-1/2 border border-green-400 bg-green-500 px-3 py-1 font-mono text-[10px] font-extrabold uppercase tracking-wider text-zinc-950 transition hover:bg-green-400 cursor-pointer"
               >
                 {titulo === 'Sanidade' ? 'Estabilizar' : 'Curar'}
               </button>

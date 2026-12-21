@@ -710,8 +710,28 @@ function BarraStatus({
   const [ajusteValor, setAjusteValor] = useState('');
   const ajusteInputRef = useRef<HTMLInputElement>(null);
   const barShakeRef = useRef<HTMLDivElement>(null);
+  const teveValorTempRef = useRef(Boolean(tempAtual && tempAtual > 0));
+  const tempInputFocusedRef = useRef(false);
   const totalAtualComTemp = valorAtual + (hasTemp ? (tempAtual ?? 0) : 0);
   const prevTotalRef = useRef(totalAtualComTemp);
+
+  useEffect(() => {
+    if (!hasTemp) {
+      teveValorTempRef.current = false;
+      return;
+    }
+    if ((tempAtual ?? 0) > 0) {
+      teveValorTempRef.current = true;
+      return;
+    }
+    if (teveValorTempRef.current && !tempInputFocusedRef.current && setHasTemp) {
+      const timer = setTimeout(() => {
+        setHasTemp(false);
+        setTempMax?.(0);
+      }, 240);
+      return () => clearTimeout(timer);
+    }
+  }, [hasTemp, tempAtual, setHasTemp, setTempMax]);
 
   useEffect(() => {
     if (totalAtualComTemp < prevTotalRef.current && barShakeRef.current) {
@@ -1069,6 +1089,16 @@ function BarraStatus({
                       type="number"
                       onKeyDown={bloquearLetras}
                       value={tempAtual}
+                      onFocus={() => {
+                        tempInputFocusedRef.current = true;
+                      }}
+                      onBlur={() => {
+                        tempInputFocusedRef.current = false;
+                        if (hasTemp && teveValorTempRef.current && (tempAtual ?? 0) === 0 && setHasTemp) {
+                          setHasTemp(false);
+                          setTempMax?.(0);
+                        }
+                      }}
                       onChange={(e) => setTempAtual(Math.max(0, Number(e.target.value)))}
                       className="phosphor-focus w-8 bg-transparent text-center font-bold text-white outline-none shrink-0"
                     />

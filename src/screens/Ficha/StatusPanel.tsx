@@ -709,6 +709,19 @@ function BarraStatus({
 
   const [ajusteValor, setAjusteValor] = useState('');
   const ajusteInputRef = useRef<HTMLInputElement>(null);
+  const barShakeRef = useRef<HTMLDivElement>(null);
+  const totalAtualComTemp = valorAtual + (hasTemp ? (tempAtual ?? 0) : 0);
+  const prevTotalRef = useRef(totalAtualComTemp);
+
+  useEffect(() => {
+    if (totalAtualComTemp < prevTotalRef.current && barShakeRef.current) {
+      const el = barShakeRef.current;
+      el.classList.remove('iris-deny-shake');
+      void el.offsetWidth;
+      el.classList.add('iris-deny-shake');
+    }
+    prevTotalRef.current = totalAtualComTemp;
+  }, [totalAtualComTemp]);
 
   useEffect(() => {
     if (modoAjuste) {
@@ -886,7 +899,15 @@ function BarraStatus({
       </div>
 
       {/* CORPO COM PLACA DE SOMBRA SÓLIDA VERDE DESLOCADA (VIBE PERSONA) */}
-      <div className={`relative z-10 flex w-full overflow-visible ${isMachucado ? 'machucado-bar-glow' : ''}`}>
+      <div
+        ref={barShakeRef}
+        onAnimationEnd={(e) => {
+          if (e.animationName === 'iris-deny-shake') {
+            e.currentTarget.classList.remove('iris-deny-shake');
+          }
+        }}
+        className={`relative z-10 flex w-full overflow-visible ${isMachucado ? 'machucado-bar-glow' : ''}`}
+      >
         {isMorrendo ? (
           <div className={`relative transition-all duration-300 ease-out ${hasTemp ? 'w-[71.5%]' : 'w-full'}`}>
             <div

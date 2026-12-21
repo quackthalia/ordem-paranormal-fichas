@@ -544,6 +544,29 @@ body:has(.fixed.inset-0) {
   animation: machucado-heartbeat 2.2s ease-in-out infinite;
 }
 
+/* Tremida horizontal curta e seca (estilo "acesso negado" em terminal) ao reduzir status */
+@keyframes iris-deny-shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  18% {
+    transform: translateX(-4px);
+  }
+  38% {
+    transform: translateX(4px);
+  }
+  58% {
+    transform: translateX(-2.5px);
+  }
+  78% {
+    transform: translateX(2px);
+  }
+}
+
+.iris-deny-shake {
+  animation: iris-deny-shake 230ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
 @keyframes ecg-trace {
   0% {
     stroke-dashoffset: 380;

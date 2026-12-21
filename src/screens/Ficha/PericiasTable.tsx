@@ -27,18 +27,18 @@ const ATRIBUTO_BLOCO_TREINO: Record<number, { box: string; text: string; plate: 
     plate: 'iris-retro-plate-soft opacity-65',
   },
   5: {
-    box: 'border-[1.5px] border-white bg-[#060b07] hover:border-green-300',
-    text: '!text-green-300',
+    box: 'border-[1.5px] border-white bg-green-500 hover:bg-green-400',
+    text: '!text-zinc-950',
     plate: 'iris-retro-plate',
   },
   10: {
-    box: 'border-[1.5px] border-white bg-[#060b07] hover:border-sky-300',
-    text: '!text-sky-300',
+    box: 'border-[1.5px] border-white bg-sky-400 hover:bg-sky-300',
+    text: '!text-zinc-950',
     plate: 'iris-retro-plate-sky',
   },
   15: {
-    box: 'border-[1.5px] border-white bg-[#060b07] hover:border-amber-300',
-    text: '!text-amber-300',
+    box: 'border-[1.5px] border-white bg-amber-400 hover:bg-amber-300',
+    text: '!text-zinc-950',
     plate: 'iris-retro-plate-amber',
   },
 };

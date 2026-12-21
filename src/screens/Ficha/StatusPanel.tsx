@@ -97,13 +97,10 @@ export const StatusPanel: React.FC = React.memo(() => {
   return (
     <div>
       {/* LINHA: PE/TURNO + PP/TURNO + AFINIDADE + DESLOCAMENTO */}
-      <div className="relative mb-6 flex flex-wrap items-center justify-between gap-4 pb-5">
-        {/* Separador superior com o degradê verde da aba direita */}
-        <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-green-500/75 via-green-800/40 to-transparent" />
-
-        {/* PE/TURNO — LOSANGO DE ENERGIA (FÓSFORO VERDE) */}
+      <div className="relative mb-4 flex flex-wrap items-center justify-between gap-4 border-b border-green-500/20 pb-4">
+        {/* PE/TURNO — LOSANGO DE ENERGIA */}
         <div className="group flex flex-col items-center">
-          <div className="relative flex h-[62px] w-[68px] items-center justify-center drop-shadow-[0_0_8px_rgba(17,212,88,0.22)] transition-all duration-200 group-hover:drop-shadow-[0_0_12px_rgba(50,235,116,0.5)]">
+          <div className="relative flex h-[62px] w-[68px] items-center justify-center drop-shadow-[0_0_8px_rgba(17,212,88,0.14)] transition-all duration-200 group-hover:drop-shadow-[0_0_12px_rgba(50,235,116,0.45)]">
             <svg
               viewBox="0 0 68 62"
               className="pointer-events-none absolute inset-0 h-full w-full"
@@ -112,15 +109,15 @@ export const StatusPanel: React.FC = React.memo(() => {
               <polygon
                 points="34,2 66,31 34,60 2,31"
                 fill="#060b07"
-                stroke="#11d458"
+                stroke="rgba(255,255,255,0.88)"
                 strokeWidth="2"
                 strokeLinejoin="miter"
               />
               <polygon
                 points="34,8 59,31 34,54 9,31"
                 fill="none"
-                stroke="#32eb74"
-                strokeOpacity="0.24"
+                stroke="#11d458"
+                strokeOpacity="0.32"
                 strokeWidth="1"
                 strokeLinejoin="miter"
               />
@@ -244,9 +241,9 @@ export const StatusPanel: React.FC = React.memo(() => {
             <div className={`transition-all duration-200 ${
               sobrecarregado
                 ? 'drop-shadow-[0_0_8px_rgba(239,68,68,0.28)] group-hover:drop-shadow-[0_0_10px_rgba(239,68,68,0.5)]'
-                : 'drop-shadow-[0_0_8px_rgba(17,212,88,0.22)] group-hover:drop-shadow-[0_0_12px_rgba(50,235,116,0.48)]'
+                : 'drop-shadow-[0_0_8px_rgba(17,212,88,0.14)] group-hover:drop-shadow-[0_0_12px_rgba(50,235,116,0.45)]'
             }`}>
-              <div className={`speed-arrow-outer py-[1.5px] pl-[2.5px] pr-[2.5px] transition-colors ${sobrecarregado ? 'bg-red-500' : 'bg-green-500'}`}>
+              <div className={`speed-arrow-outer py-[1.5px] pl-[2.5px] pr-[2.5px] transition-colors ${sobrecarregado ? 'bg-red-500' : 'bg-white/85'}`}>
                 <div className="speed-arrow-inner flex h-[41px] items-center justify-center bg-[#060b07] pl-5 pr-6 font-mono font-black">
                   <div className="inline-flex items-baseline">
                     <input
@@ -738,7 +735,7 @@ function BarraStatus({
       <div className={`relative z-10 flex w-full overflow-visible ${isMachucado ? 'machucado-bar-glow' : 'drop-shadow-[0_0_8px_rgba(34,197,94,0.14)]'}`}>
         {isMorrendo ? (
           <div
-            className={`chamfer-bar-outer p-[1.5px] bg-green-500/85 transition-all duration-300 ease-out ${hasTemp ? 'w-[71.5%]' : 'w-full'}`}
+            className={`chamfer-bar-outer p-[1.5px] bg-white/80 transition-all duration-300 ease-out ${hasTemp ? 'w-[71.5%]' : 'w-full'}`}
           >
             <div className="chamfer-bar-inner relative flex items-center justify-between overflow-hidden bg-[#060b07] px-3.5 py-2.5">
               {/* Círculos de turnos morrendo */}
@@ -780,7 +777,7 @@ function BarraStatus({
           </div>
         ) : (
           <div
-            className={`chamfer-bar-outer p-[1.5px] transition-all duration-300 ease-out ${isMachucado ? 'bg-red-500' : 'bg-green-500/85'} ${hasTemp ? 'w-[71.5%]' : 'w-full'}`}
+            className={`chamfer-bar-outer p-[1.5px] transition-all duration-300 ease-out ${isMachucado ? 'bg-red-500' : 'bg-white/80'} ${hasTemp ? 'w-[71.5%]' : 'w-full'}`}
           >
             <div className="chamfer-bar-inner relative flex items-center justify-between overflow-hidden bg-[#070c08] p-2.5">
               {/* Preenchimento sólido proporcional */}
@@ -854,7 +851,7 @@ function BarraStatus({
           <div 
             className={`transition-all duration-300 ease-out overflow-hidden flex items-stretch ${hasTemp ? 'w-[28.5%] pl-2.5 opacity-100 translate-x-0' : 'w-0 pl-0 opacity-0 translate-x-4'}`}
           >
-            <div className="chamfer-bar-outer p-[1.5px] bg-green-500/80 w-full min-w-[80px] flex">
+            <div className="chamfer-bar-outer p-[1.5px] bg-white/80 w-full min-w-[80px] flex">
               <div className="chamfer-bar-inner relative flex w-full items-center justify-center gap-1 bg-[#070c08] p-2.5 whitespace-nowrap overflow-hidden">
                 {/* Preenchimento sólido proporcional do Temporário */}
                 <div

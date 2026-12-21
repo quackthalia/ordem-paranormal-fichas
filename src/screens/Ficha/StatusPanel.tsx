@@ -152,7 +152,7 @@ export const StatusPanel: React.FC = React.memo(() => {
   return (
     <div>
       {/* LINHA: PE/TURNO + PP/TURNO + AFINIDADE + DESLOCAMENTO */}
-      <div className="relative mb-5 flex flex-wrap items-center justify-between gap-4 pb-5">
+      <div className="relative z-30 mb-5 flex flex-wrap items-end justify-between gap-3 pb-5">
         {/* Separador com degradê verde I.R.I.S. */}
         <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-green-500/75 via-green-800/40 to-transparent" />
 
@@ -228,8 +228,8 @@ export const StatusPanel: React.FC = React.memo(() => {
           const elKey = afinidadeEscolhida.toLowerCase();
           const afTema = AFINIDADE_THEMES[elKey] || AFINIDADE_FALLBACK;
           return (
-            <div className="group relative flex flex-col items-center">
-              <div className="relative flex h-[42px] min-w-[106px] cursor-help items-center justify-center px-5 transition-transform duration-150 group-hover:-translate-x-[1px] group-hover:-translate-y-[1px]">
+            <div className="group relative z-40 flex flex-col items-center">
+              <div className="relative flex h-[46px] min-w-[106px] cursor-help items-center justify-center px-5 transition-transform duration-150 group-hover:-translate-x-[1px] group-hover:-translate-y-[1px]">
                 <svg
                   viewBox="0 0 124 46"
                   preserveAspectRatio="none"
@@ -282,27 +282,27 @@ export const StatusPanel: React.FC = React.memo(() => {
                 >
                   &#8634;
                 </button>
-
-                {/* TOOLTIP */}
-                <div className="pointer-events-none absolute left-1/2 top-full z-50 mt-3 w-72 -translate-x-1/2 border border-green-500/45 bg-[#060b07]/95 p-3 text-left font-sans text-xs font-normal text-zinc-300 opacity-0 shadow-[0_8px_24px_rgba(0,0,0,0.85)] backdrop-blur-md transition-opacity group-hover:opacity-100">
-                  <div className="mb-2 border-b border-green-950/80 pb-2">
-                    <strong className="font-mono" style={{ color: afTema.textAccent }}>
-                      Você está conectado à entidade de {afinidadeEscolhida}
-                    </strong>
-                  </div>
-                  <ul className="flex list-disc flex-col gap-2 pl-4">
-                    <li>Não precisa de componentes ritualísticos para conjurar rituais deste elemento.</li>
-                    <li>Pode aprender rituais que exigem afinidade com este elemento.</li>
-                    <li>Recebe +2d20 em testes contra efeitos de {afinidadeEscolhida}. Sofre -2d20 em testes contra efeitos de {obterElementoOpressor(afinidadeEscolhida)}.</li>
-                    <li>Pode escolher poderes paranormais deste elemento uma segunda vez para receber o benefício listado na linha "Afinidade".</li>
-                  </ul>
-                </div>
               </div>
 
-              <div className="status-tag-attr -mt-2 relative z-20 bg-white px-2.5 py-[1px] select-none flex items-center justify-center">
+              <div className="status-tag-attr -mt-2.5 relative z-20 bg-white px-2.5 py-[1.5px] select-none flex items-center justify-center">
                 <span className="block translate-y-[1.5px] font-display text-[10px] font-bold uppercase tracking-[0.14em] text-zinc-950 leading-tight">
                   Afinidade
                 </span>
+              </div>
+
+              {/* TOOLTIP (fora do wrapper com transform para não quebrar z-index) */}
+              <div className="pointer-events-none absolute left-1/2 top-full z-[60] mt-2 w-72 -translate-x-1/2 border border-green-500/45 bg-[#060b07]/95 p-3 text-left font-sans text-xs font-normal text-zinc-300 opacity-0 shadow-[0_8px_24px_rgba(0,0,0,0.85)] backdrop-blur-md transition-opacity group-hover:opacity-100">
+                <div className="mb-2 border-b border-green-950/80 pb-2">
+                  <strong className="font-mono" style={{ color: afTema.textAccent }}>
+                    Você está conectado à entidade de {afinidadeEscolhida}
+                  </strong>
+                </div>
+                <ul className="flex list-disc flex-col gap-2 pl-4">
+                  <li>Não precisa de componentes ritualísticos para conjurar rituais deste elemento.</li>
+                  <li>Pode aprender rituais que exigem afinidade com este elemento.</li>
+                  <li>Recebe +2d20 em testes contra efeitos de {afinidadeEscolhida}. Sofre -2d20 em testes contra efeitos de {obterElementoOpressor(afinidadeEscolhida)}.</li>
+                  <li>Pode escolher poderes paranormais deste elemento uma segunda vez para receber o benefício listado na linha "Afinidade".</li>
+                </ul>
               </div>
             </div>
           );
@@ -311,7 +311,7 @@ export const StatusPanel: React.FC = React.memo(() => {
         {/* DESLOCAMENTO — SETA DE VELOCIDADE ESTILO PERSONA × FÓSFORO VERDE */}
         <div
           title={sobrecarregado ? 'Sobrecarregado: –3m de deslocamento' : undefined}
-          className="group ml-auto flex flex-col items-start"
+          className="group ml-auto mb-[4px] flex flex-col items-start"
         >
           <div className="relative z-0 flex w-full items-end justify-center pl-2.5">
             <div className={`status-tab-rough-1 -mb-[5px] pl-4 pr-5 pt-1 pb-[5px] select-none flex items-center justify-center ${sobrecarregado ? 'bg-red-500' : 'bg-white'}`}>

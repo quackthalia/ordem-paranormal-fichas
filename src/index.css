@@ -844,6 +844,28 @@ body:has(.fixed.inset-0) {
   );
 }
 
+.iris-retro-plate-sky {
+  background-color: #38bdf8;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    #38bdf8 0px,
+    #38bdf8 2px,
+    #0c4a6e 2px,
+    #0c4a6e 3px
+  );
+}
+
+.iris-retro-plate-amber {
+  background-color: #fbbf24;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    #fbbf24 0px,
+    #fbbf24 2px,
+    #78350f 2px,
+    #78350f 3px
+  );
+}
+
 /* ============================================================
    CURSOR RETRO TERMINAL I.R.I.S. (Green Phosphor #32eb74)
    ============================================================ */

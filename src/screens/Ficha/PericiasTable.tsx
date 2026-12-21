@@ -20,22 +20,26 @@ const BORDA_TREINO: Record<number, string> = {
   15: 'border-amber-400',
 };
 
-const ATRIBUTO_BLOCO_TREINO: Record<number, { box: string; text: string }> = {
+const ATRIBUTO_BLOCO_TREINO: Record<number, { box: string; text: string; plate: string }> = {
   0: {
-    box: 'border border-green-900/60 bg-[#070d08] hover:border-green-500/60',
-    text: '!text-zinc-200',
+    box: 'border-[1.5px] border-white/75 bg-[#060b07] hover:border-white',
+    text: '!text-zinc-100',
+    plate: 'iris-retro-plate-soft opacity-65',
   },
   5: {
-    box: 'border border-green-500 bg-green-500 hover:bg-green-400',
-    text: '!text-zinc-950',
+    box: 'border-[1.5px] border-white bg-[#060b07] hover:border-green-300',
+    text: '!text-green-300',
+    plate: 'iris-retro-plate',
   },
   10: {
-    box: 'border border-sky-400 bg-sky-400 hover:bg-sky-300',
-    text: '!text-zinc-950',
+    box: 'border-[1.5px] border-white bg-[#060b07] hover:border-sky-300',
+    text: '!text-sky-300',
+    plate: 'iris-retro-plate-sky',
   },
   15: {
-    box: 'border border-amber-400 bg-amber-400 hover:bg-amber-300',
-    text: '!text-zinc-950',
+    box: 'border-[1.5px] border-white bg-[#060b07] hover:border-amber-300',
+    text: '!text-amber-300',
+    plate: 'iris-retro-plate-amber',
   },
 };
 
@@ -479,13 +483,7 @@ export const PericiasTable: React.FC = React.memo(() => {
   ]);
 
   return (
-    <div className="relative flex flex-col h-full flex-1 min-w-0">
-      {/* Placa de sombra verde CRT deslocada (estética Persona × Fósforo Verde) */}
-      <div
-        aria-hidden="true"
-        className="iris-retro-plate pointer-events-none absolute inset-0 translate-x-[5px] translate-y-[5px]"
-      />
-      <div className="relative z-10 border-[2px] border-white bg-[#060b07] pt-2.5 pb-3.5 px-3.5 xl:pt-3 xl:pb-4 xl:px-4 2xl:pt-3.5 2xl:pb-5 2xl:px-5 flex flex-col h-full flex-1 min-w-0">
+    <div className="relative iris-frame pt-2.5 pb-3.5 px-3.5 xl:pt-3 xl:pb-4 xl:px-4 2xl:pt-3.5 2xl:pb-5 2xl:px-5 flex flex-col h-full flex-1 min-w-0">
       {/* Sub-barra superior: Engrenagem (expande inline) à esquerda | Switch retrô Modificadores à direita */}
       <div className="w-full h-6 mb-2.5 2xl:mb-3 flex items-center justify-between gap-2 px-0.5 min-w-0">
         <div className="flex items-center gap-1.5 2xl:gap-2 min-w-0">
@@ -746,31 +744,39 @@ export const PericiasTable: React.FC = React.memo(() => {
                     {(() => {
                       const estiloAttr = ATRIBUTO_BLOCO_TREINO[dadosPericia.treino] ?? ATRIBUTO_BLOCO_TREINO[0];
                       return (
-                        <div
-                          className={`inline-flex items-center justify-center px-1.5 py-[2px] transition-colors ${
-                            isPericiaBloqueada ? 'border border-zinc-800 bg-zinc-900' : estiloAttr.box
-                          }`}
-                        >
-                          <CustomSelect
-                            value={dadosPericia.atributo}
-                            onChange={(val) =>
-                              handleMudarPericia(nome, 'atributo', val as AtributoKey)
-                            }
-                            wrapperClassName="w-8 2xl:w-9"
-                            minDropdownWidth={68}
-                            unstyled={true}
-                            className={`cursor-pointer bg-transparent text-center font-mono font-extrabold outline-none !px-0 text-xs 2xl:text-[13px] tracking-wider ${
-                              isPericiaBloqueada ? '!text-zinc-500' : estiloAttr.text
+                        <div className="relative inline-flex transition-transform duration-150 hover:-translate-x-[0.5px] hover:-translate-y-[0.5px]">
+                          {!isPericiaBloqueada && (
+                            <div
+                              aria-hidden="true"
+                              className={`pointer-events-none absolute inset-0 translate-x-[2.5px] translate-y-[2.5px] ${estiloAttr.plate}`}
+                            />
+                          )}
+                          <div
+                            className={`relative z-10 inline-flex items-center justify-center px-1.5 py-[2px] transition-colors ${
+                              isPericiaBloqueada ? 'border border-zinc-800 bg-zinc-900' : estiloAttr.box
                             }`}
-                            hideIcon={true}
-                            options={[
-                              { value: 'FOR', label: 'FOR' },
-                              { value: 'AGI', label: 'AGI' },
-                              { value: 'INT', label: 'INT' },
-                              { value: 'PRE', label: 'PRE' },
-                              { value: 'VIG', label: 'VIG' }
-                            ]}
-                          />
+                          >
+                            <CustomSelect
+                              value={dadosPericia.atributo}
+                              onChange={(val) =>
+                                handleMudarPericia(nome, 'atributo', val as AtributoKey)
+                              }
+                              wrapperClassName="w-8 2xl:w-9"
+                              minDropdownWidth={68}
+                              unstyled={true}
+                              className={`cursor-pointer bg-transparent text-center font-mono font-extrabold outline-none !px-0 text-xs 2xl:text-[13px] tracking-wider ${
+                                isPericiaBloqueada ? '!text-zinc-500' : estiloAttr.text
+                              }`}
+                              hideIcon={true}
+                              options={[
+                                { value: 'FOR', label: 'FOR' },
+                                { value: 'AGI', label: 'AGI' },
+                                { value: 'INT', label: 'INT' },
+                                { value: 'PRE', label: 'PRE' },
+                                { value: 'VIG', label: 'VIG' }
+                              ]}
+                            />
+                          </div>
                         </div>
                       );
                     })()}
@@ -865,8 +871,6 @@ export const PericiasTable: React.FC = React.memo(() => {
             })}
           </tbody>
         </table>
-      </div>
-
       </div>
 
       {/* MODAL DE DESCRIÇÃO DA PERÍCIA */}

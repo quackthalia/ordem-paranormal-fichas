@@ -284,8 +284,8 @@ export const StatusPanel: React.FC = React.memo(() => {
                 </button>
               </div>
 
-              <div className="status-tag-attr -mt-2.5 relative z-20 bg-white px-2.5 py-[1.5px] select-none flex items-center justify-center">
-                <span className="block translate-y-[1.5px] font-display text-[10px] font-bold uppercase tracking-[0.14em] text-zinc-950 leading-tight">
+              <div className="status-tag-attr -mt-2.5 relative z-20 bg-white px-2.5 py-[2px] select-none flex items-center justify-center">
+                <span className="block translate-y-[1.5px] font-display text-[10.5px] font-bold uppercase tracking-[0.14em] text-zinc-950 leading-tight">
                   Afinidade
                 </span>
               </div>
@@ -311,7 +311,7 @@ export const StatusPanel: React.FC = React.memo(() => {
         {/* DESLOCAMENTO — SETA DE VELOCIDADE ESTILO PERSONA × FÓSFORO VERDE */}
         <div
           title={sobrecarregado ? 'Sobrecarregado: –3m de deslocamento' : undefined}
-          className="group ml-auto mb-[4px] flex flex-col items-start"
+          className="group mb-[2px] flex flex-col items-start"
         >
           <div className="relative z-0 flex w-full items-end justify-center pl-2.5">
             <div className={`status-tab-rough-1 -mb-[5px] pl-4 pr-5 pt-1 pb-[5px] select-none flex items-center justify-center ${sobrecarregado ? 'bg-red-500' : 'bg-white'}`}>

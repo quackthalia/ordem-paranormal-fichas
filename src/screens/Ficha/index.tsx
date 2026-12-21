@@ -669,7 +669,7 @@ const AtributosFicha = React.memo(function AtributosFicha() {
               {/* Placa de sombra sólida verde deslocada */}
               <polygon
                 points="32,7 56,21 56,49 32,63 8,49 8,21"
-                fill="#0b8a3b"
+                fill="#09b047"
               />
               {/* Corpo do hexágono */}
               <polygon
@@ -759,7 +759,7 @@ const AtributosFicha = React.memo(function AtributosFicha() {
               >
                 <polygon
                   points="32,7 56,21 56,49 32,63 8,49 8,21"
-                  fill="#0b8a3b"
+                  fill="#09b047"
                 />
                 <polygon
                   points="28,3 52,17 52,45 28,59 4,45 4,17"
@@ -1021,7 +1021,7 @@ const DefesaPanel = React.memo(function DefesaPanel() {
             {/* Placa de sombra sólida verde deslocada */}
             <path
               d="M34 6 L60 14 L57.5 42 C55.5 55.5 45 64.5 34 69.5 C23 64.5 12.5 55.5 10.5 42 L8 14 Z"
-              fill="#0b8a3b"
+              fill="#09b047"
             />
             {/* Corpo principal preto com contorno branco forte */}
             <path
@@ -1047,11 +1047,11 @@ const DefesaPanel = React.memo(function DefesaPanel() {
             </div>
             <div className="-ml-4 -mb-[6px] flex items-end gap-1 pb-[3px] select-none pointer-events-none" aria-hidden="true">
               <span
-                className="block h-[19px] w-[14px] bg-green-700"
+                className="block h-[19px] w-[14px] bg-green-600"
                 style={{ clipPath: 'polygon(0 0, 58% 0, 100% 100%, 42% 100%)' }}
               />
               <span
-                className="block h-[14px] w-[9px] bg-green-700/55"
+                className="block h-[14px] w-[9px] bg-green-600/55"
                 style={{ clipPath: 'polygon(0 0, 58% 0, 100% 100%, 42% 100%)' }}
               />
             </div>
@@ -1059,7 +1059,7 @@ const DefesaPanel = React.memo(function DefesaPanel() {
           <div className="relative z-10">
             <div
               aria-hidden="true"
-              className="chamfer-bar-outer pointer-events-none absolute inset-0 translate-x-[4px] translate-y-[4px] bg-green-700"
+              className="chamfer-bar-outer pointer-events-none absolute inset-0 translate-x-[4px] translate-y-[4px] bg-green-600"
             />
             <div className="chamfer-bar-outer relative z-10 p-[2px] bg-white flex">
               <div className="chamfer-bar-inner flex flex-1 items-center gap-1 whitespace-nowrap bg-[#060a07] pl-9 pr-2 pt-3 pb-5 font-mono text-[11px] 2xl:text-xs text-zinc-200">
@@ -1132,7 +1132,7 @@ const DefesaPanel = React.memo(function DefesaPanel() {
             >
               <polygon
                 points="17.5,5.5 37.5,5.5 49.5,17.5 49.5,37.5 37.5,49.5 17.5,49.5 5.5,37.5 5.5,17.5"
-                fill="#0b8a3b"
+                fill="#09b047"
               />
               <polygon
                 points="14,2 34,2 46,14 46,34 34,46 14,46 2,34 2,14"
@@ -1168,7 +1168,7 @@ const DefesaPanel = React.memo(function DefesaPanel() {
             >
               <polygon
                 points="14.5,5.5 56.5,5.5 46.5,49.5 4.5,49.5"
-                fill="#0b8a3b"
+                fill="#09b047"
               />
               <polygon
                 points="11,2 53,2 43,46 1,46"

@@ -463,14 +463,42 @@ export const FichaScreen: React.FC = () => {
           <CharacterHeader />
           
           <div className="flex flex-col md:flex-row w-full justify-between gap-4 xl:gap-5 2xl:gap-7 min-w-0">
-            {/* COLUNA ESQUERDA: Atributos + Status + Defesa + Proteções */}
+            {/* COLUNA ESQUERDA: Atributos + Status + (Janela unificada: Defesa + Proteções) */}
             <div className="flex flex-1 md:flex-[0.92] xl:flex-[0.92] flex-col gap-3 pb-10 min-w-0">
               <AtributosFicha />
               <div className="mt-2">
                 <StatusPanel />
               </div>
-              <DefesaPanel />
-              <ProtecoesPanel />
+
+              {/* Janela retrô unificada: Defesa + Proteções */}
+              <div className="mt-2 flex flex-1 flex-col iris-frame !rounded-none">
+                {/* Barra de título estilo janela/navegador antigo */}
+                <div className="flex items-center justify-between gap-2 border-b border-green-500/50 bg-[#08130b] px-2.5 py-1 select-none">
+                  <div className="flex items-center gap-1.5 min-w-0">
+                    <span className="h-2 w-2 bg-green-500 shrink-0" aria-hidden="true" />
+                    <span className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-green-400 truncate">
+                      Defesa // Proteções
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-1 shrink-0" aria-hidden="true">
+                    <span className="flex h-3.5 w-3.5 items-center justify-center border border-green-500/55 bg-[#050a06] font-mono text-[9px] leading-none text-green-400/80">
+                      _
+                    </span>
+                    <span className="flex h-3.5 w-3.5 items-center justify-center border border-green-500/55 bg-[#050a06] font-mono text-[8px] leading-none text-green-400/80">
+                      □
+                    </span>
+                    <span className="flex h-3.5 w-3.5 items-center justify-center border border-green-500/55 bg-[#050a06] font-mono text-[9px] leading-none text-green-400/80">
+                      ×
+                    </span>
+                  </div>
+                </div>
+
+                <div className="flex flex-1 flex-col px-3.5 pt-4 pb-5">
+                  <DefesaPanel />
+                  <div className="my-4 border-t border-green-950/75" />
+                  <ProtecoesPanel />
+                </div>
+              </div>
             </div>
 
             {/* COLUNA MEIO: Perícias */}
@@ -975,10 +1003,7 @@ const DefesaPanel = React.memo(function DefesaPanel() {
   const bonusDefesaRegra4 = qtdRegra4 > 0 ? qtdRegra4 * 2 : (regrasAutomaticasAtivas.has(4) ? 2 : 0);
 
   return (
-    <div className="mt-2 pt-7 relative">
-      {/* Linha separatória com brilho verde IRIS */}
-      <div className="pointer-events-none absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-green-500/75 via-green-800/40 to-transparent" />
-
+    <div className="relative">
       <div className="flex items-end justify-between gap-4">
       {/* DEFESA — ESCUDO + BLOCO CHANFRADO DA FÓRMULA + FAIXA BRANCA */}
       <div className="relative flex flex-1 min-w-0 items-end group">
@@ -1452,7 +1477,7 @@ const ProtecoesPanel = React.memo(function ProtecoesPanel() {
   }
 
   return (
-    <div className="mt-5 flex flex-1 w-full flex-col gap-4 iris-frame px-3.5 pt-3.5 pb-5">
+    <div className="flex flex-1 w-full flex-col gap-4">
       <BadgeBlock titulo="Proteção" itens={protecoes} setItens={setProtecoes} itensExtras={protecoesExtras} />
 
       <BadgeBlock titulo="Resistências" itens={resistencias} setItens={setResistencias} itensExtras={resistenciasExtras} />

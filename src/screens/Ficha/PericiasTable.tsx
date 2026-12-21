@@ -341,7 +341,7 @@ const ProfissaoRow = React.memo(({ prof, idx, editingProfIndex, setEditingProfIn
       </td>
 
       {/* Coluna 6 (Outros) */}
-      <td className="px-1 2xl:px-2 py-1.5 2xl:py-2 text-center">
+      <td className="pl-1 pr-2.5 2xl:pl-2 2xl:pr-3.5 py-1.5 2xl:py-2 text-center">
         <input
           type="number"
           value={localOutros}
@@ -631,7 +631,7 @@ export const PericiasTable: React.FC = React.memo(() => {
               <th className="px-1 2xl:px-2 py-1.5 2xl:py-[7px] text-center whitespace-nowrap font-black leading-none select-none">
                 Treino
               </th>
-              <th className="px-1 2xl:px-2 py-1.5 2xl:py-[7px] text-center whitespace-nowrap font-black leading-none select-none">
+              <th className="pl-1 pr-2.5 2xl:pl-2 2xl:pr-3.5 py-1.5 2xl:py-[7px] text-center whitespace-nowrap font-black leading-none select-none">
                 Outros
               </th>
             </tr>
@@ -812,7 +812,7 @@ export const PericiasTable: React.FC = React.memo(() => {
                     </div>
                   </td>
 
-                  <td className="px-1 2xl:px-2 py-2 2xl:py-2.5 text-center">
+                  <td className="pl-1 pr-2.5 2xl:pl-2 2xl:pr-3.5 py-2 2xl:py-2.5 text-center">
                     <input
                       type="number"
                       onKeyDown={bloquearLetras}

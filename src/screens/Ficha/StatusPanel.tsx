@@ -13,6 +13,7 @@ const AFINIDADE_THEMES: Record<string, {
   tint: string;
   glow: string;
   textAccent: string;
+  tagOverlap: string;
 }> = {
   sangue: {
     // Recorte visceral com presas/rasgos no topo e base
@@ -23,6 +24,7 @@ const AFINIDADE_THEMES: Record<string, {
     tint: 'rgba(220, 38, 38, 0.34)',
     glow: 'rgba(239, 68, 68, 0.38)',
     textAccent: '#fca5a5',
+    tagOverlap: '-mb-[10px]',
   },
   morte: {
     // Monólito ampulheta com cintura comprimida (distorção do tempo)
@@ -33,6 +35,7 @@ const AFINIDADE_THEMES: Record<string, {
     tint: 'rgba(161, 161, 170, 0.24)',
     glow: 'rgba(212, 212, 216, 0.32)',
     textAccent: '#e4e4e7',
+    tagOverlap: '-mb-[7px]',
   },
   conhecimento: {
     // Tabuleta/sigilo arquitetônico com degraus geométricos precisos
@@ -43,6 +46,7 @@ const AFINIDADE_THEMES: Record<string, {
     tint: 'rgba(234, 179, 8, 0.30)',
     glow: 'rgba(250, 204, 21, 0.35)',
     textAccent: '#fde047',
+    tagOverlap: '-mb-[6px]',
   },
   energia: {
     // Prisma caótico inclinado com corte elétrico/glitch nas laterais
@@ -53,6 +57,7 @@ const AFINIDADE_THEMES: Record<string, {
     tint: 'rgba(168, 85, 247, 0.34)',
     glow: 'rgba(192, 132, 252, 0.42)',
     textAccent: '#e9d5ff',
+    tagOverlap: '-mb-[6px]',
   },
 };
 
@@ -64,6 +69,7 @@ const AFINIDADE_FALLBACK = {
   tint: 'rgba(17, 212, 88, 0.24)',
   glow: 'rgba(17, 212, 88, 0.34)',
   textAccent: '#86efac',
+  tagOverlap: '-mb-[6px]',
 };
 
 export const StatusPanel: React.FC = React.memo(() => {
@@ -232,7 +238,7 @@ export const StatusPanel: React.FC = React.memo(() => {
           const afTema = AFINIDADE_THEMES[elKey] || AFINIDADE_FALLBACK;
           return (
             <div className="group relative z-40 justify-self-center mb-[3px] flex flex-col items-center">
-              <div className="status-tag-attr -mb-[5px] relative z-0 bg-white px-3 pt-[2px] pb-[4px] select-none flex items-center justify-center">
+              <div className={`status-tag-attr ${afTema.tagOverlap} relative z-0 bg-white px-3 pt-[2px] pb-[4px] select-none flex items-center justify-center`}>
                 <span className="block translate-y-[1px] font-display text-[10.5px] font-bold uppercase tracking-[0.16em] text-zinc-950 leading-tight">
                   Afinidade
                 </span>

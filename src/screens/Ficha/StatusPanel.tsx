@@ -112,7 +112,7 @@ export const StatusPanel: React.FC = React.memo(() => {
               {/* Placa de sombra sólida verde deslocada (vibe Persona) */}
               <polygon
                 points="38,6 70,35 38,64 6,35"
-                fill="#11d458"
+                fill="#0b8a3b"
               />
               {/* Corpo principal preto com borda branca grossa */}
               <polygon
@@ -227,7 +227,7 @@ export const StatusPanel: React.FC = React.memo(() => {
               className={`-mr-2 h-[44px] w-[26px] shrink-0 transition-all duration-200 ${
                 sobrecarregado
                   ? 'opacity-40 text-red-500'
-                  : 'text-green-500 group-hover:text-green-400 group-hover:-translate-x-1'
+                  : 'text-green-600 group-hover:text-green-500 group-hover:-translate-x-1'
               }`}
               fill="none"
             >
@@ -252,7 +252,7 @@ export const StatusPanel: React.FC = React.memo(() => {
               <div
                 aria-hidden="true"
                 className={`speed-arrow-outer pointer-events-none absolute inset-0 translate-x-[4px] translate-y-[4px] ${
-                  sobrecarregado ? 'bg-red-600' : 'bg-green-500'
+                  sobrecarregado ? 'bg-red-600' : 'bg-green-700'
                 }`}
               />
               <div className={`speed-arrow-outer relative z-10 py-[2px] pl-[2.5px] pr-[2.5px] transition-colors ${sobrecarregado ? 'bg-red-500' : 'bg-white'}`}>
@@ -641,11 +641,11 @@ function BarraStatus({
           {!modoAjuste && !isMachucado && (
             <div className="-ml-4 -mb-[6px] flex items-end gap-1 pb-[3px] select-none pointer-events-none" aria-hidden="true">
               <span
-                className="block h-[20px] w-[15px] bg-green-500"
+                className="block h-[20px] w-[15px] bg-green-700"
                 style={{ clipPath: 'polygon(0 0, 58% 0, 100% 100%, 42% 100%)' }}
               />
               <span
-                className="block h-[15px] w-[10px] bg-green-400/50"
+                className="block h-[15px] w-[10px] bg-green-700/55"
                 style={{ clipPath: 'polygon(0 0, 58% 0, 100% 100%, 42% 100%)' }}
               />
             </div>
@@ -810,7 +810,7 @@ function BarraStatus({
             <div
               aria-hidden="true"
               className={`chamfer-bar-outer pointer-events-none absolute inset-0 translate-x-[4px] translate-y-[4px] transition-colors duration-300 ${
-                isMachucado ? 'bg-red-600' : 'bg-green-500'
+                isMachucado ? 'bg-red-600' : 'bg-green-700'
               }`}
             />
             <div

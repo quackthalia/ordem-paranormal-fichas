@@ -244,7 +244,6 @@ export const StatusPanel: React.FC = React.memo(() => {
 
               <div
                 className="relative z-10 flex h-[48px] min-w-[120px] cursor-help items-center justify-center px-5 transition-transform duration-150 group-hover:-translate-x-[1px] group-hover:-translate-y-[1px]"
-                style={{ filter: `drop-shadow(0 0 12px ${afTema.glow})` }}
               >
                 <svg
                   viewBox="0 0 124 46"
@@ -277,7 +276,6 @@ export const StatusPanel: React.FC = React.memo(() => {
 
                 <span
                   className="relative z-10 -translate-x-[1px] -translate-y-[1px] font-mono text-[12.5px] font-black uppercase tracking-[0.14em] text-white select-none"
-                  style={{ textShadow: `0 0 10px ${afTema.glow}` }}
                 >
                   {afinidadeEscolhida}
                 </span>

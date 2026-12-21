@@ -245,7 +245,7 @@ export const StatusPanel: React.FC = React.memo(() => {
               </div>
 
               <div
-                className="relative z-10 flex h-[48px] min-w-[120px] cursor-help items-center justify-center px-5 transition-transform duration-150 group-hover:-translate-x-[1px] group-hover:-translate-y-[1px]"
+                className="relative z-10 flex h-[44px] @[390px]:h-[48px] min-w-[100px] @[390px]:min-w-[120px] cursor-help items-center justify-center px-4 @[390px]:px-5 transition-transform duration-150 group-hover:-translate-x-[1px] group-hover:-translate-y-[1px]"
               >
                 <svg
                   viewBox="0 0 124 46"
@@ -359,7 +359,7 @@ export const StatusPanel: React.FC = React.memo(() => {
                 }`}
               />
               <div className={`speed-arrow-outer relative z-10 py-[1.5px] pl-[2px] pr-[2px] transition-colors ${sobrecarregado ? 'bg-red-500' : 'bg-white'}`}>
-                <div className="speed-arrow-inner flex h-[32px] min-w-[104px] items-center justify-center bg-[#060b07] pl-5 pr-5 font-mono font-black">
+                <div className="speed-arrow-inner flex h-[32px] min-w-[90px] @[390px]:min-w-[104px] items-center justify-center bg-[#060b07] pl-4 pr-4 @[390px]:pl-5 @[390px]:pr-5 font-mono font-black">
                   <div className="inline-flex items-baseline">
                     <input
                       type="number"

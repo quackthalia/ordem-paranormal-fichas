@@ -890,8 +890,8 @@ export const PericiasTable: React.FC = React.memo(() => {
             />
             <div className="relative z-10 border-[2px] border-white bg-[#060b07] p-5">
               <div className="flex items-start justify-between gap-3 mb-4 pb-3 border-b border-green-950/80">
-                <div className="status-tab-rough-1 bg-white pl-3 pr-5 pt-1 pb-[4px] inline-flex items-center">
-                  <h4 className="text-sm sm:text-base font-display font-bold uppercase tracking-widest text-zinc-950 leading-none">
+                <div className="status-tab-rough-1 bg-white pl-3.5 pr-6 py-1.5 inline-flex items-center">
+                  <h4 className="translate-y-[2.5px] text-sm sm:text-base font-display font-bold uppercase tracking-widest text-zinc-950 leading-none">
                     {periciaAberta.nome}
                   </h4>
                 </div>

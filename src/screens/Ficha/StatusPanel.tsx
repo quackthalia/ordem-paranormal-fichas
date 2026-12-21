@@ -643,22 +643,31 @@ function BarraStatus({
               {titulo}
             </span>
           </div>
-          {/* Acento geométrico duplo em fósforo verde encaixado no ângulo da etiqueta branca */}
-          {!modoAjuste && !isMachucado && (
-            <div className="-ml-4 -mb-[6px] flex items-end gap-1 pb-[3px] select-none pointer-events-none" aria-hidden="true">
-              <span
-                className="block h-[20px] w-[15px] iris-retro-plate"
-                style={{ clipPath: 'polygon(0 0, 58% 0, 100% 100%, 42% 100%)' }}
-              />
-              <span
-                className="block h-[15px] w-[10px] iris-retro-plate-soft"
-                style={{ clipPath: 'polygon(0 0, 58% 0, 100% 100%, 42% 100%)' }}
-              />
-            </div>
-          )}
-          <AnimatePresence>
+          {/* Acento geométrico duplo + Machucado + Campo de ajuste com popLayout para não pular na transição */}
+          <AnimatePresence mode="popLayout" initial={false}>
+            {!modoAjuste && !isMachucado && (
+              <motion.div
+                key="accent-bars"
+                initial={{ opacity: 0, x: -6 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -6 }}
+                transition={{ duration: 0.15, ease: 'easeOut' }}
+                className="-ml-4 -mb-[6px] flex items-end gap-1 pb-[3px] select-none pointer-events-none"
+                aria-hidden="true"
+              >
+                <span
+                  className="block h-[20px] w-[15px] iris-retro-plate"
+                  style={{ clipPath: 'polygon(0 0, 58% 0, 100% 100%, 42% 100%)' }}
+                />
+                <span
+                  className="block h-[15px] w-[10px] iris-retro-plate-soft"
+                  style={{ clipPath: 'polygon(0 0, 58% 0, 100% 100%, 42% 100%)' }}
+                />
+              </motion.div>
+            )}
             {isMachucado && !modoAjuste && (
               <motion.div
+                key="machucado-badge"
                 initial={{ opacity: 0, x: -8, scale: 0.94 }}
                 animate={{ opacity: 1, x: 0, scale: 1 }}
                 exit={{ opacity: 0, x: -8, scale: 0.94 }}
@@ -671,12 +680,9 @@ function BarraStatus({
                 </span>
               </motion.div>
             )}
-          </AnimatePresence>
-
-          {/* CAMPO ANIMADO DE AJUSTE (− / +) ESTILO PERSONA × CRT */}
-          <AnimatePresence>
             {modoAjuste && (
               <motion.div
+                key="ajuste-box"
                 initial={{ opacity: 0, scale: 0.92, x: -8 }}
                 animate={{ opacity: 1, scale: 1, x: 0 }}
                 exit={{ opacity: 0, scale: 0.92, x: -8 }}
@@ -692,10 +698,10 @@ function BarraStatus({
                     type="button"
                     onClick={() => aplicarAjuste(-1)}
                     disabled={!temValorValido}
-                    className={`flex h-6 w-7 items-center justify-center border-r border-white/50 text-base font-black leading-none transition select-none ${
+                    className={`flex h-6 w-6 items-center justify-center border-r border-white/45 text-base font-black leading-none transition select-none ${
                       temValorValido
-                        ? 'bg-red-600 text-white hover:bg-red-500 cursor-pointer'
-                        : 'bg-red-950/90 text-red-300 cursor-not-allowed'
+                        ? 'text-red-400 hover:bg-red-950/60 hover:text-red-300 cursor-pointer'
+                        : 'text-red-400/75 cursor-not-allowed'
                     }`}
                     title="Reduzir (ou tecla -)"
                   >
@@ -720,10 +726,10 @@ function BarraStatus({
                     type="button"
                     onClick={() => aplicarAjuste(1)}
                     disabled={!temValorValido}
-                    className={`flex h-6 w-7 items-center justify-center border-l border-white/50 text-base font-black leading-none transition select-none ${
+                    className={`flex h-6 w-6 items-center justify-center border-l border-white/45 text-base font-black leading-none transition select-none ${
                       temValorValido
-                        ? 'bg-green-500 text-zinc-950 hover:bg-green-400 cursor-pointer'
-                        : 'bg-green-950/90 text-green-300 cursor-not-allowed'
+                        ? 'text-green-400 hover:bg-green-950/60 hover:text-green-300 cursor-pointer'
+                        : 'text-green-400/75 cursor-not-allowed'
                     }`}
                     title="Adicionar (ou tecla +)"
                   >
@@ -901,16 +907,17 @@ function BarraStatus({
           <div 
             className={`transition-all duration-300 ease-out overflow-hidden flex items-stretch pb-[5px] -mb-[5px] ${
               hasTemp
-                ? 'w-[28.5%] pl-3 pr-[5px] -mr-[5px] opacity-100 translate-x-0'
-                : 'w-0 pl-0 pr-0 mr-0 opacity-0 translate-x-4 pointer-events-none'
+                ? 'w-[28.5%] pl-2.5 opacity-100 translate-x-0'
+                : 'w-0 pl-0 opacity-0 translate-x-4 pointer-events-none'
             }`}
           >
-            <div className="relative flex w-full min-w-[80px]">
-              <div
-                aria-hidden="true"
-                className="chamfer-bar-outer iris-retro-plate pointer-events-none absolute inset-0 translate-x-[4px] translate-y-[4px]"
-              />
-              <div className="chamfer-bar-outer relative z-10 p-[2.5px] bg-white w-full flex">
+            <div className="flex w-full min-w-[85px] pr-[4px]">
+              <div className="relative flex w-full">
+                <div
+                  aria-hidden="true"
+                  className="chamfer-bar-outer iris-retro-plate pointer-events-none absolute inset-0 translate-x-[4px] translate-y-[4px]"
+                />
+                <div className="chamfer-bar-outer relative z-10 p-[2.5px] bg-white w-full flex">
                 <div className="chamfer-bar-inner relative flex w-full items-center justify-center gap-1 bg-[#070c08] p-2.5 whitespace-nowrap overflow-hidden">
                   {/* Preenchimento sólido proporcional do Temporário */}
                   <div
@@ -943,6 +950,7 @@ function BarraStatus({
                     />
                   </div>
                 </div>
+              </div>
               </div>
             </div>
           </div>

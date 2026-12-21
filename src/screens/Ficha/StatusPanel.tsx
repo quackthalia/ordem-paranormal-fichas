@@ -828,7 +828,7 @@ function BarraStatus({
                 className="pointer-events-none absolute inset-0 z-[1]"
                 style={{
                   backgroundImage:
-                    'repeating-linear-gradient(to right, transparent 0px, transparent 14px, #070c08 14px, #070c08 16px)',
+                    'repeating-linear-gradient(to right, transparent 0px, transparent 24px, #070c08 24px, #070c08 26px)',
                 }}
               />
 
@@ -901,7 +901,7 @@ function BarraStatus({
                   className="pointer-events-none absolute inset-0 z-[1]"
                   style={{
                     backgroundImage:
-                      'repeating-linear-gradient(to right, transparent 0px, transparent 14px, #070c08 14px, #070c08 16px)',
+                      'repeating-linear-gradient(to right, transparent 0px, transparent 24px, #070c08 24px, #070c08 26px)',
                   }}
                 />
                 <div className="relative z-10 flex items-center gap-1 font-mono tabular-nums">

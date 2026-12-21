@@ -19,11 +19,11 @@ const AFINIDADE_THEMES: Record<string, {
     // Recorte visceral com presas/rasgos no topo e base
     points: '4,6 28,6 35,2 43,7 79,7 87,2 94,6 118,6 114,21 118,36 92,36 85,40 77,35 45,35 37,40 30,36 4,36 8,21',
     shadowPoints: '9,11 33,11 40,7 48,12 84,12 92,7 99,11 123,11 119,26 123,41 97,41 90,45 82,40 50,40 42,45 35,41 9,41 13,26',
-    scanLight: '#ef4444',
-    scanDark: '#6b0f0f',
-    tint: 'rgba(220, 38, 38, 0.34)',
-    glow: 'rgba(239, 68, 68, 0.38)',
-    textAccent: '#fca5a5',
+    scanLight: '#dc2626',
+    scanDark: '#5c0d0d',
+    tint: 'rgba(185, 28, 28, 0.36)',
+    glow: 'rgba(220, 38, 38, 0.38)',
+    textAccent: '#ef4444',
     tagOverlap: '-mb-[10px]',
   },
   morte: {

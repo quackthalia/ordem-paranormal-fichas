@@ -640,7 +640,7 @@ const ArmaCombateCard: React.FC<ArmaCombateCardProps> = React.memo(({ armaInv, e
 
   const getCorElementoChipTexto = (el: string) => {
     const e = el?.toLowerCase() || '';
-    if (e.includes('sangue')) return 'text-red-400';
+    if (e.includes('sangue')) return 'text-red-500';
     if (e.includes('morte')) return 'text-zinc-200';
     if (e.includes('energia')) return 'text-purple-400';
     if (e.includes('conhec')) return 'text-yellow-400';

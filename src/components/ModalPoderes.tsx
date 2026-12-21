@@ -598,22 +598,42 @@ export const ModalPoderes: React.FC = () => {
         <div className="absolute inset-0 backdrop-blur-sm bg-black/75 transition-opacity" onClick={() => setNexPoderEditando(null)} />
         <motion.div 
           {...MODAL_PANEL_MOTION}
-          className="relative w-full max-w-4xl iris-frame bg-[#080b09] shadow-2xl overflow-hidden flex flex-col max-h-[90vh]" 
+          className="relative w-full max-w-4xl flex flex-col max-h-[90vh]" 
           onClick={e => e.stopPropagation()}
         >
-          <div className="flex flex-shrink-0 items-center justify-between border-b border-green-900/70 bg-[#0a0f0c] px-6 py-4">
-            <div className="flex items-center gap-4">
-              <div>
-                <div className="status-tab-rough-1 relative z-10 bg-white pl-3 pr-6 pt-1 pb-[3px] select-none inline-flex items-center shrink-0">
-                  <h2 className="block translate-y-[1.5px] font-display text-sm font-bold uppercase tracking-[0.14em] text-zinc-950 leading-tight m-0">
+          <div
+            aria-hidden="true"
+            className="iris-retro-plate pointer-events-none absolute inset-0 translate-x-[6px] translate-y-[6px]"
+          />
+          <div className="relative z-10 flex flex-col max-h-[90vh] overflow-hidden border-[2px] border-white bg-[#060b07]">
+          <div className="flex flex-shrink-0 items-center justify-between border-b border-green-900/70 bg-[#080e0a] px-6 py-4">
+            <div className="flex items-end">
+              <div className="relative shrink-0">
+                <div
+                  aria-hidden="true"
+                  className="status-tab-rough-1 iris-retro-plate pointer-events-none absolute inset-0 translate-x-[3px] translate-y-[3px]"
+                />
+                <div className="status-tab-rough-1 relative z-10 bg-white pl-3.5 pr-6 py-1.5 select-none inline-flex items-center">
+                  <h2 className="block translate-y-[2px] font-display text-sm font-bold uppercase tracking-[0.14em] text-zinc-950 leading-none m-0">
                     EDITAR PODER — {typeof nexPoderEditando === 'number' ? (regras['nex_experiencia'] ? `NÍVEL ${calcularNivel(nexPoderEditando)}` : `NEX ${nexPoderEditando}%`) : 'PODER EXTRA'}
                   </h2>
                 </div>
               </div>
+              <div className="ml-1 flex items-end gap-1 pb-[1px] select-none pointer-events-none shrink-0" aria-hidden="true">
+                <span
+                  className="block h-[18px] w-[13px] iris-retro-plate"
+                  style={{ clipPath: 'polygon(0 0, 58% 0, 100% 100%, 42% 100%)' }}
+                />
+                <span
+                  className="block h-[13px] w-[9px] iris-retro-plate-soft"
+                  style={{ clipPath: 'polygon(0 0, 58% 0, 100% 100%, 42% 100%)' }}
+                />
+              </div>
             </div>
             <button
               onClick={() => setNexPoderEditando(null)}
-              className="flex h-8 w-8 items-center justify-center text-zinc-500 hover:text-green-400 transition-colors cursor-pointer"
+              className="flex h-7 w-7 shrink-0 items-center justify-center border border-white/60 bg-[#060b07] text-zinc-200 hover:border-green-400 hover:bg-green-500 hover:text-zinc-950 transition-colors cursor-pointer"
+              title="Fechar"
             >
               ✕
             </button>
@@ -689,6 +709,7 @@ export const ModalPoderes: React.FC = () => {
               Aplicar
             </button>
           </div>
+          </div>
         </motion.div>
       </motion.div>
     );
@@ -702,21 +723,45 @@ export const ModalPoderes: React.FC = () => {
     >
       <motion.div
         {...MODAL_PANEL_MOTION}
-        className="w-full max-w-4xl iris-frame bg-[#080b09] shadow-2xl overflow-hidden flex flex-col h-[90vh]"
+        className="relative w-full max-w-4xl flex flex-col h-[90vh]"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex flex-col border-b border-green-900/70 p-5 pb-4 bg-[#0a0f0c]">
+        <div
+          aria-hidden="true"
+          className="iris-retro-plate pointer-events-none absolute inset-0 translate-x-[6px] translate-y-[6px]"
+        />
+        <div className="relative z-10 flex flex-col h-full overflow-hidden border-[2px] border-white bg-[#060b07]">
+        <div className="flex flex-col border-b border-green-900/70 p-5 pb-4 bg-[#080e0a]">
           <div className="flex items-center justify-between mb-4">
-            <div className="status-tab-rough-1 relative z-10 bg-white pl-3 pr-6 pt-1 pb-[3px] select-none inline-flex items-center shrink-0">
-              <h3 className="block translate-y-[1.5px] font-display text-sm font-bold uppercase tracking-[0.14em] text-zinc-950 leading-tight m-0">
-                ESCOLHER PODER — {typeof nexModalAberto === 'string' ? (nexModalAberto.startsWith('extra_dedo_decepado') ? 'DEDO DECEPADO' : nexModalAberto === 'extra_monstruoso_ocult_40' ? 'MONSTRUOSO 40%' : nexModalAberto === 'extra_servente_65' ? `SERVENTE 65% (${serventeElementoPrimario || 'SANGUE'})` : 'PODER EXTRA') : (regras['nex_experiencia'] ? `NÍVEL ${calcularNivel((nexModalAberto as number) > 1000 ? (nexModalAberto as number) - 1000 : (nexModalAberto as number))}` : `NEX ${nexModalAberto && (nexModalAberto as number) > 1000 ? (nexModalAberto as number) - 1000 : nexModalAberto}%`)}
-              </h3>
+            <div className="flex items-end min-w-0">
+              <div className="relative shrink-0 max-w-full">
+                <div
+                  aria-hidden="true"
+                  className="status-tab-rough-1 iris-retro-plate pointer-events-none absolute inset-0 translate-x-[3px] translate-y-[3px]"
+                />
+                <div className="status-tab-rough-1 relative z-10 bg-white pl-3.5 pr-6 py-1.5 select-none inline-flex items-center">
+                  <h3 className="block translate-y-[2px] font-display text-sm font-bold uppercase tracking-[0.14em] text-zinc-950 leading-none m-0">
+                    ESCOLHER PODER — {typeof nexModalAberto === 'string' ? (nexModalAberto.startsWith('extra_dedo_decepado') ? 'DEDO DECEPADO' : nexModalAberto === 'extra_monstruoso_ocult_40' ? 'MONSTRUOSO 40%' : nexModalAberto === 'extra_servente_65' ? `SERVENTE 65% (${serventeElementoPrimario || 'SANGUE'})` : 'PODER EXTRA') : (regras['nex_experiencia'] ? `NÍVEL ${calcularNivel((nexModalAberto as number) > 1000 ? (nexModalAberto as number) - 1000 : (nexModalAberto as number))}` : `NEX ${nexModalAberto && (nexModalAberto as number) > 1000 ? (nexModalAberto as number) - 1000 : nexModalAberto}%`)}
+                  </h3>
+                </div>
+              </div>
+              <div className="ml-1 flex items-end gap-1 pb-[1px] select-none pointer-events-none shrink-0" aria-hidden="true">
+                <span
+                  className="block h-[18px] w-[13px] iris-retro-plate"
+                  style={{ clipPath: 'polygon(0 0, 58% 0, 100% 100%, 42% 100%)' }}
+                />
+                <span
+                  className="block h-[13px] w-[9px] iris-retro-plate-soft"
+                  style={{ clipPath: 'polygon(0 0, 58% 0, 100% 100%, 42% 100%)' }}
+                />
+              </div>
             </div>
             <button
               onClick={() => setNexModalAberto(null)}
-              className="border-none bg-transparent text-2xl text-zinc-500 transition hover:text-green-400 leading-none h-6 cursor-pointer"
+              className="flex h-7 w-7 shrink-0 items-center justify-center border border-white/60 bg-[#060b07] text-zinc-200 hover:border-green-400 hover:bg-green-500 hover:text-zinc-950 transition-colors cursor-pointer"
+              title="Fechar"
             >
-              &times;
+              ✕
             </button>
           </div>
           <div className="flex items-stretch gap-2">
@@ -954,6 +999,7 @@ export const ModalPoderes: React.FC = () => {
               Nenhum poder encontrado.
             </div>
           )}
+        </div>
         </div>
       </motion.div>
 

@@ -295,19 +295,48 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
     >
       <motion.div
         {...MODAL_PANEL_MOTION}
-        className="w-full max-w-4xl iris-frame bg-[#080b09] shadow-2xl overflow-hidden flex flex-col h-[90vh]"
+        className="relative w-full max-w-4xl flex flex-col h-[90vh]"
         onClick={e => e.stopPropagation()}
       >
+        <div
+          aria-hidden="true"
+          className="iris-retro-plate pointer-events-none absolute inset-0 translate-x-[6px] translate-y-[6px]"
+        />
+        <div className="relative z-10 flex flex-col h-full overflow-hidden border-[2px] border-white bg-[#060b07]">
         
         {/* Header */}
-        <div className="flex flex-col border-b border-green-900/70 p-5 pb-4 bg-[#0a0f0c]">
+        <div className="flex flex-col border-b border-green-900/70 p-5 pb-4 bg-[#080e0a]">
           <div className="flex items-center justify-between mb-4">
-            <div className="status-tab-rough-1 relative z-10 bg-white pl-3 pr-6 pt-1 pb-[3px] select-none inline-flex items-center shrink-0">
-              <h3 className="block translate-y-[1.5px] font-display text-sm font-bold uppercase tracking-[0.14em] text-zinc-950 leading-tight m-0">
-                ESCOLHER PODER EXTRA
-              </h3>
+            <div className="flex items-end">
+              <div className="relative shrink-0">
+                <div
+                  aria-hidden="true"
+                  className="status-tab-rough-1 iris-retro-plate pointer-events-none absolute inset-0 translate-x-[3px] translate-y-[3px]"
+                />
+                <div className="status-tab-rough-1 relative z-10 bg-white pl-3.5 pr-6 py-1.5 select-none inline-flex items-center">
+                  <h3 className="block translate-y-[2px] font-display text-sm font-bold uppercase tracking-[0.14em] text-zinc-950 leading-none m-0">
+                    ESCOLHER PODER EXTRA
+                  </h3>
+                </div>
+              </div>
+              <div className="ml-1 flex items-end gap-1 pb-[1px] select-none pointer-events-none shrink-0" aria-hidden="true">
+                <span
+                  className="block h-[18px] w-[13px] iris-retro-plate"
+                  style={{ clipPath: 'polygon(0 0, 58% 0, 100% 100%, 42% 100%)' }}
+                />
+                <span
+                  className="block h-[13px] w-[9px] iris-retro-plate-soft"
+                  style={{ clipPath: 'polygon(0 0, 58% 0, 100% 100%, 42% 100%)' }}
+                />
+              </div>
             </div>
-            <button onClick={onClose} className="border-none bg-transparent text-2xl text-zinc-500 transition hover:text-green-400 leading-none h-6 cursor-pointer">&times;</button>
+            <button
+              onClick={onClose}
+              className="flex h-7 w-7 shrink-0 items-center justify-center border border-white/60 bg-[#060b07] text-zinc-200 hover:border-green-400 hover:bg-green-500 hover:text-zinc-950 transition-colors cursor-pointer"
+              title="Fechar"
+            >
+              ✕
+            </button>
           </div>
           <div className="flex items-stretch gap-2">
             <input
@@ -823,6 +852,7 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
               Nenhuma trilha encontrada nesta categoria.
             </div>
           )}
+        </div>
         </div>
       </motion.div>
 

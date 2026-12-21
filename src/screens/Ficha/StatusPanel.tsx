@@ -899,10 +899,10 @@ function BarraStatus({
         {/* TEMPORÁRIO — COM PLACA DE SOMBRA VERDE CRT (VIBE PERSONA) */}
         {setTempAtual && setTempMax && (
           <div 
-            className={`transition-all duration-300 ease-out flex items-stretch ${
+            className={`transition-all duration-300 ease-out overflow-hidden flex items-stretch pb-[5px] -mb-[5px] ${
               hasTemp
-                ? 'w-[28.5%] pl-3 opacity-100 translate-x-0 overflow-visible'
-                : 'w-0 pl-0 opacity-0 translate-x-4 overflow-hidden pointer-events-none'
+                ? 'w-[28.5%] pl-3 pr-[5px] -mr-[5px] opacity-100 translate-x-0'
+                : 'w-0 pl-0 pr-0 mr-0 opacity-0 translate-x-4 pointer-events-none'
             }`}
           >
             <div className="relative flex w-full min-w-[80px]">

@@ -353,7 +353,7 @@ export const StatusPanel: React.FC = React.memo(() => {
                 }`}
               />
               <div className={`speed-arrow-outer relative z-10 py-[1.5px] pl-[2px] pr-[2px] transition-colors ${sobrecarregado ? 'bg-red-500' : 'bg-white'}`}>
-                <div className="speed-arrow-inner flex h-[32px] items-center justify-center bg-[#060b07] pl-3.5 pr-4 font-mono font-black">
+                <div className="speed-arrow-inner flex h-[32px] min-w-[104px] items-center justify-center bg-[#060b07] pl-5 pr-5 font-mono font-black">
                   <div className="inline-flex items-baseline">
                     <input
                       type="number"
@@ -364,24 +364,31 @@ export const StatusPanel: React.FC = React.memo(() => {
                         setDeslocM(m);
                         setDeslocQ(Math.floor(m / 1.5));
                       }}
-                      className={`w-6 bg-transparent text-right text-[15px] font-black leading-none outline-none transition-colors ${sobrecarregado ? 'text-red-400 focus:text-red-300' : 'text-white phosphor-focus'}`}
+                      style={{ width: `${Math.max(1, String(deslocamentoTotalM).length)}ch` }}
+                      className={`bg-transparent p-0 text-center text-[15px] font-black leading-none outline-none transition-colors ${sobrecarregado ? 'text-red-400 focus:text-red-300' : 'text-white phosphor-focus'}`}
                     />
                     <span className={`ml-0.5 text-[10.5px] font-bold leading-none ${sobrecarregado ? 'text-red-400/75' : 'text-green-400/85'}`}>m</span>
                   </div>
-                  <span className="mx-1.5 h-3.5 w-[1.5px] rotate-[18deg] bg-green-900/80" aria-hidden="true" />
+                  <span className="mx-2 h-3.5 w-[1.5px] rotate-[18deg] bg-green-800/90" aria-hidden="true" />
                   <div className="inline-flex items-baseline">
-                    <input
-                      type="number"
-                      value={Math.max(0, deslocQ + Math.floor(bonusDeslocTotal / 1.5))}
-                      onChange={(e) => {
-                        const bonusDeslocQ = Math.floor(bonusDeslocTotal / 1.5);
-                        const totalQ = Number(e.target.value);
-                        const q = totalQ - bonusDeslocQ;
-                        setDeslocQ(q);
-                        setDeslocM(q * 1.5);
-                      }}
-                      className={`w-5 bg-transparent text-right text-[15px] font-black leading-none outline-none transition-colors ${sobrecarregado ? 'text-red-400 focus:text-red-300' : 'text-white phosphor-focus'}`}
-                    />
+                    {(() => {
+                      const totalQ = Math.max(0, deslocQ + Math.floor(bonusDeslocTotal / 1.5));
+                      return (
+                        <input
+                          type="number"
+                          value={totalQ}
+                          onChange={(e) => {
+                            const bonusDeslocQ = Math.floor(bonusDeslocTotal / 1.5);
+                            const valQ = Number(e.target.value);
+                            const q = valQ - bonusDeslocQ;
+                            setDeslocQ(q);
+                            setDeslocM(q * 1.5);
+                          }}
+                          style={{ width: `${Math.max(1, String(totalQ).length)}ch` }}
+                          className={`bg-transparent p-0 text-center text-[15px] font-black leading-none outline-none transition-colors ${sobrecarregado ? 'text-red-400 focus:text-red-300' : 'text-white phosphor-focus'}`}
+                        />
+                      );
+                    })()}
                     <span className={`ml-0.5 text-[10.5px] font-bold leading-none ${sobrecarregado ? 'text-red-400/75' : 'text-green-400/85'}`}>q</span>
                   </div>
                 </div>

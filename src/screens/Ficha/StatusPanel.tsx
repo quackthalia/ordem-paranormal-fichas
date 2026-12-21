@@ -631,11 +631,24 @@ function BarraStatus({
       {/* CABEÇALHO */}
       <div className="relative z-0 flex h-8 items-end justify-between">
         <div className="flex items-end gap-2">
-          <div className={`${tema.tabClass} -ml-2.5 -mb-[6px] bg-white pl-3 pr-7 pt-1 pb-[6px] select-none flex items-center`}>
+          <div className={`${tema.tabClass} -ml-2.5 -mb-[6px] bg-white pl-3 pr-7 pt-1 pb-[6px] select-none flex items-center relative z-10`}>
             <span className="block translate-y-[2px] font-display text-[13px] font-bold uppercase tracking-[0.12em] text-zinc-950 leading-tight">
               {titulo}
             </span>
           </div>
+          {/* Acento geométrico duplo em fósforo verde encaixado no ângulo da etiqueta branca */}
+          {!modoAjuste && !isMachucado && (
+            <div className="-ml-4 -mb-[6px] flex items-end gap-1 pb-[3px] select-none pointer-events-none" aria-hidden="true">
+              <span
+                className="block h-[19px] w-[14px] bg-green-500"
+                style={{ clipPath: 'polygon(0 0, 58% 0, 100% 100%, 42% 100%)' }}
+              />
+              <span
+                className="block h-[15px] w-[10px] bg-green-400/45"
+                style={{ clipPath: 'polygon(0 0, 58% 0, 100% 100%, 42% 100%)' }}
+              />
+            </div>
+          )}
           <AnimatePresence>
             {isMachucado && !modoAjuste && (
               <motion.div
@@ -826,7 +839,21 @@ function BarraStatus({
                 </svg>
               )}
 
-              <div className="relative z-10 flex items-center gap-0.5 shrink-0">
+              {/* Filetes laterais de fósforo verde emoldurando o interior da barra */}
+              <span
+                aria-hidden="true"
+                className={`pointer-events-none absolute left-1.5 top-1/2 -translate-y-1/2 z-[3] h-4 w-[2.5px] ${
+                  isMachucado ? 'bg-red-400/90' : 'bg-green-500/85'
+                }`}
+              />
+              <span
+                aria-hidden="true"
+                className={`pointer-events-none absolute right-1.5 top-1/2 -translate-y-1/2 z-[3] h-4 w-[2.5px] ${
+                  isMachucado ? 'bg-red-400/90' : 'bg-green-500/85'
+                }`}
+              />
+
+              <div className="relative z-10 flex items-center gap-0.5 pl-1.5 shrink-0">
                 <button onClick={() => alterarStatus(-5)} className={btnSeta} title="-5">«</button>
                 <button onClick={() => alterarStatus(-1)} className={btnSeta} title="-1">‹</button>
               </div>
@@ -849,7 +876,7 @@ function BarraStatus({
                   title={`Editar ${titulo} Máxima`}
                 />
               </div>
-              <div className="relative z-10 flex items-center gap-0.5 shrink-0">
+              <div className="relative z-10 flex items-center gap-0.5 pr-1.5 shrink-0">
                 <button onClick={() => alterarStatus(1)} className={btnSeta} title="+1">›</button>
                 <button onClick={() => alterarStatus(5)} className={btnSeta} title="+5">»</button>
               </div>

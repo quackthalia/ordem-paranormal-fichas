@@ -353,15 +353,16 @@ export function obterCorBadge(texto: string): string {
   if (txt.includes('quimico')) return '#4ADE80';
   if (txt.includes('mental') || txt.includes('mentais')) return '#60A5FA';
 
-  // Mesma família azul-acinzentado das armas, com contraste perceptível entre Simples/Leves, Táticas e Pesadas
-  if (txt.includes('arma') && (txt.includes('simples') || txt.includes('leve'))) return '#B8D4F0';
-  if (txt.includes('arma') && txt.includes('tatica')) return '#7398BE';
-  if (txt.includes('arma') && txt.includes('pesada')) return '#486888';
-  if (txt.includes('arma')) return '#7398BE';
+  // Proficiências em Armas — família fósforo âmbar retrô (CRT vintage), do claro ao intenso
+  if (txt.includes('arma') && (txt.includes('simples') || txt.includes('leve'))) return '#F6D28B';
+  if (txt.includes('arma') && txt.includes('tatica')) return '#E5A93C';
+  if (txt.includes('arma') && txt.includes('pesada')) return '#C47F1E';
+  if (txt.includes('arma')) return '#E5A93C';
 
-  // Mesma família verde-musgo das proteções Leve e Pesada
-  if (txt.includes('leve')) return '#94C494';
-  if (txt.includes('pesada')) return '#5E8A5E';
+  // Proficiências em Proteções e Escudos — família fósforo branco-azulado/aço retrô (sem poluir com mais verde)
+  if (txt.includes('escudo')) return '#A8C2CF';
+  if (txt.includes('leve')) return '#D4E4EC';
+  if (txt.includes('pesada')) return '#8EAAB8';
 
   return '#a1a1aa';
 }

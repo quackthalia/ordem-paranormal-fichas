@@ -578,10 +578,6 @@ const AtributosFicha = React.memo(function AtributosFicha() {
     );
   };
 
-  const nexPct = Math.max(0, Math.min(100, nex));
-  const nivelPct = Math.max(0, Math.min(100, (nivel / 20) * 100));
-  const hexPerimeter = 160;
-
   return (
     <div className="mb-0 mt-0 flex flex-col items-center w-full relative pt-2 pb-2">
       <div className="w-full h-6 mb-2.5 flex items-center justify-between gap-2 z-50 px-0.5 min-w-0">
@@ -687,17 +683,6 @@ const AtributosFicha = React.memo(function AtributosFicha() {
                 strokeWidth="2.2"
                 strokeLinejoin="miter"
               />
-              {/* Anel de progresso dinâmico do NEX */}
-              <polygon
-                points="28,3 52,17 52,45 28,59 4,45 4,17"
-                fill="none"
-                stroke="#11d458"
-                strokeWidth="2.6"
-                strokeLinejoin="miter"
-                strokeDasharray={hexPerimeter}
-                strokeDashoffset={hexPerimeter - (hexPerimeter * nexPct) / 100}
-                className="transition-all duration-500 ease-out"
-              />
             </svg>
             <div className="relative z-10 -translate-x-[2px] -translate-y-[2px] flex items-center justify-center w-full h-full">
               {regras['nex_experiencia'] ? (() => {
@@ -783,17 +768,6 @@ const AtributosFicha = React.memo(function AtributosFicha() {
                   stroke="#ffffff"
                   strokeWidth="2.2"
                   strokeLinejoin="miter"
-                />
-                {/* Anel de progresso dinâmico do Nível */}
-                <polygon
-                  points="28,3 52,17 52,45 28,59 4,45 4,17"
-                  fill="none"
-                  stroke="#11d458"
-                  strokeWidth="2.6"
-                  strokeLinejoin="miter"
-                  strokeDasharray={hexPerimeter}
-                  strokeDashoffset={hexPerimeter - (hexPerimeter * nivelPct) / 100}
-                  className="transition-all duration-500 ease-out"
                 />
               </svg>
               <div className="relative z-10 -translate-x-[2px] -translate-y-[2px] flex items-center justify-center w-full h-full">

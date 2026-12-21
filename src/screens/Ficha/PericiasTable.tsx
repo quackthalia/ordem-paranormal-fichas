@@ -229,19 +229,25 @@ const ProfissaoRow = React.memo(({ prof, idx, editingProfIndex, setEditingProfIn
         mounted && !closing ? 'opacity-100' : 'opacity-0'
       }`}
     >
-      {/* Coluna 1 (gutter d20): apenas botão remover quando editável */}
+      {/* Coluna 1 (gutter d20): botão remover + indicador discreto › de sub-item */}
       <td className="py-1.5 2xl:py-2 whitespace-nowrap">
-        <div className="flex items-center justify-end pr-1.5 2xl:pr-2">
+        <div className="flex items-center justify-end gap-1.5 pr-1.5 2xl:pr-2">
           {!isTrilhaProf && (
             <button
               type="button"
               onClick={handleRemove}
               title="Remover profissão"
-              className="text-zinc-500 hover:text-red-400 transition text-sm leading-none cursor-pointer px-0.5"
+              className="text-zinc-600 hover:text-red-400 transition text-sm leading-none cursor-pointer px-0.5"
             >
               ×
             </button>
           )}
+          <span
+            aria-hidden="true"
+            className="font-mono text-xs font-bold leading-none text-green-500/65 select-none"
+          >
+            ›
+          </span>
         </div>
       </td>
 

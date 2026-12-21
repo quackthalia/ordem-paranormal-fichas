@@ -101,35 +101,33 @@ export const StatusPanel: React.FC = React.memo(() => {
         {/* Separador com degradê verde I.R.I.S. */}
         <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-green-500/75 via-green-800/40 to-transparent" />
 
-        {/* PE/TURNO — LOSANGO DE ENERGIA */}
+        {/* PE/TURNO — LOSANGO ESTILO PERSONA × FÓSFORO VERDE */}
         <div className="group flex flex-col items-center">
-          <div className="relative flex h-[62px] w-[68px] items-center justify-center drop-shadow-[0_0_8px_rgba(17,212,88,0.14)] transition-all duration-200 group-hover:drop-shadow-[0_0_12px_rgba(50,235,116,0.45)]">
+          <div className="relative flex h-[64px] w-[70px] items-center justify-center transition-transform duration-150 group-hover:-translate-x-[1px] group-hover:-translate-y-[1px]">
             <svg
-              viewBox="0 0 68 62"
-              className="pointer-events-none absolute inset-0 h-full w-full"
+              viewBox="0 0 74 68"
+              className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
               fill="none"
             >
+              {/* Placa de sombra sólida verde deslocada (vibe Persona) */}
+              <polygon
+                points="38,6 70,35 38,64 6,35"
+                fill="#11d458"
+              />
+              {/* Corpo principal preto com borda branca grossa */}
               <polygon
                 points="34,2 66,31 34,60 2,31"
                 fill="#060b07"
-                stroke="rgba(255,255,255,0.88)"
-                strokeWidth="2"
-                strokeLinejoin="miter"
-              />
-              <polygon
-                points="34,8 59,31 34,54 9,31"
-                fill="none"
-                stroke="#11d458"
-                strokeOpacity="0.32"
-                strokeWidth="1"
+                stroke="#ffffff"
+                strokeWidth="2.4"
                 strokeLinejoin="miter"
               />
             </svg>
-            <span className="relative z-10 font-mono text-xl font-black text-white select-none transition-all duration-200 group-hover:text-green-300 group-hover:drop-shadow-[0_0_8px_rgba(50,235,116,0.65)]">
+            <span className="relative z-10 -translate-x-[2px] -translate-y-[2px] font-mono text-xl font-black text-white select-none transition-colors group-hover:text-green-300">
               {peTurno}
             </span>
           </div>
-          <div className="status-tab-rough-2 -mt-2.5 ml-1.5 relative z-20 bg-white pl-2.5 pr-4 py-[2px] select-none flex items-center">
+          <div className="status-tab-rough-2 -mt-3 ml-1 relative z-20 -rotate-[2deg] bg-white pl-2.5 pr-4 py-[2px] select-none flex items-center shadow-[3px_3px_0_#060a07]">
             <span className="block translate-y-[2px] font-display text-[11px] font-bold uppercase tracking-wider text-zinc-950 leading-tight">
               PE/Turno
             </span>
@@ -210,13 +208,13 @@ export const StatusPanel: React.FC = React.memo(() => {
           </div>
         )}
 
-        {/* DESLOCAMENTO — SETA DE VELOCIDADE COM RASTRO CHEVRON */}
+        {/* DESLOCAMENTO — SETA DE VELOCIDADE ESTILO PERSONA × FÓSFORO VERDE */}
         <div
           title={sobrecarregado ? 'Sobrecarregado: –3m de deslocamento' : undefined}
           className="group ml-auto flex flex-col items-start"
         >
-          <div className="relative z-20 flex w-full items-end justify-center pl-0.5">
-            <div className={`status-tab-rough-1 -mb-[2px] pl-5 pr-6 pt-1 pb-[3px] select-none flex items-center justify-center ${sobrecarregado ? 'bg-red-500' : 'bg-white'}`}>
+          <div className="relative z-20 flex w-full items-end justify-center pl-1">
+            <div className={`status-tab-rough-1 -mb-[2px] -rotate-[1.5deg] pl-5 pr-6 pt-1 pb-[3px] select-none flex items-center justify-center shadow-[3px_2px_0_#060a07] ${sobrecarregado ? 'bg-red-500' : 'bg-white'}`}>
               <span className={`block translate-y-[1px] font-display text-[11px] font-bold uppercase tracking-wider leading-tight ${sobrecarregado ? 'text-white' : 'text-zinc-950'}`}>
                 Deslocamento
               </span>
@@ -228,8 +226,8 @@ export const StatusPanel: React.FC = React.memo(() => {
               viewBox="0 0 26 44"
               className={`-mr-2 h-[44px] w-[26px] shrink-0 transition-all duration-200 ${
                 sobrecarregado
-                  ? 'opacity-30 text-red-500'
-                  : 'text-green-500/75 group-hover:text-green-400 group-hover:-translate-x-0.5'
+                  ? 'opacity-40 text-red-500'
+                  : 'text-green-500 group-hover:text-green-400 group-hover:-translate-x-1'
               }`}
               fill="none"
             >
@@ -237,24 +235,27 @@ export const StatusPanel: React.FC = React.memo(() => {
                 points="2,6 11,22 2,38"
                 stroke="currentColor"
                 strokeOpacity="0.45"
-                strokeWidth="1.8"
+                strokeWidth="2.2"
                 strokeLinecap="square"
                 strokeLinejoin="miter"
               />
               <polyline
                 points="10,3 21,22 10,41"
                 stroke="currentColor"
-                strokeWidth="2.1"
+                strokeWidth="2.6"
                 strokeLinecap="square"
                 strokeLinejoin="miter"
               />
             </svg>
-            <div className={`transition-all duration-200 ${
-              sobrecarregado
-                ? 'drop-shadow-[0_0_8px_rgba(239,68,68,0.28)] group-hover:drop-shadow-[0_0_10px_rgba(239,68,68,0.5)]'
-                : 'drop-shadow-[0_0_8px_rgba(17,212,88,0.14)] group-hover:drop-shadow-[0_0_12px_rgba(50,235,116,0.45)]'
-            }`}>
-              <div className={`speed-arrow-outer py-[1.5px] pl-[2.5px] pr-[2.5px] transition-colors ${sobrecarregado ? 'bg-red-500' : 'bg-white/85'}`}>
+            <div className="relative transition-transform duration-150 group-hover:-translate-x-[1px] group-hover:-translate-y-[1px]">
+              {/* Placa de sombra sólida verde deslocada atrás da seta */}
+              <div
+                aria-hidden="true"
+                className={`speed-arrow-outer pointer-events-none absolute inset-0 translate-x-[4px] translate-y-[4px] ${
+                  sobrecarregado ? 'bg-red-600' : 'bg-green-500'
+                }`}
+              />
+              <div className={`speed-arrow-outer relative z-10 py-[2px] pl-[2.5px] pr-[2.5px] transition-colors ${sobrecarregado ? 'bg-red-500' : 'bg-white'}`}>
                 <div className="speed-arrow-inner flex h-[41px] items-center justify-center bg-[#060b07] pl-5 pr-6 font-mono font-black">
                   <div className="inline-flex items-baseline">
                     <input
@@ -631,7 +632,7 @@ function BarraStatus({
       {/* CABEÇALHO */}
       <div className="relative z-0 flex h-8 items-end justify-between">
         <div className="flex items-end gap-2">
-          <div className={`${tema.tabClass} -ml-2.5 -mb-[6px] bg-white pl-3 pr-7 pt-1 pb-[6px] select-none flex items-center relative z-10`}>
+          <div className={`${tema.tabClass} -ml-2.5 -mb-[6px] -rotate-[1.5deg] bg-white pl-3 pr-7 pt-1 pb-[6px] select-none flex items-center relative z-10`}>
             <span className="block translate-y-[2px] font-display text-[13px] font-bold uppercase tracking-[0.12em] text-zinc-950 leading-tight">
               {titulo}
             </span>
@@ -640,11 +641,11 @@ function BarraStatus({
           {!modoAjuste && !isMachucado && (
             <div className="-ml-4 -mb-[6px] flex items-end gap-1 pb-[3px] select-none pointer-events-none" aria-hidden="true">
               <span
-                className="block h-[19px] w-[14px] bg-green-500"
+                className="block h-[20px] w-[15px] bg-green-500"
                 style={{ clipPath: 'polygon(0 0, 58% 0, 100% 100%, 42% 100%)' }}
               />
               <span
-                className="block h-[15px] w-[10px] bg-green-400/45"
+                className="block h-[15px] w-[10px] bg-green-400/50"
                 style={{ clipPath: 'polygon(0 0, 58% 0, 100% 100%, 42% 100%)' }}
               />
             </div>
@@ -755,13 +756,16 @@ function BarraStatus({
         )}
       </div>
 
-      {/* CORPO */}
-      <div className={`relative z-10 flex w-full overflow-visible ${isMachucado ? 'machucado-bar-glow' : 'drop-shadow-[0_0_8px_rgba(34,197,94,0.14)]'}`}>
+      {/* CORPO COM PLACA DE SOMBRA SÓLIDA VERDE DESLOCADA (VIBE PERSONA) */}
+      <div className={`relative z-10 flex w-full overflow-visible ${isMachucado ? 'machucado-bar-glow' : ''}`}>
         {isMorrendo ? (
-          <div
-            className={`chamfer-bar-outer p-[2.5px] bg-white transition-all duration-300 ease-out ${hasTemp ? 'w-[71.5%]' : 'w-full'}`}
-          >
-            <div className="chamfer-bar-inner relative flex items-center justify-between overflow-hidden bg-[#060b07] px-3.5 py-2.5">
+          <div className={`relative transition-all duration-300 ease-out ${hasTemp ? 'w-[71.5%]' : 'w-full'}`}>
+            <div
+              aria-hidden="true"
+              className="chamfer-bar-outer pointer-events-none absolute inset-0 translate-x-[4px] translate-y-[4px] bg-red-600/90"
+            />
+            <div className="chamfer-bar-outer relative z-10 p-[2.5px] bg-white w-full">
+              <div className="chamfer-bar-inner relative flex items-center justify-between overflow-hidden bg-[#060b07] px-3.5 py-2.5">
               {/* Círculos de turnos morrendo */}
               <div className="flex items-center gap-2">
                 {Array.from({ length: maxMorrendo }).map((_, i) => {
@@ -798,11 +802,20 @@ function BarraStatus({
                 <span>{valorMax}</span>
               </div>
             </div>
+            </div>
           </div>
         ) : (
-          <div
-            className={`chamfer-bar-outer p-[2.5px] transition-all duration-300 ease-out ${isMachucado ? 'bg-red-500' : 'bg-white'} ${hasTemp ? 'w-[71.5%]' : 'w-full'}`}
-          >
+          <div className={`relative transition-all duration-300 ease-out ${hasTemp ? 'w-[71.5%]' : 'w-full'}`}>
+            {/* Placa de sombra sólida verde deslocada (ou vermelha quando Machucado) */}
+            <div
+              aria-hidden="true"
+              className={`chamfer-bar-outer pointer-events-none absolute inset-0 translate-x-[4px] translate-y-[4px] transition-colors duration-300 ${
+                isMachucado ? 'bg-red-600' : 'bg-green-500'
+              }`}
+            />
+            <div
+              className={`chamfer-bar-outer relative z-10 p-[2.5px] transition-colors duration-300 ease-out w-full ${isMachucado ? 'bg-red-400' : 'bg-white'}`}
+            >
             <div className="chamfer-bar-inner relative flex items-center justify-between overflow-hidden bg-[#070c08] p-2.5">
               {/* Preenchimento sólido proporcional */}
               <div
@@ -866,6 +879,7 @@ function BarraStatus({
                 <button onClick={() => alterarStatus(1)} className={btnSeta} title="+1">›</button>
                 <button onClick={() => alterarStatus(5)} className={btnSeta} title="+5">»</button>
               </div>
+            </div>
             </div>
           </div>
         )}

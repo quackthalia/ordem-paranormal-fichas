@@ -839,21 +839,7 @@ function BarraStatus({
                 </svg>
               )}
 
-              {/* Filetes laterais de fósforo verde emoldurando o interior da barra */}
-              <span
-                aria-hidden="true"
-                className={`pointer-events-none absolute left-1.5 top-1/2 -translate-y-1/2 z-[3] h-4 w-[2.5px] ${
-                  isMachucado ? 'bg-red-400/90' : 'bg-green-500/85'
-                }`}
-              />
-              <span
-                aria-hidden="true"
-                className={`pointer-events-none absolute right-1.5 top-1/2 -translate-y-1/2 z-[3] h-4 w-[2.5px] ${
-                  isMachucado ? 'bg-red-400/90' : 'bg-green-500/85'
-                }`}
-              />
-
-              <div className="relative z-10 flex items-center gap-0.5 pl-1.5 shrink-0">
+              <div className="relative z-10 flex items-center gap-0.5 shrink-0">
                 <button onClick={() => alterarStatus(-5)} className={btnSeta} title="-5">«</button>
                 <button onClick={() => alterarStatus(-1)} className={btnSeta} title="-1">‹</button>
               </div>
@@ -876,7 +862,7 @@ function BarraStatus({
                   title={`Editar ${titulo} Máxima`}
                 />
               </div>
-              <div className="relative z-10 flex items-center gap-0.5 pr-1.5 shrink-0">
+              <div className="relative z-10 flex items-center gap-0.5 shrink-0">
                 <button onClick={() => alterarStatus(1)} className={btnSeta} title="+1">›</button>
                 <button onClick={() => alterarStatus(5)} className={btnSeta} title="+5">»</button>
               </div>

@@ -112,7 +112,7 @@ export const StatusPanel: React.FC = React.memo(() => {
         <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-green-500/75 via-green-800/40 to-transparent" />
 
         {/* NEX (ou NVL) + PE/TURNO LADO A LADO */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-end gap-3">
           {/* HEXÁGONO DE NEX (padrão) ou NVL (regra NEX por Nível) */}
           <div className="group flex flex-col items-center">
             <div className="relative flex h-[64px] w-[60px] items-center justify-center transition-transform duration-150 group-hover:-translate-x-[1px] group-hover:-translate-y-[1px]">
@@ -218,7 +218,7 @@ export const StatusPanel: React.FC = React.memo(() => {
                 {peTurno}
               </span>
             </div>
-            <div className="status-tab-rough-2 -mt-2.5 ml-0.5 relative z-20 bg-white pl-2 pr-3.5 py-[1px] select-none flex items-center shadow-[2px_2px_0_#060a07]">
+            <div className="status-tab-rough-2 -mt-3.5 ml-0.5 relative z-20 bg-white pl-2 pr-3.5 py-[1px] select-none flex items-center shadow-[2px_2px_0_#060a07]">
               <span className="block translate-y-[1px] font-display text-[10px] font-bold uppercase tracking-wider text-zinc-950 leading-tight">
                 PE/Turno
               </span>

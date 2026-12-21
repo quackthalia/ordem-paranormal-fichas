@@ -455,16 +455,16 @@ export const FichaScreen: React.FC = () => {
     <div className="relative w-full min-h-screen flex flex-col overflow-x-clip">
       {/* Animação de fundo mantida no código, porém desativada */}
       {/* <MatrixBackground afinidade={afinidade} active={false} /> */}
-      <div className="relative z-10 mx-auto flex w-full max-w-[1600px] flex-col p-4 md:p-6">
-        <div className="flex flex-col xl:flex-row w-full justify-between gap-4 xl:gap-6 2xl:gap-10">
+      <div className="relative z-10 mx-auto flex w-full max-w-[1600px] flex-col p-3 xl:p-4 2xl:p-6">
+        <div className="flex flex-col xl:flex-row w-full justify-between gap-4 xl:gap-4 2xl:gap-10">
         
         {/* BLOCO ESQUERDO: Header + (Atributos e Perícias) */}
-        <div className="flex xl:flex-[1.7_1.7_63%] 2xl:flex-[1.78_1.78_64%] flex-col gap-6 min-w-0">
+        <div className="flex xl:flex-[1.95_1.95_68%] 2xl:flex-[1.78_1.78_64%] flex-col gap-5 2xl:gap-6 min-w-0">
           <CharacterHeader />
           
-          <div className="flex flex-col md:flex-row w-full justify-between gap-4 xl:gap-5 2xl:gap-7 min-w-0">
+          <div className="flex flex-col md:flex-row w-full justify-between gap-4 xl:gap-4 2xl:gap-7 min-w-0">
             {/* COLUNA ESQUERDA: Atributos + Status + (Defesa & Proteções unificados) */}
-            <div className="@container flex flex-1 md:flex-[0.86] xl:flex-[0.86] 2xl:flex-[0.92] flex-col gap-3 pb-10 min-w-0">
+            <div className="@container flex flex-1 md:flex-[0.95] xl:flex-[0.95] 2xl:flex-[0.92] flex-col gap-3 pb-10 min-w-0">
               <AtributosFicha />
               <div className="mt-2">
                 <StatusPanel />
@@ -476,14 +476,14 @@ export const FichaScreen: React.FC = () => {
             </div>
 
             {/* COLUNA MEIO: Perícias */}
-            <div className="flex flex-1 md:flex-[1.14] xl:flex-[1.14] 2xl:flex-[1.08] md:min-w-[390px] 2xl:min-w-[445px] flex-col pb-10 min-w-0">
+            <div className="flex flex-1 md:flex-[1.05] xl:flex-[1.05] 2xl:flex-[1.08] md:min-w-[390px] 2xl:min-w-[445px] flex-col pb-10 min-w-0">
               <PericiasTable />
             </div>
           </div>
         </div>
 
         {/* COLUNA DIREITA: Abas (Combate, Habilidades, Rituais...) */}
-        <div className="relative w-full xl:w-auto xl:min-w-[300px] xl:flex-[1_1_37%] 2xl:flex-[1_1_36%] xl:self-stretch">
+        <div className="relative w-full xl:w-auto xl:min-w-[320px] xl:flex-[1_1_32%] 2xl:flex-[1_1_36%] xl:self-stretch">
           <div className="h-[72vh] min-h-[520px] xl:h-auto xl:min-h-0 xl:absolute xl:inset-0 pb-10">
             <AbasPanel />
           </div>
@@ -655,7 +655,7 @@ const AtributosFicha = React.memo(function AtributosFicha() {
         </div>
       </div>
 
-      <div className="relative w-full max-w-[272px] 2xl:max-w-[336px] pt-5 2xl:pt-7">
+      <div className="relative w-full max-w-[295px] 2xl:max-w-[336px] pt-5 2xl:pt-7">
         {/* HEXÁGONO ESCULTURAL DE NEX (VIBE PERSONA) */}
         <div className="absolute top-1 2xl:top-2 -left-[4%] 2xl:-left-[2%] z-40 flex flex-col items-center group">
           <div className="relative w-[52px] h-[56px] 2xl:w-[60px] 2xl:h-[64px] flex items-center justify-center transition-transform duration-150 group-hover:-translate-x-[1px] group-hover:-translate-y-[1px]">

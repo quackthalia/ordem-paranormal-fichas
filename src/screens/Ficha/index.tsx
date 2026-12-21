@@ -459,12 +459,12 @@ export const FichaScreen: React.FC = () => {
         <div className="flex flex-col xl:flex-row w-full justify-between gap-4 xl:gap-4 2xl:gap-10">
         
         {/* BLOCO ESQUERDO: Header + (Atributos e Perícias) */}
-        <div className="flex xl:flex-[1.95_1.95_68%] 2xl:flex-[1.78_1.78_64%] flex-col gap-5 2xl:gap-6 min-w-0">
+        <div className="flex xl:flex-[1.78_1.78_64%] 2xl:flex-[1.78_1.78_64%] flex-col gap-5 2xl:gap-6 min-w-0">
           <CharacterHeader />
           
-          <div className="flex flex-col md:flex-row w-full justify-between gap-4 xl:gap-4 2xl:gap-7 min-w-0">
+          <div className="flex flex-col md:flex-row w-full justify-between gap-3.5 xl:gap-4 2xl:gap-7 min-w-0">
             {/* COLUNA ESQUERDA: Atributos + Status + (Defesa & Proteções unificados) */}
-            <div className="@container flex flex-1 md:flex-[0.95] xl:flex-[0.95] 2xl:flex-[0.92] flex-col gap-3 pb-10 min-w-0">
+            <div className="@container flex flex-1 md:flex-[0.88] xl:flex-[0.88] 2xl:flex-[0.92] flex-col gap-3 pb-10 min-w-0">
               <AtributosFicha />
               <div className="mt-2">
                 <StatusPanel />
@@ -476,14 +476,14 @@ export const FichaScreen: React.FC = () => {
             </div>
 
             {/* COLUNA MEIO: Perícias */}
-            <div className="flex flex-1 md:flex-[1.05] xl:flex-[1.05] 2xl:flex-[1.08] md:min-w-[390px] 2xl:min-w-[445px] flex-col pb-10 min-w-0">
+            <div className="flex flex-1 md:flex-[1.12] xl:flex-[1.12] 2xl:flex-[1.08] md:min-w-[380px] 2xl:min-w-[445px] flex-col pb-10 min-w-0">
               <PericiasTable />
             </div>
           </div>
         </div>
 
         {/* COLUNA DIREITA: Abas (Combate, Habilidades, Rituais...) */}
-        <div className="relative w-full xl:w-auto xl:min-w-[320px] xl:flex-[1_1_32%] 2xl:flex-[1_1_36%] xl:self-stretch">
+        <div className="relative w-full xl:w-auto xl:min-w-[340px] xl:flex-[1_1_36%] 2xl:flex-[1_1_36%] xl:self-stretch">
           <div className="h-[72vh] min-h-[520px] xl:h-auto xl:min-h-0 xl:absolute xl:inset-0 pb-10">
             <AbasPanel />
           </div>
@@ -996,11 +996,11 @@ const DefesaPanel = React.memo(function DefesaPanel() {
 
   return (
     <div className="relative">
-      <div className="flex flex-wrap @[320px]:flex-nowrap items-end justify-between gap-2 @[390px]:gap-3.5">
+      <div className="flex flex-wrap @[310px]:flex-nowrap items-end justify-between gap-1.5 @[390px]:gap-3.5">
       {/* DEFESA — ESCUDO + BLOCO CHANFRADO DA FÓRMULA + FAIXA BRANCA */}
-      <div className="relative flex flex-1 min-w-0 items-end group">
+      <div className="relative flex min-w-0 items-end group">
         {/* Escudo sobreposto à esquerda com placa de sombra sólida verde (vibe Persona) */}
-        <div className="relative z-20 -mb-1.5 @[390px]:-mb-2 flex h-[70px] w-[62px] @[390px]:h-[82px] @[390px]:w-[72px] shrink-0 items-center justify-center transition-transform duration-150 group-hover:-translate-x-[1px] group-hover:-translate-y-[1px]">
+        <div className="relative z-20 -mb-1.5 @[390px]:-mb-2 flex h-[66px] w-[58px] @[390px]:h-[82px] @[390px]:w-[72px] shrink-0 items-center justify-center transition-transform duration-150 group-hover:-translate-x-[1px] group-hover:-translate-y-[1px]">
           <svg
             viewBox="0 0 64 72"
             className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
@@ -1032,20 +1032,20 @@ const DefesaPanel = React.memo(function DefesaPanel() {
         </div>
 
         {/* Bloco chanfrado + aba branca DEFESA saindo atrás do escudo */}
-        <div className="relative -ml-7 @[390px]:-ml-9 flex flex-1 min-w-0 flex-col">
+        <div className="relative -ml-6 @[390px]:-ml-9 flex min-w-0 flex-col">
           <div className="relative z-0 flex items-end">
-            <div className="status-tab-rough-1 -mb-[6px] bg-white pl-9 @[390px]:pl-12 pr-6 @[390px]:pr-8 pt-1 pb-[6px] select-none flex items-center">
-              <span className="block translate-y-[2px] font-display text-[11.5px] @[390px]:text-[13px] font-bold uppercase tracking-[0.12em] @[390px]:tracking-[0.15em] text-zinc-950 leading-tight">
+            <div className="status-tab-rough-1 -mb-[6px] bg-white pl-8 @[390px]:pl-12 pr-5 @[390px]:pr-8 pt-1 pb-[6px] select-none flex items-center">
+              <span className="block translate-y-[2px] font-display text-[11px] @[390px]:text-[13px] font-bold uppercase tracking-[0.12em] @[390px]:tracking-[0.15em] text-zinc-950 leading-tight">
                 Defesa
               </span>
             </div>
-            <div className="-ml-3.5 @[390px]:-ml-4 -mb-[6px] flex items-end gap-1 pb-[3px] select-none pointer-events-none" aria-hidden="true">
+            <div className="-ml-3 @[390px]:-ml-4 -mb-[6px] flex items-end gap-1 pb-[3px] select-none pointer-events-none" aria-hidden="true">
               <span
-                className="block h-[16px] w-[11px] @[390px]:h-[19px] @[390px]:w-[14px] iris-retro-plate"
+                className="block h-[15px] w-[10px] @[390px]:h-[19px] @[390px]:w-[14px] iris-retro-plate"
                 style={{ clipPath: 'polygon(0 0, 58% 0, 100% 100%, 42% 100%)' }}
               />
               <span
-                className="block h-[12px] w-[8px] @[390px]:h-[14px] @[390px]:w-[9px] iris-retro-plate-soft"
+                className="block h-[11px] w-[7px] @[390px]:h-[14px] @[390px]:w-[9px] iris-retro-plate-soft"
                 style={{ clipPath: 'polygon(0 0, 58% 0, 100% 100%, 42% 100%)' }}
               />
             </div>
@@ -1056,7 +1056,7 @@ const DefesaPanel = React.memo(function DefesaPanel() {
               className="chamfer-bar-outer pointer-events-none absolute inset-0 translate-x-[3px] translate-y-[3px] @[390px]:translate-x-[4px] @[390px]:translate-y-[4px] iris-retro-plate"
             />
             <div className="chamfer-bar-outer relative z-10 p-[2px] bg-white flex">
-              <div className="chamfer-bar-inner flex flex-1 items-center gap-0.5 @[390px]:gap-1 whitespace-nowrap bg-[#060a07] pl-7 @[390px]:pl-9 pr-1.5 @[390px]:pr-2 pt-2.5 @[390px]:pt-3 pb-4.5 @[390px]:pb-5 font-mono text-[10px] @[390px]:text-[11px] 2xl:text-xs text-white">
+              <div className="chamfer-bar-inner flex items-center gap-0.5 @[390px]:gap-1 whitespace-nowrap bg-[#060a07] pl-6 @[390px]:pl-9 pr-2 @[390px]:pr-3 pt-2 @[390px]:pt-3 pb-4 @[390px]:pb-5 font-mono text-[9.5px] @[390px]:text-[11px] 2xl:text-xs text-white">
                 <span className="font-bold text-white">= 10 + AGI +</span>
                 <div className="relative flex flex-col items-center">
                   <input
@@ -1066,9 +1066,9 @@ const DefesaPanel = React.memo(function DefesaPanel() {
                     placeholder="0"
                     title="Defesa de equipamento"
                     onChange={e => setDefEquip(Math.max(0, Number(e.target.value)))}
-                    className="phosphor-focus w-5 @[390px]:w-6 2xl:w-7 border-b border-green-400/80 bg-transparent text-center font-mono font-bold text-white placeholder:text-zinc-200 outline-none transition focus:border-green-300"
+                    className="phosphor-focus w-4.5 @[390px]:w-6 2xl:w-7 border-b border-green-400/80 bg-transparent text-center font-mono font-bold text-white placeholder:text-zinc-200 outline-none transition focus:border-green-300"
                   />
-                  <span className="absolute top-full font-mono text-[8px] @[390px]:text-[9px] font-bold uppercase tracking-wider text-green-300 mt-0.5">Equip.</span>
+                  <span className="absolute top-full font-mono text-[7.5px] @[390px]:text-[9px] font-bold uppercase tracking-wider text-green-300 mt-0.5">Equip.</span>
                 </div>
                 <span className="font-bold text-white">+</span>
                 <div className="relative flex flex-col items-center">
@@ -1104,9 +1104,9 @@ const DefesaPanel = React.memo(function DefesaPanel() {
                       const bonusVamp = defOutrosBonusVampiro || 0;
                       setDefOutros(Math.max(0, valDigitado - defOutrosBonusRegra - bonusRegra21 - bonusRegra25 - bonusTrilha5 - bonusDefesa34 - bonusVamp - totalDefesaProtecoes - (bonusVestimentas?.defesa || 0) - (bonusMaldicoes?.defesa || 0)));
                     }}
-                    className="phosphor-focus w-5 @[390px]:w-7 border-b border-green-400/80 bg-transparent text-center font-mono font-bold text-white placeholder:text-zinc-200 outline-none transition focus:border-green-300"
+                    className="phosphor-focus w-4.5 @[390px]:w-7 border-b border-green-400/80 bg-transparent text-center font-mono font-bold text-white placeholder:text-zinc-200 outline-none transition focus:border-green-300"
                   />
-                  <span className="absolute top-full font-mono text-[8px] @[390px]:text-[9px] font-bold uppercase tracking-wider text-green-300 mt-0.5">Outros</span>
+                  <span className="absolute top-full font-mono text-[7.5px] @[390px]:text-[9px] font-bold uppercase tracking-wider text-green-300 mt-0.5">Outros</span>
                 </div>
               </div>
             </div>
@@ -1115,10 +1115,10 @@ const DefesaPanel = React.memo(function DefesaPanel() {
       </div>
 
       {/* BLOQUEIO E ESQUIVA — BEM PRÓXIMOS ENTRE SI (VIBE PERSONA) */}
-      <div className="flex shrink-0 items-end gap-1.5 @[390px]:gap-2">
+      <div className="flex shrink-0 items-end gap-1 @[390px]:gap-2">
         {/* BLOQUEIO — OCTÓGONO */}
         <div className="flex flex-col items-center group">
-          <div className="relative flex h-[54px] w-[54px] @[390px]:h-[62px] @[390px]:w-[62px] items-center justify-center transition-transform duration-150 group-hover:-translate-x-[1px] group-hover:-translate-y-[1px]">
+          <div className="relative flex h-[50px] w-[50px] @[390px]:h-[62px] @[390px]:w-[62px] items-center justify-center transition-transform duration-150 group-hover:-translate-x-[1px] group-hover:-translate-y-[1px]">
             <svg
               viewBox="0 0 52 52"
               className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
@@ -1159,7 +1159,7 @@ const DefesaPanel = React.memo(function DefesaPanel() {
 
         {/* ESQUIVA — PARALELOGRAMO */}
         <div className="flex flex-col items-center group">
-          <div className="relative flex h-[54px] w-[58px] @[390px]:h-[62px] @[390px]:w-[68px] items-center justify-center transition-transform duration-150 group-hover:-translate-x-[1px] group-hover:-translate-y-[1px]">
+          <div className="relative flex h-[50px] w-[54px] @[390px]:h-[62px] @[390px]:w-[68px] items-center justify-center transition-transform duration-150 group-hover:-translate-x-[1px] group-hover:-translate-y-[1px]">
             <svg
               viewBox="0 0 58 52"
               preserveAspectRatio="none"

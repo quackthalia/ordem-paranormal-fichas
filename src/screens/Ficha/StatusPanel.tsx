@@ -986,7 +986,7 @@ function BarraStatus({
             <div
               className={`chamfer-bar-outer relative z-10 p-[2.5px] transition-colors duration-300 ease-out w-full ${isMachucado ? 'bg-red-400' : 'bg-white'}`}
             >
-            <div className="chamfer-bar-inner relative flex items-center justify-between overflow-hidden bg-[#070c08] p-2.5">
+            <div className="chamfer-bar-inner relative flex items-center justify-between overflow-hidden bg-[#070c08] p-2 @[390px]:p-2.5">
               {/* Preenchimento sólido proporcional */}
               <div
                 className={`pointer-events-none absolute inset-y-0 left-0 transition-all duration-300 ease-out ${tema.preenchimento}`}
@@ -1032,16 +1032,16 @@ function BarraStatus({
                   onKeyDown={bloquearLetras}
                   value={valorAtual}
                   onChange={(e) => setValorAtual(Math.max(0, Math.min(valorMax, Number(e.target.value))))}
-                  className="phosphor-focus w-9 bg-transparent text-center text-lg font-bold text-white outline-none"
+                  className="phosphor-focus w-8 @[390px]:w-9 bg-transparent text-center text-base @[390px]:text-lg font-bold text-white outline-none"
                   title={`Editar ${titulo} Atual`}
                 />
-                <span className="text-lg text-white/90">/</span>
+                <span className="text-base @[390px]:text-lg text-white/90">/</span>
                 <input
                   type="number"
                   onKeyDown={bloquearLetras}
                   value={valorMax}
                   onChange={(e) => setValorMax(Math.max(1, Number(e.target.value)))}
-                  className="phosphor-focus w-11 bg-transparent text-center text-lg font-bold text-white outline-none"
+                  className="phosphor-focus w-9 @[390px]:w-11 bg-transparent text-center text-base @[390px]:text-lg font-bold text-white outline-none"
                   title={`Editar ${titulo} Máxima`}
                 />
               </div>

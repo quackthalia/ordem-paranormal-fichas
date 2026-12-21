@@ -225,12 +225,12 @@ const ProfissaoRow = React.memo(({ prof, idx, editingProfIndex, setEditingProfIn
 
   return (
     <tr
-      className={`border-b border-green-950/45 bg-green-950/[0.12] transition-opacity duration-200 ${
+      className={`border-b border-zinc-900/80 bg-black/45 transition-opacity duration-200 ${
         mounted && !closing ? 'opacity-100' : 'opacity-0'
       }`}
     >
-      {/* Coluna 1 (gutter d20): botão remover ou marcador + filete verde */}
-      <td className="py-1.5 2xl:py-2 whitespace-nowrap border-l-2 border-green-500/60">
+      {/* Coluna 1 (gutter d20): botão remover ou marcador */}
+      <td className="py-1.5 2xl:py-2 whitespace-nowrap">
         <div className="flex items-center justify-end gap-1.5 2xl:gap-2 pr-0.5 2xl:pr-1">
           {!isTrilhaProf ? (
             <button
@@ -820,8 +820,8 @@ export const PericiasTable: React.FC = React.memo(() => {
                           }}
                         />
                       ))}
-                      <tr key="profissao-add" className="border-b border-green-950/65 bg-green-950/[0.12]">
-                        <td className="py-1.5 border-l-2 border-green-500/60" />
+                      <tr key="profissao-add" className="border-b border-green-950/65 bg-black/45">
+                        <td className="py-1.5" />
                         <td colSpan={5} className="pl-1.5 2xl:pl-2 pr-2 py-1.5">
                           <button
                             type="button"

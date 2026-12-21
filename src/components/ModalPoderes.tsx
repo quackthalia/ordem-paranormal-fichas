@@ -135,7 +135,27 @@ const PoderCard = React.memo(function PoderCard({
   const periciasDisponiveis = contextoPrereq ? Object.entries(contextoPrereq.nomesPericias).map(([id, nome]) => ({ id: Number(id), nome })).sort((a,b) => a.nome.localeCompare(b.nome)) : [];
 
   return (
-    <div onClick={onToggle} className={`iris-hud-card semi-card p-3.5 group flex flex-col overflow-hidden ${estaExpandido ? 'is-expanded min-h-[170px] max-h-[3000px]' : 'min-h-[170px] max-h-[170px]'} cursor-pointer`}>
+    <div
+      onClick={onToggle}
+      className={`group relative flex flex-col cursor-pointer transition-all duration-200 ${estaExpandido ? 'min-h-[168px]' : 'min-h-[168px]'}`}
+    >
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-0 combat-card-outer p-[1px] transition-colors duration-200 ${
+          estaExpandido
+            ? 'bg-green-500/90'
+            : 'bg-green-900/75 group-hover:bg-green-500/75'
+        }`}
+      >
+        <div
+          className={`h-full w-full combat-card-inner border-l-[3px] border-l-green-500/85 transition-colors duration-200 ${
+            estaExpandido
+              ? 'bg-[#0c120e]'
+              : 'bg-[#090c0a] group-hover:bg-[#0c120e]'
+          }`}
+        />
+      </div>
+      <div className={`relative z-10 flex flex-1 flex-col p-3.5 pl-4 overflow-hidden ${estaExpandido ? 'max-h-[3000px]' : 'max-h-[168px]'}`}>
       <div
         className="flex items-start justify-between gap-3 mb-2"
       >
@@ -320,12 +340,13 @@ const PoderCard = React.memo(function PoderCard({
                   onEscolher(); 
                 }
               }}
-              className={`px-3 py-1 font-bold text-[10px] uppercase tracking-wider transition-colors border ${bloqueado ? 'border-zinc-800 bg-zinc-900/60 text-zinc-600 cursor-not-allowed' : 'border-green-500 bg-green-950/60 text-green-300 hover:bg-green-500 hover:text-zinc-950 active:scale-95'}`}
+              className={`px-3.5 py-1 font-mono font-black text-[10px] uppercase tracking-wider transition-colors border ${bloqueado ? 'border-zinc-800 bg-zinc-900/60 text-zinc-600 cursor-not-allowed' : 'border-green-400 bg-green-500 text-zinc-950 hover:bg-green-400 active:scale-95 cursor-pointer'}`}
             >
               Escolher
             </button>
           )}
         </div>
+      </div>
       </div>
     </div>
   );
@@ -598,15 +619,10 @@ export const ModalPoderes: React.FC = () => {
         <div className="absolute inset-0 backdrop-blur-sm bg-black/75 transition-opacity" onClick={() => setNexPoderEditando(null)} />
         <motion.div 
           {...MODAL_PANEL_MOTION}
-          className="relative w-full max-w-4xl flex flex-col max-h-[90vh]" 
+          className="relative w-full max-w-4xl iris-frame bg-[#080b09] shadow-2xl overflow-hidden flex flex-col max-h-[90vh]" 
           onClick={e => e.stopPropagation()}
         >
-          <div
-            aria-hidden="true"
-            className="iris-retro-plate pointer-events-none absolute inset-0 translate-x-[6px] translate-y-[6px]"
-          />
-          <div className="relative z-10 flex flex-col max-h-[90vh] overflow-hidden border-[2px] border-white bg-[#060b07]">
-          <div className="flex flex-shrink-0 items-center justify-between border-b border-green-900/70 bg-[#080e0a] px-6 py-4">
+          <div className="flex flex-shrink-0 items-center justify-between border-b border-green-900/70 bg-[#0a0f0c] px-6 py-4">
             <div className="flex items-end">
               <div className="relative shrink-0">
                 <div
@@ -709,7 +725,6 @@ export const ModalPoderes: React.FC = () => {
               Aplicar
             </button>
           </div>
-          </div>
         </motion.div>
       </motion.div>
     );
@@ -723,15 +738,10 @@ export const ModalPoderes: React.FC = () => {
     >
       <motion.div
         {...MODAL_PANEL_MOTION}
-        className="relative w-full max-w-4xl flex flex-col h-[90vh]"
+        className="w-full max-w-4xl iris-frame bg-[#080b09] shadow-2xl overflow-hidden flex flex-col h-[90vh]"
         onClick={(e) => e.stopPropagation()}
       >
-        <div
-          aria-hidden="true"
-          className="iris-retro-plate pointer-events-none absolute inset-0 translate-x-[6px] translate-y-[6px]"
-        />
-        <div className="relative z-10 flex flex-col h-full overflow-hidden border-[2px] border-white bg-[#060b07]">
-        <div className="flex flex-col border-b border-green-900/70 p-5 pb-4 bg-[#080e0a]">
+        <div className="flex flex-col border-b border-green-900/70 p-5 pb-4 bg-[#0a0f0c]">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-end min-w-0">
               <div className="relative shrink-0 max-w-full">
@@ -999,7 +1009,6 @@ export const ModalPoderes: React.FC = () => {
               Nenhum poder encontrado.
             </div>
           )}
-        </div>
         </div>
       </motion.div>
 

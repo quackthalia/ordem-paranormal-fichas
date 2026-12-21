@@ -295,17 +295,12 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
     >
       <motion.div
         {...MODAL_PANEL_MOTION}
-        className="relative w-full max-w-4xl flex flex-col h-[90vh]"
+        className="w-full max-w-4xl iris-frame bg-[#080b09] shadow-2xl overflow-hidden flex flex-col h-[90vh]"
         onClick={e => e.stopPropagation()}
       >
-        <div
-          aria-hidden="true"
-          className="iris-retro-plate pointer-events-none absolute inset-0 translate-x-[6px] translate-y-[6px]"
-        />
-        <div className="relative z-10 flex flex-col h-full overflow-hidden border-[2px] border-white bg-[#060b07]">
         
         {/* Header */}
-        <div className="flex flex-col border-b border-green-900/70 p-5 pb-4 bg-[#080e0a]">
+        <div className="flex flex-col border-b border-green-900/70 p-5 pb-4 bg-[#0a0f0c]">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-end">
               <div className="relative shrink-0">
@@ -487,15 +482,38 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
             const codigo = trilha.Codigo_Trilha;
             const estaExpandido = poderesExpandidos.includes(codigo);
             return (
-              <div key={codigo} className={`iris-hud-card p-3.5 group flex flex-col ${estaExpandido ? 'is-expanded' : ''}`}>
+              <div key={codigo} className="group relative flex flex-col">
+                <div
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute inset-0 combat-card-outer p-[1px] transition-colors duration-200 ${
+                    estaExpandido
+                      ? 'bg-green-500/90'
+                      : 'bg-green-900/75 group-hover:bg-green-500/75'
+                  }`}
+                >
+                  <div
+                    className={`h-full w-full combat-card-inner border-l-[3px] border-l-green-500/85 transition-colors duration-200 ${
+                      estaExpandido
+                        ? 'bg-[#0c120e]'
+                        : 'bg-[#090c0a] group-hover:bg-[#0c120e]'
+                    }`}
+                  />
+                </div>
+                <div className="relative z-10 flex flex-col p-3.5 pl-4">
                 <div
                   onClick={() => toggleExpandir(codigo)}
                   className="flex cursor-pointer items-center justify-between gap-3 transition"
                 >
                   <div className="flex flex-col items-start gap-1.5">
                     <span className="font-bold text-zinc-100 group-hover:text-green-400 transition">{trilha.Nome_Trilha}</span>
-                    <span className="status-tag-rough inline-flex items-center pl-2 pr-3 pt-[4px] pb-[2px] font-display text-[9px] font-bold uppercase tracking-wider leading-none text-zinc-950">
-                      {trilha.Classe_Trilha}
+                    <span className="relative inline-flex shrink-0">
+                      <span
+                        aria-hidden="true"
+                        className="status-tag-rough bg-green-600 pointer-events-none absolute inset-0 translate-x-[2px] translate-y-[2px]"
+                      />
+                      <span className="status-tag-rough relative z-10 inline-flex items-center bg-white pl-2 pr-3 pt-[4px] pb-[2px] font-display text-[9px] font-bold uppercase tracking-wider leading-none text-zinc-950">
+                        {trilha.Classe_Trilha}
+                      </span>
                     </span>
                   </div>
                   <div className="flex items-center gap-3">
@@ -522,7 +540,7 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
                         });
                         onClose();
                       }}
-                      className="ml-auto shrink-0 px-3 py-1 border border-green-500 bg-green-950/60 text-green-300 hover:bg-green-500 hover:text-zinc-950 font-bold text-[10px] uppercase tracking-wider transition-colors active:scale-95 cursor-pointer"
+                      className="ml-auto shrink-0 px-3.5 py-1 border border-green-400 bg-green-500 text-zinc-950 hover:bg-green-400 font-mono font-black text-[10px] uppercase tracking-wider transition-colors active:scale-95 cursor-pointer"
                     >
                       Escolher Trilha Completa
                     </button>
@@ -586,6 +604,7 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
                     )}
                   </div>
                 </Collapse>
+                </div>
               </div>
             );
           };
@@ -611,7 +630,24 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
             }
 
             return (
-              <div key={codigo} onClick={() => toggleExpandir(codigo as number)} className={`iris-hud-card semi-card p-3.5 group flex flex-col overflow-hidden ${estaExpandido ? 'is-expanded min-h-[170px] max-h-[3000px]' : 'min-h-[170px] max-h-[170px]'} cursor-pointer`}>
+              <div key={codigo} onClick={() => toggleExpandir(codigo as number)} className="group relative flex flex-col cursor-pointer min-h-[168px]">
+                <div
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute inset-0 combat-card-outer p-[1px] transition-colors duration-200 ${
+                    estaExpandido
+                      ? 'bg-green-500/90'
+                      : 'bg-green-900/75 group-hover:bg-green-500/75'
+                  }`}
+                >
+                  <div
+                    className={`h-full w-full combat-card-inner border-l-[3px] border-l-green-500/85 transition-colors duration-200 ${
+                      estaExpandido
+                        ? 'bg-[#0c120e]'
+                        : 'bg-[#090c0a] group-hover:bg-[#0c120e]'
+                    }`}
+                  />
+                </div>
+                <div className={`relative z-10 flex flex-1 flex-col p-3.5 pl-4 overflow-hidden ${estaExpandido ? 'max-h-[3000px]' : 'max-h-[168px]'}`}>
                 <div
                   className="flex items-start justify-between gap-3 mb-2"
                 >
@@ -636,8 +672,14 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
                       </span>
                     )}
                     {!ehParanormal && 'Classe' in poder && poder.Classe && (
-                      <span className="status-tag-rough inline-flex items-center pl-2 pr-3 pt-[4px] pb-[2px] font-display text-[9px] font-bold uppercase tracking-wider leading-none text-zinc-950">
-                        {poder.Classe}
+                      <span className="relative inline-flex shrink-0">
+                        <span
+                          aria-hidden="true"
+                          className="status-tag-rough bg-green-600 pointer-events-none absolute inset-0 translate-x-[2px] translate-y-[2px]"
+                        />
+                        <span className="status-tag-rough relative z-10 inline-flex items-center bg-white pl-2 pr-3 pt-[4px] pb-[2px] font-display text-[9px] font-bold uppercase tracking-wider leading-none text-zinc-950">
+                          {poder.Classe}
+                        </span>
                       </span>
                     )}
                   </div>
@@ -813,12 +855,13 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
                             onClose();
                           }
                         }}
-                        className="ml-auto shrink-0 px-3 py-1 border border-green-500 bg-green-950/60 text-green-300 hover:bg-green-500 hover:text-zinc-950 font-bold text-[10px] uppercase tracking-wider transition-colors active:scale-95 cursor-pointer"
+                        className="ml-auto shrink-0 px-3.5 py-1 border border-green-400 bg-green-500 text-zinc-950 hover:bg-green-400 font-mono font-black text-[10px] uppercase tracking-wider transition-colors active:scale-95 cursor-pointer"
                       >
                         Escolher
                       </button>
                     )}
                   </div>
+                </div>
                 </div>
               </div>
             );
@@ -852,7 +895,6 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
               Nenhuma trilha encontrada nesta categoria.
             </div>
           )}
-        </div>
         </div>
       </motion.div>
 

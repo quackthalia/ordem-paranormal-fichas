@@ -671,7 +671,7 @@ export const PericiasTable: React.FC = React.memo(() => {
 
               return (
                 <React.Fragment key={nome}>
-                <tr className={`group/row border-b border-green-950/60 transition-colors hover:bg-green-500/[0.08] ${isPericiaBloqueada ? 'opacity-60 bg-red-950/15 hover:bg-red-950/20' : ''}`}>
+                <tr className={`group/row border-b border-green-950/60 transition-colors ${isPericiaBloqueada ? 'opacity-60 bg-red-950/15 hover:bg-red-950/20 hover:border-b-red-500/70' : 'hover:bg-green-500/[0.08] hover:border-b-green-400'}`}>
                   <td className="py-2 2xl:py-2.5 whitespace-nowrap">
                     <div className="flex items-center justify-end gap-1.5 2xl:gap-2 pr-0.5 2xl:pr-1">
                       <D20HexBadge

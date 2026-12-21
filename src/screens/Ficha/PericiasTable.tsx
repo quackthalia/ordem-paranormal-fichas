@@ -217,130 +217,141 @@ const ProfissaoRow = React.memo(({ prof, idx, editingProfIndex, setEditingProfIn
       React.startTransition(() => {
         setProfissoes(prev => prev.filter((_, i) => i !== idx));
       });
-    }, 300);
+    }, 180);
   };
 
+  const isTrilhaProf = (prof as any).origem === 'trilha' || (prof as any).origem === 'trilha65';
+  const totalProf = prof.treino + (prof.outros || 0);
+
   return (
-    <div 
-      className={`transition-all duration-300 ease-in-out ${(mounted && !closing) ? 'max-h-[100px] opacity-100' : 'max-h-0 opacity-0 overflow-hidden'}`}
-      style={{ transitionProperty: 'max-height, opacity' }}
+    <tr
+      className={`border-b border-green-950/45 bg-green-950/[0.12] transition-opacity duration-200 ${
+        mounted && !closing ? 'opacity-100' : 'opacity-0'
+      }`}
     >
-        <div className="flex items-center gap-2 py-1.5 border-b border-zinc-800/60 last:border-b-0">
-          {(() => {
-            const isTrilhaProf = (prof as any).origem === 'trilha' || (prof as any).origem === 'trilha65';
-            return (
-              <div className="flex flex-1 items-center gap-1.5 min-w-0">
-                {!isTrilhaProf ? (
-                  <button
-                    type="button"
-                    onClick={handleRemove}
-                    title="Remover profissão"
-                    className="w-4 shrink-0 text-zinc-600 hover:text-red-400 transition text-sm leading-none cursor-pointer flex items-center justify-center"
-                  >
-                    ×
-                  </button>
-                ) : (
-                  <span className="w-4 shrink-0 text-zinc-600 text-[10px] leading-none flex items-center justify-center select-none" aria-hidden="true">
-                    •
-                  </span>
-                )}
-                {(editingProfIndex === idx || prof.nome === '') && !isTrilhaProf ? (
-                  <input
-                    autoFocus
-                    value={localNome}
-                    onChange={e => setLocalNome(e.target.value)}
-                    onKeyDown={e => {
-                      if (e.key === 'Enter') {
-                        e.preventDefault();
-                        commitNome();
-                      }
-                    }}
-                    onBlur={commitNome}
-                    placeholder="Nome da profissão..."
-                    className="flex-1 border-b border-zinc-600 bg-transparent px-1 py-0.5 text-xs 2xl:text-[13.5px] text-zinc-100 placeholder:text-zinc-500 outline-none focus:border-zinc-300 min-w-0"
-                  />
-                ) : (
-                  <span 
-                    className={`flex-1 px-1 py-0.5 text-xs 2xl:text-[13.5px] font-semibold text-zinc-100 truncate min-w-0 ${!isTrilhaProf ? 'cursor-pointer hover:text-white hover:underline' : ''}`}
-                    onClick={() => !isTrilhaProf && setEditingProfIndex(idx)}
-                  >
-                    {prof.nome}
-                  </span>
-                )}
-              </div>
-            );
-          })()}
-
-          <div className="flex items-center shrink-0">
-            <span className={`w-12 2xl:w-14 text-center font-mono tabular-nums font-bold text-xs 2xl:text-[13.5px] shrink-0 ${COR_TREINO[prof.treino] ?? 'text-white'}`}>
-              {prof.treino + (prof.outros || 0) > 0 ? `+${prof.treino + (prof.outros || 0)}` : prof.treino + (prof.outros || 0)}
+      {/* Coluna 1 (gutter d20): botão remover ou marcador + filete verde */}
+      <td className="py-1.5 2xl:py-2 whitespace-nowrap border-l-2 border-green-500/60">
+        <div className="flex items-center justify-end gap-1.5 2xl:gap-2 pr-0.5 2xl:pr-1">
+          {!isTrilhaProf ? (
+            <button
+              type="button"
+              onClick={handleRemove}
+              title="Remover profissão"
+              className="text-zinc-500 hover:text-red-400 transition text-sm leading-none cursor-pointer px-0.5"
+            >
+              ×
+            </button>
+          ) : (
+            <span className="text-green-500/50 font-mono text-[11px] leading-none select-none" aria-hidden="true">
+              └
             </span>
-
-            <div className="w-11 2xl:w-14 flex justify-center shrink-0">
-              <CustomSelect
-                value={String(prof.treino)}
-                onChange={val => {
-                  const novoValor = Number(val);
-                  if (idx === 0) {
-                    // A 1ª profissão é vinculada à linha principal de Profissão
-                    onMudarTreinoProfissaoBase?.(novoValor);
-                    return;
-                  }
-
-                  const isTrilhaProf = (prof as any).origem === 'trilha' || (prof as any).origem === 'trilha65';
-
-                  if (regrasAtivas) {
-                    if (isTrilhaProf && novoValor < 5) return;
-                    if (novoValor === 10 && nivel < 7) return;
-                    if (novoValor === 15 && nivel < 14) return;
-                    
-                    const currentTreino = prof.treino;
-                    let simTreinadas = totais.totalTreinadasUsadas;
-                    let simUpgrades = totais.totalUpgradesGastos;
-
-                    if (!isTrilhaProf) {
-                      if (currentTreino >= 5) simTreinadas -= 1;
-                      if (novoValor >= 5) simTreinadas += 1;
-                    }
-                    
-                    if (currentTreino === 10) simUpgrades -= 1;
-                    if (currentTreino === 15) simUpgrades -= 2;
-                    
-                    if (novoValor === 10) simUpgrades += 1;
-                    if (novoValor === 15) simUpgrades += 2;
-                    
-                    if (simTreinadas > limites.maxTreinadas) return;
-                    if (simUpgrades > limites.maxUpgrades) return;
-                  }
-                  setProfissoes(prev => prev.map((p, i) => i === idx ? { ...p, treino: novoValor } : p));
-                }}
-                options={[{value:'0',label:'0'},{value:'5',label:'5'},{value:'10',label:'10'},{value:'15',label:'15'}]}
-                wrapperClassName="w-8 2xl:w-10"
-                minDropdownWidth={56}
-                unstyled={true}
-                className={`cursor-pointer border-b bg-transparent text-center font-mono tabular-nums font-bold outline-none !px-0 py-0.5 text-xs 2xl:text-[13.5px] ${COR_TREINO[prof.treino] ?? 'text-zinc-400'} ${BORDA_TREINO[prof.treino] ?? 'border-zinc-600'}`}
-                hideIcon={true}
-              />
-            </div>
-
-            <div className="w-10 2xl:w-12 flex justify-center shrink-0">
-              <input
-                type="number"
-                value={localOutros}
-                placeholder="0"
-                onChange={e => setLocalOutros(e.target.value)}
-                onBlur={e => commitOutros(e.target.value)}
-                onKeyDown={e => {
-                  if (e.key === 'Enter') {
-                    commitOutros((e.target as HTMLInputElement).value);
-                  }
-                }}
-                className={`w-7 2xl:w-9 border-b bg-transparent text-center font-mono tabular-nums font-bold outline-none py-0.5 text-xs 2xl:text-[13.5px] ${COR_TREINO[prof.treino] ?? 'text-zinc-400'} ${BORDA_TREINO[prof.treino] ?? 'border-zinc-600'}`}
-              />
-            </div>
-          </div>
+          )}
+          <span aria-hidden="true" className="h-2.5 w-px bg-green-500/35 shrink-0" />
         </div>
-    </div>
+      </td>
+
+      {/* Coluna 2 (Perícia): nome da profissão perfeitamente alinhado com as outras perícias */}
+      <td className="pl-1.5 2xl:pl-2 pr-2 2xl:pr-3 py-1.5 2xl:py-2 whitespace-nowrap">
+        {(editingProfIndex === idx || prof.nome === '') && !isTrilhaProf ? (
+          <input
+            autoFocus
+            value={localNome}
+            onChange={e => setLocalNome(e.target.value)}
+            onKeyDown={e => {
+              if (e.key === 'Enter') {
+                e.preventDefault();
+                commitNome();
+              }
+            }}
+            onBlur={commitNome}
+            placeholder="Nome da profissão..."
+            className="w-full border-b border-green-500/70 bg-transparent px-0.5 py-0 text-xs 2xl:text-[13.5px] font-semibold text-zinc-100 placeholder:text-zinc-500 outline-none focus:border-green-400 min-w-0"
+          />
+        ) : (
+          <span
+            className={`block text-xs 2xl:text-[13.5px] font-semibold truncate ${COR_TREINO[prof.treino] ?? 'text-white'} ${
+              !isTrilhaProf ? 'cursor-pointer hover:underline' : ''
+            }`}
+            onClick={() => !isTrilhaProf && setEditingProfIndex(idx)}
+          >
+            {prof.nome}
+          </span>
+        )}
+      </td>
+
+      {/* Coluna 3 (Dados): vazia para manter alinhamento exato das colunas à direita */}
+      <td className="px-1 2xl:px-2 py-1.5 2xl:py-2 text-center" />
+
+      {/* Coluna 4 (Bônus) */}
+      <td className={`px-1 2xl:px-2 py-1.5 2xl:py-2 text-center font-mono tabular-nums font-bold text-xs 2xl:text-[13.5px] whitespace-nowrap ${COR_TREINO[prof.treino] ?? 'text-white'}`}>
+        {totalProf > 0 ? `+${totalProf}` : totalProf}
+      </td>
+
+      {/* Coluna 5 (Treino) */}
+      <td className="px-1 2xl:px-2 py-1.5 2xl:py-2 text-center">
+        <div className="flex justify-center">
+          <CustomSelect
+            value={String(prof.treino)}
+            onChange={val => {
+              const novoValor = Number(val);
+              if (idx === 0) {
+                // A 1ª profissão é vinculada à linha principal de Profissão
+                onMudarTreinoProfissaoBase?.(novoValor);
+                return;
+              }
+
+              if (regrasAtivas) {
+                if (isTrilhaProf && novoValor < 5) return;
+                if (novoValor === 10 && nivel < 7) return;
+                if (novoValor === 15 && nivel < 14) return;
+
+                const currentTreino = prof.treino;
+                let simTreinadas = totais.totalTreinadasUsadas;
+                let simUpgrades = totais.totalUpgradesGastos;
+
+                if (!isTrilhaProf) {
+                  if (currentTreino >= 5) simTreinadas -= 1;
+                  if (novoValor >= 5) simTreinadas += 1;
+                }
+
+                if (currentTreino === 10) simUpgrades -= 1;
+                if (currentTreino === 15) simUpgrades -= 2;
+
+                if (novoValor === 10) simUpgrades += 1;
+                if (novoValor === 15) simUpgrades += 2;
+
+                if (simTreinadas > limites.maxTreinadas) return;
+                if (simUpgrades > limites.maxUpgrades) return;
+              }
+              setProfissoes(prev => prev.map((p, i) => i === idx ? { ...p, treino: novoValor } : p));
+            }}
+            options={[{ value: '0', label: '0' }, { value: '5', label: '5' }, { value: '10', label: '10' }, { value: '15', label: '15' }]}
+            wrapperClassName="w-8 2xl:w-10"
+            minDropdownWidth={56}
+            unstyled={true}
+            className={`cursor-pointer border-b bg-transparent text-center font-mono tabular-nums font-bold outline-none !px-0 py-0.5 text-xs 2xl:text-[13.5px] ${COR_TREINO[prof.treino] ?? 'text-zinc-400'} ${BORDA_TREINO[prof.treino] ?? 'border-zinc-600'}`}
+            hideIcon={true}
+          />
+        </div>
+      </td>
+
+      {/* Coluna 6 (Outros) */}
+      <td className="px-1 2xl:px-2 py-1.5 2xl:py-2 text-center">
+        <input
+          type="number"
+          value={localOutros}
+          placeholder="0"
+          onChange={e => setLocalOutros(e.target.value)}
+          onBlur={e => commitOutros(e.target.value)}
+          onKeyDown={e => {
+            if (e.key === 'Enter') {
+              commitOutros((e.target as HTMLInputElement).value);
+            }
+          }}
+          className={`phosphor-focus w-7 2xl:w-9 border-b bg-transparent text-center font-mono tabular-nums font-bold outline-none text-xs 2xl:text-[13.5px] ${COR_TREINO[prof.treino] ?? 'text-zinc-400'} ${BORDA_TREINO[prof.treino] ?? 'border-zinc-600'}`}
+        />
+      </td>
+    </tr>
   );
 });
 
@@ -790,65 +801,50 @@ export const PericiasTable: React.FC = React.memo(() => {
                     />
                   </td>
                 </tr>
-                                    {nome === 'Profissão' && dadosPericia.treino >= 5 && (
-                    <tr key="profissao-sub">
-                      <td colSpan={6} className="p-0 border-0">
-                        <div 
-                          className={`grid transition-all duration-300 ease-in-out ${profissaoExpandida ? 'grid-rows-[1fr] opacity-100 border-b border-zinc-800/70' : 'grid-rows-[0fr] opacity-0'}`}
-                          onTransitionEnd={(e) => {
-                            if (e.propertyName === 'grid-template-rows') {
-                              const el = document.getElementById('profissao-panel');
-                              if (el && profissaoExpandida) {
-                                el.style.overflow = 'visible';
-                              }
-                            }
+                  {nome === 'Profissão' && dadosPericia.treino >= 5 && profissaoExpandida && (
+                    <>
+                      {profissoes.map((prof, idx) => (
+                        <ProfissaoRow
+                          key={(prof as any).id || idx}
+                          prof={prof}
+                          idx={idx}
+                          editingProfIndex={editingProfIndex}
+                          setEditingProfIndex={setEditingProfIndex}
+                          setProfissoes={setProfissoes}
+                          regrasAtivas={regrasAtivas}
+                          limites={limites}
+                          totais={totais}
+                          nivel={nivel}
+                          onMudarTreinoProfissaoBase={(novoTreino) => {
+                            handleMudarPericia('Profissão', 'treino', novoTreino);
                           }}
-                        >
-                          <div id="profissao-panel" className="min-h-0" style={{ overflow: 'hidden' }}>
-                            <div className="pl-3 pr-1 2xl:pr-2 py-2 bg-[#070a08]/90 border-l-2 border-zinc-700/80 flex flex-col">
-                              
-                              {profissoes.map((prof, idx) => (
-                                <ProfissaoRow 
-                                  key={(prof as any).id || idx}
-                                  prof={prof}
-                                  idx={idx}
-                                  editingProfIndex={editingProfIndex}
-                                  setEditingProfIndex={setEditingProfIndex}
-                                  setProfissoes={setProfissoes}
-                                  regrasAtivas={regrasAtivas}
-                                  limites={limites}
-                                  totais={totais}
-                                  nivel={nivel}
-                                  onMudarTreinoProfissaoBase={(novoTreino) => {
-                                    handleMudarPericia('Profissão', 'treino', novoTreino);
-                                  }}
-                                />
-                              ))}
-
-                              <button
-                                type="button"
-                                onClick={() => {
-                                  // Se profissoes estiver vazio, a própria linha 'Profissão' já estava consumindo 1 ponto de treinada,
-                                  // então transformar/adicionar a primeira profissão não gasta um ponto a mais!
-                                  const pontosDisponiveis = limites.maxTreinadas - totais.totalTreinadasUsadas;
-                                  if (regrasAtivas && profissoes.length > 0 && pontosDisponiveis <= 0) {
-                                    return; // Não deixa criar se já não tiver pontos extras
-                                  }
-                                  React.startTransition(() => {
-                                    setProfissoes(prev => [...prev, { id: Math.random().toString(36).substr(2, 9), nome: '', treino: 5, outros: 0 }]);
-                                  });
-                                  setEditingProfIndex(profissoes.length);
-                                }}
-                                className="self-start pl-1 font-mono text-[10.5px] uppercase tracking-wider text-zinc-400 hover:text-zinc-100 transition flex items-center gap-1.5 mt-1.5 cursor-pointer"
-                              >
-                                <svg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='3'><line x1='12' y1='5' x2='12' y2='19'/><line x1='5' y1='12' x2='19' y2='12'/></svg>
-                                Adicionar Profissão
-                              </button>
-                            </div>
-                          </div>
-                        </div>
-                      </td>
-                    </tr>
+                        />
+                      ))}
+                      <tr key="profissao-add" className="border-b border-green-950/65 bg-green-950/[0.12]">
+                        <td className="py-1.5 border-l-2 border-green-500/60" />
+                        <td colSpan={5} className="pl-1.5 2xl:pl-2 pr-2 py-1.5">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              // Se profissoes estiver vazio, a própria linha 'Profissão' já estava consumindo 1 ponto de treinada,
+                              // então transformar/adicionar a primeira profissão não gasta um ponto a mais!
+                              const pontosDisponiveis = limites.maxTreinadas - totais.totalTreinadasUsadas;
+                              if (regrasAtivas && profissoes.length > 0 && pontosDisponiveis <= 0) {
+                                return; // Não deixa criar se já não tiver pontos extras
+                              }
+                              React.startTransition(() => {
+                                setProfissoes(prev => [...prev, { id: Math.random().toString(36).substr(2, 9), nome: '', treino: 5, outros: 0 }]);
+                              });
+                              setEditingProfIndex(profissoes.length);
+                            }}
+                            className="font-mono text-[10.5px] uppercase tracking-wider text-green-400 hover:text-green-300 transition inline-flex items-center gap-1.5 cursor-pointer"
+                          >
+                            <svg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='3'><line x1='12' y1='5' x2='12' y2='19'/><line x1='5' y1='12' x2='19' y2='12'/></svg>
+                            Adicionar Profissão
+                          </button>
+                        </td>
+                      </tr>
+                    </>
                   )}
                 </React.Fragment>
               );

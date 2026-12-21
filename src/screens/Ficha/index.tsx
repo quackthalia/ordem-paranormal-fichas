@@ -986,7 +986,7 @@ const AtributosFicha = React.memo(function AtributosFicha() {
 // COMPONENTE INTERNO: DEFESA
 // ============================================================
 const DefesaPanel = React.memo(function DefesaPanel() {
-  const { defesaTotal, defEquip, setDefEquip, defOutros, setDefOutros, defOutrosBonusVampiro, bloquearLetras, periciasHook, origensHook, poderesHook, atributosFinais, regrasAutomaticasAtivas, protecoesHook, totalDefesaProtecoes, bonusVestimentas, bonusMaldicoes, trilhasHook, status, regras, nivel, nex, bonusDefesaTrilha34, defOutrosBonusRegra72, defOutrosBonusRegra107 } = useRPG();
+  const { defesaTotal, defEquip, setDefEquip, defOutros, setDefOutros, defOutrosBonusVampiro, bloquearLetras, periciasHook, origensHook, poderesHook, atributosFinais, regrasAutomaticasAtivas, protecoesHook, totalDefesaProtecoes, bonusVestimentas, bonusMaldicoes, trilhasHook, status, regras, nivel, nex, bonusDefesaTrilha34, defOutrosBonusRegra72, defOutrosBonusRegra107, deslocQ, setDeslocQ, setDeslocM, bonusDeslocTotal, deslocamentoTotalM, sobrecarregado } = useRPG();
 
   const [bloqueio, setBloqueio] = React.useState(0);
   const [esquiva, setEsquiva] = React.useState(0);
@@ -1226,6 +1226,91 @@ const DefesaPanel = React.memo(function DefesaPanel() {
           </div>
         </div>
       </div>
+      </div>
+
+      {/* DESLOCAMENTO — AGRUPADO COM DEFESA / BLOQUEIO / ESQUIVA */}
+      <div className="mt-5 flex items-center justify-center">
+        <div
+          title={sobrecarregado ? 'Sobrecarregado: –3m de deslocamento' : undefined}
+          className="group flex flex-col items-start"
+        >
+          <div className="relative z-0 flex w-full items-end justify-center pl-2.5">
+            <div className={`status-tab-rough-1 -mb-[5px] pl-4 pr-5 pt-1 pb-[5px] select-none flex items-center justify-center ${sobrecarregado ? 'bg-red-500' : 'bg-white'}`}>
+              <span className={`block translate-y-[1px] font-display text-[11px] font-bold uppercase tracking-wider leading-tight ${sobrecarregado ? 'text-white' : 'text-zinc-950'}`}>
+                Deslocamento
+              </span>
+            </div>
+          </div>
+          <div className="relative z-10 flex items-center">
+            <svg
+              viewBox="0 0 26 44"
+              className={`-mr-2 h-[44px] w-[26px] shrink-0 transition-all duration-200 ${
+                sobrecarregado
+                  ? 'opacity-40 text-red-500'
+                  : 'text-green-600 group-hover:text-green-500 group-hover:-translate-x-1'
+              }`}
+              fill="none"
+            >
+              <polyline
+                points="2,6 11,22 2,38"
+                stroke="currentColor"
+                strokeOpacity="0.45"
+                strokeWidth="2.2"
+                strokeLinecap="square"
+                strokeLinejoin="miter"
+              />
+              <polyline
+                points="10,3 21,22 10,41"
+                stroke="currentColor"
+                strokeWidth="2.6"
+                strokeLinecap="square"
+                strokeLinejoin="miter"
+              />
+            </svg>
+            <div className="relative transition-transform duration-150 group-hover:-translate-x-[1px] group-hover:-translate-y-[1px]">
+              <div
+                aria-hidden="true"
+                className={`speed-arrow-outer pointer-events-none absolute inset-0 translate-x-[4px] translate-y-[4px] ${
+                  sobrecarregado ? 'bg-red-600' : 'iris-retro-plate'
+                }`}
+              />
+              <div className={`speed-arrow-outer relative z-10 py-[2px] pl-[2.5px] pr-[2.5px] transition-colors ${sobrecarregado ? 'bg-red-500' : 'bg-white'}`}>
+                <div className="speed-arrow-inner flex h-[41px] items-center justify-center bg-[#060b07] pl-5 pr-6 font-mono font-black">
+                  <div className="inline-flex items-baseline">
+                    <input
+                      type="number"
+                      value={deslocamentoTotalM}
+                      onChange={(e) => {
+                        const totalM = Number(e.target.value);
+                        const m = totalM - bonusDeslocTotal;
+                        setDeslocM(m);
+                        setDeslocQ(Math.floor(m / 1.5));
+                      }}
+                      className={`w-7 bg-transparent text-right text-lg font-black leading-none outline-none transition-colors ${sobrecarregado ? 'text-red-400 focus:text-red-300' : 'text-white phosphor-focus'}`}
+                    />
+                    <span className={`ml-0.5 text-xs font-bold leading-none ${sobrecarregado ? 'text-red-400/75' : 'text-green-400/85'}`}>m</span>
+                  </div>
+                  <span className="mx-2 h-4 w-[1.5px] rotate-[18deg] bg-green-900/80" aria-hidden="true" />
+                  <div className="inline-flex items-baseline">
+                    <input
+                      type="number"
+                      value={Math.max(0, deslocQ + Math.floor(bonusDeslocTotal / 1.5))}
+                      onChange={(e) => {
+                        const bonusDeslocQ = Math.floor(bonusDeslocTotal / 1.5);
+                        const totalQ = Number(e.target.value);
+                        const q = totalQ - bonusDeslocQ;
+                        setDeslocQ(q);
+                        setDeslocM(q * 1.5);
+                      }}
+                      className={`w-6 bg-transparent text-right text-lg font-black leading-none outline-none transition-colors ${sobrecarregado ? 'text-red-400 focus:text-red-300' : 'text-white phosphor-focus'}`}
+                    />
+                    <span className={`ml-0.5 text-xs font-bold leading-none ${sobrecarregado ? 'text-red-400/75' : 'text-green-400/85'}`}>q</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );

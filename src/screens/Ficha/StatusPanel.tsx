@@ -72,8 +72,6 @@ export const StatusPanel: React.FC = React.memo(() => {
     nex,
     setNex,
     bloquearLetras,
-    deslocM, setDeslocM,
-    deslocQ, setDeslocQ,
     regras,
     afinidadeEscolhida, setAfinidadeEscolhida,
     afinidadeAtiva,
@@ -85,9 +83,6 @@ export const StatusPanel: React.FC = React.memo(() => {
     bonusMaldicoes,
     ppMax,
     ppTurno,
-    bonusDeslocTotal,
-    deslocamentoTotalM,
-    sobrecarregado,
     poderesExtras,
     setPoderesExtras,
     necrosarForCount,
@@ -157,11 +152,11 @@ export const StatusPanel: React.FC = React.memo(() => {
 
   return (
     <div>
-      {/* LINHA: PE/TURNO + PP/TURNO + AFINIDADE (CENTRALIZADA) + DESLOCAMENTO */}
+      {/* LINHA: PE/TURNO + PP/TURNO + AFINIDADE (CENTRALIZADA) */}
       <div className={`relative z-30 mb-5 pb-5 ${
         afinidadeAtiva && afinidadeEscolhida && ppMax === 0
           ? 'grid grid-cols-[1fr_auto_1fr] items-end gap-2'
-          : 'flex flex-wrap items-end justify-between gap-3'
+          : 'flex flex-wrap items-end justify-start gap-5'
       }`}>
         {/* Separador com degradê verde I.R.I.S. */}
         <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-green-500/75 via-green-800/40 to-transparent" />
@@ -324,92 +319,6 @@ export const StatusPanel: React.FC = React.memo(() => {
             </div>
           );
         })()}
-
-        {/* DESLOCAMENTO — SETA DE VELOCIDADE COM TAG EMBAIXO */}
-        <div
-          title={sobrecarregado ? 'Sobrecarregado: –3m de deslocamento' : undefined}
-          className="group justify-self-end flex flex-col items-center"
-        >
-          <div className="relative z-10 flex items-center">
-            {/* Rastro duplo de chevrons de velocidade à esquerda */}
-            <svg
-              viewBox="0 0 26 44"
-              className={`-mr-2 h-[44px] w-[26px] shrink-0 transition-all duration-200 ${
-                sobrecarregado
-                  ? 'opacity-40 text-red-500'
-                  : 'text-green-600 group-hover:text-green-500 group-hover:-translate-x-1'
-              }`}
-              fill="none"
-            >
-              <polyline
-                points="2,6 11,22 2,38"
-                stroke="currentColor"
-                strokeOpacity="0.45"
-                strokeWidth="2.2"
-                strokeLinecap="square"
-                strokeLinejoin="miter"
-              />
-              <polyline
-                points="10,3 21,22 10,41"
-                stroke="currentColor"
-                strokeWidth="2.6"
-                strokeLinecap="square"
-                strokeLinejoin="miter"
-              />
-            </svg>
-            <div className="relative transition-transform duration-150 group-hover:-translate-x-[1px] group-hover:-translate-y-[1px]">
-              {/* Placa de sombra sólida verde com scanlines CRT atrás da seta */}
-              <div
-                aria-hidden="true"
-                className={`speed-arrow-outer pointer-events-none absolute inset-0 translate-x-[4px] translate-y-[4px] ${
-                  sobrecarregado ? 'bg-red-600' : 'iris-retro-plate'
-                }`}
-              />
-              <div className={`speed-arrow-outer relative z-10 py-[2px] pl-[2.5px] pr-[2.5px] transition-colors ${sobrecarregado ? 'bg-red-500' : 'bg-white'}`}>
-                <div className="speed-arrow-inner flex h-[41px] items-center justify-center bg-[#060b07] pl-5 pr-6 font-mono font-black">
-                  <div className="inline-flex items-baseline">
-                    <input
-                      type="number"
-                      value={deslocamentoTotalM}
-                      onChange={(e) => {
-                        const totalM = Number(e.target.value);
-                        const m = totalM - bonusDeslocTotal;
-                        setDeslocM(m);
-                        setDeslocQ(Math.floor(m / 1.5));
-                      }}
-                      className={`w-7 bg-transparent text-right text-lg font-black leading-none outline-none transition-colors ${sobrecarregado ? 'text-red-400 focus:text-red-300' : 'text-white phosphor-focus'}`}
-                    />
-                    <span className={`ml-0.5 text-xs font-bold leading-none ${sobrecarregado ? 'text-red-400/75' : 'text-green-400/85'}`}>m</span>
-                  </div>
-                  <span className="mx-2 h-4 w-[1.5px] rotate-[18deg] bg-green-900/80" aria-hidden="true" />
-                  <div className="inline-flex items-baseline">
-                    <input
-                      type="number"
-                      value={Math.max(0, deslocQ + Math.floor(bonusDeslocTotal / 1.5))}
-                      onChange={(e) => {
-                        const bonusDeslocQ = Math.floor(bonusDeslocTotal / 1.5);
-                        const totalQ = Number(e.target.value);
-                        const q = totalQ - bonusDeslocQ;
-                        setDeslocQ(q);
-                        setDeslocM(q * 1.5);
-                      }}
-                      className={`w-6 bg-transparent text-right text-lg font-black leading-none outline-none transition-colors ${sobrecarregado ? 'text-red-400 focus:text-red-300' : 'text-white phosphor-focus'}`}
-                    />
-                    <span className={`ml-0.5 text-xs font-bold leading-none ${sobrecarregado ? 'text-red-400/75' : 'text-green-400/85'}`}>q</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          {/* Etiqueta DESLOCAMENTO embaixo da seta (alinhada com PE/Turno) */}
-          <div className="relative z-20 -mt-1.5 flex w-full items-start justify-center pl-2.5">
-            <div className={`status-tab-rough-1 px-4 py-[2px] select-none flex items-center justify-center shadow-[2px_2px_0_#060a07] ${sobrecarregado ? 'bg-red-500' : 'bg-white'}`}>
-              <span className={`block translate-y-[1.5px] font-display text-[11px] font-bold uppercase tracking-wider leading-tight ${sobrecarregado ? 'text-white' : 'text-zinc-950'}`}>
-                Deslocamento
-              </span>
-            </div>
-          </div>
-        </div>
       </div>
 
       {/* BARRAS DE STATUS — Switch retrô estilo GLOW para Alterar */}

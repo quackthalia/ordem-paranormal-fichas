@@ -2,11 +2,8 @@ import { Collapse } from './Collapse';
 import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Lock, LockOpen, Sparkles } from 'lucide-react';
-import {
-  MODAL_BACKDROP_MOTION,
-  MODAL_PANEL_MOTION,
-  TAB_INDICATOR_TRANSITION,
-} from '../utils/modalAnimations';
+import { TAB_INDICATOR_TRANSITION } from '../utils/modalAnimations';
+import { FloatingModal } from './FloatingModal';
 import { CustomSelect } from './CustomSelect';
 import { AutoBadge } from './AutoBadge';
 import { ModalEscolherRitualAprendido } from './ModalEscolherRitualAprendido';
@@ -72,10 +69,7 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
   onEscolher
 }) => {
   useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = 'hidden';
-      return () => { document.body.style.overflow = 'unset'; };
-    } else {
+    if (!isOpen) {
       setAbaPrincipal('utilidade');
       setSubAbaClasse('todas');
       setSubAbaElemento(null);
@@ -288,19 +282,16 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
   return (
     <AnimatePresence>
       {isOpen && (
-    <motion.div
-      {...MODAL_BACKDROP_MOTION}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 font-sans"
-      onClick={onClose}
-    >
-      <motion.div
-        {...MODAL_PANEL_MOTION}
-        className="w-full max-w-4xl iris-frame bg-[#080b09] shadow-2xl overflow-hidden flex flex-col h-[90vh]"
-        onClick={e => e.stopPropagation()}
-      >
-        
+      <React.Fragment key="modal-poderes-extra">
+        <FloatingModal initialWidth={800} initialHeight={640} minWidth={380} minHeight={340} zIndexClass="z-[80]">
+          {(dragHandleProps) => (
+            <>
         {/* Header */}
-        <div className="flex flex-col border-b border-green-900/70 p-5 pb-4 bg-[#0a0f0c]">
+        <div
+          {...dragHandleProps}
+          title="Arraste para mover"
+          className={`flex flex-col border-b border-green-900/70 p-5 pb-4 bg-[#0a0f0c] ${dragHandleProps.className}`}
+        >
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-end">
               <div className="relative shrink-0">
@@ -868,13 +859,13 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
           };
             
             return (
-              <div className="flex flex-col md:flex-row gap-3 items-start">
-                <div className="flex flex-col gap-3 w-full md:w-1/2 flex-1 min-w-0">
+              <div className="flex flex-col @[640px]:flex-row gap-3 items-start">
+                <div className="flex flex-col gap-3 w-full @[640px]:w-1/2 flex-1 min-w-0">
                   {abaPrincipal === 'trilhas'
                     ? trilhasFiltradas.filter((_, i) => i % 2 === 0).map(renderTrilha)
                     : listaFiltrada.filter((_, i) => i % 2 === 0).map(renderPoder)}
                 </div>
-                <div className="flex flex-col gap-3 w-full md:w-1/2 flex-1 min-w-0">
+                <div className="flex flex-col gap-3 w-full @[640px]:w-1/2 flex-1 min-w-0">
                   {abaPrincipal === 'trilhas'
                     ? trilhasFiltradas.filter((_, i) => i % 2 !== 0).map(renderTrilha)
                     : listaFiltrada.filter((_, i) => i % 2 !== 0).map(renderPoder)}
@@ -896,7 +887,9 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
             </div>
           )}
         </div>
-      </motion.div>
+            </>
+          )}
+        </FloatingModal>
 
       <AnimatePresence>
       {escolhendoRitualPoder && (
@@ -918,7 +911,7 @@ export const ModalPoderesExtra: React.FC<ModalPoderesExtraProps> = ({
         />
       )}
       </AnimatePresence>
-    </motion.div>
+      </React.Fragment>
       )}
     </AnimatePresence>
   );

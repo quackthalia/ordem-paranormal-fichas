@@ -2,11 +2,8 @@ import { Collapse } from './Collapse';
 import React, { useRef, useMemo, useEffect, useState, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Lock, LockOpen, Sparkles } from 'lucide-react';
-import {
-  MODAL_BACKDROP_MOTION,
-  MODAL_PANEL_MOTION,
-  TAB_INDICATOR_TRANSITION,
-} from '../utils/modalAnimations';
+import { TAB_INDICATOR_TRANSITION } from '../utils/modalAnimations';
+import { FloatingModal } from './FloatingModal';
 import { useRPG } from '../context/RPGContext';
 import { usePoderesFiltrados, contarElementosEscolhidosDoPoder } from '../hooks/usePoderes';
 import { InputOtimizado } from './InputOtimizado';
@@ -353,10 +350,6 @@ const PoderCard = React.memo(function PoderCard({
 });
 
 export const ModalPoderes: React.FC = () => {
-  useEffect(() => {
-    document.body.style.overflow = 'hidden';
-    return () => { document.body.style.overflow = 'unset'; };
-  }, []);
 
   const {
     nexModalAberto, setNexModalAberto,
@@ -612,17 +605,14 @@ export const ModalPoderes: React.FC = () => {
       const poderSendoEditadoNome = poderesHook.poderesEscolhidos[nexPoderEditando]?.nome || poderesHook.poderesExtras?.find(p => p.id === nexPoderEditando)?.nome || nomeEditando;
       const ehParanormalEditando = (poderesParanormais || []).some(p => p.Nome.toLowerCase() === poderSendoEditadoNome.toLowerCase());
     return (
-      <motion.div
-        {...MODAL_BACKDROP_MOTION}
-        className="fixed inset-0 z-[100] flex items-center justify-center p-4"
-      >
-        <div className="absolute inset-0 backdrop-blur-sm bg-black/75 transition-opacity" onClick={() => setNexPoderEditando(null)} />
-        <motion.div 
-          {...MODAL_PANEL_MOTION}
-          className="relative w-full max-w-4xl iris-frame bg-[#080b09] shadow-2xl overflow-hidden flex flex-col max-h-[90vh]" 
-          onClick={e => e.stopPropagation()}
-        >
-          <div className="flex flex-shrink-0 items-center justify-between border-b border-green-900/70 bg-[#0a0f0c] px-6 py-4">
+      <FloatingModal initialWidth={680} initialHeight={560} minWidth={380} minHeight={360} zIndexClass="z-[100]">
+        {(dragHandleProps) => (
+          <>
+            <div
+              {...dragHandleProps}
+              title="Arraste para mover"
+              className={`flex flex-shrink-0 items-center justify-between border-b border-green-900/70 bg-[#0a0f0c] px-6 py-4 ${dragHandleProps.className}`}
+            >
             <div className="flex items-end">
               <div className="relative shrink-0">
                 <div
@@ -725,23 +715,22 @@ export const ModalPoderes: React.FC = () => {
               Aplicar
             </button>
           </div>
-        </motion.div>
-      </motion.div>
+          </>
+        )}
+      </FloatingModal>
     );
   }
 
   return (
-    <motion.div
-      {...MODAL_BACKDROP_MOTION}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 font-sans"
-      onClick={() => setNexModalAberto(null)}
-    >
-      <motion.div
-        {...MODAL_PANEL_MOTION}
-        className="w-full max-w-4xl iris-frame bg-[#080b09] shadow-2xl overflow-hidden flex flex-col h-[90vh]"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <div className="flex flex-col border-b border-green-900/70 p-5 pb-4 bg-[#0a0f0c]">
+    <>
+      <FloatingModal initialWidth={800} initialHeight={640} minWidth={380} minHeight={340} zIndexClass="z-[80]">
+        {(dragHandleProps) => (
+          <>
+        <div
+          {...dragHandleProps}
+          title="Arraste para mover"
+          className={`flex flex-col border-b border-green-900/70 p-5 pb-4 bg-[#0a0f0c] ${dragHandleProps.className}`}
+        >
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-end min-w-0">
               <div className="relative shrink-0 max-w-full">
@@ -993,11 +982,11 @@ export const ModalPoderes: React.FC = () => {
             });
 
             return (
-              <div className="flex flex-col md:flex-row gap-3 items-start">
-                <div className="flex flex-col gap-3 w-full flex-1 min-w-[200px]">
+              <div className="flex flex-col @[640px]:flex-row gap-3 items-start">
+                <div className="flex flex-col gap-3 w-full flex-1 min-w-0">
                   {renderedPoderes.filter((_, i) => i % 2 === 0)}
                 </div>
-                <div className="flex flex-col gap-3 w-full flex-1 min-w-[200px]">
+                <div className="flex flex-col gap-3 w-full flex-1 min-w-0">
                   {renderedPoderes.filter((_, i) => i % 2 !== 0)}
                 </div>
               </div>
@@ -1010,7 +999,9 @@ export const ModalPoderes: React.FC = () => {
             </div>
           )}
         </div>
-      </motion.div>
+          </>
+        )}
+      </FloatingModal>
 
       {/* Modal de Escolher Ritual Aprendido */}
       <AnimatePresence>
@@ -1052,6 +1043,6 @@ export const ModalPoderes: React.FC = () => {
         />
       )}
       </AnimatePresence>
-    </motion.div>
+    </>
   );
 };

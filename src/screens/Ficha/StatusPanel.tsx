@@ -111,21 +111,21 @@ export const StatusPanel: React.FC = React.memo(() => {
         {/* Separador com degradê verde I.R.I.S. */}
         <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-green-500/75 via-green-800/40 to-transparent" />
 
-        {/* NEX (ou NVL) + ASA DE PE/TURNO SOLDADOS EM UMA ÚNICA PEÇA SVG (PERSONA × CRT) */}
+        {/* NEX (ou NVL) + QUADRADINHO DE PE/TURNO SOLDADOS EM UMA ÚNICA PEÇA SVG */}
         <div className="relative flex flex-col items-start">
-          <div className="relative h-[64px] w-[112px]">
-            {/* Etiqueta PE/Turno seguindo exatamente o ângulo (-6°) da borda superior da asa */}
+          <div className="relative h-[64px] w-[96px]">
+            {/* Etiqueta PE/Turno reta e encaixada limpa atrás da borda superior do quadradinho */}
             <div
-              className="status-tab-rough-2 pointer-events-none absolute left-[53px] top-[1px] z-0 origin-bottom-left -rotate-[6.3deg] bg-white pl-2 pr-3.5 pt-[2px] pb-[5px] select-none flex items-center"
+              className="status-tab-rough-2 pointer-events-none absolute left-[51px] top-[2px] z-0 bg-white pl-2 pr-3.5 pt-[2px] pb-[4px] select-none flex items-center"
             >
               <span className="block translate-y-[1px] font-display text-[9.5px] font-bold uppercase tracking-wider text-zinc-950 leading-tight whitespace-nowrap">
                 PE/Turno
               </span>
             </div>
 
-            {/* SVG UNIFICADO: 1 placa verde CRT atrás + hexágono e asa soldados na parede x=52 */}
+            {/* SVG UNIFICADO: 1 sombra verde CRT atrás + hexágono e quadradinho soldados na parede x=52 */}
             <svg
-              viewBox="0 0 112 66"
+              viewBox="0 0 96 66"
               className="pointer-events-none relative z-10 h-full w-full overflow-visible"
               fill="none"
             >
@@ -136,19 +136,19 @@ export const StatusPanel: React.FC = React.memo(() => {
                 </pattern>
               </defs>
 
-              {/* CAMADA 1: Sombra verde CRT única para toda a silhueta soldada (nunca vaza no meio!) */}
+              {/* CAMADA 1: Sombra verde CRT única para toda a silhueta soldada */}
               <polygon
                 points="32,7 56,21 56,49 32,63 8,49 8,21"
                 fill="url(#iris-scan-prog)"
               />
               <polygon
-                points="54,21 110,15 102,49 54,49"
+                points="54,21 92,21 92,49 54,49"
                 fill="url(#iris-scan-prog)"
               />
 
-              {/* CAMADA 2: Asa de PE/Turno soldada à parede direita do hexágono (x=52, y=17..45) */}
+              {/* CAMADA 2: Quadradinho de PE/Turno soldado reto à parede direita do hexágono (x=52, y=17..45) */}
               <polygon
-                points="52,17 106,11 98,45 52,45"
+                points="52,17 88,17 88,45 52,45"
                 fill="#060b07"
                 stroke="#ffffff"
                 strokeWidth="2.2"
@@ -210,9 +210,9 @@ export const StatusPanel: React.FC = React.memo(() => {
               )}
             </div>
 
-            {/* Valor de PE/Turno centralizado dentro da asa */}
-            <div className="pointer-events-none absolute left-[52px] top-[14px] z-20 flex h-[31px] w-[48px] items-center justify-center">
-              <span className="font-mono text-lg font-black leading-none text-white select-none">
+            {/* Valor de PE/Turno centralizado dentro do quadradinho */}
+            <div className="pointer-events-none absolute left-[52px] top-[17px] z-20 flex h-[28px] w-[36px] items-center justify-center">
+              <span className="font-mono text-base font-black leading-none text-white select-none">
                 {peTurno}
               </span>
             </div>

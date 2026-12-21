@@ -661,7 +661,7 @@ const AtributosFicha = React.memo(function AtributosFicha() {
 
       <div className="relative w-full max-w-[336px] pt-7">
         {/* HEXÁGONO ESCULTURAL DE NEX (VIBE PERSONA + ANEL DE PROGRESSO VERDE) */}
-        <div className="absolute -top-1 -left-[2%] z-40 flex flex-col items-center group">
+        <div className="absolute top-2 -left-[2%] z-40 flex flex-col items-center group">
           <div className="relative w-[60px] h-[64px] flex items-center justify-center transition-transform duration-150 group-hover:-translate-x-[1px] group-hover:-translate-y-[1px]">
             <svg
               viewBox="0 0 60 66"
@@ -758,7 +758,7 @@ const AtributosFicha = React.memo(function AtributosFicha() {
 
         {/* HEXÁGONO ESCULTURAL DE NÍVEL (VIBE PERSONA + ANEL DE PROGRESSO VERDE) */}
         {regras['nex_experiencia'] && (
-          <div className="absolute -top-1 -right-[2%] z-40 flex flex-col items-center group">
+          <div className="absolute top-2 -right-[2%] z-40 flex flex-col items-center group">
             <div className="relative w-[60px] h-[64px] flex items-center justify-center transition-transform duration-150 group-hover:-translate-x-[1px] group-hover:-translate-y-[1px]">
               <svg
                 viewBox="0 0 60 66"

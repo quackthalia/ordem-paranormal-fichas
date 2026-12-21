@@ -638,6 +638,17 @@ const ArmaCombateCard: React.FC<ArmaCombateCardProps> = React.memo(({ armaInv, e
     return 'bg-zinc-700/90';
   };
 
+  const getEstiloChipMaldicao = (el: string) => {
+    const e = el?.toLowerCase() || '';
+    if (e.includes('sangue')) return 'border-red-500/80 bg-red-950/60 text-red-300';
+    if (e.includes('morte')) return 'border-zinc-400/80 bg-zinc-900/90 text-zinc-200';
+    if (e.includes('energia')) return 'border-purple-500/80 bg-purple-950/60 text-purple-300';
+    if (e.includes('conhec')) return 'border-yellow-500/80 bg-yellow-950/55 text-yellow-300';
+    if (e.includes('medo')) return 'border-white/85 bg-zinc-900/90 text-white';
+    if (e.includes('varia') || e.includes('lista')) return 'border-sky-400/80 bg-sky-950/60 text-sky-300';
+    return 'border-zinc-500/80 bg-zinc-900/80 text-zinc-200';
+  };
+
   return (
     <div className="group/card relative flex flex-col">
       {/* Fundo e borda chanfrados em camada separada para não cortar tooltips/dropdowns */}
@@ -789,25 +800,32 @@ const ArmaCombateCard: React.FC<ArmaCombateCardProps> = React.memo(({ armaInv, e
               
           </div>
           {(modsAtivas.length > 0 || maldicoesAtivas.length > 0) && (
-            <div className="flex items-center mt-1.5 min-w-0">
-              <span className="text-[11px] text-zinc-400 truncate italic">
-                {modsAtivas.length > 0 && modsAtivas.map((m: any) => m!.Nome_Modif).join(' • ')}
-                {modsAtivas.length > 0 && maldicoesAtivas.length > 0 && <span> • </span>}
-                {maldicoesAtivas.map((m: any, i: number) => {
-                    let el = m!.Elemento_Mald;
-                    const isVaria = el?.toLowerCase().includes('varia') || el?.toLowerCase().includes('lista');
-                    if (isVaria) {
-                      el = armaInv.maldicoes_elementos?.[m!.Codigo_Mald] || el;
-                    }
-                    const cor = getCorElementoTexto(el);
-                    return (
-                      <span key={m!.Codigo_Mald}>
-                        {i > 0 && <span> • </span>}
-                        <span className={cor}>{m!.Nome_Mald}{isVaria && armaInv.maldicoes_elementos?.[m!.Codigo_Mald] ? ` (${armaInv.maldicoes_elementos[m!.Codigo_Mald]})` : ''}</span>
-                      </span>
-                    )
-                })}
-              </span>
+            <div className="mt-2 flex flex-wrap items-center gap-1.5 min-w-0">
+              {modsAtivas.map((m: any, idx: number) => (
+                <span
+                  key={`mod-${m!.Codigo_Modif}-${idx}`}
+                  className="inline-flex items-center border border-green-500/65 bg-green-950/55 px-1.5 py-[1px] font-mono text-[10px] font-bold uppercase tracking-wider text-green-300 leading-tight"
+                >
+                  {m!.Nome_Modif}
+                </span>
+              ))}
+              {maldicoesAtivas.map((m: any, idx: number) => {
+                let el = m!.Elemento_Mald;
+                const isVaria = el?.toLowerCase().includes('varia') || el?.toLowerCase().includes('lista');
+                if (isVaria) {
+                  el = armaInv.maldicoes_elementos?.[m!.Codigo_Mald] || el;
+                }
+                const estiloChip = getEstiloChipMaldicao(el);
+                return (
+                  <span
+                    key={`mald-${m!.Codigo_Mald}-${idx}`}
+                    className={`inline-flex items-center border px-1.5 py-[1px] font-mono text-[10px] font-bold uppercase tracking-wider leading-tight ${estiloChip}`}
+                  >
+                    {m!.Nome_Mald}
+                    {isVaria && armaInv.maldicoes_elementos?.[m!.Codigo_Mald] ? ` (${armaInv.maldicoes_elementos[m!.Codigo_Mald]})` : ''}
+                  </span>
+                );
+              })}
             </div>
           )}
         </div>

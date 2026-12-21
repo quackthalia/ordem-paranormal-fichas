@@ -69,8 +69,8 @@ export const FloatingModal: React.FC<FloatingModalProps> = ({
 
       if (act.type === 'drag') {
         const curW = rectRef.current.width;
-        const nextX = Math.max(-(curW - 80), Math.min(vw - 80, act.origX + dx));
-        const nextY = Math.max(0, Math.min(vh - 48, act.origY + dy));
+        const nextX = Math.round(Math.max(-(curW - 80), Math.min(vw - 80, act.origX + dx)));
+        const nextY = Math.round(Math.max(0, Math.min(vh - 48, act.origY + dy)));
         setRect((prev) => ({ ...prev, x: nextX, y: nextY }));
       } else {
         let nextX = act.origX;
@@ -106,7 +106,12 @@ export const FloatingModal: React.FC<FloatingModalProps> = ({
           }
         }
 
-        setRect({ x: nextX, y: nextY, width: nextW, height: nextH });
+        setRect({
+          x: Math.round(nextX),
+          y: Math.round(nextY),
+          width: Math.round(nextW),
+          height: Math.round(nextH),
+        });
       }
     };
 
@@ -182,80 +187,84 @@ export const FloatingModal: React.FC<FloatingModalProps> = ({
   };
 
   return (
-    <motion.div
-      initial={{ opacity: 0, scale: 0.96 }}
-      animate={{ opacity: 1, scale: 1 }}
-      exit={{ opacity: 0, scale: 0.96 }}
-      transition={{ duration: 0.16, ease: 'easeOut' }}
+    <div
       style={{
-        left: rect.x,
-        top: rect.y,
+        transform: `translate3d(${rect.x}px, ${rect.y}px, 0)`,
         width: rect.width,
         height: rect.height,
+        willChange: 'transform',
       }}
-      className={`fixed ${zIndexClass} @container iris-frame bg-[#080b09]/95 shadow-[0_20px_55px_rgba(0,0,0,0.9),0_0_0_1px_rgba(17,212,88,0.28)] backdrop-blur-md flex flex-col font-sans`}
+      className={`fixed left-0 top-0 ${zIndexClass} @container font-sans`}
     >
-      {children({
-        onPointerDown: startDrag,
-        className: 'cursor-grab active:cursor-grabbing select-none',
-      })}
-
-      {/* Alças invisíveis de redimensionamento nas 4 bordas */}
-      <div
-        onPointerDown={startResize('n')}
-        className="absolute -top-1 left-3 right-3 h-2 z-30"
-        style={{ cursor: 'ns-resize' }}
-      />
-      <div
-        onPointerDown={startResize('s')}
-        className="absolute -bottom-1 left-3 right-3 h-2 z-30"
-        style={{ cursor: 'ns-resize' }}
-      />
-      <div
-        onPointerDown={startResize('w')}
-        className="absolute top-3 bottom-3 -left-1 w-2 z-30"
-        style={{ cursor: 'ew-resize' }}
-      />
-      <div
-        onPointerDown={startResize('e')}
-        className="absolute top-3 bottom-3 -right-1 w-2 z-30"
-        style={{ cursor: 'ew-resize' }}
-      />
-
-      {/* Alças nos 4 cantos */}
-      <div
-        onPointerDown={startResize('nw')}
-        className="absolute -top-1 -left-1 h-3.5 w-3.5 z-40"
-        style={{ cursor: 'nwse-resize' }}
-      />
-      <div
-        onPointerDown={startResize('ne')}
-        className="absolute -top-1 -right-1 h-3.5 w-3.5 z-40"
-        style={{ cursor: 'nesw-resize' }}
-      />
-      <div
-        onPointerDown={startResize('sw')}
-        className="absolute -bottom-1 -left-1 h-3.5 w-3.5 z-40"
-        style={{ cursor: 'nesw-resize' }}
-      />
-      {/* Canto inferior direito com indicador visual discreto de redimensionar */}
-      <div
-        onPointerDown={startResize('se')}
-        title="Arraste para redimensionar"
-        className="group/resizer absolute bottom-0 right-0 h-5 w-5 z-40 flex items-end justify-end p-[3px]"
-        style={{ cursor: 'nwse-resize' }}
+      <motion.div
+        initial={{ opacity: 0, scale: 0.96 }}
+        animate={{ opacity: 1, scale: 1 }}
+        exit={{ opacity: 0, scale: 0.96 }}
+        transition={{ duration: 0.16, ease: 'easeOut' }}
+        className="relative flex h-full w-full flex-col border-2 border-green-500/85 bg-[#070c09] shadow-[0_24px_70px_rgba(0,0,0,0.95),0_0_24px_rgba(17,212,88,0.18)]"
       >
-        <svg
-          width="11"
-          height="11"
-          viewBox="0 0 11 11"
-          fill="none"
-          className="text-green-500/70 transition-colors group-hover/resizer:text-green-300"
-          aria-hidden="true"
+        {children({
+          onPointerDown: startDrag,
+          className: 'cursor-grab active:cursor-grabbing select-none',
+        })}
+
+        {/* Alças invisíveis de redimensionamento nas 4 bordas */}
+        <div
+          onPointerDown={startResize('n')}
+          className="absolute -top-1.5 left-3 right-3 h-2.5 z-30"
+          style={{ cursor: 'ns-resize' }}
+        />
+        <div
+          onPointerDown={startResize('s')}
+          className="absolute -bottom-1.5 left-3 right-3 h-2.5 z-30"
+          style={{ cursor: 'ns-resize' }}
+        />
+        <div
+          onPointerDown={startResize('w')}
+          className="absolute top-3 bottom-3 -left-1.5 w-2.5 z-30"
+          style={{ cursor: 'ew-resize' }}
+        />
+        <div
+          onPointerDown={startResize('e')}
+          className="absolute top-3 bottom-3 -right-1.5 w-2.5 z-30"
+          style={{ cursor: 'ew-resize' }}
+        />
+
+        {/* Alças nos 4 cantos */}
+        <div
+          onPointerDown={startResize('nw')}
+          className="absolute -top-1.5 -left-1.5 h-3.5 w-3.5 z-40"
+          style={{ cursor: 'nwse-resize' }}
+        />
+        <div
+          onPointerDown={startResize('ne')}
+          className="absolute -top-1.5 -right-1.5 h-3.5 w-3.5 z-40"
+          style={{ cursor: 'nesw-resize' }}
+        />
+        <div
+          onPointerDown={startResize('sw')}
+          className="absolute -bottom-1.5 -left-1.5 h-3.5 w-3.5 z-40"
+          style={{ cursor: 'nesw-resize' }}
+        />
+        {/* Canto inferior direito com indicador visual discreto de redimensionar */}
+        <div
+          onPointerDown={startResize('se')}
+          title="Arraste para redimensionar"
+          className="group/resizer absolute bottom-0 right-0 h-5 w-5 z-40 flex items-end justify-end p-[3px]"
+          style={{ cursor: 'nwse-resize' }}
         >
-          <path d="M10 1L1 10M10 5L5 10M10 9L9 10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="square" />
-        </svg>
-      </div>
-    </motion.div>
+          <svg
+            width="11"
+            height="11"
+            viewBox="0 0 11 11"
+            fill="none"
+            className="text-green-400/85 transition-colors group-hover/resizer:text-green-300"
+            aria-hidden="true"
+          >
+            <path d="M10 1L1 10M10 5L5 10M10 9L9 10" stroke="currentColor" strokeWidth="1.6" strokeLinecap="square" />
+          </svg>
+        </div>
+      </motion.div>
+    </div>
   );
 };

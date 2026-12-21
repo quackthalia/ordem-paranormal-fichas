@@ -469,7 +469,7 @@ export const FichaScreen: React.FC = () => {
               <div className="mt-2">
                 <StatusPanel />
               </div>
-              <div className="mt-1 flex flex-1 flex-col iris-corners px-3.5 pt-4 pb-5">
+              <div className="mt-1 flex flex-1 flex-col pt-3 pb-5">
                 <DefesaPanel />
                 <ProtecoesPanel />
               </div>
@@ -583,7 +583,7 @@ const AtributosFicha = React.memo(function AtributosFicha() {
   const hexPerimeter = 160;
 
   return (
-    <div className="mb-0 mt-0 flex flex-col items-center w-full relative iris-corners px-3 pt-2.5 pb-3">
+    <div className="mb-0 mt-0 flex flex-col items-center w-full relative pt-2 pb-2">
       <div className="w-full h-6 mb-2.5 flex items-center justify-between gap-2 z-50 px-0.5 min-w-0">
         <div className="flex items-center gap-1.5 2xl:gap-2 min-w-0">
           <button

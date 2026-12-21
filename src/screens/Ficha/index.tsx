@@ -501,14 +501,12 @@ export const FichaScreen: React.FC = () => {
 // ============================================================
 // COMPONENTE INTERNO: ATRIBUTOS NA FICHA
 // ============================================================
-const NIVEL_OPTIONS = Array.from({ length: 20 }, (_, i) => i + 1);
-
 const AtributosFicha = React.memo(function AtributosFicha() {
   const [opcoesAbertas, setOpcoesAbertas] = React.useState(false);
   const [nexDraft, setNexDraft] = React.useState<string | null>(null);
   const { 
     atributos, setAtributos, bonusAtributos, setBonusAtributos, bloquearLetras, atributosFinais, 
-    nex, setNex, regras, regrasAtivasAtributos, setRegrasAtivasAtributos, pontosRestantes, alterarAtributo, nivel, setNivel,
+    nex, setNex, regras, regrasAtivasAtributos, setRegrasAtivasAtributos, pontosRestantes, alterarAtributo, nivel,
     trilhasHook, bonusTrilhasAtributos, bonusMaldicoes,
     regrasAutomaticasAtivas, poderesExtras, setPoderesExtras,
     devorarIntCount, necrosarForCount, inexistirAgiCount, queimarVigCount,
@@ -577,7 +575,6 @@ const AtributosFicha = React.memo(function AtributosFicha() {
   };
 
   const nexPct = Math.max(0, Math.min(100, nex));
-  const nivelPct = Math.max(0, Math.min(100, (nivel / 20) * 100));
   const hexPerimeter = 160;
 
   return (
@@ -657,106 +654,10 @@ const AtributosFicha = React.memo(function AtributosFicha() {
         </div>
       </div>
 
-      <div className="relative w-full max-w-[336px] pt-7">
-        {/* HEXÁGONO ESCULTURAL DE NEX (VIBE PERSONA + ANEL DE PROGRESSO VERDE) */}
-        <div className="absolute -top-1 -left-[2%] z-40 flex flex-col items-center group">
-          <div className="relative w-[60px] h-[64px] flex items-center justify-center transition-transform duration-150 group-hover:-translate-x-[1px] group-hover:-translate-y-[1px]">
-            <svg
-              viewBox="0 0 60 66"
-              className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
-              fill="none"
-            >
-              <defs>
-                <pattern id="iris-scan-nex" width="4" height="3" patternUnits="userSpaceOnUse">
-                  <rect width="4" height="2" fill="#0ec452" />
-                  <rect y="2" width="4" height="1" fill="#065a24" />
-                </pattern>
-              </defs>
-              {/* Placa de sombra sólida verde com scanlines CRT */}
-              <polygon
-                points="32,7 56,21 56,49 32,63 8,49 8,21"
-                fill="url(#iris-scan-nex)"
-              />
-              {/* Corpo do hexágono */}
-              <polygon
-                points="28,3 52,17 52,45 28,59 4,45 4,17"
-                fill="#060b07"
-                stroke="#ffffff"
-                strokeWidth="2.2"
-                strokeLinejoin="miter"
-              />
-              {/* Anel de progresso dinâmico do NEX */}
-              <polygon
-                points="28,3 52,17 52,45 28,59 4,45 4,17"
-                fill="none"
-                stroke="#11d458"
-                strokeWidth="2.6"
-                strokeLinejoin="miter"
-                strokeDasharray={hexPerimeter}
-                strokeDashoffset={hexPerimeter - (hexPerimeter * nexPct) / 100}
-                className="transition-all duration-500 ease-out"
-              />
-            </svg>
-            <div className="relative z-10 -translate-x-[2px] -translate-y-[2px] flex items-center justify-center w-full h-full">
-              {regras['nex_experiencia'] ? (() => {
-                const nexExibido = nexDraft !== null ? nexDraft : String(nex);
-                return (
-                  <label className="flex items-center justify-center w-full h-full cursor-text font-mono">
-                    <input
-                      type="text"
-                      inputMode="numeric"
-                      value={nexExibido}
-                      onFocus={(e) => {
-                        setNexDraft(String(nex));
-                        requestAnimationFrame(() => e.target.select());
-                      }}
-                      onChange={(e) => {
-                        const digits = e.target.value.replace(/\D/g, '').slice(0, 2);
-                        setNexDraft(digits);
-                        if (digits !== '') {
-                          const val = Math.max(0, Math.min(99, Number(digits)));
-                          setNex(Math.max(0, val - (regrasAutomaticasAtivas.has(83) ? 5 : 0)));
-                        }
-                      }}
-                      onBlur={() => {
-                        if (nexDraft === '') {
-                          setNex(0);
-                        }
-                        setNexDraft(null);
-                      }}
-                      style={{ width: `${Math.max(1, nexExibido.length)}ch` }}
-                      className="bg-transparent p-0 text-center font-mono text-sm font-black leading-none text-white outline-none"
-                    />
-                    <span className="font-mono text-[10px] font-bold leading-none text-green-400 select-none">%</span>
-                  </label>
-                );
-              })() : (
-                <CustomSelect
-                  value={(NEX_OPTIONS.includes(nex) ? nex : Math.max(5, Math.ceil(nex / 5) * 5)).toString()}
-                  onChange={(val) => {
-                    const numVal = Number(val);
-                    setNex(Math.max(0, numVal - (regrasAutomaticasAtivas.has(83) ? 5 : 0)));
-                  }}
-                  options={NEX_OPTIONS.map(n => ({ value: n.toString(), label: n + '%' }))}
-                  minDropdownWidth={76}
-                  hideIcon={true}
-                  unstyled={true}
-                  wrapperClassName="w-full h-full flex items-center justify-center"
-                  className="w-full h-full text-center font-mono text-[13px] font-black !text-white hover:!text-green-300 cursor-pointer"
-                />
-              )}
-            </div>
-          </div>
-          <div className="status-tab-rough-2 -mt-3.5 translate-x-[1px] relative z-20 bg-white pl-4 pr-4.5 py-[1.5px] select-none flex items-center justify-center shadow-[2px_2px_0_#060a07]">
-            <span className="block translate-y-[1.5px] font-display text-[11px] font-bold uppercase tracking-[0.16em] text-zinc-950 leading-tight">
-              NEX
-            </span>
-          </div>
-        </div>
-
-        {/* HEXÁGONO ESCULTURAL DE NÍVEL (VIBE PERSONA + ANEL DE PROGRESSO VERDE) */}
+      <div className={`relative w-full max-w-[336px] ${regras['nex_experiencia'] ? 'pt-7' : 'pt-1'}`}>
+        {/* HEXÁGONO ESCULTURAL DE NEX — só aparece aqui em cima quando a regra NEX & Nível separados está ativa */}
         {regras['nex_experiencia'] && (
-          <div className="absolute -top-1 -right-[2%] z-40 flex flex-col items-center group">
+          <div className="absolute -top-1 -left-[2%] z-40 flex flex-col items-center group">
             <div className="relative w-[60px] h-[64px] flex items-center justify-center transition-transform duration-150 group-hover:-translate-x-[1px] group-hover:-translate-y-[1px]">
               <svg
                 viewBox="0 0 60 66"
@@ -764,7 +665,7 @@ const AtributosFicha = React.memo(function AtributosFicha() {
                 fill="none"
               >
                 <defs>
-                  <pattern id="iris-scan-nvl" width="4" height="3" patternUnits="userSpaceOnUse">
+                  <pattern id="iris-scan-nex" width="4" height="3" patternUnits="userSpaceOnUse">
                     <rect width="4" height="2" fill="#0ec452" />
                     <rect y="2" width="4" height="1" fill="#065a24" />
                   </pattern>
@@ -772,7 +673,7 @@ const AtributosFicha = React.memo(function AtributosFicha() {
                 {/* Placa de sombra sólida verde com scanlines CRT */}
                 <polygon
                   points="32,7 56,21 56,49 32,63 8,49 8,21"
-                  fill="url(#iris-scan-nvl)"
+                  fill="url(#iris-scan-nex)"
                 />
                 {/* Corpo do hexágono */}
                 <polygon
@@ -782,7 +683,7 @@ const AtributosFicha = React.memo(function AtributosFicha() {
                   strokeWidth="2.2"
                   strokeLinejoin="miter"
                 />
-                {/* Anel de progresso dinâmico do Nível */}
+                {/* Anel de progresso dinâmico do NEX */}
                 <polygon
                   points="28,3 52,17 52,45 28,59 4,45 4,17"
                   fill="none"
@@ -790,29 +691,49 @@ const AtributosFicha = React.memo(function AtributosFicha() {
                   strokeWidth="2.6"
                   strokeLinejoin="miter"
                   strokeDasharray={hexPerimeter}
-                  strokeDashoffset={hexPerimeter - (hexPerimeter * nivelPct) / 100}
+                  strokeDashoffset={hexPerimeter - (hexPerimeter * nexPct) / 100}
                   className="transition-all duration-500 ease-out"
                 />
               </svg>
               <div className="relative z-10 -translate-x-[2px] -translate-y-[2px] flex items-center justify-center w-full h-full">
-                <CustomSelect
-                  value={(NIVEL_OPTIONS.includes(nivel) ? nivel : Math.max(1, nivel)).toString()}
-                  onChange={(val) => {
-                    const rawNivel = Math.max(1, Number(val) - (regrasAutomaticasAtivas.has(83) ? 1 : 0));
-                    setNivel(rawNivel);
-                  }}
-                  options={NIVEL_OPTIONS.map(n => ({ value: n.toString(), label: n.toString() }))}
-                  minDropdownWidth={68}
-                  hideIcon={true}
-                  unstyled={true}
-                  wrapperClassName="w-full h-full flex items-center justify-center"
-                  className="w-full h-full text-center font-mono text-sm font-black !text-white hover:!text-green-300 cursor-pointer"
-                />
+                {(() => {
+                  const nexExibido = nexDraft !== null ? nexDraft : String(nex);
+                  return (
+                    <label className="flex items-center justify-center w-full h-full cursor-text font-mono">
+                      <input
+                        type="text"
+                        inputMode="numeric"
+                        value={nexExibido}
+                        onFocus={(e) => {
+                          setNexDraft(String(nex));
+                          requestAnimationFrame(() => e.target.select());
+                        }}
+                        onChange={(e) => {
+                          const digits = e.target.value.replace(/\D/g, '').slice(0, 2);
+                          setNexDraft(digits);
+                          if (digits !== '') {
+                            const val = Math.max(0, Math.min(99, Number(digits)));
+                            setNex(Math.max(0, val - (regrasAutomaticasAtivas.has(83) ? 5 : 0)));
+                          }
+                        }}
+                        onBlur={() => {
+                          if (nexDraft === '') {
+                            setNex(0);
+                          }
+                          setNexDraft(null);
+                        }}
+                        style={{ width: `${Math.max(1, nexExibido.length)}ch` }}
+                        className="bg-transparent p-0 text-center font-mono text-sm font-black leading-none text-white outline-none"
+                      />
+                      <span className="font-mono text-[10px] font-bold leading-none text-green-400 select-none">%</span>
+                    </label>
+                  );
+                })()}
               </div>
             </div>
-            <div className="status-tab-rough-mirror -mt-3.5 -translate-x-[3px] relative z-20 bg-white pl-5 pr-3.5 py-[1.5px] select-none flex items-center justify-center shadow-[2px_2px_0_#060a07]">
+            <div className="status-tab-rough-2 -mt-3.5 translate-x-[1px] relative z-20 bg-white pl-4 pr-4.5 py-[1.5px] select-none flex items-center justify-center shadow-[2px_2px_0_#060a07]">
               <span className="block translate-y-[1.5px] font-display text-[11px] font-bold uppercase tracking-[0.16em] text-zinc-950 leading-tight">
-                NVL
+                NEX
               </span>
             </div>
           </div>

@@ -156,12 +156,8 @@ export const StatusPanel: React.FC = React.memo(() => {
 
   return (
     <div>
-      {/* LINHA ÚNICA COMPACTA: PE/TURNO (esq) + AFINIDADE HERO (centro) + DESLOCAMENTO COMPACTO (dir) */}
-      <div className={`relative z-30 mb-5 pb-5 ${
-        afinidadeAtiva && afinidadeEscolhida && ppMax === 0
-          ? 'grid grid-cols-[1fr_auto_1fr] items-end gap-2'
-          : 'flex flex-wrap items-end justify-between gap-3'
-      }`}>
+      {/* LINHA ÚNICA COMPACTA: PE/TURNO (esq) + AFINIDADE (meio) + DESLOCAMENTO (dir) */}
+      <div className="relative z-30 mb-5 flex flex-wrap items-end justify-between gap-2 pb-5">
         {/* Separador com degradê verde I.R.I.S. */}
         <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-green-500/75 via-green-800/40 to-transparent" />
 

@@ -830,7 +830,7 @@ function BarraStatus({
                 <button onClick={() => alterarStatus(-5)} className={btnSeta} title="-5">«</button>
                 <button onClick={() => alterarStatus(-1)} className={btnSeta} title="-1">‹</button>
               </div>
-              <div className="relative z-10 flex items-center gap-1 font-mono tabular-nums shrink-0 drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]">
+              <div className="relative z-10 flex items-center gap-1 font-mono tabular-nums shrink-0">
                 <input
                   type="number"
                   onKeyDown={bloquearLetras}
@@ -877,7 +877,7 @@ function BarraStatus({
                       'repeating-linear-gradient(to right, transparent 0px, transparent 14px, rgba(6, 10, 7, 0.42) 14px, rgba(6, 10, 7, 0.42) 16px)',
                   }}
                 />
-                <div className="relative z-10 flex items-center gap-1 font-mono tabular-nums drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]">
+                <div className="relative z-10 flex items-center gap-1 font-mono tabular-nums">
                   <input
                     type="number"
                     onKeyDown={bloquearLetras}

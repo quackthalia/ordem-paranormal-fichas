@@ -309,8 +309,8 @@ export const StatusPanel: React.FC = React.memo(() => {
           onClick={() => setModoAjuste(prev => !prev)}
           className={`group ml-0.5 inline-flex items-center gap-2 bg-transparent border-none p-0 font-mono text-[11px] font-bold uppercase tracking-wider transition-colors duration-200 select-none cursor-pointer ${
             modoAjuste
-              ? 'text-green-400'
-              : 'text-zinc-400 hover:text-green-300'
+              ? 'text-green-300'
+              : 'text-zinc-200 hover:text-green-300'
           }`}
           title={modoAjuste ? 'Fechar ajuste rápido (Esc)' : 'Reduzir ou adicionar pontos rapidamente'}
         >
@@ -319,14 +319,14 @@ export const StatusPanel: React.FC = React.memo(() => {
             className={`relative flex h-3.5 w-7 items-center border p-[2px] transition-colors duration-200 ${
               modoAjuste
                 ? 'border-green-400 bg-[#050d07] shadow-[0_0_8px_rgba(74,222,128,0.45)]'
-                : 'border-green-800/80 bg-[#050a06] group-hover:border-green-500/80'
+                : 'border-green-600/80 bg-[#050a06] group-hover:border-green-400'
             }`}
           >
             <span
               className={`h-full w-2.5 transition-all duration-200 ${
                 modoAjuste
                   ? 'translate-x-3 bg-green-400 shadow-[0_0_6px_rgba(74,222,128,0.9)]'
-                  : 'translate-x-0 bg-green-700/70 group-hover:bg-green-500/80'
+                  : 'translate-x-0 bg-green-500/80 group-hover:bg-green-400'
               }`}
             />
           </span>
@@ -538,27 +538,27 @@ interface StatusBarTheme {
 const STATUS_BAR_THEMES: Record<string, StatusBarTheme> = {
   Vida: {
     preenchimento: 'bg-red-700/80',
-    tempPreenchimento: 'bg-red-500/45',
+    tempPreenchimento: 'bg-red-500/75',
     tabClass: 'status-tab-rough-1',
   },
   Sanidade: {
     preenchimento: 'bg-zinc-400/55',
-    tempPreenchimento: 'bg-zinc-300/35',
+    tempPreenchimento: 'bg-zinc-300/55',
     tabClass: 'status-tab-rough-2',
   },
   Esforço: {
     preenchimento: 'bg-amber-600/80',
-    tempPreenchimento: 'bg-amber-400/45',
+    tempPreenchimento: 'bg-amber-400/75',
     tabClass: 'status-tab-rough-3',
   },
   Possessão: {
     preenchimento: 'bg-teal-600/80',
-    tempPreenchimento: 'bg-teal-400/45',
+    tempPreenchimento: 'bg-teal-400/75',
     tabClass: 'status-tab-rough-2',
   },
   Determinação: {
     preenchimento: 'bg-purple-600/80',
-    tempPreenchimento: 'bg-purple-400/45',
+    tempPreenchimento: 'bg-purple-400/75',
     tabClass: 'status-tab-rough-1',
   },
 };
@@ -673,7 +673,7 @@ function BarraStatus({
             )}
           </AnimatePresence>
 
-          {/* CAMPO ANIMADO DE AJUSTE (− / +) */}
+          {/* CAMPO ANIMADO DE AJUSTE (− / +) ESTILO PERSONA × CRT */}
           <AnimatePresence>
             {modoAjuste && (
               <motion.div
@@ -681,49 +681,55 @@ function BarraStatus({
                 animate={{ opacity: 1, scale: 1, x: 0 }}
                 exit={{ opacity: 0, scale: 0.92, x: -8 }}
                 transition={{ duration: 0.18, ease: "easeOut" }}
-                className="mb-1 flex items-center overflow-hidden border border-green-500/55 bg-[#060b07] font-mono shadow-md"
+                className="relative mb-1.5 ml-0.5"
               >
-                <button
-                  type="button"
-                  onClick={() => aplicarAjuste(-1)}
-                  disabled={!temValorValido}
-                  className={`flex h-6 w-6 items-center justify-center border-r border-green-950/80 text-sm font-bold transition select-none ${
-                    temValorValido
-                      ? 'text-red-400 hover:bg-red-950/60 hover:text-red-300 cursor-pointer'
-                      : 'text-zinc-600 cursor-not-allowed'
-                  }`}
-                  title="Reduzir (ou tecla -)"
-                >
-                  −
-                </button>
-                <input
-                  ref={ajusteInputRef}
-                  type="number"
-                  min="1"
-                  autoFocus={titulo === "Vida"}
-                  onKeyDown={(e) => {
-                    if (!handleAjusteKeyDown(e)) {
-                      bloquearLetras(e);
-                    }
-                  }}
-                  value={ajusteValor}
-                  onChange={(e) => setAjusteValor(e.target.value)}
-                  className="h-6 w-11 bg-transparent text-center font-mono text-xs font-bold text-white outline-none placeholder:text-zinc-600 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
-                  placeholder="0"
+                <div
+                  aria-hidden="true"
+                  className="iris-retro-plate pointer-events-none absolute inset-0 translate-x-[3px] translate-y-[3px]"
                 />
-                <button
-                  type="button"
-                  onClick={() => aplicarAjuste(1)}
-                  disabled={!temValorValido}
-                  className={`flex h-6 w-6 items-center justify-center border-l border-green-950/80 text-sm font-bold transition select-none ${
-                    temValorValido
-                      ? 'text-green-400 hover:bg-green-950/60 hover:text-green-300 cursor-pointer'
-                      : 'text-zinc-600 cursor-not-allowed'
-                  }`}
-                  title="Adicionar (ou tecla +)"
-                >
-                  +
-                </button>
+                <div className="relative z-10 flex items-center border-[2px] border-white bg-[#060b07] font-mono">
+                  <button
+                    type="button"
+                    onClick={() => aplicarAjuste(-1)}
+                    disabled={!temValorValido}
+                    className={`flex h-6 w-6 items-center justify-center border-r border-white/25 text-sm font-black transition select-none ${
+                      temValorValido
+                        ? 'bg-red-600/30 text-red-300 hover:bg-red-500 hover:text-white cursor-pointer'
+                        : 'text-red-400/60 cursor-not-allowed'
+                    }`}
+                    title="Reduzir (ou tecla -)"
+                  >
+                    −
+                  </button>
+                  <input
+                    ref={ajusteInputRef}
+                    type="number"
+                    min="1"
+                    autoFocus={titulo === "Vida"}
+                    onKeyDown={(e) => {
+                      if (!handleAjusteKeyDown(e)) {
+                        bloquearLetras(e);
+                      }
+                    }}
+                    value={ajusteValor}
+                    onChange={(e) => setAjusteValor(e.target.value)}
+                    className="h-6 w-11 bg-transparent text-center font-mono text-xs font-black text-white outline-none placeholder:text-zinc-300/75 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                    placeholder="0"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => aplicarAjuste(1)}
+                    disabled={!temValorValido}
+                    className={`flex h-6 w-6 items-center justify-center border-l border-white/25 text-sm font-black transition select-none ${
+                      temValorValido
+                        ? 'bg-green-600/35 text-green-300 hover:bg-green-500 hover:text-zinc-950 cursor-pointer'
+                        : 'text-green-400/60 cursor-not-allowed'
+                    }`}
+                    title="Adicionar (ou tecla +)"
+                  >
+                    +
+                  </button>
+                </div>
               </motion.div>
             )}
           </AnimatePresence>
@@ -744,7 +750,7 @@ function BarraStatus({
               }
             }}
             className={`group mb-1 inline-flex cursor-pointer items-center gap-1.5 bg-transparent border-none p-0 font-mono text-[10.5px] font-bold uppercase tracking-wider transition-colors select-none ${
-              hasTemp ? 'text-green-400' : 'text-zinc-400 hover:text-green-300'
+              hasTemp ? 'text-green-300' : 'text-zinc-200 hover:text-green-300'
             }`}
           >
             <span
@@ -752,7 +758,7 @@ function BarraStatus({
               className={`flex h-3 w-3 items-center justify-center border transition-colors ${
                 hasTemp
                   ? 'border-green-400 bg-[#050b06] shadow-[0_0_6px_rgba(74,222,128,0.4)]'
-                  : 'border-green-800/80 bg-[#050b06] group-hover:border-green-500/80'
+                  : 'border-green-600/80 bg-[#050b06] group-hover:border-green-400'
               }`}
             >
               {hasTemp && <span className="h-1.5 w-1.5 bg-green-400" />}
@@ -890,42 +896,52 @@ function BarraStatus({
           </div>
         )}
 
-        {/* TEMPORÁRIO */}
+        {/* TEMPORÁRIO — COM PLACA DE SOMBRA VERDE CRT (VIBE PERSONA) */}
         {setTempAtual && setTempMax && (
           <div 
-            className={`transition-all duration-300 ease-out overflow-hidden flex items-stretch ${hasTemp ? 'w-[28.5%] pl-2.5 opacity-100 translate-x-0' : 'w-0 pl-0 opacity-0 translate-x-4'}`}
+            className={`transition-all duration-300 ease-out flex items-stretch ${
+              hasTemp
+                ? 'w-[28.5%] pl-3 opacity-100 translate-x-0 overflow-visible'
+                : 'w-0 pl-0 opacity-0 translate-x-4 overflow-hidden pointer-events-none'
+            }`}
           >
-            <div className="chamfer-bar-outer p-[2.5px] bg-white w-full min-w-[80px] flex">
-              <div className="chamfer-bar-inner relative flex w-full items-center justify-center gap-1 bg-[#070c08] p-2.5 whitespace-nowrap overflow-hidden">
-                {/* Preenchimento sólido proporcional do Temporário */}
-                <div
-                  className={`pointer-events-none absolute inset-y-0 left-0 transition-all duration-300 ease-out ${tema.tempPreenchimento}`}
-                  style={{ width: `${percentualTemp}%` }}
-                />
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 z-[1]"
-                  style={{
-                    backgroundImage:
-                      'repeating-linear-gradient(to right, transparent 0px, transparent 24px, rgba(5, 9, 6, 0.42) 24px, rgba(5, 9, 6, 0.42) 26px), repeating-linear-gradient(to bottom, transparent 0px, transparent 2px, rgba(4, 12, 6, 0.22) 2px, rgba(4, 12, 6, 0.22) 3px)',
-                  }}
-                />
-                <div className="relative z-10 flex items-center gap-1 font-mono tabular-nums">
-                  <input
-                    type="number"
-                    onKeyDown={bloquearLetras}
-                    value={tempAtual}
-                    onChange={(e) => setTempAtual(Math.max(0, Number(e.target.value)))}
-                    className="w-8 bg-transparent text-center font-bold text-white outline-none shrink-0"
+            <div className="relative flex w-full min-w-[80px]">
+              <div
+                aria-hidden="true"
+                className="chamfer-bar-outer iris-retro-plate pointer-events-none absolute inset-0 translate-x-[4px] translate-y-[4px]"
+              />
+              <div className="chamfer-bar-outer relative z-10 p-[2.5px] bg-white w-full flex">
+                <div className="chamfer-bar-inner relative flex w-full items-center justify-center gap-1 bg-[#070c08] p-2.5 whitespace-nowrap overflow-hidden">
+                  {/* Preenchimento sólido proporcional do Temporário */}
+                  <div
+                    className={`pointer-events-none absolute inset-y-0 left-0 transition-all duration-300 ease-out ${tema.tempPreenchimento}`}
+                    style={{ width: `${percentualTemp}%` }}
                   />
-                  <span className="text-white/90 shrink-0">/</span>
-                  <input
-                    type="number"
-                    onKeyDown={bloquearLetras}
-                    value={tempMax}
-                    onChange={(e) => setTempMax(Math.max(0, Number(e.target.value)))}
-                    className="w-8 bg-transparent text-center font-bold text-white outline-none shrink-0"
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 z-[1]"
+                    style={{
+                      backgroundImage:
+                        'repeating-linear-gradient(to right, transparent 0px, transparent 24px, rgba(5, 9, 6, 0.42) 24px, rgba(5, 9, 6, 0.42) 26px), repeating-linear-gradient(to bottom, transparent 0px, transparent 2px, rgba(4, 12, 6, 0.22) 2px, rgba(4, 12, 6, 0.22) 3px)',
+                    }}
                   />
+                  <div className="relative z-10 flex items-center gap-1 font-mono tabular-nums">
+                    <input
+                      type="number"
+                      onKeyDown={bloquearLetras}
+                      value={tempAtual}
+                      onChange={(e) => setTempAtual(Math.max(0, Number(e.target.value)))}
+                      className="phosphor-focus w-8 bg-transparent text-center font-bold text-white outline-none shrink-0"
+                    />
+                    <span className="text-white shrink-0">/</span>
+                    <input
+                      type="number"
+                      onKeyDown={bloquearLetras}
+                      value={tempMax}
+                      onChange={(e) => setTempMax(Math.max(0, Number(e.target.value)))}
+                      className="phosphor-focus w-8 bg-transparent text-center font-bold text-white outline-none shrink-0"
+                    />
+                  </div>
                 </div>
               </div>
             </div>

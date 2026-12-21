@@ -4,17 +4,12 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useRPG } from '../../context/RPGContext';
 import { NEX_OPTIONS, CORES_ELEMENTOS, obterElementoOpressor } from '../../utils/rpgRules';
 import { ModalAfinidade } from '../../components/ModalAfinidade';
-import { CustomSelect } from '../../components/CustomSelect';
-
-const NIVEL_OPTIONS = Array.from({ length: 20 }, (_, i) => i + 1);
 
 export const StatusPanel: React.FC = React.memo(() => {
   const {
     status,
     nex,
     setNex,
-    nivel,
-    setNivel,
     bloquearLetras,
     deslocM, setDeslocM,
     deslocQ, setDeslocQ,
@@ -38,11 +33,6 @@ export const StatusPanel: React.FC = React.memo(() => {
   } = useRPG();
 
   const regraSemSanidade = regras['sem_sanidade'];
-  const nexPorNivel = Boolean(regras['nex_experiencia']);
-  const progPct = nexPorNivel
-    ? Math.max(0, Math.min(100, (nivel / 20) * 100))
-    : Math.max(0, Math.min(100, nex));
-  const hexPerimeter = 160;
 
   const [modoAjuste, setModoAjuste] = useState(false);
   const desativarModoAjuste = useCallback(() => setModoAjuste(false), []);
@@ -111,118 +101,42 @@ export const StatusPanel: React.FC = React.memo(() => {
         {/* Separador com degradê verde I.R.I.S. */}
         <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-green-500/75 via-green-800/40 to-transparent" />
 
-        {/* NEX (ou NVL) + PE/TURNO LADO A LADO */}
-        <div className="flex items-end gap-3">
-          {/* HEXÁGONO DE NEX (padrão) ou NVL (regra NEX por Nível) */}
-          <div className="group flex flex-col items-center">
-            <div className="relative flex h-[64px] w-[60px] items-center justify-center transition-transform duration-150 group-hover:-translate-x-[1px] group-hover:-translate-y-[1px]">
-              <svg
-                viewBox="0 0 60 66"
-                className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
-                fill="none"
-              >
-                <defs>
-                  <pattern id="iris-scan-prog" width="4" height="3" patternUnits="userSpaceOnUse">
-                    <rect width="4" height="2" fill="#0ec452" />
-                    <rect y="2" width="4" height="1" fill="#065a24" />
-                  </pattern>
-                </defs>
-                <polygon
-                  points="32,7 56,21 56,49 32,63 8,49 8,21"
-                  fill="url(#iris-scan-prog)"
-                />
-                <polygon
-                  points="28,3 52,17 52,45 28,59 4,45 4,17"
-                  fill="#060b07"
-                  stroke="#ffffff"
-                  strokeWidth="2.2"
-                  strokeLinejoin="miter"
-                />
-                <polygon
-                  points="28,3 52,17 52,45 28,59 4,45 4,17"
-                  fill="none"
-                  stroke="#11d458"
-                  strokeWidth="2.6"
-                  strokeLinejoin="miter"
-                  strokeDasharray={hexPerimeter}
-                  strokeDashoffset={hexPerimeter - (hexPerimeter * progPct) / 100}
-                  className="transition-all duration-500 ease-out"
-                />
-              </svg>
-              <div className="relative z-10 -translate-x-[2px] -translate-y-[2px] flex h-full w-full items-center justify-center">
-                {nexPorNivel ? (
-                  <CustomSelect
-                    value={(NIVEL_OPTIONS.includes(nivel) ? nivel : Math.max(1, nivel)).toString()}
-                    onChange={(val) => {
-                      const rawNivel = Math.max(1, Number(val) - (regrasAutomaticasAtivas.has(83) ? 1 : 0));
-                      setNivel(rawNivel);
-                    }}
-                    options={NIVEL_OPTIONS.map(n => ({ value: n.toString(), label: n.toString() }))}
-                    minDropdownWidth={68}
-                    hideIcon={true}
-                    unstyled={true}
-                    wrapperClassName="w-full h-full flex items-center justify-center"
-                    className="w-full h-full text-center font-mono text-base font-black !text-white hover:!text-green-300 cursor-pointer"
-                  />
-                ) : (
-                  <CustomSelect
-                    value={(NEX_OPTIONS.includes(nex) ? nex : Math.max(5, Math.ceil(nex / 5) * 5)).toString()}
-                    onChange={(val) => {
-                      const numVal = Number(val);
-                      setNex(Math.max(0, numVal - (regrasAutomaticasAtivas.has(83) ? 5 : 0)));
-                    }}
-                    options={NEX_OPTIONS.map(n => ({ value: n.toString(), label: n + '%' }))}
-                    minDropdownWidth={76}
-                    hideIcon={true}
-                    unstyled={true}
-                    wrapperClassName="w-full h-full flex items-center justify-center"
-                    className="w-full h-full text-center font-mono text-[14px] font-black !text-white hover:!text-green-300 cursor-pointer"
-                  />
-                )}
-              </div>
-            </div>
-            <div className="status-tab-rough-2 -mt-3.5 translate-x-[1px] relative z-20 bg-white pl-4 pr-4.5 py-[1.5px] select-none flex items-center justify-center shadow-[2px_2px_0_#060a07]">
-              <span className="block translate-y-[1.5px] font-display text-[11px] font-bold uppercase tracking-[0.16em] text-zinc-950 leading-tight">
-                {nexPorNivel ? 'NVL' : 'NEX'}
-              </span>
-            </div>
+        {/* PE/TURNO — LOSANGO ESTILO PERSONA × FÓSFORO VERDE */}
+        <div className="group flex flex-col items-center">
+          <div className="relative flex h-[64px] w-[70px] items-center justify-center transition-transform duration-150 group-hover:-translate-x-[1px] group-hover:-translate-y-[1px]">
+            <svg
+              viewBox="0 0 74 68"
+              className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
+              fill="none"
+            >
+              <defs>
+                <pattern id="iris-scan-pe" width="4" height="3" patternUnits="userSpaceOnUse">
+                  <rect width="4" height="2" fill="#0ec452" />
+                  <rect y="2" width="4" height="1" fill="#065a24" />
+                </pattern>
+              </defs>
+              {/* Placa de sombra sólida verde com scanlines CRT (vibe Persona × Retrô) */}
+              <polygon
+                points="38,6 70,35 38,64 6,35"
+                fill="url(#iris-scan-pe)"
+              />
+              {/* Corpo principal preto com borda branca grossa */}
+              <polygon
+                points="34,2 66,31 34,60 2,31"
+                fill="#060b07"
+                stroke="#ffffff"
+                strokeWidth="2.4"
+                strokeLinejoin="miter"
+              />
+            </svg>
+            <span className="relative z-10 -translate-x-[2px] -translate-y-[2px] font-mono text-xl font-black text-white select-none transition-colors group-hover:text-green-300">
+              {peTurno}
+            </span>
           </div>
-
-          {/* PE/TURNO — LOSANGO CLÁSSICO MENOR COM PLACA VERDE CRT */}
-          <div className="group flex flex-col items-center">
-            <div className="relative flex h-[52px] w-[58px] items-center justify-center transition-transform duration-150 group-hover:-translate-x-[1px] group-hover:-translate-y-[1px]">
-              <svg
-                viewBox="0 0 74 68"
-                className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
-                fill="none"
-              >
-                <defs>
-                  <pattern id="iris-scan-pe" width="4" height="3" patternUnits="userSpaceOnUse">
-                    <rect width="4" height="2" fill="#0ec452" />
-                    <rect y="2" width="4" height="1" fill="#065a24" />
-                  </pattern>
-                </defs>
-                <polygon
-                  points="38,6 70,35 38,64 6,35"
-                  fill="url(#iris-scan-pe)"
-                />
-                <polygon
-                  points="34,2 66,31 34,60 2,31"
-                  fill="#060b07"
-                  stroke="#ffffff"
-                  strokeWidth="2.6"
-                  strokeLinejoin="miter"
-                />
-              </svg>
-              <span className="relative z-10 -translate-x-[2px] -translate-y-[2px] font-mono text-lg font-black text-white select-none transition-colors group-hover:text-green-300">
-                {peTurno}
-              </span>
-            </div>
-            <div className="status-tab-rough-2 -mt-3.5 ml-0.5 relative z-20 bg-white pl-2 pr-3.5 py-[1px] select-none flex items-center shadow-[2px_2px_0_#060a07]">
-              <span className="block translate-y-[1px] font-display text-[10px] font-bold uppercase tracking-wider text-zinc-950 leading-tight">
-                PE/Turno
-              </span>
-            </div>
+          <div className="status-tab-rough-2 -mt-3 ml-1 relative z-20 bg-white pl-2.5 pr-4 py-[2px] select-none flex items-center shadow-[3px_3px_0_#060a07]">
+            <span className="block translate-y-[2px] font-display text-[11px] font-bold uppercase tracking-wider text-zinc-950 leading-tight">
+              PE/Turno
+            </span>
           </div>
         </div>
 

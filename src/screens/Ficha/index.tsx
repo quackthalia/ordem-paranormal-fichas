@@ -748,7 +748,7 @@ const AtributosFicha = React.memo(function AtributosFicha() {
             </div>
           </div>
           <div className="status-tag-attr -mt-4 -translate-x-[1px] relative z-20 bg-white px-3.5 py-[2px] select-none flex items-center justify-center">
-            <span className="block translate-y-[1px] font-display text-[11px] font-bold uppercase tracking-[0.16em] text-zinc-950 leading-tight">
+            <span className="block translate-y-[2px] font-display text-[11px] font-bold uppercase tracking-[0.16em] text-zinc-950 leading-tight">
               NEX
             </span>
           </div>
@@ -811,7 +811,7 @@ const AtributosFicha = React.memo(function AtributosFicha() {
               </div>
             </div>
             <div className="status-tag-attr-2 -mt-4 -translate-x-[1px] relative z-20 bg-white px-3.5 py-[2px] select-none flex items-center justify-center">
-              <span className="block translate-y-[1px] font-display text-[11px] font-bold uppercase tracking-[0.16em] text-zinc-950 leading-tight">
+              <span className="block translate-y-[2px] font-display text-[11px] font-bold uppercase tracking-[0.16em] text-zinc-950 leading-tight">
                 NVL
               </span>
             </div>

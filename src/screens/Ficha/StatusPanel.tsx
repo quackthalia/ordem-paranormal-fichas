@@ -111,10 +111,10 @@ export const StatusPanel: React.FC = React.memo(() => {
         {/* Separador com degradê verde I.R.I.S. */}
         <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-green-500/75 via-green-800/40 to-transparent" />
 
-        {/* NEX (ou NVL) + PE/TURNO ACOPLADO (VIBE PERSONA × CRT) */}
+        {/* NEX (ou NVL) + ASA DE PE/TURNO INTEGRADA (HUD PERSONA × CRT) */}
         <div className="flex items-start">
-          {/* HEXÁGONO PRINCIPAL: NEX (padrão) ou NVL (quando regra de NEX & Nível separados está ativa) */}
-          <div className="group relative z-10 flex flex-col items-center">
+          {/* HEXÁGONO PRINCIPAL (z-20 na frente): NEX (padrão) ou NVL (NEX por Nível) */}
+          <div className="group relative z-20 flex flex-col items-center">
             <div className="relative flex h-[64px] w-[60px] items-center justify-center transition-transform duration-150 group-hover:-translate-x-[1px] group-hover:-translate-y-[1px]">
               <svg
                 viewBox="0 0 60 66"
@@ -191,25 +191,44 @@ export const StatusPanel: React.FC = React.memo(() => {
             </div>
           </div>
 
-          {/* QUADRADINHO MENOR DE PE/TURNO ACOPLADO + TAG DIAGONAL DINÂMICA */}
-          <div className="group relative z-20 -ml-2 mt-2 flex flex-col items-start">
-            <div className="relative h-[34px] w-[34px] transition-transform duration-150 group-hover:-translate-x-[1px] group-hover:-translate-y-[1px]">
-              {/* Placa de sombra verde CRT deslocada */}
-              <div
-                aria-hidden="true"
-                className="iris-retro-plate pointer-events-none absolute inset-0 translate-x-[3px] translate-y-[3px]"
-              />
-              {/* Corpo do quadradinho preto com borda branca */}
-              <div className="relative z-10 flex h-full w-full items-center justify-center border-[2px] border-white bg-[#060b07]">
-                <span className="font-mono text-base font-black leading-none text-white select-none transition-colors group-hover:text-green-300">
-                  {peTurno}
-                </span>
-              </div>
-            </div>
-            {/* Texto PE/Turno em etiqueta diagonal dinâmica */}
-            <div className="status-tab-rough-2 -mt-1.5 ml-1.5 relative z-30 -rotate-[12deg] origin-top-left bg-white pl-2 pr-3 py-[1px] select-none flex items-center shadow-[2px_2px_0_#060a07]">
-              <span className="block translate-y-[1px] font-display text-[9.5px] font-bold uppercase tracking-wider text-zinc-950 leading-tight whitespace-nowrap">
+          {/* ASA LATERAL DE PE/TURNO EMERGINDO DO HEXÁGONO + TAG DIAGONAL DINÂMICA */}
+          <div className="group/pe relative z-10 -ml-3.5 mt-1 flex flex-col items-start">
+            {/* Etiqueta PE/Turno inclinada dinamicamente, encaixada atrás da borda superior da asa */}
+            <div className="status-tab-rough-2 relative z-0 -mb-[5px] ml-2.5 -rotate-[7deg] origin-bottom-left bg-white pl-2.5 pr-4 pt-[2px] pb-[4px] select-none flex items-center">
+              <span className="block translate-y-[1px] font-display text-[10px] font-bold uppercase tracking-wider text-zinc-950 leading-tight whitespace-nowrap">
                 PE/Turno
+              </span>
+            </div>
+            {/* Bloco geométrico com corte diagonal à direita saindo de trás do hexágono */}
+            <div className="relative z-10 flex h-[38px] w-[60px] items-center justify-center pl-3 pr-2 transition-transform duration-150 group-hover/pe:-translate-y-[1px]">
+              <svg
+                viewBox="0 0 62 42"
+                preserveAspectRatio="none"
+                className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
+                fill="none"
+              >
+                <defs>
+                  <pattern id="iris-scan-pe-wing" width="4" height="3" patternUnits="userSpaceOnUse">
+                    <rect width="4" height="2" fill="#0ec452" />
+                    <rect y="2" width="4" height="1" fill="#065a24" />
+                  </pattern>
+                </defs>
+                {/* Placa de sombra verde CRT deslocada */}
+                <polygon
+                  points="4,6 60,6 52,40 4,40"
+                  fill="url(#iris-scan-pe-wing)"
+                />
+                {/* Corpo principal preto com borda branca grossa */}
+                <polygon
+                  points="0,2 56,2 48,36 0,36"
+                  fill="#060b07"
+                  stroke="#ffffff"
+                  strokeWidth="2.2"
+                  strokeLinejoin="miter"
+                />
+              </svg>
+              <span className="relative z-10 -mt-1 font-mono text-lg font-black leading-none text-white select-none transition-colors group-hover/pe:text-green-300">
+                {peTurno}
               </span>
             </div>
           </div>

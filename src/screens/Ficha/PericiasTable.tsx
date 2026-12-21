@@ -117,7 +117,7 @@ export function D20HexBadge({
       title={tooltip || `${qtd}d20`}
     >
       <span className="tabular-nums">{qtd}</span>
-      <span className={`relative isolate inline-flex items-center justify-center h-[16px] w-[14px] 2xl:h-[18px] 2xl:w-[16px] shrink-0 ${bloqueada ? 'opacity-40' : ''}`}>
+      <span className={`relative isolate inline-flex items-center justify-center h-[16px] w-[16px] 2xl:h-[18px] 2xl:w-[18px] shrink-0 ${bloqueada ? 'opacity-40' : ''}`}>
         <img src="/d20-hex.png" alt="d20" className="h-full w-full object-contain block" />
         {tintClass && (
           <span
@@ -135,9 +135,24 @@ export function D20HexBadge({
             }}
           />
         )}
-        <span className={`pointer-events-none absolute inset-0 flex items-center justify-center text-[8px] 2xl:text-[9px] font-black tracking-tighter !text-zinc-950 leading-none pt-[0.5px] ${numberOffsetClass}`}>
-          20
-        </span>
+        <svg
+          viewBox="0 0 20 20"
+          aria-hidden="true"
+          className={`pointer-events-none absolute inset-0 h-full w-full ${numberOffsetClass}`}
+        >
+          <text
+            x="9.9"
+            y="10.3"
+            textAnchor="middle"
+            dominantBaseline="central"
+            fill="#09090b"
+            fontSize="10.2"
+            fontWeight="900"
+            letterSpacing="-0.5"
+          >
+            20
+          </text>
+        </svg>
       </span>
     </span>
   );
@@ -679,7 +694,6 @@ export const PericiasTable: React.FC = React.memo(() => {
                         corTexto={isPericiaBloqueada ? 'text-zinc-600' : '!text-white'}
                         bloqueada={isPericiaBloqueada}
                         tooltip={tooltipDados}
-                        numberOffsetClass="-translate-x-[1px]"
                       />
                       <span
                         aria-hidden="true"

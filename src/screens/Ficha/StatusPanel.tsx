@@ -636,11 +636,6 @@ function BarraStatus({
               {titulo}
             </span>
           </div>
-          {!modoAjuste && !isMachucado && !isMorrendo && (
-            <span className="mb-1 -ml-1 font-mono text-[10px] font-bold tabular-nums text-green-500/70 select-none">
-              {Math.round(percentual)}%
-            </span>
-          )}
           <AnimatePresence>
             {isMachucado && !modoAjuste && (
               <motion.div
@@ -751,7 +746,7 @@ function BarraStatus({
       <div className={`relative z-10 flex w-full overflow-visible ${isMachucado ? 'machucado-bar-glow' : 'drop-shadow-[0_0_8px_rgba(34,197,94,0.14)]'}`}>
         {isMorrendo ? (
           <div
-            className={`chamfer-bar-outer p-[1.5px] bg-white/80 transition-all duration-300 ease-out ${hasTemp ? 'w-[71.5%]' : 'w-full'}`}
+            className={`chamfer-bar-outer p-[2.5px] bg-white transition-all duration-300 ease-out ${hasTemp ? 'w-[71.5%]' : 'w-full'}`}
           >
             <div className="chamfer-bar-inner relative flex items-center justify-between overflow-hidden bg-[#060b07] px-3.5 py-2.5">
               {/* Círculos de turnos morrendo */}
@@ -793,7 +788,7 @@ function BarraStatus({
           </div>
         ) : (
           <div
-            className={`chamfer-bar-outer p-[1.5px] transition-all duration-300 ease-out ${isMachucado ? 'bg-red-500' : 'bg-white/80'} ${hasTemp ? 'w-[71.5%]' : 'w-full'}`}
+            className={`chamfer-bar-outer p-[2.5px] transition-all duration-300 ease-out ${isMachucado ? 'bg-red-500' : 'bg-white'} ${hasTemp ? 'w-[71.5%]' : 'w-full'}`}
           >
             <div className="chamfer-bar-inner relative flex items-center justify-between overflow-hidden bg-[#070c08] p-2.5">
               {/* Preenchimento sólido proporcional */}
@@ -807,7 +802,7 @@ function BarraStatus({
                 className="pointer-events-none absolute inset-0 z-[1]"
                 style={{
                   backgroundImage:
-                    'repeating-linear-gradient(to right, transparent 0px, transparent 6px, rgba(6, 10, 7, 0.4) 6px, rgba(6, 10, 7, 0.4) 8px)',
+                    'repeating-linear-gradient(to right, transparent 0px, transparent 10px, rgba(6, 10, 7, 0.45) 10px, rgba(6, 10, 7, 0.45) 13px)',
                 }}
               />
 
@@ -867,7 +862,7 @@ function BarraStatus({
           <div 
             className={`transition-all duration-300 ease-out overflow-hidden flex items-stretch ${hasTemp ? 'w-[28.5%] pl-2.5 opacity-100 translate-x-0' : 'w-0 pl-0 opacity-0 translate-x-4'}`}
           >
-            <div className="chamfer-bar-outer p-[1.5px] bg-white/80 w-full min-w-[80px] flex">
+            <div className="chamfer-bar-outer p-[2.5px] bg-white w-full min-w-[80px] flex">
               <div className="chamfer-bar-inner relative flex w-full items-center justify-center gap-1 bg-[#070c08] p-2.5 whitespace-nowrap overflow-hidden">
                 {/* Preenchimento sólido proporcional do Temporário */}
                 <div
@@ -879,7 +874,7 @@ function BarraStatus({
                   className="pointer-events-none absolute inset-0 z-[1]"
                   style={{
                     backgroundImage:
-                      'repeating-linear-gradient(to right, transparent 0px, transparent 6px, rgba(6, 10, 7, 0.4) 6px, rgba(6, 10, 7, 0.4) 8px)',
+                      'repeating-linear-gradient(to right, transparent 0px, transparent 10px, rgba(6, 10, 7, 0.45) 10px, rgba(6, 10, 7, 0.45) 13px)',
                   }}
                 />
                 <div className="relative z-10 flex items-center gap-1 font-mono tabular-nums drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]">

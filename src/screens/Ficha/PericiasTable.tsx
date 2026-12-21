@@ -878,39 +878,53 @@ export const PericiasTable: React.FC = React.memo(() => {
       </div>
 
       {/* MODAL DE DESCRIÇÃO DA PERÍCIA */}
-      {periciaAberta && (
-        <div 
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4"
-          onClick={() => setPericiaAberta(null)}
-        >
-          <div className="relative w-full max-w-md" onClick={(e) => e.stopPropagation()}>
-            <div
-              aria-hidden="true"
-              className="iris-retro-plate pointer-events-none absolute inset-0 translate-x-[5px] translate-y-[5px]"
-            />
-            <div className="relative z-10 border-[2px] border-white bg-[#060b07] p-5">
-              <div className="flex items-start justify-between gap-3 mb-4 pb-3 border-b border-green-950/80">
-                <div className="status-tab-rough-1 bg-white pl-3.5 pr-6 py-1.5 inline-flex items-center">
-                  <h4 className="translate-y-[2.5px] text-sm sm:text-base font-display font-bold uppercase tracking-widest text-zinc-950 leading-none">
-                    {periciaAberta.nome}
-                  </h4>
-                </div>
-                <button 
-                  onClick={() => setPericiaAberta(null)}
-                  className="flex h-7 w-7 shrink-0 items-center justify-center border border-white/60 bg-[#060b07] text-zinc-200 hover:border-green-400 hover:bg-green-500 hover:text-zinc-950 transition cursor-pointer"
-                  title="Fechar"
-                >
-                  ✕
-                </button>
-              </div>
-              <div 
-                className="max-h-[60vh] overflow-y-auto custom-scrollbar text-sm text-zinc-200 leading-relaxed"
-                dangerouslySetInnerHTML={{ __html: formatarDescricaoHTML(periciaAberta.descricao) }}
+      <AnimatePresence>
+        {periciaAberta && (
+          <motion.div
+            key="modal-pericia-backdrop"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.16, ease: 'easeOut' }}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4"
+            onClick={() => setPericiaAberta(null)}
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.94, y: 10 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.94, y: 8 }}
+              transition={{ duration: 0.18, ease: 'easeOut' }}
+              className="relative w-full max-w-md"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div
+                aria-hidden="true"
+                className="iris-retro-plate pointer-events-none absolute inset-0 translate-x-[5px] translate-y-[5px]"
               />
-            </div>
-          </div>
-        </div>
-      )}
+              <div className="relative z-10 border-[2px] border-white bg-[#060b07] p-5">
+                <div className="flex items-start justify-between gap-3 mb-4 pb-3 border-b border-green-950/80">
+                  <div className="status-tab-rough-1 bg-white pl-3.5 pr-6 py-1.5 inline-flex items-center">
+                    <h4 className="translate-y-[2.5px] text-sm sm:text-base font-display font-bold uppercase tracking-widest text-zinc-950 leading-none">
+                      {periciaAberta.nome}
+                    </h4>
+                  </div>
+                  <button 
+                    onClick={() => setPericiaAberta(null)}
+                    className="flex h-7 w-7 shrink-0 items-center justify-center border border-white/60 bg-[#060b07] text-zinc-200 hover:border-green-400 hover:bg-green-500 hover:text-zinc-950 transition cursor-pointer"
+                    title="Fechar"
+                  >
+                    ✕
+                  </button>
+                </div>
+                <div 
+                  className="max-h-[60vh] overflow-y-auto custom-scrollbar text-sm text-zinc-200 leading-relaxed"
+                  dangerouslySetInnerHTML={{ __html: formatarDescricaoHTML(periciaAberta.descricao) }}
+                />
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 });

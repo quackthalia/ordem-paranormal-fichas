@@ -754,7 +754,7 @@ const AtributosFicha = React.memo(function AtributosFicha() {
           </div>
         </div>
 
-        {/* HEXÁGONO ESCULTURAL DE NÍVEL (VIBE PERSONA + ANEL DE PROGRESSO VERDE) */}
+        {/* PENTÁGONO DE PATENTE / NÍVEL (VIBE PERSONA + ANEL DE PROGRESSO VERDE) */}
         {regras['nex_experiencia'] && (
           <div className="absolute -top-1 -right-[2%] z-40 flex flex-col items-center group">
             <div className="relative w-[60px] h-[64px] flex items-center justify-center transition-transform duration-150 group-hover:-translate-x-[1px] group-hover:-translate-y-[1px]">
@@ -769,29 +769,32 @@ const AtributosFicha = React.memo(function AtributosFicha() {
                     <rect y="2" width="4" height="1" fill="#065a24" />
                   </pattern>
                 </defs>
+                {/* Placa de sombra sólida verde com scanlines CRT (pentágono de patente) */}
                 <polygon
-                  points="32,7 56,21 56,49 32,63 8,49 8,21"
+                  points="32,7 57,20 57,59 7,59 7,20"
                   fill="url(#iris-scan-nvl)"
                 />
+                {/* Corpo do pentágono de nível */}
                 <polygon
-                  points="28,3 52,17 52,45 28,59 4,45 4,17"
+                  points="28,3 53,16 53,55 3,55 3,16"
                   fill="#060b07"
                   stroke="#ffffff"
                   strokeWidth="2.2"
                   strokeLinejoin="miter"
                 />
+                {/* Anel de progresso dinâmico do Nível */}
                 <polygon
-                  points="28,3 52,17 52,45 28,59 4,45 4,17"
+                  points="28,3 53,16 53,55 3,55 3,16"
                   fill="none"
                   stroke="#11d458"
                   strokeWidth="2.6"
                   strokeLinejoin="miter"
-                  strokeDasharray={hexPerimeter}
-                  strokeDashoffset={hexPerimeter - (hexPerimeter * nivelPct) / 100}
+                  strokeDasharray={184.4}
+                  strokeDashoffset={184.4 - (184.4 * nivelPct) / 100}
                   className="transition-all duration-500 ease-out"
                 />
               </svg>
-              <div className="relative z-10 -translate-x-[2px] -translate-y-[2px] flex items-center justify-center w-full h-full">
+              <div className="relative z-10 -translate-x-[2px] translate-y-[1px] flex items-center justify-center w-full h-full">
                 <CustomSelect
                   value={(NIVEL_OPTIONS.includes(nivel) ? nivel : Math.max(1, nivel)).toString()}
                   onChange={(val) => {

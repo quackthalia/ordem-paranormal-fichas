@@ -242,14 +242,13 @@ function obterValorVersao(
   return normal;
 }
 
-type AbaId = 'combate' | 'habilidades' | 'rituais' | 'inventario' | 'descricao' | 'regras';
-const ABAS_PADRAO: AbaId[] = ['combate', 'habilidades', 'rituais', 'inventario', 'descricao', 'regras'];
+type AbaId = 'combate' | 'habilidades' | 'rituais' | 'inventario' | 'regras';
+const ABAS_PADRAO: AbaId[] = ['combate', 'habilidades', 'rituais', 'inventario', 'regras'];
 const LABEL_ABA: Record<AbaId, string> = {
   combate: 'Combate',
   habilidades: 'Habilidades',
   rituais: 'Rituais',
   inventario: 'Inventário',
-  descricao: 'Descrição',
   regras: 'Regras',
 };
 const STORAGE_LAYOUT_ABAS = 'ordem_abas_direita_layout_v1';
@@ -4874,7 +4873,6 @@ return (
           );
         })()}
         {abaAtivaPane === 'inventario' && <InventarioPanel />}
-        {abaAtivaPane === 'descricao' && <div className="mt-5 text-center italic text-zinc-600">Conteúdo de Descrição</div>}
 
         {abaAtivaPane === 'regras' && (
           <div className="flex flex-1 flex-col gap-3 overflow-y-auto pr-1 min-h-0 custom-scrollbar">

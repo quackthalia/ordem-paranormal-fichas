@@ -4089,17 +4089,17 @@ return (
                                       nex: slot.nex
                                     });
                                   }}
-                                  className="group flex w-full cursor-pointer flex-col overflow-hidden rounded border-2 border-dashed border-zinc-700 border-l-zinc-600 border-l-4 bg-zinc-900/40 transition hover:border-green-800 hover:bg-zinc-900/80"
+                                  className="group flex w-full cursor-pointer flex-col overflow-hidden border border-dashed border-green-900/75 border-l-[3px] border-l-green-500/85 bg-[#090a0b]/80 transition hover:border-green-500/85 hover:bg-zinc-900/80"
                                   style={{ borderLeftStyle: 'solid' }}
                                 >
-                                  <div className="flex items-center justify-between gap-3 bg-zinc-800/40 px-4 py-3 transition group-hover:bg-zinc-800/60">
+                                  <div className="flex items-center justify-between gap-3 bg-zinc-900/60 px-4 py-3 transition group-hover:bg-zinc-800/60">
                                     <div className="flex flex-col items-start gap-0.5 text-left">
-                                      <span className="text-sm font-bold text-zinc-400 group-hover:text-zinc-300">Escolher Ritual</span>
+                                      <span className="text-sm font-bold text-zinc-300 group-hover:text-zinc-100">Escolher Ritual</span>
                                       <span className="text-[0.65rem] font-bold uppercase tracking-wider text-zinc-500 group-hover:text-zinc-400">
                                         {(slot as any).chave?.startsWith('graduado_10') ? 'Saber Ampliado (Trilha)' : ((slot as any).chave?.startsWith('graduado_40') ? 'Grimório Ritualístico' : `Ocultista (${regras['nex_experiencia'] ? `Nível ${calcularNivel(slot.nex)}` : `NEX ${slot.nex}%`})`)}
                                       </span>
                                     </div>
-                                    <span className="whitespace-nowrap rounded bg-green-900/40 px-2.5 py-1 text-[0.65rem] font-bold uppercase tracking-wider text-green-400 transition group-hover:bg-green-900/60 group-hover:text-green-300">+ Adicionar</span>
+                                    <span className="whitespace-nowrap border border-green-700/75 bg-green-950/40 px-2.5 py-1 text-[0.65rem] font-bold uppercase tracking-wider text-green-400 transition group-hover:border-green-500 group-hover:text-green-300">+ Adicionar</span>
                                   </div>
                                 </div>
                           );
@@ -4113,7 +4113,7 @@ return (
                               return (
                                 <div
                                   key={`recusado_adepto_${chave}_${idx}`}
-                                  className="flex w-full items-center justify-between rounded border border-zinc-800 bg-zinc-900/30 px-4 py-2.5 transition"
+                                  className="flex w-full items-center justify-between border border-zinc-800/80 border-l-[3px] border-l-zinc-700 bg-[#090a0b]/70 px-4 py-2.5 transition"
                                 >
                                   <div className="flex flex-col items-start gap-0.5 text-left">
                                     <span className="text-xs font-semibold text-zinc-400">Ritual Recusado</span>
@@ -4132,7 +4132,7 @@ return (
                                           return { ...prev, adepto_recusados: next.join(',') };
                                         });
                                       }}
-                                      className="rounded border border-zinc-800 bg-zinc-900/50 px-2.5 py-1 text-[0.65rem] font-bold uppercase tracking-wider text-zinc-400 hover:border-green-800 hover:text-green-400 transition"
+                                      className="border border-zinc-700 bg-[#090a0b] px-2.5 py-1 text-[0.65rem] font-bold uppercase tracking-wider text-zinc-300 hover:border-green-600 hover:bg-green-950/40 hover:text-green-300 transition-colors cursor-pointer"
                                     >
                                       Desfazer
                                     </button>
@@ -4146,7 +4146,7 @@ return (
                                           return { ...prev, adepto_excluidos: curEx.join(',') };
                                         });
                                       }}
-                                      className="rounded border border-red-900/40 bg-red-950/20 px-2.5 py-1 text-[0.65rem] font-bold uppercase tracking-wider text-red-400/80 hover:border-red-700 hover:text-red-300 transition"
+                                      className="border border-red-900/60 bg-red-950/30 px-2.5 py-1 text-[0.65rem] font-bold uppercase tracking-wider text-red-400 hover:border-red-600 hover:text-red-300 transition-colors cursor-pointer"
                                     >
                                       Excluir
                                     </button>
@@ -4163,12 +4163,12 @@ return (
                               <div
                                 key={`adepto_${chave}_${idx}`}
                                 onClick={() => setEscolhendoRitualPlaceholder({ origem: chave, nex: nexSlot, maxCirculo: slot.maxCirculo })}
-                                className="group flex w-full cursor-pointer flex-col overflow-hidden rounded border-2 border-dashed border-zinc-700 border-l-green-800 border-l-4 bg-zinc-900/40 transition hover:border-green-800 hover:bg-zinc-900/80"
+                                className="group flex w-full cursor-pointer flex-col overflow-hidden border border-dashed border-green-900/75 border-l-[3px] border-l-green-500/85 bg-[#090a0b]/80 transition hover:border-green-500/85 hover:bg-zinc-900/80"
                                 style={{ borderLeftStyle: 'solid' }}
                               >
-                                <div className="flex items-center justify-between gap-3 bg-zinc-800/40 px-4 py-3 transition group-hover:bg-zinc-800/60">
+                                <div className="flex items-center justify-between gap-3 bg-zinc-900/60 px-4 py-3 transition group-hover:bg-zinc-800/60">
                                   <div className="flex flex-col items-start gap-0.5 text-left">
-                                    <span className="text-sm font-bold text-zinc-400 group-hover:text-zinc-300">Escolher Ritual</span>
+                                    <span className="text-sm font-bold text-zinc-300 group-hover:text-zinc-100">Escolher Ritual</span>
                                     <span className="text-[0.65rem] font-bold uppercase tracking-wider text-zinc-500 group-hover:text-zinc-400">
                                       {labelSlot}
                                     </span>
@@ -4187,12 +4187,12 @@ return (
                                             return { ...prev, adepto_recusados: current.join(',') };
                                           });
                                         }}
-                                        className="rounded border border-zinc-700/80 bg-zinc-900/50 px-2.5 py-1 text-[0.65rem] font-bold uppercase tracking-wider text-zinc-400 hover:border-red-900/60 hover:text-red-400 transition"
+                                        className="border border-zinc-700 bg-[#090a0b] px-2.5 py-1 text-[0.65rem] font-bold uppercase tracking-wider text-zinc-400 hover:border-red-700/80 hover:text-red-400 transition-colors cursor-pointer"
                                       >
                                         Recusar
                                       </button>
                                     )}
-                                    <span className="whitespace-nowrap rounded bg-green-900/40 px-2.5 py-1 text-[0.65rem] font-bold uppercase tracking-wider text-green-400 transition group-hover:bg-green-900/60 group-hover:text-green-300">+ Adicionar</span>
+                                    <span className="whitespace-nowrap border border-green-700/75 bg-green-950/40 px-2.5 py-1 text-[0.65rem] font-bold uppercase tracking-wider text-green-400 transition group-hover:border-green-500 group-hover:text-green-300">+ Adicionar</span>
                                   </div>
                                 </div>
                               </div>
@@ -4207,7 +4207,7 @@ return (
                               return (
                                 <div
                                   key={`recusado_estudioso_${chave}_${idx}`}
-                                  className="flex w-full items-center justify-between rounded border border-zinc-800 bg-zinc-900/30 px-4 py-2.5 transition"
+                                  className="flex w-full items-center justify-between border border-zinc-800/80 border-l-[3px] border-l-zinc-700 bg-[#090a0b]/70 px-4 py-2.5 transition"
                                 >
                                   <div className="flex flex-col items-start gap-0.5 text-left">
                                     <span className="text-xs font-semibold text-zinc-400">Ritual Recusado</span>
@@ -4226,7 +4226,7 @@ return (
                                           return { ...prev, estudioso_recusados: next.join(',') };
                                         });
                                       }}
-                                      className="rounded border border-zinc-800 bg-zinc-900/50 px-2.5 py-1 text-[0.65rem] font-bold uppercase tracking-wider text-zinc-400 hover:border-green-800 hover:text-green-400 transition"
+                                      className="border border-zinc-700 bg-[#090a0b] px-2.5 py-1 text-[0.65rem] font-bold uppercase tracking-wider text-zinc-300 hover:border-green-600 hover:bg-green-950/40 hover:text-green-300 transition-colors cursor-pointer"
                                     >
                                       Desfazer
                                     </button>
@@ -4240,7 +4240,7 @@ return (
                                           return { ...prev, estudioso_excluidos: curEx.join(',') };
                                         });
                                       }}
-                                      className="rounded border border-red-900/40 bg-red-950/20 px-2.5 py-1 text-[0.65rem] font-bold uppercase tracking-wider text-red-400/80 hover:border-red-700 hover:text-red-300 transition"
+                                      className="border border-red-900/60 bg-red-950/30 px-2.5 py-1 text-[0.65rem] font-bold uppercase tracking-wider text-red-400 hover:border-red-600 hover:text-red-300 transition-colors cursor-pointer"
                                     >
                                       Excluir
                                     </button>
@@ -4260,12 +4260,12 @@ return (
                                   maxCirculo: slot.maxCirculo,
                                   circuloFixo: (slot as any).circuloFixo
                                 })}
-                                className="group flex w-full cursor-pointer flex-col overflow-hidden rounded border-2 border-dashed border-zinc-700 border-l-green-800 border-l-4 bg-zinc-900/40 transition hover:border-green-800 hover:bg-zinc-900/80"
+                                className="group flex w-full cursor-pointer flex-col overflow-hidden border border-dashed border-green-900/75 border-l-[3px] border-l-green-500/85 bg-[#090a0b]/80 transition hover:border-green-500/85 hover:bg-zinc-900/80"
                                 style={{ borderLeftStyle: 'solid' }}
                               >
-                                <div className="flex items-center justify-between gap-3 bg-zinc-800/40 px-4 py-3 transition group-hover:bg-zinc-800/60">
+                                <div className="flex items-center justify-between gap-3 bg-zinc-900/60 px-4 py-3 transition group-hover:bg-zinc-800/60">
                                   <div className="flex flex-col items-start gap-0.5 text-left">
-                                    <span className="text-sm font-bold text-zinc-400 group-hover:text-zinc-300">Escolher Ritual</span>
+                                    <span className="text-sm font-bold text-zinc-300 group-hover:text-zinc-100">Escolher Ritual</span>
                                     <span className="text-[0.65rem] font-bold uppercase tracking-wider text-zinc-500 group-hover:text-zinc-400">
                                       {labelSlot}
                                     </span>
@@ -4284,12 +4284,12 @@ return (
                                             return { ...prev, estudioso_recusados: current.join(',') };
                                           });
                                         }}
-                                        className="rounded border border-zinc-700/80 bg-zinc-900/50 px-2.5 py-1 text-[0.65rem] font-bold uppercase tracking-wider text-zinc-400 hover:border-red-900/60 hover:text-red-400 transition"
+                                        className="border border-zinc-700 bg-[#090a0b] px-2.5 py-1 text-[0.65rem] font-bold uppercase tracking-wider text-zinc-400 hover:border-red-700/80 hover:text-red-400 transition-colors cursor-pointer"
                                       >
                                         Recusar
                                       </button>
                                     )}
-                                    <span className="whitespace-nowrap rounded bg-green-900/40 px-2.5 py-1 text-[0.65rem] font-bold uppercase tracking-wider text-green-400 transition group-hover:bg-green-900/60 group-hover:text-green-300">+ Adicionar</span>
+                                    <span className="whitespace-nowrap border border-green-700/75 bg-green-950/40 px-2.5 py-1 text-[0.65rem] font-bold uppercase tracking-wider text-green-400 transition group-hover:border-green-500 group-hover:text-green-300">+ Adicionar</span>
                                   </div>
                                 </div>
                               </div>
@@ -4300,9 +4300,9 @@ return (
                           const corBorder = elem === 'Sangue' ? 'border-l-red-600 hover:border-red-600' :
                                             elem === 'Medo' ? 'border-l-zinc-200 hover:border-zinc-100' :
                                             elem === 'Morte' ? 'border-l-zinc-400 hover:border-zinc-400' :
-                                            elem === 'Conhecimento' ? 'border-l-yellow-600 hover:border-yellow-600' :
-                                            elem === 'Energia' ? 'border-l-purple-600 hover:border-purple-600' :
-                                            'border-l-green-600 hover:border-green-600';
+                                            elem === 'Conhecimento' ? 'border-l-yellow-500 hover:border-yellow-500' :
+                                            elem === 'Energia' ? 'border-l-purple-500 hover:border-purple-500' :
+                                            'border-l-green-500/85 hover:border-green-500/85';
                           return (
                             <div
                               key={`servente_${chave}_${idx}`}
@@ -4313,17 +4313,17 @@ return (
                                 maxCirculo: slot.maxCirculo,
                                 elementoFiltro: elem
                               })}
-                              className={`group flex w-full cursor-pointer flex-col overflow-hidden rounded border-2 border-dashed border-zinc-700 ${corBorder} border-l-4 bg-zinc-900/40 transition hover:bg-zinc-900/80`}
+                              className={`group flex w-full cursor-pointer flex-col overflow-hidden border border-dashed border-green-900/75 border-l-[3px] ${corBorder} bg-[#090a0b]/80 transition hover:bg-zinc-900/80`}
                               style={{ borderLeftStyle: 'solid' }}
                             >
-                              <div className="flex items-center justify-between gap-3 bg-zinc-800/40 px-4 py-3 transition group-hover:bg-zinc-800/60">
+                              <div className="flex items-center justify-between gap-3 bg-zinc-900/60 px-4 py-3 transition group-hover:bg-zinc-800/60">
                                 <div className="flex flex-col items-start gap-0.5 text-left">
-                                  <span className="text-sm font-bold text-zinc-400 group-hover:text-zinc-300">Escolher Ritual</span>
-                                  <span className="text-[0.65rem] font-bold uppercase tracking-wider text-zinc-400">
+                                  <span className="text-sm font-bold text-zinc-300 group-hover:text-zinc-100">Escolher Ritual</span>
+                                  <span className="text-[0.65rem] font-bold uppercase tracking-wider text-zinc-500 group-hover:text-zinc-400">
                                     Servente - {(slot as any).labelDesc || 'Ritual'}
                                   </span>
                                 </div>
-                                <span className="whitespace-nowrap rounded bg-green-900/40 px-2.5 py-1 text-[0.65rem] font-bold uppercase tracking-wider text-green-400 transition group-hover:bg-green-900/60 group-hover:text-green-300">+ Adicionar</span>
+                                <span className="whitespace-nowrap border border-green-700/75 bg-green-950/40 px-2.5 py-1 text-[0.65rem] font-bold uppercase tracking-wider text-green-400 transition group-hover:border-green-500 group-hover:text-green-300">+ Adicionar</span>
                               </div>
                             </div>
                           );
@@ -4332,23 +4332,23 @@ return (
                           const elem = (slot as any).elementoFiltro || monstruosoElemento;
                           const corBorder = elem === 'Sangue' ? 'border-l-red-600 hover:border-red-600' :
                                             elem === 'Morte' ? 'border-l-zinc-400 hover:border-zinc-400' :
-                                            elem === 'Conhecimento' ? 'border-l-yellow-600 hover:border-yellow-600' :
-                                            'border-l-purple-600 hover:border-purple-600';
+                                            elem === 'Conhecimento' ? 'border-l-yellow-500 hover:border-yellow-500' :
+                                            'border-l-purple-500 hover:border-purple-500';
                           return (
                             <div
                               key={`monstruoso_ocult_${chave}_${idx}`}
                               onClick={() => setEscolhendoRitualPlaceholder({ origem: chave, nex: 99, maxCirculo: 4, elementoFiltro: elem })}
-                              className={`group flex w-full cursor-pointer flex-col overflow-hidden rounded border-2 border-dashed border-zinc-700 ${corBorder} border-l-4 bg-zinc-900/40 transition hover:bg-zinc-900/80`}
+                              className={`group flex w-full cursor-pointer flex-col overflow-hidden border border-dashed border-green-900/75 border-l-[3px] ${corBorder} bg-[#090a0b]/80 transition hover:bg-zinc-900/80`}
                               style={{ borderLeftStyle: 'solid' }}
                             >
-                              <div className="flex items-center justify-between gap-3 bg-zinc-800/40 px-4 py-3 transition group-hover:bg-zinc-800/60">
+                              <div className="flex items-center justify-between gap-3 bg-zinc-900/60 px-4 py-3 transition group-hover:bg-zinc-800/60">
                                 <div className="flex flex-col items-start gap-0.5 text-left">
-                                  <span className="text-sm font-bold text-zinc-400 group-hover:text-zinc-300">Escolher Ritual</span>
-                                  <span className="text-[0.65rem] font-bold uppercase tracking-wider text-zinc-400">
+                                  <span className="text-sm font-bold text-zinc-300 group-hover:text-zinc-100">Escolher Ritual</span>
+                                  <span className="text-[0.65rem] font-bold uppercase tracking-wider text-zinc-500 group-hover:text-zinc-400">
                                     Monstruoso ({elem} 99% - até 4º Círculo)
                                   </span>
                                 </div>
-                                <span className="whitespace-nowrap rounded bg-green-900/40 px-2.5 py-1 text-[0.65rem] font-bold uppercase tracking-wider text-green-400 transition group-hover:bg-green-900/60 group-hover:text-green-300">+ Adicionar</span>
+                                <span className="whitespace-nowrap border border-green-700/75 bg-green-950/40 px-2.5 py-1 text-[0.65rem] font-bold uppercase tracking-wider text-green-400 transition group-hover:border-green-500 group-hover:text-green-300">+ Adicionar</span>
                               </div>
                             </div>
                           );
@@ -4358,17 +4358,17 @@ return (
                             <div
                               key={`monstruoso_${chave}_${idx}`}
                               onClick={() => setEscolhendoRitualPlaceholder({ origem: chave, nex: 99, maxCirculo: 4, circuloFixo: 4, elementoFiltro: 'Conhecimento' })}
-                              className="group flex w-full cursor-pointer flex-col overflow-hidden rounded border-2 border-dashed border-zinc-700 border-l-yellow-600 border-l-4 bg-zinc-900/40 transition hover:border-yellow-600 hover:bg-zinc-900/80"
+                              className="group flex w-full cursor-pointer flex-col overflow-hidden border border-dashed border-yellow-900/75 border-l-[3px] border-l-yellow-500 bg-[#090a0b]/80 transition hover:border-yellow-500 hover:bg-zinc-900/80"
                               style={{ borderLeftStyle: 'solid' }}
                             >
-                              <div className="flex items-center justify-between gap-3 bg-zinc-800/40 px-4 py-3 transition group-hover:bg-zinc-800/60">
+                              <div className="flex items-center justify-between gap-3 bg-zinc-900/60 px-4 py-3 transition group-hover:bg-zinc-800/60">
                                 <div className="flex flex-col items-start gap-0.5 text-left">
-                                  <span className="text-sm font-bold text-zinc-400 group-hover:text-zinc-300">Escolher Ritual</span>
+                                  <span className="text-sm font-bold text-zinc-300 group-hover:text-zinc-100">Escolher Ritual</span>
                                   <span className="text-[0.65rem] font-bold uppercase tracking-wider text-yellow-500 group-hover:text-yellow-400">
                                     Monstruoso (Conhecimento 99% - 4º Círculo)
                                   </span>
                                 </div>
-                                <span className="whitespace-nowrap rounded bg-yellow-900/40 px-2.5 py-1 text-[0.65rem] font-bold uppercase tracking-wider text-yellow-400 transition group-hover:bg-yellow-900/60 group-hover:text-yellow-300">+ Adicionar</span>
+                                <span className="whitespace-nowrap border border-yellow-700/75 bg-yellow-950/40 px-2.5 py-1 text-[0.65rem] font-bold uppercase tracking-wider text-yellow-400 transition group-hover:border-yellow-500 group-hover:text-yellow-300">+ Adicionar</span>
                               </div>
                             </div>
                           );
@@ -4388,17 +4388,17 @@ return (
                               <div
                               key={`vazio_poder_${chave}_${idx}`}
                               onClick={() => setEscolhendoRitualPlaceholder({ origem: isOrigemSlot || isRegra61 || isRegra62 ? chave : `poder_57_${chave}`, nex: isOrigemSlot || isRegra61 || isRegra62 ? 0 : (isExtra ? nex : nivelNum), ...((slot as any).elementoFiltro ? { elementoFiltro: (slot as any).elementoFiltro } : {}), ...(isOrigemSlot || isRegra61 || isRegra62 ? { maxCirculo: chave === 'regra_61_3' ? 3 : chave === 'regra_61_2' ? 2 : chave?.startsWith('regra_62_') ? (nex >= 55 ? 3 : nex >= 25 ? 2 : 1) : 1 } : {}) })}
-                              className="group flex w-full cursor-pointer flex-col overflow-hidden rounded border-2 border-dashed border-zinc-700 border-l-zinc-600 border-l-4 bg-zinc-900/40 transition hover:border-green-800 hover:bg-zinc-900/80"
+                              className="group flex w-full cursor-pointer flex-col overflow-hidden border border-dashed border-green-900/75 border-l-[3px] border-l-green-500/85 bg-[#090a0b]/80 transition hover:border-green-500/85 hover:bg-zinc-900/80"
                               style={{ borderLeftStyle: 'solid' }}
                             >
-                              <div className="flex items-center justify-between gap-3 bg-zinc-800/40 px-4 py-3 transition group-hover:bg-zinc-800/60">
+                              <div className="flex items-center justify-between gap-3 bg-zinc-900/60 px-4 py-3 transition group-hover:bg-zinc-800/60">
                                 <div className="flex flex-col items-start gap-0.5 text-left">
-                                  <span className="text-sm font-bold text-zinc-400 group-hover:text-zinc-300">{tituloSlot}</span>
+                                  <span className="text-sm font-bold text-zinc-300 group-hover:text-zinc-100">{tituloSlot}</span>
                                   <span className="text-[0.65rem] font-bold uppercase tracking-wider text-zinc-500 group-hover:text-zinc-400">
                                     {labelNex}
                                   </span>
                                 </div>
-                                <span className="whitespace-nowrap rounded bg-green-900/40 px-2.5 py-1 text-[0.65rem] font-bold uppercase tracking-wider text-green-400 transition group-hover:bg-green-900/60 group-hover:text-green-300">+ Adicionar</span>
+                                <span className="whitespace-nowrap border border-green-700/75 bg-green-950/40 px-2.5 py-1 text-[0.65rem] font-bold uppercase tracking-wider text-green-400 transition group-hover:border-green-500 group-hover:text-green-300">+ Adicionar</span>
                               </div>
                             </div>
                           );

@@ -3886,53 +3886,80 @@ return (
                 </button>
               </div>
 
-              {/* Filtro de Elementos — estilo Persona × CRT */}
-              <div className="mb-4 flex flex-wrap items-center gap-1.5">
-                <button
-                  type="button"
-                  onClick={() => setFiltrosElementosRituais([])}
-                  className={`rounded-none px-2.5 py-1 text-[10px] uppercase tracking-wider transition border cursor-pointer ${
-                    filtrosElementosRituais.length === 0
-                      ? 'border-green-400 bg-green-500 text-zinc-950 font-black'
-                      : 'border-green-900/60 bg-[#090a0b] text-zinc-400 font-bold hover:border-green-700 hover:text-zinc-200'
-                  }`}
-                >
-                  Todos
-                </button>
-                {(['sangue', 'morte', 'conhecimento', 'energia', 'medo'] as const).map(elKey => {
-                  const ativo = filtrosElementosRituais.includes(elKey);
-                  const label = elKey.charAt(0).toUpperCase() + elKey.slice(1);
-                  const activeCls =
-                    elKey === 'sangue' ? 'border-red-500 bg-red-600 text-zinc-950 font-black' :
-                    elKey === 'morte' ? 'border-zinc-400 bg-black text-white font-black' :
-                    elKey === 'conhecimento' ? 'border-amber-300 bg-amber-400 text-zinc-950 font-black' :
-                    elKey === 'energia' ? 'border-purple-400 bg-purple-500 text-zinc-950 font-black' :
-                    'border-white bg-zinc-100 text-zinc-950 font-black';
-                  const idleHoverCls =
-                    elKey === 'sangue' ? 'hover:border-red-600/80 hover:text-red-500' :
-                    elKey === 'morte' ? 'hover:border-zinc-400 hover:text-white' :
-                    elKey === 'conhecimento' ? 'hover:border-amber-400/80 hover:text-amber-400' :
-                    elKey === 'energia' ? 'hover:border-purple-400/80 hover:text-purple-400' :
-                    'hover:border-white/80 hover:text-white';
-                  return (
-                    <button
-                      key={elKey}
-                      type="button"
-                      onClick={() =>
-                        setFiltrosElementosRituais(prev =>
-                          prev.includes(elKey) ? prev.filter(x => x !== elKey) : [...prev, elKey]
-                        )
-                      }
-                      className={`rounded-none px-2.5 py-1 text-[10px] uppercase tracking-wider transition border cursor-pointer ${
-                        ativo
-                          ? activeCls
-                          : `border-green-900/60 bg-[#090a0b] text-zinc-400 font-bold ${idleHoverCls}`
-                      }`}
-                    >
-                      {label}
-                    </button>
-                  );
-                })}
+              {/* Filtro de Elementos com símbolos oficiais — estética Persona × CRT */}
+              <div className="mb-4 flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2.5">
+                  {FILTROS_ELEMENTOS_RITUAIS.map(item => {
+                    const ativo = filtrosElementosRituais.includes(item.key);
+                    const temAlgumFiltro = filtrosElementosRituais.length > 0;
+                    const plateColor =
+                      item.key === 'sangue' ? 'bg-red-600' :
+                      item.key === 'morte' ? 'bg-zinc-200' :
+                      item.key === 'conhecimento' ? 'bg-amber-400' :
+                      'bg-purple-500';
+                    const tintBg =
+                      item.key === 'sangue' ? 'bg-red-950/75' :
+                      item.key === 'morte' ? 'bg-black' :
+                      item.key === 'conhecimento' ? 'bg-amber-950/70' :
+                      'bg-purple-950/75';
+                    const hoverBorder =
+                      item.key === 'sangue' ? 'hover:border-red-600/80' :
+                      item.key === 'morte' ? 'hover:border-zinc-400' :
+                      item.key === 'conhecimento' ? 'hover:border-amber-400/80' :
+                      'hover:border-purple-400/80';
+
+                    return (
+                      <button
+                        key={item.key}
+                        type="button"
+                        title={item.label}
+                        aria-pressed={ativo}
+                        onClick={() =>
+                          setFiltrosElementosRituais(prev =>
+                            prev.includes(item.key) ? prev.filter(x => x !== item.key) : [...prev, item.key]
+                          )
+                        }
+                        className={`group relative h-8 w-8 shrink-0 cursor-pointer transition-all duration-150 ${
+                          ativo
+                            ? '-translate-x-[1px] -translate-y-[1px]'
+                            : temAlgumFiltro
+                              ? 'opacity-35 hover:opacity-90'
+                              : 'opacity-80 hover:opacity-100 hover:-translate-x-[0.5px] hover:-translate-y-[0.5px]'
+                        }`}
+                      >
+                        {ativo && (
+                          <span
+                            aria-hidden="true"
+                            className={`pointer-events-none absolute inset-0 translate-x-[2.5px] translate-y-[2.5px] ${plateColor}`}
+                          />
+                        )}
+                        <span
+                          className={`relative z-10 flex h-full w-full items-center justify-center overflow-hidden border transition-colors ${
+                            ativo
+                              ? `border-white ${tintBg}`
+                              : `border-green-900/65 bg-[#060b07] ${hoverBorder}`
+                          }`}
+                        >
+                          <img
+                            src={item.src}
+                            alt={item.label}
+                            className="h-5 w-5 object-contain select-none pointer-events-none"
+                            style={{ transform: `scale(${item.imgScale})` }}
+                          />
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+                {filtrosElementosRituais.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setFiltrosElementosRituais([])}
+                    className="font-mono text-[10px] font-bold uppercase tracking-wider text-zinc-400 hover:text-green-400 transition-colors cursor-pointer"
+                  >
+                    Limpar ✕
+                  </button>
+                )}
               </div>
 
               <div className="flex flex-1 flex-col gap-1 overflow-y-auto pr-1 min-h-0 custom-scrollbar">

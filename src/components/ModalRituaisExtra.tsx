@@ -2,7 +2,7 @@ import React, { useState, useMemo, useRef, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import type { Ritual } from '../types';
 import { sortPorElementoENome, isRitualExclusivoTrilha99, getElementoButtonHoverClass } from '../utils/rpgRules';
-import { MODAL_BACKDROP_MOTION, MODAL_PANEL_MOTION } from '../utils/modalAnimations';
+import { MODAL_BACKDROP_MOTION, MODAL_PANEL_MOTION, TAB_INDICATOR_TRANSITION } from '../utils/modalAnimations';
 import { Collapse } from './Collapse';
 
 interface ModalRituaisExtraProps {
@@ -18,15 +18,14 @@ interface ModalRituaisExtraProps {
 const ELEMENTOS = ['Sangue', 'Morte', 'Conhecimento', 'Energia', 'Medo', 'Varia'];
 const BANNED_RITUAIS = [10, 17, 49, 53, 64, 116];
 
-function getElementoFiltroAtivoClass(elem: string): string {
-  const elStr = elem.toLowerCase();
-  if (elStr.includes('medo')) return 'border-white bg-zinc-100 text-zinc-950 font-black';
-  if (elStr.includes('sangue')) return 'border-red-500 bg-red-600 text-zinc-950 font-black';
-  if (elStr.includes('morte')) return 'border-zinc-400 bg-black text-white font-black';
-  if (elStr.includes('conhecimento')) return 'border-amber-300 bg-amber-400 text-zinc-950 font-black';
-  if (elStr.includes('energia')) return 'border-purple-400 bg-purple-500 text-zinc-950 font-black';
-  return 'border-zinc-300 bg-zinc-300 text-zinc-950 font-black';
-}
+const CORES_INDICADOR_ELEMENTO: Record<string, string> = {
+  sangue: '#dc2626',
+  conhecimento: '#f59e0b',
+  energia: '#a855f7',
+  morte: '#e4e4e7',
+  medo: '#ffffff',
+  varia: '#a1a1aa',
+};
 
 function getElementoLabelClass(el: string): string {
   const l = el.toLowerCase();
@@ -314,27 +313,63 @@ export const ModalRituaisExtra: React.FC<ModalRituaisExtraProps> = ({
               ✕
             </button>
           </div>
-          <input
-            type="text"
-            value={busca}
-            onChange={(e) => setBusca(e.target.value)}
-            placeholder="Buscar ritual..."
-            className="w-full rounded-none border border-green-900/80 bg-[#090a0b] px-3 py-1.5 text-sm text-zinc-100 outline-none placeholder:text-zinc-600 focus:border-green-500 transition-colors"
-          />
+          <div className="flex flex-wrap items-stretch gap-2">
+            <input
+              type="text"
+              value={busca}
+              onChange={(e) => setBusca(e.target.value)}
+              placeholder="Buscar ritual..."
+              className="flex-1 min-w-[160px] rounded-none border border-green-900/80 bg-[#090a0b] px-3 py-1.5 text-sm text-zinc-100 outline-none placeholder:text-zinc-600 focus:border-green-500 transition-colors"
+            />
+            <div className="flex items-stretch border border-green-900/70 bg-[#090a0b] shrink-0">
+              <button
+                onClick={() => setAbaCirculo(null)}
+                className={`px-2.5 text-[10px] uppercase tracking-wider transition cursor-pointer ${
+                  abaCirculo === null
+                    ? 'bg-green-500 text-zinc-950 font-black'
+                    : 'text-zinc-400 font-bold hover:text-zinc-100 hover:bg-[#0e1510]'
+                }`}
+              >
+                Todos
+              </button>
+              {[1, 2, 3, 4].map(c => {
+                const ativo = abaCirculo === c;
+                return (
+                  <button
+                    key={c}
+                    onClick={() => setAbaCirculo(c)}
+                    className={`px-2.5 text-[10px] uppercase tracking-wider border-l border-green-900/50 transition cursor-pointer ${
+                      ativo
+                        ? 'bg-green-500 text-zinc-950 font-black'
+                        : 'text-zinc-400 font-bold hover:text-zinc-100 hover:bg-[#0e1510]'
+                    }`}
+                  >
+                    {c}º
+                  </button>
+                );
+              })}
+            </div>
+          </div>
         </div>
 
-        {/* FILTROS — ELEMENTOS */}
-        <div className="flex flex-wrap items-center gap-2 border-b border-green-900/60 bg-[#070a08] px-4 py-2.5">
-          <span className="text-[10px] font-bold uppercase tracking-wider text-green-400/90">Elementos:</span>
+        {/* ABAS DE ELEMENTOS */}
+        <div className="flex flex-wrap border-b border-green-900/70 bg-[#070a08]">
           <button
             onClick={() => setAbaElemento(null)}
-            className={`rounded-none px-2.5 py-1 text-[10px] uppercase tracking-wider transition border cursor-pointer ${
+            className={`relative min-w-[64px] flex-1 px-1 py-2.5 text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer ${
               abaElemento === null
-                ? 'border-green-400 bg-green-500 text-zinc-950 font-black'
-                : 'border-green-900/60 bg-[#090a0b] text-zinc-500 font-bold hover:border-green-700 hover:text-zinc-300'
+                ? 'bg-green-950/25 text-white'
+                : 'text-zinc-500 hover:bg-[#0c120e] hover:text-zinc-300'
             }`}
           >
             Todos
+            {abaElemento === null && (
+              <motion.span
+                layoutId="modal-rituais-extra-tab-indicator"
+                transition={TAB_INDICATOR_TRANSITION}
+                className="absolute inset-x-0 bottom-0 h-[2px] bg-green-500"
+              />
+            )}
           </button>
           {ELEMENTOS.map(elem => {
             const ativo = abaElemento === elem;
@@ -342,44 +377,21 @@ export const ModalRituaisExtra: React.FC<ModalRituaisExtraProps> = ({
               <button
                 key={elem}
                 onClick={() => setAbaElemento(elem)}
-                className={`rounded-none px-2.5 py-1 text-[10px] uppercase tracking-wider transition border cursor-pointer ${
+                className={`relative min-w-[64px] flex-1 px-1 py-2.5 text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer ${
                   ativo
-                    ? getElementoFiltroAtivoClass(elem)
-                    : 'border-green-900/60 bg-[#090a0b] text-zinc-500 font-bold hover:border-green-700 hover:text-zinc-300'
+                    ? 'bg-green-950/25 text-white'
+                    : 'text-zinc-500 hover:bg-[#0c120e] hover:text-zinc-300'
                 }`}
               >
                 {elem}
-              </button>
-            );
-          })}
-        </div>
-
-        {/* FILTROS — CÍRCULOS */}
-        <div className="flex flex-wrap items-center gap-2 border-b border-green-900/60 bg-[#0a0f0c] px-4 py-2.5">
-          <span className="text-[10px] font-bold uppercase tracking-wider text-green-400/90">Círculos:</span>
-          <button
-            onClick={() => setAbaCirculo(null)}
-            className={`rounded-none px-2.5 py-1 text-[10px] uppercase tracking-wider transition border cursor-pointer ${
-              abaCirculo === null
-                ? 'border-green-400 bg-green-500 text-zinc-950 font-black'
-                : 'border-green-900/60 bg-[#090a0b] text-zinc-500 font-bold hover:border-green-700 hover:text-zinc-300'
-            }`}
-          >
-            Todos
-          </button>
-          {[1, 2, 3, 4].map(c => {
-            const ativo = abaCirculo === c;
-            return (
-              <button
-                key={c}
-                onClick={() => setAbaCirculo(c)}
-                className={`rounded-none px-2.5 py-1 text-[10px] uppercase tracking-wider transition border cursor-pointer ${
-                  ativo
-                    ? 'border-green-400 bg-green-500 text-zinc-950 font-black'
-                    : 'border-green-900/60 bg-[#090a0b] text-zinc-500 font-bold hover:border-green-700 hover:text-zinc-300'
-                }`}
-              >
-                {c}º Círculo
+                {ativo && (
+                  <motion.span
+                    layoutId="modal-rituais-extra-tab-indicator"
+                    transition={TAB_INDICATOR_TRANSITION}
+                    className="absolute inset-x-0 bottom-0 h-[2px]"
+                    style={{ backgroundColor: CORES_INDICADOR_ELEMENTO[elem.toLowerCase()] || '#11d458' }}
+                  />
+                )}
               </button>
             );
           })}

@@ -17,6 +17,17 @@ function getBordaEsquerdaElemento(elemento?: string | null): string {
   return 'border-l-green-500/85';
 }
 
+function getPlacaElemento(elemento?: string | null): string {
+  if (!elemento) return 'bg-green-600';
+  const elStr = elemento.toLowerCase();
+  if (elStr.includes('medo')) return 'bg-zinc-200';
+  if (elStr.includes('sangue')) return 'bg-red-600';
+  if (elStr.includes('morte')) return 'bg-zinc-500';
+  if (elStr.includes('conhecimento')) return 'bg-amber-400';
+  if (elStr.includes('energia')) return 'bg-purple-500';
+  return 'bg-green-600';
+}
+
 function getBadgeElementoProg(elemento: string): string {
   const el = elemento.toLowerCase();
   if (el.includes('medo')) return 'bg-zinc-200/80 text-zinc-950';
@@ -179,7 +190,7 @@ const ProgressaoBlock = ({ item, nexPatamar }: { item: ProgressaoNexItem; nexPat
           <span className="relative inline-flex shrink-0">
             <span
               aria-hidden="true"
-              className="status-tag-rough bg-green-600 pointer-events-none absolute inset-0 translate-x-[3px] translate-y-[3px]"
+              className={`status-tag-rough ${getPlacaElemento(elementoDaLinha)} pointer-events-none absolute inset-0 translate-x-[3px] translate-y-[3px]`}
             />
             <span className="status-tag-rough relative z-10 inline-flex items-center bg-white pl-2 pr-3 pt-[5px] pb-[2px] select-none">
               <span className="block font-display text-[9.5px] font-bold uppercase tracking-wider text-zinc-950 leading-none">

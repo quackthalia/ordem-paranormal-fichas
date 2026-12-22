@@ -3044,6 +3044,7 @@ return (
                         }
 
                         let corBordaLeft = 'border-l-green-500/85';
+                        let corPlacaTag = 'bg-green-600';
                         if (hab.categoria === 'paranormais' && hab.elemento) {
                           const elStr = hab.elemento.toLowerCase();
                           corBordaLeft = elStr.includes('medo') ? 'border-l-zinc-200' :
@@ -3052,6 +3053,12 @@ return (
                                          elStr.includes('conhecimento') ? 'border-l-yellow-500' :
                                          elStr.includes('energia') ? 'border-l-purple-500' : 
                                          (elStr.includes('varia') || elStr.includes('vária')) ? 'border-l-green-500' : 'border-l-zinc-600';
+                          corPlacaTag = elStr.includes('medo') ? 'bg-zinc-200' :
+                                        elStr.includes('sangue') ? 'bg-red-600' :
+                                        elStr.includes('morte') ? 'bg-zinc-500' :
+                                        elStr.includes('conhecimento') ? 'bg-amber-400' :
+                                        elStr.includes('energia') ? 'bg-purple-500' :
+                                        (elStr.includes('varia') || elStr.includes('vária')) ? 'bg-green-600' : 'bg-zinc-600';
                         }
 
                         return (
@@ -3084,7 +3091,7 @@ return (
                                 <span className="relative inline-flex shrink-0">
                                   <span
                                     aria-hidden="true"
-                                    className="status-tag-rough bg-green-600 pointer-events-none absolute inset-0 translate-x-[3px] translate-y-[3px]"
+                                    className={`status-tag-rough ${corPlacaTag} pointer-events-none absolute inset-0 translate-x-[3px] translate-y-[3px]`}
                                   />
                                   <span className="status-tag-rough relative z-10 inline-flex items-center bg-white pl-2 pr-3 pt-[5px] pb-[2px] select-none">
                                     <span className="block font-display text-[9.5px] font-bold uppercase tracking-wider text-zinc-950 leading-none">

@@ -4613,84 +4613,66 @@ return (
                         const elNorm = elementoEscolhido.toLowerCase();
                         const temaRitual = elNorm.includes('sangue')
                           ? {
-                              headerBg: 'bg-red-600 text-zinc-950',
                               plate: 'bg-red-600',
-                              slashPrimary: 'bg-red-600',
-                              slashSecondary: 'bg-red-600/45',
-                              symbolBorder: 'bg-red-500/85',
-                              symbolFill: 'bg-[#120607]',
-                              border: 'rgba(220,38,38,0.6)',
+                              wingBg: '#6b0f14',
+                              wingEdge: '#ef4444',
+                              border: 'rgba(220,38,38,0.62)',
                               borderActive: 'rgba(239,68,68,0.95)',
-                              glowBg: 'linear-gradient(105deg, rgba(185,28,28,0.18) 0%, rgba(185,28,28,0.04) 44%, transparent 74%)',
+                              glowBg: 'linear-gradient(105deg, rgba(185,28,28,0.16) 0%, rgba(185,28,28,0.04) 48%, transparent 78%)',
                               accentText: 'text-red-500',
                               pillActive: 'bg-red-600 border-red-500 text-zinc-950 font-black',
                             }
                           : elNorm.includes('morte')
                             ? {
-                                headerBg: 'bg-black text-white shadow-[inset_0_0_0_1px_rgba(161,161,170,0.4)]',
-                                plate: 'bg-zinc-500',
-                                slashPrimary: 'bg-zinc-400',
-                                slashSecondary: 'bg-zinc-600/60',
-                                symbolBorder: 'bg-zinc-400/75',
-                                symbolFill: 'bg-[#050506]',
+                                plate: 'bg-zinc-400',
+                                wingBg: '#000000',
+                                wingEdge: '#a1a1aa',
                                 border: 'rgba(161,161,170,0.48)',
                                 borderActive: 'rgba(228,228,231,0.92)',
-                                glowBg: 'linear-gradient(105deg, rgba(161,161,170,0.12) 0%, rgba(161,161,170,0.03) 44%, transparent 74%)',
+                                glowBg: 'linear-gradient(105deg, rgba(161,161,170,0.11) 0%, rgba(161,161,170,0.03) 48%, transparent 78%)',
                                 accentText: 'text-zinc-300',
                                 pillActive: 'bg-zinc-100 border-white text-zinc-950 font-black',
                               }
                             : elNorm.includes('conhecimento')
                               ? {
-                                  headerBg: 'bg-amber-400 text-zinc-950',
                                   plate: 'bg-amber-400',
-                                  slashPrimary: 'bg-amber-400',
-                                  slashSecondary: 'bg-amber-400/45',
-                                  symbolBorder: 'bg-amber-400/85',
-                                  symbolFill: 'bg-[#120d04]',
+                                  wingBg: '#6b4204',
+                                  wingEdge: '#fbbf24',
                                   border: 'rgba(245,158,11,0.58)',
                                   borderActive: 'rgba(251,191,36,0.95)',
-                                  glowBg: 'linear-gradient(105deg, rgba(217,119,6,0.17) 0%, rgba(217,119,6,0.04) 44%, transparent 74%)',
+                                  glowBg: 'linear-gradient(105deg, rgba(217,119,6,0.16) 0%, rgba(217,119,6,0.04) 48%, transparent 78%)',
                                   accentText: 'text-amber-400',
                                   pillActive: 'bg-amber-400 border-amber-300 text-zinc-950 font-black',
                                 }
                               : elNorm.includes('energia')
                                 ? {
-                                    headerBg: 'bg-purple-500 text-zinc-950',
                                     plate: 'bg-purple-500',
-                                    slashPrimary: 'bg-purple-500',
-                                    slashSecondary: 'bg-purple-500/45',
-                                    symbolBorder: 'bg-purple-400/85',
-                                    symbolFill: 'bg-[#0e0716]',
+                                    wingBg: '#4a177a',
+                                    wingEdge: '#c084fc',
                                     border: 'rgba(168,85,247,0.58)',
                                     borderActive: 'rgba(192,132,252,0.95)',
-                                    glowBg: 'linear-gradient(105deg, rgba(147,51,234,0.18) 0%, rgba(147,51,234,0.04) 44%, transparent 74%)',
+                                    glowBg: 'linear-gradient(105deg, rgba(147,51,234,0.17) 0%, rgba(147,51,234,0.04) 48%, transparent 78%)',
                                     accentText: 'text-purple-400',
                                     pillActive: 'bg-purple-500 border-purple-400 text-zinc-950 font-black',
                                   }
                                 : elNorm.includes('medo')
                                   ? {
-                                      headerBg: 'bg-white text-zinc-950',
-                                      plate: 'bg-zinc-300',
-                                      slashPrimary: 'bg-white',
-                                      slashSecondary: 'bg-white/45',
-                                      symbolBorder: 'bg-white/85',
-                                      symbolFill: 'bg-[#0b0b0d]',
+                                      plate: 'bg-zinc-200',
+                                      wingBg: '#27272a',
+                                      wingEdge: '#ffffff',
                                       border: 'rgba(255,255,255,0.58)',
                                       borderActive: 'rgba(255,255,255,0.95)',
-                                      glowBg: 'linear-gradient(105deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0.03) 44%, transparent 74%)',
+                                      glowBg: 'linear-gradient(105deg, rgba(255,255,255,0.13) 0%, rgba(255,255,255,0.03) 48%, transparent 78%)',
                                       accentText: 'text-zinc-100',
                                       pillActive: 'bg-zinc-100 border-white text-zinc-950 font-black',
                                     }
                                   : {
-                                      headerBg: 'bg-green-500 text-zinc-950',
-                                      plate: 'bg-green-600',
-                                      slashPrimary: 'bg-green-500',
-                                      slashSecondary: 'bg-green-500/45',
-                                      symbolBorder: 'bg-green-500/85',
-                                      symbolFill: 'bg-[#06100a]',
+                                      plate: 'bg-green-500',
+                                      wingBg: '#064e23',
+                                      wingEdge: '#32eb74',
                                       border: 'rgba(17,212,88,0.48)',
                                       borderActive: 'rgba(50,235,116,0.92)',
-                                      glowBg: 'linear-gradient(105deg, rgba(17,212,88,0.14) 0%, rgba(17,212,88,0.03) 44%, transparent 74%)',
+                                      glowBg: 'linear-gradient(105deg, rgba(17,212,88,0.14) 0%, rgba(17,212,88,0.03) 48%, transparent 78%)',
                                       accentText: 'text-green-400',
                                       pillActive: 'bg-green-500 border-green-400 text-zinc-950 font-black',
                                     };
@@ -4736,14 +4718,7 @@ return (
                             </div>
 
                             <div className="relative z-10 overflow-hidden combat-card-inner m-[1px]">
-                              {/* Faixa fina superior conectando o canto esquerdo do bloco ao header */}
-                              {simboloImg && !expandido && (
-                                <span
-                                  aria-hidden="true"
-                                  className={`pointer-events-none absolute top-0 left-0 h-[5px] w-[86px] ${temaRitual.headerBg}`}
-                                />
-                              )}
-                              {/* ══════ TOPO DO CARD: SÍMBOLO LIVRE + HEADER CONECTADO À BORDA ESQUERDA ══════ */}
+                              {/* ══════ TOPO DO CARD: ALA DIAGONAL FLAT ELEMENTAL COM SÍMBOLO + INFO + TAG PERSONA ══════ */}
                               <div
                                 onClick={toggleExpandirRitual}
                                 className="flex cursor-pointer items-stretch justify-between gap-2"
@@ -4751,111 +4726,92 @@ return (
                                 <div className="flex items-stretch min-w-0 flex-1">
                                   {simboloImg && (
                                     <div
-                                      className="relative z-20 overflow-hidden shrink-0 flex items-center justify-center"
+                                      className="relative overflow-hidden shrink-0 flex items-center justify-center"
                                       style={{
                                         transition: 'all 0.35s cubic-bezier(0.4, 0, 0.2, 1)',
-                                        width: expandido ? '0px' : '70px',
-                                        paddingLeft: expandido ? '0px' : '10px',
-                                        paddingTop: '8px',
-                                        paddingBottom: '4px',
+                                        width: expandido ? '0px' : '90px',
                                         opacity: expandido ? 0 : 1,
                                       }}
                                     >
+                                      {/* Borda diagonal brilhante na cor viva do elemento */}
+                                      <span
+                                        aria-hidden="true"
+                                        className="pointer-events-none absolute inset-0"
+                                        style={{
+                                          backgroundColor: temaRitual.wingEdge,
+                                          clipPath: 'polygon(0 0, 82% 0, 100% 100%, 0 100%)',
+                                        }}
+                                      />
+                                      {/* Fundo flat profundo do elemento */}
+                                      <span
+                                        aria-hidden="true"
+                                        className="pointer-events-none absolute inset-0"
+                                        style={{
+                                          backgroundColor: temaRitual.wingBg,
+                                          clipPath: 'polygon(0 0, calc(82% - 2.5px) 0, calc(100% - 2.5px) 100%, 0 100%)',
+                                        }}
+                                      />
                                       <img
                                         src={simboloImg}
                                         loading="lazy"
                                         alt=""
-                                        className="h-[58px] w-[58px] object-contain max-w-none drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]"
+                                        className="relative z-10 -ml-2.5 h-[56px] w-[56px] my-1.5 object-contain max-w-none drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]"
                                       />
                                     </div>
                                   )}
 
-                                  <div
-                                    className="flex flex-col justify-between min-w-0 flex-1"
-                                    style={{
-                                      transition: 'margin-left 0.35s cubic-bezier(0.4, 0, 0.2, 1)',
-                                      marginLeft: simboloImg && !expandido ? '2px' : '0px',
-                                    }}
-                                  >
-                                    {/* HEADER COLADO NO TOPO, CONECTADO À FAIXA FINA DA ESQUERDA COM CORTE DIAGONAL ABRAÇANDO O SÍMBOLO */}
-                                    <div className="flex items-stretch min-w-0 select-none">
-                                      <div
-                                        className={`inline-flex items-center gap-2 pr-5 py-1 min-w-0 max-w-full ${temaRitual.headerBg}`}
-                                        style={{
-                                          transition: 'padding-left 0.35s cubic-bezier(0.4, 0, 0.2, 1)',
-                                          paddingLeft: simboloImg && !expandido ? '18px' : '12px',
-                                          clipPath: simboloImg && !expandido
-                                            ? 'polygon(0 0, 100% 0, calc(100% - 10px) 100%, 10px 100%)'
-                                            : 'polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%)',
-                                        }}
-                                      >
-                                        <span className="text-[13px] font-black tracking-wide truncate leading-tight">
-                                          {nomeRitualExibido}
-                                        </span>
-                                        <span className="shrink-0 bg-zinc-950/90 px-1.5 py-[1px] font-mono text-[10px] font-black tracking-wide text-amber-300 tabular-nums leading-tight">
-                                          {pe} PE
-                                        </span>
-                                      </div>
-                                      <div className="-ml-1 flex items-stretch gap-1 shrink-0 pointer-events-none" aria-hidden="true">
-                                        <span
-                                          className={`block w-[9px] ${temaRitual.slashPrimary}`}
-                                          style={{ clipPath: 'polygon(48% 0, 100% 0, 52% 100%, 0 100%)' }}
-                                        />
-                                        <span
-                                          className={`block w-[6px] ${temaRitual.slashSecondary}`}
-                                          style={{ clipPath: 'polygon(48% 0, 100% 0, 52% 100%, 0 100%)' }}
-                                        />
-                                      </div>
+                                  <div className="flex flex-col justify-center gap-1 py-2.5 px-3 min-w-0 flex-1">
+                                    {/* NOME + PE AO LADO */}
+                                    <div className="flex items-baseline gap-2 min-w-0">
+                                      <span className="text-sm font-extrabold tracking-wide text-zinc-50 truncate group-hover/ritual:text-white transition-colors">
+                                        {nomeRitualExibido}
+                                      </span>
+                                      <span className="shrink-0 inline-flex items-center gap-1.5 font-mono text-xs font-black tracking-wide leading-none text-amber-300 tabular-nums">
+                                        <span className="text-zinc-600">·</span>
+                                        {pe} PE
+                                      </span>
                                     </div>
 
-                                    {/* DADOS OU EXECUÇÃO · ALCANCE ALINHADOS COM O HEADER */}
-                                    <div
-                                      className="flex flex-1 flex-col justify-center gap-0.5 py-2 min-w-0"
-                                      style={{
-                                        transition: 'padding-left 0.35s cubic-bezier(0.4, 0, 0.2, 1)',
-                                        paddingLeft: simboloImg && !expandido ? '16px' : '12px',
-                                      }}
-                                    >
-                                      {ritual.Dados_Ritual ? (() => {
-                                        const partesDados = isOrigemKamikaze ? [ritual.Dados_Ritual.split('/')[0].trim()] : ritual.Dados_Ritual.split('/').map(p => p.trim());
-                                        const normal = partesDados[0];
-                                        if (partesDados.length === 1 && normal) {
-                                          return <span className="font-mono text-xs font-bold text-zinc-100 tabular-nums">{normal}</span>;
-                                        }
-                                        const preenchidas = partesDados.map(p => p || normal);
-                                        if (!preenchidas.some(p => p)) return null;
-                                        let ativo = 0;
-                                        if (versao === 'discente') ativo = 1;
-                                        if (versao === 'verdadeiro') {
-                                          ativo = (ritual.Tem_Discente && ritual.Tem_Verdadeiro) ? 2 : 1;
-                                        }
-                                        return (
-                                          <div className="flex flex-wrap items-center gap-1.5 font-mono tabular-nums">
-                                            {preenchidas.map((parte, idx) => (
-                                              <React.Fragment key={idx}>
-                                                {idx > 0 && <span className="text-[11px] text-zinc-500">›</span>}
-                                                <span
-                                                  className={`text-xs font-bold transition-colors duration-200 ${idx === ativo ? 'text-white' : 'text-zinc-500'}`}
-                                                >
-                                                  {parte}
-                                                </span>
-                                              </React.Fragment>
-                                            ))}
-                                          </div>
-                                        );
-                                      })() : (
-                                        (execucao || alcance) && (
-                                          <span className="text-xs font-medium text-zinc-300 truncate">
-                                            {[execucao, alcance].filter(Boolean).join(' · ')}
-                                          </span>
-                                        )
-                                      )}
-                                    </div>
+                                    {/* DADOS OU EXECUÇÃO · ALCANCE */}
+                                    {ritual.Dados_Ritual ? (() => {
+                                      const partesDados = isOrigemKamikaze ? [ritual.Dados_Ritual.split('/')[0].trim()] : ritual.Dados_Ritual.split('/').map(p => p.trim());
+                                      const normal = partesDados[0];
+                                      if (partesDados.length === 1 && normal) {
+                                        return <span className="font-mono text-xs font-bold text-zinc-100 tabular-nums">{normal}</span>;
+                                      }
+                                      const preenchidas = partesDados.map(p => p || normal);
+                                      if (!preenchidas.some(p => p)) return null;
+                                      let ativo = 0;
+                                      if (versao === 'discente') ativo = 1;
+                                      if (versao === 'verdadeiro') {
+                                        ativo = (ritual.Tem_Discente && ritual.Tem_Verdadeiro) ? 2 : 1;
+                                      }
+                                      return (
+                                        <div className="flex flex-wrap items-center gap-1.5 font-mono tabular-nums">
+                                          {preenchidas.map((parte, idx) => (
+                                            <React.Fragment key={idx}>
+                                              {idx > 0 && <span className="text-[11px] text-zinc-500">›</span>}
+                                              <span
+                                                className={`text-xs font-bold transition-colors duration-200 ${idx === ativo ? 'text-white' : 'text-zinc-500'}`}
+                                              >
+                                                {parte}
+                                              </span>
+                                            </React.Fragment>
+                                          ))}
+                                        </div>
+                                      );
+                                    })() : (
+                                      (execucao || alcance) && (
+                                        <span className="text-xs font-medium text-zinc-300 truncate">
+                                          {[execucao, alcance].filter(Boolean).join(' · ')}
+                                        </span>
+                                      )
+                                    )}
                                   </div>
                                 </div>
 
                                 {/* DIREITA: TAG PERSONA + BADGES & SETA */}
-                                <div className="flex flex-col items-end justify-between self-stretch gap-2 shrink-0 py-2 pr-3 pl-1">
+                                <div className="flex flex-col items-end justify-between self-stretch gap-2 shrink-0 py-2.5 pr-3 pl-1">
                                   <span className="relative inline-flex shrink-0">
                                     <span
                                       aria-hidden="true"

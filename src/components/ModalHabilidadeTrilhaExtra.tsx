@@ -237,7 +237,7 @@ export const ModalHabilidadeTrilhaExtra: React.FC<ModalHabilidadeTrilhaExtraProp
           <div className="flex justify-between items-start mb-2 gap-2">
             <div className="flex flex-col gap-1 min-w-0">
               <div className="flex items-center gap-1.5 flex-wrap">
-                <span className="inline-block bg-green-950/70 border border-green-500/40 px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase tracking-wider leading-tight text-green-300">
+                <span className="inline-block bg-green-500 px-1.5 py-0.5 font-mono text-[9px] font-black uppercase tracking-wider leading-tight text-zinc-950">
                   {regras['nex_experiencia'] ? `NV ${calcularNivel(nivel)}` : `${nivel}%`}
                 </span>
                 <AutoBadge value={(trilha as any)[`Auto_${nivel}`]} compact />

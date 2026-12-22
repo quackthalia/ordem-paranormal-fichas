@@ -1721,7 +1721,7 @@ const AbasPanelInner: React.FC = () => {
                                     >
                                       <div className="flex items-center gap-2 min-w-0">
                                         <span className="font-bold text-zinc-200 text-xs truncate flex items-center gap-1.5">
-                                          <span className="inline-block rounded bg-zinc-800 px-1.5 py-px text-[9px] font-bold uppercase tracking-wider text-green-400">
+                                          <span className="inline-block bg-green-500 px-1.5 py-px font-mono text-[9px] font-black uppercase tracking-wider text-zinc-950">
                                             {regras['nex_experiencia'] ? `NV ${calcularNivel(nivelDetectado)}` : `${nivelDetectado}%`}
                                           </span>
                                           <span className="text-zinc-200">{hab.nome}</span>

@@ -4611,65 +4611,64 @@ return (
                         }
 
                         const elNorm = elementoEscolhido.toLowerCase();
-                        const crtScanlines = 'repeating-linear-gradient(to bottom, transparent 0px, transparent 2px, rgba(0, 0, 0, 0.24) 2px, rgba(0, 0, 0, 0.24) 3px)';
                         const temaRitual = elNorm.includes('sangue')
                           ? {
-                              plateBg: 'repeating-linear-gradient(to bottom, #dc2626 0px, #dc2626 2px, #5c0d0d 2px, #5c0d0d 3px)',
+                              plate: 'bg-red-600',
+                              flatHex: '#dc2626',
                               border: 'rgba(220,38,38,0.62)',
                               borderActive: 'rgba(239,68,68,0.95)',
-                              glowBg: `${crtScanlines}, linear-gradient(105deg, rgba(185,28,28,0.18) 0%, rgba(185,28,28,0.04) 44%, transparent 74%)`,
+                              glowBg: 'linear-gradient(105deg, rgba(185,28,28,0.18) 0%, rgba(185,28,28,0.04) 44%, transparent 74%)',
                               accentText: 'text-red-500',
                               pillActive: 'bg-red-600 border-red-500 text-zinc-950 font-black',
-                              divider: 'rgba(239,68,68,0.5)',
                             }
                           : elNorm.includes('morte')
                             ? {
-                                plateBg: 'repeating-linear-gradient(to bottom, #d4d4d8 0px, #d4d4d8 2px, #27272a 2px, #27272a 3px)',
+                                plate: 'bg-zinc-300',
+                                flatHex: '#d4d4d8',
                                 border: 'rgba(161,161,170,0.48)',
                                 borderActive: 'rgba(228,228,231,0.92)',
-                                glowBg: `${crtScanlines}, linear-gradient(105deg, rgba(161,161,170,0.12) 0%, rgba(161,161,170,0.03) 44%, transparent 74%)`,
+                                glowBg: 'linear-gradient(105deg, rgba(161,161,170,0.12) 0%, rgba(161,161,170,0.03) 44%, transparent 74%)',
                                 accentText: 'text-zinc-300',
                                 pillActive: 'bg-zinc-100 border-white text-zinc-950 font-black',
-                                divider: 'rgba(212,212,216,0.4)',
                               }
                             : elNorm.includes('conhecimento')
                               ? {
-                                  plateBg: 'repeating-linear-gradient(to bottom, #f59e0b 0px, #f59e0b 2px, #714904 2px, #714904 3px)',
+                                  plate: 'bg-amber-400',
+                                  flatHex: '#f59e0b',
                                   border: 'rgba(245,158,11,0.58)',
                                   borderActive: 'rgba(251,191,36,0.95)',
-                                  glowBg: `${crtScanlines}, linear-gradient(105deg, rgba(217,119,6,0.17) 0%, rgba(217,119,6,0.04) 44%, transparent 74%)`,
+                                  glowBg: 'linear-gradient(105deg, rgba(217,119,6,0.17) 0%, rgba(217,119,6,0.04) 44%, transparent 74%)',
                                   accentText: 'text-amber-400',
                                   pillActive: 'bg-amber-400 border-amber-300 text-zinc-950 font-black',
-                                  divider: 'rgba(251,191,36,0.5)',
                                 }
                               : elNorm.includes('energia')
                                 ? {
-                                    plateBg: 'repeating-linear-gradient(to bottom, #a855f7 0px, #a855f7 2px, #4c1d95 2px, #4c1d95 3px)',
+                                    plate: 'bg-purple-500',
+                                    flatHex: '#a855f7',
                                     border: 'rgba(168,85,247,0.58)',
                                     borderActive: 'rgba(192,132,252,0.95)',
-                                    glowBg: `${crtScanlines}, linear-gradient(105deg, rgba(147,51,234,0.18) 0%, rgba(147,51,234,0.04) 44%, transparent 74%)`,
+                                    glowBg: 'linear-gradient(105deg, rgba(147,51,234,0.18) 0%, rgba(147,51,234,0.04) 44%, transparent 74%)',
                                     accentText: 'text-purple-400',
                                     pillActive: 'bg-purple-500 border-purple-400 text-zinc-950 font-black',
-                                    divider: 'rgba(192,132,252,0.5)',
                                   }
                                 : elNorm.includes('medo')
                                   ? {
-                                      plateBg: 'repeating-linear-gradient(to bottom, #f4f4f5 0px, #f4f4f5 2px, #52525b 2px, #52525b 3px)',
+                                      plate: 'bg-zinc-100',
+                                      flatHex: '#ffffff',
                                       border: 'rgba(255,255,255,0.58)',
                                       borderActive: 'rgba(255,255,255,0.95)',
-                                      glowBg: `${crtScanlines}, linear-gradient(105deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0.03) 44%, transparent 74%)`,
+                                      glowBg: 'linear-gradient(105deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0.03) 44%, transparent 74%)',
                                       accentText: 'text-zinc-100',
                                       pillActive: 'bg-zinc-100 border-white text-zinc-950 font-black',
-                                      divider: 'rgba(255,255,255,0.45)',
                                     }
                                   : {
-                                      plateBg: 'repeating-linear-gradient(to bottom, #0ec452 0px, #0ec452 2px, #065a24 2px, #065a24 3px)',
+                                      plate: 'bg-green-500',
+                                      flatHex: '#11d458',
                                       border: 'rgba(17,212,88,0.48)',
                                       borderActive: 'rgba(50,235,116,0.92)',
-                                      glowBg: `${crtScanlines}, linear-gradient(105deg, rgba(17,212,88,0.14) 0%, rgba(17,212,88,0.03) 44%, transparent 74%)`,
+                                      glowBg: 'linear-gradient(105deg, rgba(17,212,88,0.14) 0%, rgba(17,212,88,0.03) 44%, transparent 74%)',
                                       accentText: 'text-green-400',
                                       pillActive: 'bg-green-500 border-green-400 text-zinc-950 font-black',
-                                      divider: 'rgba(50,235,116,0.45)',
                                     };
 
                         const nomeRitualExibido = (() => {
@@ -4706,6 +4705,12 @@ return (
                             </div>
 
                             <div className="relative z-10 overflow-hidden">
+                              {/* Faixa lateral flat sólida na cor do elemento */}
+                              <span
+                                aria-hidden="true"
+                                className="pointer-events-none absolute left-0 top-0 bottom-0 w-[4px]"
+                                style={{ backgroundColor: temaRitual.flatHex }}
+                              />
                               {/* ══════ CABEÇALHO (sempre visível) ══════ */}
                               <div
                                 onClick={() =>
@@ -4715,7 +4720,7 @@ return (
                                       : [...prev, chaveUnica as any]
                                   )
                                 }
-                                className="flex cursor-pointer items-center justify-between gap-3 px-3.5 py-2.5 transition-colors"
+                                className="flex cursor-pointer items-center justify-between gap-3 pl-4 pr-3.5 py-2.5 transition-colors"
                               >
                                 <div className="flex items-center min-w-0 flex-1">
                                   {simboloImg && (
@@ -4742,12 +4747,12 @@ return (
                                         className="shrink-0"
                                         style={{
                                           transition: 'all 0.35s cubic-bezier(0.4, 0, 0.2, 1)',
-                                          width: expandido ? '0px' : '2px',
-                                          height: '34px',
+                                          width: expandido ? '0px' : '3px',
+                                          height: '32px',
                                           marginLeft: expandido ? '0px' : '10px',
                                           marginRight: expandido ? '0px' : '12px',
                                           opacity: expandido ? 0 : 1,
-                                          background: `linear-gradient(to bottom, transparent, ${temaRitual.divider}, transparent)`,
+                                          backgroundColor: temaRitual.flatHex,
                                         }}
                                       />
                                     </>
@@ -4799,12 +4804,11 @@ return (
                                 </div>
 
                                 <div className="flex flex-col items-end justify-between gap-2 shrink-0 ml-1">
-                                  {/* Tag Persona com placa retrô CRT (scanlines) na cor do elemento */}
+                                  {/* Tag Persona com placa flat sólida na cor do elemento */}
                                   <span className="relative inline-flex shrink-0">
                                     <span
                                       aria-hidden="true"
-                                      className="status-tag-rough pointer-events-none absolute inset-0 translate-x-[3px] translate-y-[3px]"
-                                      style={{ backgroundImage: temaRitual.plateBg }}
+                                      className={`status-tag-rough pointer-events-none absolute inset-0 translate-x-[3px] translate-y-[3px] ${temaRitual.plate}`}
                                     />
                                     <span className="status-tag-rough relative z-10 inline-flex items-center gap-1 bg-white pl-2 pr-3 pt-[5px] pb-[2px] select-none">
                                       <span className="block font-display text-[9px] font-bold uppercase tracking-wider text-zinc-950 leading-none">
@@ -4824,7 +4828,7 @@ return (
                                         Kamikaze
                                       </span>
                                     )}
-                                    <span className="font-mono text-[11px] font-black tracking-wide text-amber-300 tabular-nums">
+                                    <span className="bg-amber-400 px-1.5 py-[1px] text-[10px] font-black tracking-wide text-zinc-950 tabular-nums leading-tight">
                                       {pe} PE
                                     </span>
                                     <span className={`text-[10px] transition-transform duration-200 ${expandido ? 'rotate-180 text-green-400' : 'text-zinc-500 group-hover/ritual:text-zinc-300'}`}>
@@ -4881,7 +4885,7 @@ return (
                                   <div className="mb-3.5 flex flex-row items-center justify-between gap-4">
                                     <div className="grid grid-cols-2 gap-x-4 gap-y-2 flex-1 min-w-0">
                                       {metadadosRitual.map(meta => (
-                                        <div key={meta.label} className="flex flex-col min-w-0">
+                                        <div key={meta.label} className="flex flex-col min-w-0 pl-2 border-l-2" style={{ borderLeftColor: temaRitual.flatHex }}>
                                           <span className={`font-mono text-[9px] font-bold uppercase tracking-[0.14em] ${temaRitual.accentText}`}>
                                             {meta.label}
                                           </span>

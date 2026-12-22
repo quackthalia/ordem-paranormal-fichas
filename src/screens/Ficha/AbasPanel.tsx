@@ -4724,59 +4724,61 @@ return (
                             </div>
 
                             <div className="relative z-10 overflow-hidden combat-card-inner m-[1px]">
-                              {/* ══════ TOPO DO CARD: SÍMBOLO ORGÂNICO À ESQUERDA + TÍTULO PERSONA & INFO + TAG À DIREITA ══════ */}
+                              {/* ══════ TOPO DO CARD ══════ */}
                               <div
                                 onClick={toggleExpandirRitual}
                                 className="flex cursor-pointer items-center justify-between gap-3 px-3.5 py-3"
                               >
                                 <div className="flex items-center min-w-0 flex-1">
                                   {simboloImg && (
-                                    <div
-                                      className="overflow-hidden shrink-0 flex items-center justify-center"
-                                      style={{
-                                        transition: 'all 0.35s cubic-bezier(0.4, 0, 0.2, 1)',
-                                        width: expandido ? '0px' : '64px',
-                                        height: '64px',
-                                        marginRight: expandido ? '0px' : '14px',
-                                        marginTop: '-4px',
-                                        marginBottom: '-4px',
-                                        opacity: expandido ? 0 : 1,
-                                      }}
-                                    >
-                                      <img
-                                        src={simboloImg}
-                                        loading="lazy"
-                                        alt=""
-                                        className="h-16 w-16 object-contain max-w-none drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]"
+                                    <>
+                                      <div
+                                        className="overflow-hidden shrink-0 flex items-center justify-center"
+                                        style={{
+                                          transition: 'all 0.35s cubic-bezier(0.4, 0, 0.2, 1)',
+                                          width: expandido ? '0px' : '64px',
+                                          height: '64px',
+                                          marginTop: '-6px',
+                                          marginBottom: '-6px',
+                                          opacity: expandido ? 0 : 1,
+                                        }}
+                                      >
+                                        <img
+                                          src={simboloImg}
+                                          loading="lazy"
+                                          alt=""
+                                          className="h-16 w-16 object-contain max-w-none drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]"
+                                        />
+                                      </div>
+                                      <div
+                                        className="shrink-0 rounded-full"
+                                        style={{
+                                          transition: 'all 0.35s cubic-bezier(0.4, 0, 0.2, 1)',
+                                          width: expandido ? '0px' : '1.5px',
+                                          height: '36px',
+                                          marginLeft: expandido ? '0px' : '10px',
+                                          marginRight: expandido ? '0px' : '12px',
+                                          opacity: expandido ? 0 : 0.45,
+                                          backgroundColor: temaRitual.borderActive,
+                                        }}
                                       />
-                                    </div>
+                                    </>
                                   )}
 
-                                  <div className="flex flex-col gap-1.5 min-w-0 flex-1">
-                                    {/* TÍTULO EM PLACA DIAGONAL PERSONA + BARRAS INCLINADAS */}
-                                    <div className="flex items-stretch min-w-0 select-none">
-                                      <div
-                                        className={`inline-flex items-center pl-2.5 pr-5 py-1 min-w-0 max-w-full ${temaRitual.headerBg}`}
-                                        style={{ clipPath: 'polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%)' }}
-                                      >
-                                        <span className="text-[13px] font-black tracking-wide truncate leading-tight">
-                                          {nomeRitualExibido}
-                                        </span>
-                                      </div>
-                                      <div className="-ml-1 flex items-stretch gap-1 shrink-0 pointer-events-none" aria-hidden="true">
-                                        <span
-                                          className={`block w-[9px] ${temaRitual.slashPrimary}`}
-                                          style={{ clipPath: 'polygon(48% 0, 100% 0, 52% 100%, 0 100%)' }}
-                                        />
-                                        <span
-                                          className={`block w-[6px] ${temaRitual.slashSecondary}`}
-                                          style={{ clipPath: 'polygon(48% 0, 100% 0, 52% 100%, 0 100%)' }}
-                                        />
-                                      </div>
+                                  <div className="flex flex-col gap-1 justify-center min-w-0 flex-1">
+                                    {/* NOME + PE AO LADO */}
+                                    <div className="flex items-baseline gap-2 min-w-0">
+                                      <span className="text-sm font-bold tracking-wide text-zinc-50 truncate group-hover/ritual:text-white transition-colors">
+                                        {nomeRitualExibido}
+                                      </span>
+                                      <span className="shrink-0 inline-flex items-center gap-1.5 font-mono text-xs font-bold tracking-wide leading-none text-amber-300 tabular-nums">
+                                        <span className="text-zinc-600">·</span>
+                                        {pe} PE
+                                      </span>
                                     </div>
 
                                     {/* DADOS (se houver) */}
-                                    {ritual.Dados_Ritual && (() => {
+                                    {ritual.Dados_Ritual ? (() => {
                                       const partesDados = isOrigemKamikaze ? [ritual.Dados_Ritual.split('/')[0].trim()] : ritual.Dados_Ritual.split('/').map(p => p.trim());
                                       const normal = partesDados[0];
                                       if (partesDados.length === 1 && normal) {
@@ -4803,26 +4805,17 @@ return (
                                           ))}
                                         </div>
                                       );
-                                    })()}
-
-                                    {/* PE + EXECUÇÃO · ALCANCE (juntos e bem legíveis) */}
-                                    <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs leading-tight">
-                                      <span className="font-mono font-black text-amber-300 tabular-nums">
-                                        {pe} PE
-                                      </span>
-                                      {(execucao || alcance) && (
-                                        <>
-                                          <span className="text-zinc-600">·</span>
-                                          <span className="text-zinc-200 font-medium truncate">
-                                            {[execucao, alcance].filter(Boolean).join(' · ')}
-                                          </span>
-                                        </>
-                                      )}
-                                    </div>
+                                    })() : (
+                                      (execucao || alcance) && (
+                                        <span className="text-xs text-zinc-400 truncate">
+                                          {[execucao, alcance].filter(Boolean).join(' · ')}
+                                        </span>
+                                      )
+                                    )}
                                   </div>
                                 </div>
 
-                                {/* DIREITA: TAG PERSONA ESPAÇOSA + BADGES & SETA */}
+                                {/* DIREITA: TAG PERSONA + BADGES & SETA */}
                                 <div className="flex flex-col items-end justify-between self-stretch gap-2 shrink-0">
                                   <span className="relative inline-flex shrink-0">
                                     <span

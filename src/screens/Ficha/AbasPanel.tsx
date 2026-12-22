@@ -4613,9 +4613,9 @@ return (
                         const elNorm = elementoEscolhido.toLowerCase();
                         const temaRitual = elNorm.includes('sangue')
                           ? {
-                              plate: 'bg-red-600',
-                              flatHex: '#dc2626',
-                              border: 'rgba(220,38,38,0.62)',
+                              headerBg: 'bg-red-600 text-zinc-950',
+                              headerMuted: 'text-zinc-950/75',
+                              border: 'rgba(220,38,38,0.65)',
                               borderActive: 'rgba(239,68,68,0.95)',
                               glowBg: 'linear-gradient(105deg, rgba(185,28,28,0.18) 0%, rgba(185,28,28,0.04) 44%, transparent 74%)',
                               accentText: 'text-red-500',
@@ -4623,9 +4623,9 @@ return (
                             }
                           : elNorm.includes('morte')
                             ? {
-                                plate: 'bg-zinc-300',
-                                flatHex: '#d4d4d8',
-                                border: 'rgba(161,161,170,0.48)',
+                                headerBg: 'bg-black text-white border-b border-zinc-700',
+                                headerMuted: 'text-zinc-400',
+                                border: 'rgba(161,161,170,0.5)',
                                 borderActive: 'rgba(228,228,231,0.92)',
                                 glowBg: 'linear-gradient(105deg, rgba(161,161,170,0.12) 0%, rgba(161,161,170,0.03) 44%, transparent 74%)',
                                 accentText: 'text-zinc-300',
@@ -4633,9 +4633,9 @@ return (
                               }
                             : elNorm.includes('conhecimento')
                               ? {
-                                  plate: 'bg-amber-400',
-                                  flatHex: '#f59e0b',
-                                  border: 'rgba(245,158,11,0.58)',
+                                  headerBg: 'bg-amber-400 text-zinc-950',
+                                  headerMuted: 'text-zinc-950/75',
+                                  border: 'rgba(245,158,11,0.6)',
                                   borderActive: 'rgba(251,191,36,0.95)',
                                   glowBg: 'linear-gradient(105deg, rgba(217,119,6,0.17) 0%, rgba(217,119,6,0.04) 44%, transparent 74%)',
                                   accentText: 'text-amber-400',
@@ -4643,9 +4643,9 @@ return (
                                 }
                               : elNorm.includes('energia')
                                 ? {
-                                    plate: 'bg-purple-500',
-                                    flatHex: '#a855f7',
-                                    border: 'rgba(168,85,247,0.58)',
+                                    headerBg: 'bg-purple-500 text-zinc-950',
+                                    headerMuted: 'text-zinc-950/75',
+                                    border: 'rgba(168,85,247,0.6)',
                                     borderActive: 'rgba(192,132,252,0.95)',
                                     glowBg: 'linear-gradient(105deg, rgba(147,51,234,0.18) 0%, rgba(147,51,234,0.04) 44%, transparent 74%)',
                                     accentText: 'text-purple-400',
@@ -4653,18 +4653,18 @@ return (
                                   }
                                 : elNorm.includes('medo')
                                   ? {
-                                      plate: 'bg-zinc-100',
-                                      flatHex: '#ffffff',
-                                      border: 'rgba(255,255,255,0.58)',
+                                      headerBg: 'bg-zinc-100 text-zinc-950',
+                                      headerMuted: 'text-zinc-950/70',
+                                      border: 'rgba(255,255,255,0.6)',
                                       borderActive: 'rgba(255,255,255,0.95)',
                                       glowBg: 'linear-gradient(105deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0.03) 44%, transparent 74%)',
                                       accentText: 'text-zinc-100',
                                       pillActive: 'bg-zinc-100 border-white text-zinc-950 font-black',
                                     }
                                   : {
-                                      plate: 'bg-green-500',
-                                      flatHex: '#11d458',
-                                      border: 'rgba(17,212,88,0.48)',
+                                      headerBg: 'bg-green-500 text-zinc-950',
+                                      headerMuted: 'text-zinc-950/75',
+                                      border: 'rgba(17,212,88,0.5)',
                                       borderActive: 'rgba(50,235,116,0.92)',
                                       glowBg: 'linear-gradient(105deg, rgba(17,212,88,0.14) 0%, rgba(17,212,88,0.03) 44%, transparent 74%)',
                                       accentText: 'text-green-400',
@@ -4690,6 +4690,13 @@ return (
                           { label: 'Dados', valor: dados },
                         ].filter(m => m.valor && String(m.valor).trim() !== '' && String(m.valor).trim() !== '-');
 
+                        const toggleExpandirRitual = () =>
+                          setRituaisExpandidos(prev =>
+                            prev.includes(chaveUnica as any)
+                              ? prev.filter(id => id !== chaveUnica)
+                              : [...prev, chaveUnica as any]
+                          );
+
                         return (
                           <div key={chaveUnica} className="group/ritual relative">
                             {/* Moldura chanfrada com cor do elemento */}
@@ -4704,23 +4711,29 @@ return (
                               />
                             </div>
 
-                            <div className="relative z-10 overflow-hidden">
-                              {/* Faixa lateral flat sólida na cor do elemento */}
-                              <span
-                                aria-hidden="true"
-                                className="pointer-events-none absolute left-0 top-0 bottom-0 w-[4px]"
-                                style={{ backgroundColor: temaRitual.flatHex }}
-                              />
-                              {/* ══════ CABEÇALHO (sempre visível) ══════ */}
+                            <div className="relative z-10 overflow-hidden combat-card-inner m-[1px]">
+                              {/* ══════ HEADER FLAT NA COR DO ELEMENTO ══════ */}
                               <div
-                                onClick={() =>
-                                  setRituaisExpandidos(prev =>
-                                    prev.includes(chaveUnica as any)
-                                      ? prev.filter(id => id !== chaveUnica)
-                                      : [...prev, chaveUnica as any]
-                                  )
-                                }
-                                className="flex cursor-pointer items-center justify-between gap-3 pl-4 pr-3.5 py-2.5 transition-colors"
+                                onClick={toggleExpandirRitual}
+                                className={`flex cursor-pointer items-center justify-between gap-3 px-3.5 py-1.5 select-none transition-opacity ${temaRitual.headerBg}`}
+                              >
+                                <span className="text-[13px] font-black tracking-wide truncate leading-tight">
+                                  {nomeRitualExibido}
+                                </span>
+                                <div className="flex items-center gap-2 shrink-0">
+                                  <span className={`font-display text-[10px] font-bold uppercase tracking-[0.14em] translate-y-[1px] leading-none ${temaRitual.headerMuted}`}>
+                                    {elementoEscolhido} {ritual.Circulo_Ritual}º
+                                  </span>
+                                  <span className={`text-[9px] transition-transform duration-200 ${expandido ? 'rotate-180' : ''}`}>
+                                    ▼
+                                  </span>
+                                </div>
+                              </div>
+
+                              {/* ══════ RESUMO RÁPIDO (SÍMBOLO + DADOS + PE) ══════ */}
+                              <div
+                                onClick={toggleExpandirRitual}
+                                className="flex cursor-pointer items-center justify-between gap-3 px-3.5 py-2.5"
                               >
                                 <div className="flex items-center min-w-0 flex-1">
                                   {simboloImg && (
@@ -4729,8 +4742,8 @@ return (
                                         className="overflow-hidden shrink-0 flex items-center justify-center"
                                         style={{
                                           transition: 'all 0.35s cubic-bezier(0.4, 0, 0.2, 1)',
-                                          width: expandido ? '0px' : '56px',
-                                          height: '56px',
+                                          width: expandido ? '0px' : '50px',
+                                          height: '50px',
                                           marginTop: '-4px',
                                           marginBottom: '-4px',
                                           opacity: expandido ? 0 : 1,
@@ -4740,35 +4753,28 @@ return (
                                           src={simboloImg}
                                           loading="lazy"
                                           alt=""
-                                          className="h-14 w-14 object-contain max-w-none drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]"
+                                          className="h-12 w-12 object-contain max-w-none drop-shadow-[0_2px_6px_rgba(0,0,0,0.85)]"
                                         />
                                       </div>
                                       <div
-                                        className="shrink-0"
+                                        className="shrink-0 bg-white/15"
                                         style={{
                                           transition: 'all 0.35s cubic-bezier(0.4, 0, 0.2, 1)',
-                                          width: expandido ? '0px' : '3px',
-                                          height: '32px',
+                                          width: expandido ? '0px' : '1px',
+                                          height: '28px',
                                           marginLeft: expandido ? '0px' : '10px',
                                           marginRight: expandido ? '0px' : '12px',
                                           opacity: expandido ? 0 : 1,
-                                          backgroundColor: temaRitual.flatHex,
                                         }}
                                       />
                                     </>
                                   )}
-                                  <div className="flex flex-col gap-1 justify-center min-w-0 flex-1">
-                                    <div className="flex items-baseline gap-2 min-w-0">
-                                      <span className="text-sm font-extrabold tracking-wide text-zinc-50 truncate group-hover/ritual:text-white transition-colors">
-                                        {nomeRitualExibido}
-                                      </span>
-                                    </div>
-                                    {/* Dados abaixo do título — todas as versões, ativa destacada */}
+                                  <div className="flex flex-col gap-0.5 justify-center min-w-0 flex-1">
                                     {ritual.Dados_Ritual ? (() => {
                                       const partesDados = isOrigemKamikaze ? [ritual.Dados_Ritual.split('/')[0].trim()] : ritual.Dados_Ritual.split('/').map(p => p.trim());
                                       const normal = partesDados[0];
                                       if (partesDados.length === 1 && normal) {
-                                        return <span className="font-mono text-xs font-bold text-zinc-200 tabular-nums">{normal}</span>;
+                                        return <span className="font-mono text-xs font-bold text-zinc-100 tabular-nums">{normal}</span>;
                                       }
                                       const preenchidas = partesDados.map(p => p || normal);
                                       if (!preenchidas.some(p => p)) return null;
@@ -4791,50 +4797,31 @@ return (
                                           ))}
                                         </div>
                                       );
-                                    })() : (
-                                      (execucao || alcance) && (
-                                        <div className="flex items-center gap-1.5 font-mono text-[10.5px] text-zinc-400 truncate">
-                                          {execucao && <span>{execucao}</span>}
-                                          {execucao && alcance && <span className="text-zinc-600">·</span>}
-                                          {alcance && <span className="truncate">{alcance}</span>}
-                                        </div>
-                                      )
+                                    })() : null}
+                                    {(execucao || alcance) && (
+                                      <div className="flex items-center gap-1.5 font-mono text-[10.5px] text-zinc-400 truncate">
+                                        {execucao && <span>{execucao}</span>}
+                                        {execucao && alcance && <span className="text-zinc-600">·</span>}
+                                        {alcance && <span className="truncate">{alcance}</span>}
+                                      </div>
                                     )}
                                   </div>
                                 </div>
 
-                                <div className="flex flex-col items-end justify-between gap-2 shrink-0 ml-1">
-                                  {/* Tag Persona com placa flat sólida na cor do elemento */}
-                                  <span className="relative inline-flex shrink-0">
-                                    <span
-                                      aria-hidden="true"
-                                      className={`status-tag-rough pointer-events-none absolute inset-0 translate-x-[3px] translate-y-[3px] ${temaRitual.plate}`}
-                                    />
-                                    <span className="status-tag-rough relative z-10 inline-flex items-center gap-1 bg-white pl-2 pr-3 pt-[5px] pb-[2px] select-none">
-                                      <span className="block font-display text-[9px] font-bold uppercase tracking-wider text-zinc-950 leading-none">
-                                        {elementoEscolhido} {ritual.Circulo_Ritual}º
-                                      </span>
+                                <div className="flex items-center gap-2 shrink-0">
+                                  {(isOrigemConjuracao || temConjuracaoNoItem) && (
+                                    <span className="font-mono text-[9px] font-bold uppercase tracking-wider text-amber-400">
+                                      Conjuração
                                     </span>
+                                  )}
+                                  {isOrigemKamikaze && (
+                                    <span className="font-mono text-[9px] font-bold uppercase tracking-wider text-purple-400">
+                                      Kamikaze
+                                    </span>
+                                  )}
+                                  <span className="font-mono text-xs font-black tracking-wide text-amber-300 tabular-nums">
+                                    {pe} PE
                                   </span>
-
-                                  <div className="flex items-center gap-2">
-                                    {(isOrigemConjuracao || temConjuracaoNoItem) && (
-                                      <span className="font-mono text-[9px] font-bold uppercase tracking-wider text-amber-400">
-                                        Conjuração
-                                      </span>
-                                    )}
-                                    {isOrigemKamikaze && (
-                                      <span className="font-mono text-[9px] font-bold uppercase tracking-wider text-purple-400">
-                                        Kamikaze
-                                      </span>
-                                    )}
-                                    <span className="bg-amber-400 px-1.5 py-[1px] text-[10px] font-black tracking-wide text-zinc-950 tabular-nums leading-tight">
-                                      {pe} PE
-                                    </span>
-                                    <span className={`text-[10px] transition-transform duration-200 ${expandido ? 'rotate-180 text-green-400' : 'text-zinc-500 group-hover/ritual:text-zinc-300'}`}>
-                                      ▼
-                                    </span>
-                                  </div>
                                 </div>
                               </div>
 
@@ -4885,7 +4872,7 @@ return (
                                   <div className="mb-3.5 flex flex-row items-center justify-between gap-4">
                                     <div className="grid grid-cols-2 gap-x-4 gap-y-2 flex-1 min-w-0">
                                       {metadadosRitual.map(meta => (
-                                        <div key={meta.label} className="flex flex-col min-w-0 pl-2 border-l-2" style={{ borderLeftColor: temaRitual.flatHex }}>
+                                        <div key={meta.label} className="flex flex-col min-w-0">
                                           <span className={`font-mono text-[9px] font-bold uppercase tracking-[0.14em] ${temaRitual.accentText}`}>
                                             {meta.label}
                                           </span>

@@ -4693,7 +4693,7 @@ return (
                             {/* ══════ TOPO DO CARD (LIMPO COM DEGRADÊ ELEMENTAL) ══════ */}
                             <div
                               onClick={toggleExpandirRitual}
-                              className="flex cursor-pointer items-center justify-between gap-3 bg-transparent px-3.5 py-2.5 transition-colors hover:bg-white/[0.04]"
+                              className="flex min-h-[68px] cursor-pointer items-center justify-between gap-3 bg-transparent px-3.5 py-2.5 transition-colors hover:bg-white/[0.04]"
                             >
                               <div className="flex items-center min-w-0 flex-1">
                                 {simboloImg && (
@@ -4728,15 +4728,16 @@ return (
                                     </span>
                                   </div>
 
-                                  {/* DADOS OU EXECUÇÃO · ALCANCE */}
-                                  {ritual.Dados_Ritual ? (() => {
+                                  {/* DADOS (somente quando o ritual possui dados) */}
+                                  {ritual.Dados_Ritual && (() => {
                                     const partesDados = isOrigemKamikaze ? [ritual.Dados_Ritual.split('/')[0].trim()] : ritual.Dados_Ritual.split('/').map(p => p.trim());
                                     const normal = partesDados[0];
-                                    if (partesDados.length === 1 && normal) {
+                                    if (partesDados.length === 1) {
+                                      if (!normal || normal === '-') return null;
                                       return <span className="font-mono text-xs font-bold text-zinc-200 tabular-nums">{normal}</span>;
                                     }
                                     const preenchidas = partesDados.map(p => p || normal);
-                                    if (!preenchidas.some(p => p)) return null;
+                                    if (!preenchidas.some(p => p && p !== '-')) return null;
                                     let ativo = 0;
                                     if (versao === 'discente') ativo = 1;
                                     if (versao === 'verdadeiro') {
@@ -4756,13 +4757,7 @@ return (
                                         ))}
                                       </div>
                                     );
-                                  })() : (
-                                    (execucao || alcance) && (
-                                      <span className="text-xs text-zinc-400 truncate">
-                                        {[execucao, alcance].filter(Boolean).join(' · ')}
-                                      </span>
-                                    )
-                                  )}
+                                  })()}
                                 </div>
                               </div>
 

@@ -30,14 +30,54 @@ const CORES_INDICADOR_ELEMENTO: Record<string, string> = {
   varia: '#a1a1aa',
 };
 
-function getElementoLabelClass(el: string): string {
-  const l = el.toLowerCase();
-  if (l.includes('sangue')) return 'text-red-500';
-  if (l.includes('conhecimento')) return 'text-yellow-500';
-  if (l.includes('energia')) return 'text-purple-500';
-  if (l.includes('morte')) return 'text-white bg-black/50 px-1';
-  if (l.includes('medo')) return 'text-zinc-950 bg-zinc-200/80 px-1';
-  return 'text-zinc-400';
+function getTemaModalRitual(elemento: string) {
+  const l = (elemento || '').toLowerCase();
+  if (l.includes('sangue')) {
+    return {
+      border: 'rgba(220,38,38,0.45)',
+      borderHover: 'rgba(239,68,68,0.85)',
+      bg: 'linear-gradient(115deg, rgba(127,29,29,0.28) 0%, rgba(12,10,10,0.97) 58%, rgba(8,9,9,0.99) 100%)',
+      tagPlate: '#dc2626',
+    };
+  }
+  if (l.includes('morte')) {
+    return {
+      border: 'rgba(113,113,122,0.5)',
+      borderHover: 'rgba(212,212,216,0.85)',
+      bg: 'linear-gradient(115deg, rgba(39,39,42,0.45) 0%, rgba(10,10,11,0.97) 58%, rgba(7,7,8,0.99) 100%)',
+      tagPlate: '#52525b',
+    };
+  }
+  if (l.includes('conhecimento')) {
+    return {
+      border: 'rgba(217,119,6,0.45)',
+      borderHover: 'rgba(251,191,36,0.85)',
+      bg: 'linear-gradient(115deg, rgba(120,53,15,0.28) 0%, rgba(12,11,9,0.97) 58%, rgba(9,9,8,0.99) 100%)',
+      tagPlate: '#d97706',
+    };
+  }
+  if (l.includes('energia')) {
+    return {
+      border: 'rgba(147,51,234,0.48)',
+      borderHover: 'rgba(192,132,252,0.85)',
+      bg: 'linear-gradient(115deg, rgba(88,28,135,0.30) 0%, rgba(11,9,13,0.97) 58%, rgba(8,8,10,0.99) 100%)',
+      tagPlate: '#9333ea',
+    };
+  }
+  if (l.includes('medo')) {
+    return {
+      border: 'rgba(228,228,231,0.42)',
+      borderHover: 'rgba(255,255,255,0.88)',
+      bg: 'linear-gradient(115deg, rgba(228,228,231,0.16) 0%, rgba(11,11,12,0.97) 58%, rgba(8,9,9,0.99) 100%)',
+      tagPlate: '#d4d4d8',
+    };
+  }
+  return {
+    border: 'rgba(21,128,61,0.55)',
+    borderHover: 'rgba(34,197,94,0.85)',
+    bg: 'linear-gradient(115deg, rgba(20,83,45,0.22) 0%, rgba(9,12,10,0.97) 58%, rgba(8,10,9,0.99) 100%)',
+    tagPlate: '#16a34a',
+  };
 }
 
 function formatarDescricao(texto: string): string {
@@ -138,9 +178,22 @@ export const ModalRituais: React.FC<ModalRituaisProps> = ({
     const isVaria = ritual.Elemento_Ritual.toLowerCase() === 'lista' || ritual.Elemento_Ritual.toLowerCase() === 'varia';
     const isEscolhendo = escolhendoElementoId === codigo;
     const elementoSendoEscolhido = isVaria ? 'Varia' : ritual.Elemento_Ritual;
+    const tema = getTemaModalRitual(elementoSendoEscolhido);
     const simboloUrl = getSimboloUrl
       ? getSimboloUrl(codigo, isVaria ? (abaElemento && abaElemento !== 'Varia' ? abaElemento : elementoFiltro) : ritual.Elemento_Ritual)
       : '';
+
+    const execucaoCurta = ritual.Execucao_Ritual?.split('/')[0].trim();
+    const alcanceCurto = ritual.Alcance_Ritual?.split('/')[0].trim();
+    const metaCampos = [
+      { label: 'Execução', val: execucaoCurta },
+      { label: 'Alcance', val: alcanceCurto },
+      { label: 'Área', val: ritual.Area_Ritual?.split('/')[0].trim() },
+      { label: 'Alvo', val: ritual.Alvo_Ritual?.split('/')[0].trim() },
+      { label: 'Duração', val: ritual.Duracao_Ritual?.split('/')[0].trim() },
+      { label: 'Efeito', val: ritual.Efeito_Ritual?.split('/')[0].trim() },
+      { label: 'Resistência', val: ritual.Resistencia_Ritual?.split('/')[0].trim() },
+    ].filter(m => m.val);
 
     return (
       <div
@@ -150,80 +203,51 @@ export const ModalRituais: React.FC<ModalRituaisProps> = ({
       >
         <div
           aria-hidden="true"
-          className={`pointer-events-none absolute inset-0 combat-card-outer p-[1px] transition-colors duration-200 ${
-            expandido
-              ? 'bg-green-500/90'
-              : 'bg-green-900/75 group-hover:bg-green-500/75'
-          }`}
+          className="pointer-events-none absolute inset-0 combat-card-outer p-[1px] transition-all duration-200"
+          style={{ backgroundColor: expandido ? tema.borderHover : tema.border }}
         >
           <div
-            className={`h-full w-full combat-card-inner transition-colors duration-200 ${
-              expandido
-                ? 'bg-[#0c120e]'
-                : 'bg-[#090c0a] group-hover:bg-[#0c120e]'
-            }`}
+            className="h-full w-full combat-card-inner transition-all duration-200"
+            style={{ background: tema.bg }}
           />
         </div>
 
         <div className="relative z-10 flex flex-1 flex-col overflow-hidden">
-          <div className="flex items-center justify-between gap-3 p-3.5 pb-2">
-            <div className="flex items-center gap-3 min-w-0 flex-1">
-              {simboloUrl && !expandido && (
-                <img
-                  src={simboloUrl}
-                  alt=""
-                  loading="lazy"
-                  className="w-11 h-11 object-contain shrink-0 drop-shadow-[0_2px_6px_rgba(0,0,0,0.85)]"
-                />
-              )}
-              <div className="flex flex-col gap-1 min-w-0">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-1.5 uppercase tracking-wider leading-tight shrink-0">
-                    {(() => {
-                      const elStr = elementoSendoEscolhido;
-                      if (elStr.includes(' e ')) {
-                        const [p1, p2] = elStr.split(' e ').map(p => p.trim());
-                        const c1 = getElementoLabelClass(p1);
-                        const c2 = getElementoLabelClass(p2);
-                        return (
-                          <>
-                            <span className={`text-[9px] font-bold ${c1}`}>{p1} <span className="text-zinc-400 font-normal lowercase">e</span></span>
-                            <span className={`text-[9px] font-bold ${c2}`}>{p2}</span>
-                            <span className={`text-[11px] font-black ${c2}`}>{ritual.Circulo_Ritual}</span>
-                          </>
-                        );
-                      }
-                      const c1 = getElementoLabelClass(elStr);
-                      return (
-                        <>
-                          <span className={`text-[9px] font-bold ${c1}`}>{elStr}</span>
-                          <span className={`text-[11px] font-black ${c1}`}>{ritual.Circulo_Ritual}</span>
-                        </>
-                      );
-                    })()}
-                  </span>
-                  <span className="font-bold text-zinc-100 group-hover:text-green-400 transition text-sm select-none truncate">
-                    {ritual.Nome_Ritual}
-                  </span>
-                </div>
-              </div>
-            </div>
-            <span className={`w-5 text-center text-[10px] flex-shrink-0 transition-transform duration-300 ${expandido ? 'rotate-180 text-green-400' : 'text-zinc-500 group-hover:text-green-400'}`}>
-              ▼
+          {/* Header do Card */}
+          <div className="flex items-center justify-between gap-2.5 px-3.5 pt-3 pb-2">
+            <span className="font-bold text-zinc-100 group-hover:text-white transition text-sm select-none truncate min-w-0 flex-1">
+              {ritual.Nome_Ritual}
             </span>
+            <div className="flex items-center gap-2 shrink-0">
+              <span className="relative inline-flex shrink-0">
+                <span
+                  aria-hidden="true"
+                  className="status-tag-rough pointer-events-none absolute inset-0 translate-x-[2.5px] translate-y-[2.5px]"
+                  style={{ backgroundColor: tema.tagPlate }}
+                />
+                <span className="status-tag-rough relative z-10 inline-flex items-center bg-white pl-2 pr-2.5 pt-[4px] pb-[2px] select-none">
+                  <span className="block font-display text-[9px] font-bold uppercase tracking-wider text-zinc-950 leading-none">
+                    {elementoSendoEscolhido} {ritual.Circulo_Ritual}º
+                  </span>
+                </span>
+              </span>
+              <span className={`w-4 text-center text-[10px] shrink-0 transition-transform duration-300 ${expandido ? 'rotate-180 text-green-400' : 'text-zinc-500 group-hover:text-zinc-200'}`}>
+                ▼
+              </span>
+            </div>
           </div>
 
+          {/* Corpo do Card */}
           <div className="px-3.5 pb-3">
             <Collapse isOpen={expandido}>
-              <div className="mb-3 flex items-center justify-between gap-3 border-b border-green-900/40 pb-3">
-                <div className="flex flex-col gap-1 min-w-0 flex-1">
-                  {ritual.Execucao_Ritual && <div className="text-xs"><span className="font-bold text-zinc-400">Execução: </span><span className="text-zinc-200">{ritual.Execucao_Ritual?.split('/')[0].trim()}</span></div>}
-                  {ritual.Alcance_Ritual && <div className="text-xs"><span className="font-bold text-zinc-400">Alcance: </span><span className="text-zinc-200">{ritual.Alcance_Ritual?.split('/')[0].trim()}</span></div>}
-                  {ritual.Area_Ritual && <div className="text-xs"><span className="font-bold text-zinc-400">Área: </span><span className="text-zinc-200">{ritual.Area_Ritual?.split('/')[0].trim()}</span></div>}
-                  {ritual.Alvo_Ritual && <div className="text-xs"><span className="font-bold text-zinc-400">Alvo: </span><span className="text-zinc-200">{ritual.Alvo_Ritual?.split('/')[0].trim()}</span></div>}
-                  {ritual.Duracao_Ritual && <div className="text-xs"><span className="font-bold text-zinc-400">Duração: </span><span className="text-zinc-200">{ritual.Duracao_Ritual?.split('/')[0].trim()}</span></div>}
-                  {ritual.Efeito_Ritual && <div className="text-xs"><span className="font-bold text-zinc-400">Efeito: </span><span className="text-zinc-200">{ritual.Efeito_Ritual.split('/')[0].trim()}</span></div>}
-                  {ritual.Resistencia_Ritual && <div className="text-xs"><span className="font-bold text-zinc-400">Resistência: </span><span className="text-zinc-200">{ritual.Resistencia_Ritual?.split('/')[0].trim()}</span></div>}
+              <div className="mb-3 flex items-center justify-between gap-3 border-b border-white/10 pb-3 pt-1">
+                <div className="grid grid-cols-2 gap-x-3 gap-y-1.5 min-w-0 flex-1">
+                  {metaCampos.map(m => (
+                    <div key={m.label} className="text-[11px] leading-tight">
+                      <span className="block text-[9px] font-bold uppercase tracking-wider text-zinc-500">{m.label}</span>
+                      <span className="text-zinc-200 font-medium">{m.val}</span>
+                    </div>
+                  ))}
                 </div>
                 {simboloUrl && (
                   <img
@@ -235,23 +259,44 @@ export const ModalRituais: React.FC<ModalRituaisProps> = ({
                 )}
               </div>
             </Collapse>
-            <Collapse isOpen={expandido} previewHeight="4.5em">
-              <div className="text-xs leading-relaxed text-zinc-200 select-none">
-                {ritual.Descricao_Ritual.split('\n').map((linha, idx) => (
-                  <span key={idx} className="block mb-1" dangerouslySetInnerHTML={{ __html: formatarDescricao(linha) }} />
-                ))}
+
+            <div className="flex items-center gap-3">
+              {simboloUrl && !expandido && (
+                <img
+                  src={simboloUrl}
+                  alt=""
+                  loading="lazy"
+                  className="w-14 h-14 object-contain shrink-0 drop-shadow-[0_3px_10px_rgba(0,0,0,0.9)]"
+                />
+              )}
+              <div className="min-w-0 flex-1">
+                <Collapse isOpen={expandido} previewHeight="4.4em">
+                  <div className="text-xs leading-relaxed text-zinc-300 select-none">
+                    {ritual.Descricao_Ritual.split('\n').map((linha, idx) => (
+                      <span key={idx} className="block mb-1" dangerouslySetInnerHTML={{ __html: formatarDescricao(linha) }} />
+                    ))}
+                  </div>
+                </Collapse>
               </div>
-            </Collapse>
+            </div>
+
             <Collapse isOpen={expandido}>
-              <div className="mt-2 pt-2 border-t border-green-900/40 text-[0.6rem] font-semibold uppercase tracking-wider text-green-400/90">
+              <div className="mt-2 pt-2 border-t border-white/10 text-[0.6rem] font-semibold uppercase tracking-wider text-green-400/90">
                 Fonte: {ritual.Fonte || 'NÃO DEFINIDA'}
               </div>
             </Collapse>
           </div>
 
-          <div className="flex flex-nowrap items-center justify-end gap-2 mt-auto text-[11px] border-t border-green-900/40 px-3.5 py-2.5">
+          {/* Rodapé do Card */}
+          <div className="flex flex-nowrap items-center justify-between gap-2 mt-auto text-[11px] border-t border-white/10 bg-black/25 px-3.5 py-2">
+            {!isEscolhendo && !expandido && (execucaoCurta || alcanceCurto) ? (
+              <span className="font-mono text-[10px] text-zinc-400 truncate">
+                {[execucaoCurta, alcanceCurto].filter(Boolean).join(' · ')}
+              </span>
+            ) : <span />}
+
             {isEscolhendo ? (
-              <div className="flex flex-wrap gap-1 items-center bg-[#060907] p-1.5 border border-green-900/70" onClick={e => e.stopPropagation()}>
+              <div className="flex flex-wrap gap-1 items-center bg-[#060907] p-1.5 border border-green-900/70 ml-auto" onClick={e => e.stopPropagation()}>
                 <span className="text-[0.55rem] text-green-400/80 uppercase font-bold px-1">Elemento:</span>
                 {(elementosPermitidosPorRitual[codigo] || ['Sangue', 'Morte', 'Conhecimento', 'Energia']).map(elem => {
                   const jaAprendido = (elementosJaAprendidosPorRitual[codigo] || []).some(
@@ -297,7 +342,7 @@ export const ModalRituais: React.FC<ModalRituaisProps> = ({
                     onSelect(ritual, undefined);
                   }
                 }}
-                className="ml-auto px-3 py-1 border border-green-500 bg-green-950/60 text-green-300 hover:bg-green-500 hover:text-zinc-950 font-bold text-[10px] uppercase tracking-wider transition-colors active:scale-95 cursor-pointer"
+                className="shrink-0 px-3.5 py-1 border border-green-400 bg-green-500 text-zinc-950 hover:bg-green-400 font-mono font-black text-[10px] uppercase tracking-wider transition-colors active:scale-95 cursor-pointer"
               >
                 Adicionar
               </button>
@@ -368,19 +413,19 @@ export const ModalRituais: React.FC<ModalRituaisProps> = ({
             className="w-full rounded-none border border-green-900/80 bg-[#090a0b] px-3 py-1.5 text-sm text-zinc-100 outline-none placeholder:text-zinc-600 focus:border-green-500 transition-colors"
           />
           <div className="flex flex-wrap items-center gap-1.5 mt-2.5">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-500 mr-0.5">Círculo:</span>
+            <span className="text-[10px] font-bold uppercase tracking-wider text-green-400/90 mr-0.5">Círculo:</span>
             {circuloFixo !== undefined ? (
-              <span className="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider border border-green-500 bg-green-950/60 text-green-300">
+              <span className="px-2 py-0.5 text-[10px] font-black uppercase tracking-wider border border-green-400 bg-green-500 text-zinc-950">
                 {circuloFixo}º Círculo
               </span>
             ) : (
               <>
                 <button
                   onClick={() => setAbaCirculo(null)}
-                  className={`px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider border transition-colors cursor-pointer ${
+                  className={`px-2 py-0.5 text-[10px] uppercase tracking-wider border transition-colors cursor-pointer ${
                     abaCirculo === null
-                      ? 'border-green-500 bg-green-950/60 text-green-300'
-                      : 'border-zinc-800 bg-[#090a0b] text-zinc-400 hover:border-green-800 hover:text-zinc-200'
+                      ? 'border-green-400 bg-green-500 text-zinc-950 font-black'
+                      : 'border-green-900/60 bg-[#090a0b] text-zinc-400 font-bold hover:border-green-700 hover:text-zinc-200'
                   }`}
                 >
                   Todos
@@ -392,10 +437,10 @@ export const ModalRituais: React.FC<ModalRituaisProps> = ({
                     <button
                       key={c}
                       onClick={() => setAbaCirculo(c)}
-                      className={`px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider border transition-colors cursor-pointer ${
+                      className={`px-2 py-0.5 text-[10px] uppercase tracking-wider border transition-colors cursor-pointer ${
                         ativo
-                          ? 'border-green-500 bg-green-950/60 text-green-300'
-                          : 'border-zinc-800 bg-[#090a0b] text-zinc-400 hover:border-green-800 hover:text-zinc-200'
+                          ? 'border-green-400 bg-green-500 text-zinc-950 font-black'
+                          : 'border-green-900/60 bg-[#090a0b] text-zinc-400 font-bold hover:border-green-700 hover:text-zinc-200'
                       }`}
                     >
                       {c}º

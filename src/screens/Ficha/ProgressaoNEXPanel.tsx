@@ -314,7 +314,7 @@ const ProgressaoBlock = ({ item, nexPatamar }: { item: ProgressaoNexItem; nexPat
                         e.stopPropagation();
                         setNexModalAberto(chaveTranscender);
                       }}
-                      className="border border-green-500 bg-green-950/60 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-green-300 transition hover:bg-green-500 hover:text-zinc-950 cursor-pointer"
+                      className="text-xs text-green-500 hover:text-green-400 bg-green-950/30 hover:bg-green-900/50 px-3 py-1.5 border border-green-900/50 transition-colors cursor-pointer"
                     >
                       Transcender
                     </button>
@@ -323,7 +323,7 @@ const ProgressaoBlock = ({ item, nexPatamar }: { item: ProgressaoNexItem; nexPat
                         e.stopPropagation();
                         setProgressaoNexRecusados(prev => [...prev, nexPatamar]);
                       }}
-                      className="border border-zinc-700 bg-zinc-900/80 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-zinc-400 transition hover:border-zinc-500 hover:text-zinc-200 cursor-pointer"
+                      className="text-xs px-3 py-1.5 bg-[#090a0b] border border-zinc-700 hover:border-green-600 hover:bg-green-950/40 text-zinc-300 hover:text-green-300 transition-colors cursor-pointer"
                     >
                       Recusar
                     </button>
@@ -336,7 +336,7 @@ const ProgressaoBlock = ({ item, nexPatamar }: { item: ProgressaoNexItem; nexPat
                         e.stopPropagation();
                         setProgressaoNexRecusados(prev => prev.filter(n => n !== nexPatamar));
                       }}
-                      className="border border-zinc-700 bg-zinc-900/80 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-zinc-300 transition hover:border-green-500 hover:text-green-300 cursor-pointer"
+                      className="text-xs px-3 py-1.5 bg-[#090a0b] border border-zinc-700 hover:border-green-600 hover:bg-green-950/40 text-zinc-300 hover:text-green-300 transition-colors cursor-pointer"
                     >
                       Desfazer
                     </button>
@@ -351,7 +351,7 @@ const ProgressaoBlock = ({ item, nexPatamar }: { item: ProgressaoNexItem; nexPat
                   e.stopPropagation();
                   handleEditClick();
                 }}
-                className="border border-zinc-700 bg-zinc-900/80 px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-zinc-300 transition hover:border-green-500/80 hover:text-green-300 cursor-pointer ml-auto"
+                className="text-xs px-3 py-1.5 bg-[#090a0b] border border-zinc-700 hover:border-green-600 hover:bg-green-950/40 text-zinc-300 hover:text-green-300 transition-colors cursor-pointer ml-auto"
               >
                 Editar
               </button>

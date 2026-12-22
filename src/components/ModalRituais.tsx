@@ -203,8 +203,11 @@ export const ModalRituais: React.FC<ModalRituaisProps> = ({
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 combat-card-outer p-[1px] transition-all duration-200"
-          style={{ backgroundColor: expandido ? tema.borderHover : tema.border }}
+          className={`pointer-events-none absolute inset-0 combat-card-outer p-[1px] transition-colors duration-200 ${
+            expandido
+              ? 'bg-green-500/95'
+              : 'bg-green-900/80 group-hover:bg-green-500/85'
+          }`}
         >
           <div
             className="h-full w-full combat-card-inner transition-all duration-200"
@@ -212,12 +215,19 @@ export const ModalRituais: React.FC<ModalRituaisProps> = ({
           />
         </div>
 
-        <div className="relative z-10 flex flex-1 flex-col overflow-hidden">
-          {/* Header do Card */}
+        <div className="relative z-10 flex flex-1 flex-col overflow-hidden combat-card-inner m-[1px]">
+          {/* Header do Card com barrinha diagonal verde CRT */}
           <div className="flex items-center justify-between gap-2.5 px-3.5 pt-3 pb-2">
-            <span className="font-bold text-zinc-100 group-hover:text-white transition text-sm select-none truncate min-w-0 flex-1">
-              {ritual.Nome_Ritual}
-            </span>
+            <div className="flex items-center gap-2 min-w-0 flex-1">
+              <span
+                aria-hidden="true"
+                className="block h-[14px] w-[7px] shrink-0 iris-retro-plate"
+                style={{ clipPath: 'polygon(30% 0, 100% 0, 70% 100%, 0 100%)' }}
+              />
+              <span className="font-bold text-zinc-100 group-hover:text-green-300 transition text-sm select-none truncate min-w-0">
+                {ritual.Nome_Ritual}
+              </span>
+            </div>
             <div className="flex items-center gap-2 shrink-0">
               <span className="relative inline-flex shrink-0">
                 <span
@@ -231,7 +241,7 @@ export const ModalRituais: React.FC<ModalRituaisProps> = ({
                   </span>
                 </span>
               </span>
-              <span className={`w-4 text-center text-[10px] shrink-0 transition-transform duration-300 ${expandido ? 'rotate-180 text-green-400' : 'text-zinc-500 group-hover:text-zinc-200'}`}>
+              <span className={`w-4 text-center text-[10px] shrink-0 transition-transform duration-300 ${expandido ? 'rotate-180 text-green-400' : 'text-zinc-500 group-hover:text-green-400'}`}>
                 ▼
               </span>
             </div>
@@ -240,12 +250,12 @@ export const ModalRituais: React.FC<ModalRituaisProps> = ({
           {/* Corpo do Card */}
           <div className="px-3.5 pb-3">
             <Collapse isOpen={expandido}>
-              <div className="mb-3 flex items-center justify-between gap-3 border-b border-white/10 pb-3 pt-1">
+              <div className="mb-3 flex items-center justify-between gap-3 bg-black/40 px-3 py-2.5">
                 <div className="grid grid-cols-2 gap-x-3 gap-y-1.5 min-w-0 flex-1">
                   {metaCampos.map(m => (
                     <div key={m.label} className="text-[11px] leading-tight">
-                      <span className="block text-[9px] font-bold uppercase tracking-wider text-zinc-500">{m.label}</span>
-                      <span className="text-zinc-200 font-medium">{m.val}</span>
+                      <span className="block font-mono text-[9px] font-bold uppercase tracking-wider text-green-400/90">{m.label}</span>
+                      <span className="text-zinc-100 font-medium">{m.val}</span>
                     </div>
                   ))}
                 </div>
@@ -281,14 +291,14 @@ export const ModalRituais: React.FC<ModalRituaisProps> = ({
             </div>
 
             <Collapse isOpen={expandido}>
-              <div className="mt-2 pt-2 border-t border-white/10 text-[0.6rem] font-semibold uppercase tracking-wider text-green-400/90">
+              <div className="mt-2.5 text-[0.6rem] font-semibold uppercase tracking-wider text-green-400/90">
                 Fonte: {ritual.Fonte || 'NÃO DEFINIDA'}
               </div>
             </Collapse>
           </div>
 
-          {/* Rodapé do Card */}
-          <div className="flex flex-nowrap items-center justify-between gap-2 mt-auto text-[11px] border-t border-white/10 bg-black/25 px-3.5 py-2">
+          {/* Rodapé do Card sem linhazinha */}
+          <div className="flex flex-nowrap items-center justify-between gap-2 mt-auto text-[11px] bg-black/40 px-3.5 py-2">
             {!isEscolhendo && !expandido && (execucaoCurta || alcanceCurto) ? (
               <span className="font-mono text-[10px] text-zinc-400 truncate">
                 {[execucaoCurta, alcanceCurto].filter(Boolean).join(' · ')}

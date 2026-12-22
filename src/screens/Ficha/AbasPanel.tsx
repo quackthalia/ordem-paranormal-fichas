@@ -4701,20 +4701,23 @@ return (
 
                         return (
                           <div key={chaveUnica} className="group/ritual relative">
-                            {/* Moldura chanfrada com cor do elemento */}
+                            {/* Moldura chanfrada verde fósforo */}
                             <div
                               aria-hidden="true"
-                              className="pointer-events-none absolute inset-0 combat-card-outer p-[1px] transition-all duration-200"
-                              style={{ backgroundColor: expandido ? temaRitual.borderActive : temaRitual.border }}
+                              className={`pointer-events-none absolute inset-0 combat-card-outer p-[1px] transition-colors duration-200 ${
+                                expandido
+                                  ? 'bg-green-500/95'
+                                  : 'bg-green-900/80 group-hover/ritual:bg-green-500/85'
+                              }`}
                             >
                               <div
-                                className="h-full w-full combat-card-inner bg-[#080b09] transition-colors duration-200 group-hover/ritual:bg-[#0b100d]"
+                                className="h-full w-full combat-card-inner bg-[#080b09] transition-colors duration-200 group-hover/ritual:bg-[#0b110d]"
                                 style={{ backgroundImage: temaRitual.glowBg }}
                               />
                             </div>
 
                             <div className="relative z-10 overflow-hidden combat-card-inner m-[1px]">
-                              {/* ══════ TOPO DO CARD: ALA DIAGONAL FLAT ELEMENTAL COM SÍMBOLO + INFO + TAG PERSONA ══════ */}
+                              {/* ══════ TOPO DO CARD: ALA DIAGONAL FLAT ELEMENTAL + CORTE VERDE CRT PERSONA ══════ */}
                               <div
                                 onClick={toggleExpandirRitual}
                                 className="flex cursor-pointer items-stretch justify-between gap-2"
@@ -4725,17 +4728,24 @@ return (
                                       className="relative overflow-hidden shrink-0 flex items-center justify-center"
                                       style={{
                                         transition: 'all 0.35s cubic-bezier(0.4, 0, 0.2, 1)',
-                                        width: expandido ? '0px' : '90px',
+                                        width: expandido ? '0px' : '98px',
                                         opacity: expandido ? 0 : 1,
                                       }}
                                     >
-                                      {/* Borda diagonal brilhante na cor viva do elemento */}
+                                      {/* Faixa diagonal grossa verde CRT (assinatura retrô Persona) */}
                                       <span
                                         aria-hidden="true"
-                                        className="pointer-events-none absolute inset-0"
+                                        className="pointer-events-none absolute inset-0 iris-retro-plate"
                                         style={{
-                                          backgroundColor: temaRitual.wingEdge,
-                                          clipPath: 'polygon(0 0, 82% 0, 100% 100%, 0 100%)',
+                                          clipPath: 'polygon(0 0, 84% 0, 100% 100%, 0 100%)',
+                                        }}
+                                      />
+                                      {/* Recorte preto separando o corte verde da ala do elemento */}
+                                      <span
+                                        aria-hidden="true"
+                                        className="pointer-events-none absolute inset-0 bg-[#080b09]"
+                                        style={{
+                                          clipPath: 'polygon(0 0, calc(84% - 7px) 0, calc(100% - 7px) 100%, 0 100%)',
                                         }}
                                       />
                                       {/* Fundo flat profundo do elemento */}
@@ -4744,14 +4754,14 @@ return (
                                         className="pointer-events-none absolute inset-0"
                                         style={{
                                           backgroundColor: temaRitual.wingBg,
-                                          clipPath: 'polygon(0 0, calc(82% - 2.5px) 0, calc(100% - 2.5px) 100%, 0 100%)',
+                                          clipPath: 'polygon(0 0, calc(84% - 10px) 0, calc(100% - 10px) 100%, 0 100%)',
                                         }}
                                       />
                                       <img
                                         src={simboloImg}
                                         loading="lazy"
                                         alt=""
-                                        className="relative z-10 -ml-2.5 h-[56px] w-[56px] my-1.5 object-contain max-w-none drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]"
+                                        className="relative z-10 -ml-3.5 h-[56px] w-[56px] my-1.5 object-contain max-w-none drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]"
                                       />
                                     </div>
                                   )}
@@ -4847,7 +4857,7 @@ return (
                                       <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-zinc-400">
                                         Versão
                                       </span>
-                                      <div className="inline-flex border border-white/15 bg-[#050806]">
+                                      <div className="inline-flex border border-green-900/80 bg-[#050806]">
                                         {versoesDisponiveis.map((v, idx) => {
                                           const isAtiva = versao === v.value;
                                           return (
@@ -4864,13 +4874,13 @@ return (
                                                 }
                                               }}
                                               className={`px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider transition-colors ${
-                                                idx > 0 ? 'border-l border-white/10' : ''
+                                                idx > 0 ? 'border-l border-green-900/50' : ''
                                               } ${
                                                 v.disabled
                                                   ? 'text-zinc-600 line-through opacity-40 cursor-not-allowed'
                                                   : isAtiva
-                                                    ? temaRitual.pillActive
-                                                    : 'text-zinc-300 font-bold hover:bg-white/5 hover:text-white cursor-pointer'
+                                                    ? 'bg-green-500 text-zinc-950 font-black'
+                                                    : 'text-zinc-300 font-bold hover:bg-green-950/40 hover:text-green-300 cursor-pointer'
                                               }`}
                                             >
                                               {v.label}
@@ -4881,12 +4891,12 @@ return (
                                     </div>
                                   )}
 
-                                  {/* Grade de Metadados + Símbolo */}
-                                  <div className="mb-3.5 flex flex-row items-center justify-between gap-4">
+                                  {/* Grade de Metadados + Símbolo em bloco rebaixado sem linhazinha */}
+                                  <div className="mb-3.5 flex flex-row items-center justify-between gap-4 bg-black/35 px-3 py-2.5">
                                     <div className="grid grid-cols-2 gap-x-4 gap-y-2 flex-1 min-w-0">
                                       {metadadosRitual.map(meta => (
                                         <div key={meta.label} className="flex flex-col min-w-0">
-                                          <span className={`font-mono text-[9px] font-bold uppercase tracking-[0.14em] ${temaRitual.accentText}`}>
+                                          <span className="font-mono text-[9px] font-bold uppercase tracking-[0.14em] text-green-400/90">
                                             {meta.label}
                                           </span>
                                           <span className="text-xs font-semibold text-zinc-100 leading-snug break-words">
@@ -4908,7 +4918,7 @@ return (
                                   </div>
 
                                   {/* Descrição formatada com versões dimmed */}
-                                  <div className="border-t border-white/10 pt-3 text-xs leading-relaxed text-zinc-200">
+                                  <div className="text-xs leading-relaxed text-zinc-200">
                                     {(() => {
                                       let currentScope = 'normal';
                                       return (ritual.customDesc || ritual.Descricao_Ritual).split('\n').map((linha, i) => {
@@ -4951,7 +4961,7 @@ return (
                                     </div>
                                   )}
 
-                                  <div className="mt-3.5 flex justify-end gap-2 border-t border-white/10 pt-3">
+                                  <div className="mt-3.5 flex justify-end gap-2 pt-2">
                                     <button
                                       onClick={(e) => {
                                         e.stopPropagation();

@@ -11,7 +11,7 @@ function getBordaEsquerdaElemento(elemento?: string | null): string {
   const elStr = elemento.toLowerCase();
   if (elStr.includes('medo')) return 'border-l-zinc-200';
   if (elStr.includes('sangue')) return 'border-l-red-600';
-  if (elStr.includes('morte')) return 'border-l-black';
+  if (elStr.includes('morte')) return 'border-l-zinc-700';
   if (elStr.includes('conhecimento')) return 'border-l-yellow-500';
   if (elStr.includes('energia')) return 'border-l-purple-500';
   return 'border-l-green-500/85';
@@ -22,7 +22,7 @@ function getPlacaElemento(elemento?: string | null): string {
   const elStr = elemento.toLowerCase();
   if (elStr.includes('medo')) return 'bg-zinc-200';
   if (elStr.includes('sangue')) return 'bg-red-600';
-  if (elStr.includes('morte')) return 'bg-black ring-1 ring-zinc-600/75';
+  if (elStr.includes('morte')) return 'bg-zinc-900 ring-1 ring-zinc-600/80';
   if (elStr.includes('conhecimento')) return 'bg-amber-400';
   if (elStr.includes('energia')) return 'bg-purple-500';
   return 'bg-green-600';

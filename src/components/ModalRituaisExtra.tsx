@@ -39,10 +39,10 @@ function getTemaModalRitual(elemento: string) {
   }
   if (l.includes('morte')) {
     return {
-      border: 'rgba(63,63,70,0.55)',
+      border: 'rgba(82,82,91,0.55)',
       borderHover: 'rgba(161,161,170,0.85)',
-      bg: 'linear-gradient(115deg, rgba(0,0,0,0.98) 0%, rgba(3,3,4,0.98) 60%, rgba(6,6,7,0.99) 100%)',
-      tagPlate: '#000000',
+      bg: 'linear-gradient(115deg, rgba(0,0,0,0.82) 0%, rgba(12,12,15,0.96) 58%, rgba(8,9,9,0.99) 100%)',
+      tagPlate: '#18181b',
     };
   }
   if (l.includes('conhecimento')) {

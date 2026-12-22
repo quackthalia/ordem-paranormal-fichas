@@ -4593,290 +4593,355 @@ return (
                           });
                         }
 
-                        return (
-                          <div key={chaveUnica} className={`overflow-hidden border border-l-[3px] bg-[#090a0b]/90 transition-colors ${expandido ? 'border-green-600/75' : 'border-green-900/60 hover:border-green-700/70'}`} style={{ borderLeftColor: corPrimaria }}>
-
-                            {/* ══════ CABEÇALHO (sempre visível) ══════ */}
-                            <div
-                              onClick={() =>
-                                setRituaisExpandidos(prev =>
-                                  prev.includes(chaveUnica as any)
-                                    ? prev.filter(id => id !== chaveUnica)
-                                    : [...prev, chaveUnica as any]
-                                )
+                        const elNorm = elementoEscolhido.toLowerCase();
+                        const temaRitual = elNorm.includes('sangue')
+                          ? {
+                              plate: 'bg-red-600',
+                              border: 'rgba(220,38,38,0.6)',
+                              borderActive: 'rgba(239,68,68,0.95)',
+                              glowBg: 'linear-gradient(105deg, rgba(185,28,28,0.16) 0%, rgba(185,28,28,0.03) 42%, transparent 72%)',
+                              accentText: 'text-red-500',
+                              pillActive: 'bg-red-600 border-red-500 text-zinc-950 font-black',
+                              divider: 'rgba(239,68,68,0.45)',
+                            }
+                          : elNorm.includes('morte')
+                            ? {
+                                plate: 'bg-zinc-300',
+                                border: 'rgba(161,161,170,0.45)',
+                                borderActive: 'rgba(228,228,231,0.9)',
+                                glowBg: 'linear-gradient(105deg, rgba(161,161,170,0.11) 0%, rgba(161,161,170,0.02) 42%, transparent 72%)',
+                                accentText: 'text-zinc-300',
+                                pillActive: 'bg-zinc-100 border-white text-zinc-950 font-black',
+                                divider: 'rgba(212,212,216,0.35)',
                               }
-                              className="flex cursor-pointer items-center justify-between gap-2 bg-zinc-900/65 px-4 py-3 transition hover:bg-zinc-800/65"
+                            : elNorm.includes('conhecimento')
+                              ? {
+                                  plate: 'bg-amber-400',
+                                  border: 'rgba(245,158,11,0.55)',
+                                  borderActive: 'rgba(251,191,36,0.95)',
+                                  glowBg: 'linear-gradient(105deg, rgba(217,119,6,0.15) 0%, rgba(217,119,6,0.03) 42%, transparent 72%)',
+                                  accentText: 'text-amber-400',
+                                  pillActive: 'bg-amber-400 border-amber-300 text-zinc-950 font-black',
+                                  divider: 'rgba(251,191,36,0.45)',
+                                }
+                              : elNorm.includes('energia')
+                                ? {
+                                    plate: 'bg-purple-500',
+                                    border: 'rgba(168,85,247,0.55)',
+                                    borderActive: 'rgba(192,132,252,0.95)',
+                                    glowBg: 'linear-gradient(105deg, rgba(147,51,234,0.16) 0%, rgba(147,51,234,0.03) 42%, transparent 72%)',
+                                    accentText: 'text-purple-400',
+                                    pillActive: 'bg-purple-500 border-purple-400 text-zinc-950 font-black',
+                                    divider: 'rgba(192,132,252,0.45)',
+                                  }
+                                : elNorm.includes('medo')
+                                  ? {
+                                      plate: 'bg-zinc-100',
+                                      border: 'rgba(255,255,255,0.55)',
+                                      borderActive: 'rgba(255,255,255,0.95)',
+                                      glowBg: 'linear-gradient(105deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.02) 42%, transparent 72%)',
+                                      accentText: 'text-zinc-100',
+                                      pillActive: 'bg-zinc-100 border-white text-zinc-950 font-black',
+                                      divider: 'rgba(255,255,255,0.4)',
+                                    }
+                                  : {
+                                      plate: 'bg-green-600',
+                                      border: 'rgba(17,212,88,0.45)',
+                                      borderActive: 'rgba(50,235,116,0.9)',
+                                      glowBg: 'linear-gradient(105deg, rgba(17,212,88,0.12) 0%, rgba(17,212,88,0.02) 42%, transparent 72%)',
+                                      accentText: 'text-green-400',
+                                      pillActive: 'bg-green-500 border-green-400 text-zinc-950 font-black',
+                                      divider: 'rgba(50,235,116,0.4)',
+                                    };
+
+                        const nomeRitualExibido = (() => {
+                          let nomeFinal = ritual.customNome || (ritual.learnedNome && ritual.learnedNome !== ritual.Nome_Ritual ? ritual.learnedNome : (ritual.Origem === 'trilha_conduite' ? `${ritual.Nome_Ritual} (Conduíte)` : (ritual.Origem === 'trilha_flagelador' ? `${ritual.Nome_Ritual} (Flagelador)` : (ritual.Origem === 'trilha_graduado' ? `${ritual.Nome_Ritual} (Graduado)` : (ritual.Origem === 'trilha_ilusionista' ? `${ritual.Nome_Ritual} (Ilusionista)` : (ritual.Origem === 'trilha_viajante_das_sombras' ? `${ritual.Nome_Ritual} (Viajante das Sombras)` : (ritual.Origem?.startsWith('servente_') ? `${ritual.Nome_Ritual} (Servente)` : (ritual.Origem?.startsWith('adepto_') ? `${ritual.Nome_Ritual} (Adepto)` : (ritual.Origem?.startsWith('estudioso_') ? `${ritual.Nome_Ritual} (Estudioso)` : (ritual.Origem?.startsWith('trilha_monstruoso_99_') || ritual.Origem === 'monstruoso_99_conhecimento' || ritual.Origem?.startsWith('monstruoso_ocult_99_') ? `${ritual.Nome_Ritual} (Monstruoso)` : ritual.Nome_Ritual))))))))));
+                          if (ritual.Origem !== 'trilha_ilusionista') {
+                            nomeFinal = nomeFinal.replace(/\s*\(Ilusionista\)/gi, '').trim();
+                          }
+                          return nomeFinal;
+                        })();
+
+                        const metadadosRitual = [
+                          { label: 'Execução', valor: execucao },
+                          { label: 'Alcance', valor: alcance },
+                          { label: 'Alvo', valor: alvo },
+                          { label: 'Área', valor: area },
+                          { label: 'Duração', valor: duracao },
+                          { label: 'Resistência', valor: resistencia },
+                          { label: 'Efeito', valor: efeito },
+                          { label: 'Dados', valor: dados },
+                        ].filter(m => m.valor && String(m.valor).trim() !== '' && String(m.valor).trim() !== '-');
+
+                        return (
+                          <div key={chaveUnica} className="group/ritual relative">
+                            {/* Moldura chanfrada com cor do elemento */}
+                            <div
+                              aria-hidden="true"
+                              className="pointer-events-none absolute inset-0 combat-card-outer p-[1px] transition-all duration-200"
+                              style={{ backgroundColor: expandido ? temaRitual.borderActive : temaRitual.border }}
                             >
-                              <div className="flex items-center">
-                                {simboloImg && (
-                                  <>
-                                    <div
-                                      className="overflow-hidden shrink-0 flex items-center justify-center"
-                                      style={{
-                                        transition: 'all 0.35s cubic-bezier(0.4, 0, 0.2, 1)',
-                                        width: expandido ? '0px' : '64px',
-                                        height: '64px',
-                                        marginTop: '-6px',
-                                        marginBottom: '-6px',
-                                        opacity: expandido ? 0 : 1,
-                                      }}
-                                    >
-                                      <img
-                                        src={simboloImg}
-                                        loading="lazy"
-                                        alt=""
-                                        className="h-16 w-16 object-contain drop-shadow-md max-w-none"
+                              <div
+                                className="h-full w-full combat-card-inner bg-[#080b09] transition-colors duration-200 group-hover/ritual:bg-[#0b100d]"
+                                style={{ backgroundImage: temaRitual.glowBg }}
+                              />
+                            </div>
+
+                            <div className="relative z-10 overflow-hidden">
+                              {/* ══════ CABEÇALHO (sempre visível) ══════ */}
+                              <div
+                                onClick={() =>
+                                  setRituaisExpandidos(prev =>
+                                    prev.includes(chaveUnica as any)
+                                      ? prev.filter(id => id !== chaveUnica)
+                                      : [...prev, chaveUnica as any]
+                                  )
+                                }
+                                className="flex cursor-pointer items-center justify-between gap-3 px-3.5 py-2.5 transition-colors"
+                              >
+                                <div className="flex items-center min-w-0 flex-1">
+                                  {simboloImg && (
+                                    <>
+                                      <div
+                                        className="overflow-hidden shrink-0 flex items-center justify-center"
+                                        style={{
+                                          transition: 'all 0.35s cubic-bezier(0.4, 0, 0.2, 1)',
+                                          width: expandido ? '0px' : '56px',
+                                          height: '56px',
+                                          marginTop: '-4px',
+                                          marginBottom: '-4px',
+                                          opacity: expandido ? 0 : 1,
+                                        }}
+                                      >
+                                        <img
+                                          src={simboloImg}
+                                          loading="lazy"
+                                          alt=""
+                                          className="h-14 w-14 object-contain max-w-none drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]"
+                                        />
+                                      </div>
+                                      <div
+                                        className="shrink-0"
+                                        style={{
+                                          transition: 'all 0.35s cubic-bezier(0.4, 0, 0.2, 1)',
+                                          width: expandido ? '0px' : '2px',
+                                          height: '34px',
+                                          marginLeft: expandido ? '0px' : '10px',
+                                          marginRight: expandido ? '0px' : '12px',
+                                          opacity: expandido ? 0 : 1,
+                                          background: `linear-gradient(to bottom, transparent, ${temaRitual.divider}, transparent)`,
+                                        }}
                                       />
+                                    </>
+                                  )}
+                                  <div className="flex flex-col gap-1 justify-center min-w-0 flex-1">
+                                    <div className="flex items-baseline gap-2 min-w-0">
+                                      <span className="text-sm font-extrabold tracking-wide text-zinc-50 truncate group-hover/ritual:text-white transition-colors">
+                                        {nomeRitualExibido}
+                                      </span>
                                     </div>
-                                    <div
-                                      className="shrink-0 bg-white/20 rounded-full"
-                                      style={{
-                                        transition: 'all 0.35s cubic-bezier(0.4, 0, 0.2, 1)',
-                                        width: expandido ? '0px' : '1px',
-                                        height: '36px',
-                                        marginLeft: expandido ? '0px' : '10px',
-                                        marginRight: expandido ? '0px' : '10px',
-                                        opacity: expandido ? 0 : 1,
-                                      }}
-                                    />
-                                  </>
-                                )}
-                                <div className="flex flex-col gap-1 justify-center py-1">
-                                  <div className="flex items-center gap-2">
-                                    <span className="text-sm font-bold text-zinc-100">{(() => {
-                                      let nomeFinal = ritual.customNome || (ritual.learnedNome && ritual.learnedNome !== ritual.Nome_Ritual ? ritual.learnedNome : (ritual.Origem === 'trilha_conduite' ? `${ritual.Nome_Ritual} (Conduíte)` : (ritual.Origem === 'trilha_flagelador' ? `${ritual.Nome_Ritual} (Flagelador)` : (ritual.Origem === 'trilha_graduado' ? `${ritual.Nome_Ritual} (Graduado)` : (ritual.Origem === 'trilha_ilusionista' ? `${ritual.Nome_Ritual} (Ilusionista)` : (ritual.Origem === 'trilha_viajante_das_sombras' ? `${ritual.Nome_Ritual} (Viajante das Sombras)` : (ritual.Origem?.startsWith('servente_') ? `${ritual.Nome_Ritual} (Servente)` : (ritual.Origem?.startsWith('adepto_') ? `${ritual.Nome_Ritual} (Adepto)` : (ritual.Origem?.startsWith('estudioso_') ? `${ritual.Nome_Ritual} (Estudioso)` : (ritual.Origem?.startsWith('trilha_monstruoso_99_') || ritual.Origem === 'monstruoso_99_conhecimento' || ritual.Origem?.startsWith('monstruoso_ocult_99_') ? `${ritual.Nome_Ritual} (Monstruoso)` : ritual.Nome_Ritual))))))))));
-                                      if (ritual.Origem !== 'trilha_ilusionista') {
-                                        nomeFinal = nomeFinal.replace(/\s*\(Ilusionista\)/gi, '').trim();
+                                    {/* Dados abaixo do título — todas as versões, ativa destacada */}
+                                    {ritual.Dados_Ritual ? (() => {
+                                      const partesDados = isOrigemKamikaze ? [ritual.Dados_Ritual.split('/')[0].trim()] : ritual.Dados_Ritual.split('/').map(p => p.trim());
+                                      const normal = partesDados[0];
+                                      if (partesDados.length === 1 && normal) {
+                                        return <span className="font-mono text-xs font-bold text-zinc-200 tabular-nums">{normal}</span>;
                                       }
-                                      return nomeFinal;
-                                    })()}</span>
-                                    <span className="shrink-0 inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold tracking-wide leading-none text-amber-400/90">
-                                      <span className="text-zinc-600">·</span>
+                                      const preenchidas = partesDados.map(p => p || normal);
+                                      if (!preenchidas.some(p => p)) return null;
+                                      let ativo = 0;
+                                      if (versao === 'discente') ativo = 1;
+                                      if (versao === 'verdadeiro') {
+                                        ativo = (ritual.Tem_Discente && ritual.Tem_Verdadeiro) ? 2 : 1;
+                                      }
+                                      return (
+                                        <div className="flex flex-wrap items-center gap-1.5 font-mono tabular-nums">
+                                          {preenchidas.map((parte, idx) => (
+                                            <React.Fragment key={idx}>
+                                              {idx > 0 && <span className="text-[10px] text-zinc-600">›</span>}
+                                              <span
+                                                className={`text-xs font-bold transition-colors duration-200 ${idx === ativo ? 'text-white' : 'text-zinc-600'}`}
+                                              >
+                                                {parte}
+                                              </span>
+                                            </React.Fragment>
+                                          ))}
+                                        </div>
+                                      );
+                                    })() : (
+                                      (execucao || alcance) && (
+                                        <div className="flex items-center gap-1.5 font-mono text-[10.5px] text-zinc-400 truncate">
+                                          {execucao && <span>{execucao}</span>}
+                                          {execucao && alcance && <span className="text-zinc-600">·</span>}
+                                          {alcance && <span className="truncate">{alcance}</span>}
+                                        </div>
+                                      )
+                                    )}
+                                  </div>
+                                </div>
+
+                                <div className="flex flex-col items-end justify-between gap-2 shrink-0 ml-1">
+                                  {/* Tag Persona com placa colorida do elemento */}
+                                  <span className="relative inline-flex shrink-0">
+                                    <span
+                                      aria-hidden="true"
+                                      className={`status-tag-rough pointer-events-none absolute inset-0 translate-x-[3px] translate-y-[3px] ${temaRitual.plate}`}
+                                    />
+                                    <span className="status-tag-rough relative z-10 inline-flex items-center gap-1 bg-white pl-2 pr-3 pt-[5px] pb-[2px] select-none">
+                                      <span className="block font-display text-[9px] font-bold uppercase tracking-wider text-zinc-950 leading-none">
+                                        {elementoEscolhido} {ritual.Circulo_Ritual}º
+                                      </span>
+                                    </span>
+                                  </span>
+
+                                  <div className="flex items-center gap-2">
+                                    {(isOrigemConjuracao || temConjuracaoNoItem) && (
+                                      <span className="font-mono text-[9px] font-bold uppercase tracking-wider text-amber-400">
+                                        Conjuração
+                                      </span>
+                                    )}
+                                    {isOrigemKamikaze && (
+                                      <span className="font-mono text-[9px] font-bold uppercase tracking-wider text-purple-400">
+                                        Kamikaze
+                                      </span>
+                                    )}
+                                    <span className="font-mono text-[11px] font-black tracking-wide text-amber-300 tabular-nums">
                                       {pe} PE
                                     </span>
+                                    <span className={`text-[10px] transition-transform duration-200 ${expandido ? 'rotate-180 text-green-400' : 'text-zinc-500 group-hover/ritual:text-zinc-300'}`}>
+                                      ▼
+                                    </span>
                                   </div>
-                                  {/* Dados abaixo do título — todas as versões, ativa acesa */}
-                                  {ritual.Dados_Ritual && (() => {
-                                    const partesDados = isOrigemKamikaze ? [ritual.Dados_Ritual.split('/')[0].trim()] : ritual.Dados_Ritual.split('/').map(p => p.trim());
-                                    const normal = partesDados[0];
-                                    if (partesDados.length === 1 && normal) {
-                                      return <span className="text-sm font-bold text-zinc-100">{normal}</span>;
-                                    }
-                                    const preenchidas = partesDados.map(p => p || normal);
-                                    if (!preenchidas.some(p => p)) return null;
-                                    let ativo = 0;
-                                    if (versao === 'discente') ativo = 1;
-                                    if (versao === 'verdadeiro') {
-                                      ativo = (ritual.Tem_Discente && ritual.Tem_Verdadeiro) ? 2 : 1;
-                                    }
-                                    return (
-                                      <div className="flex items-center gap-2">
-                                        {preenchidas.map((parte, idx) => (
-                                          <React.Fragment key={idx}>
-                                            {idx > 0 && <span className="text-xs text-zinc-700">›</span>}
-                                            <span
-                                              className={`text-sm font-bold transition-all duration-300 ${idx === ativo ? 'text-zinc-100' : 'text-zinc-600'}`}
-                                            >
-                                              {parte}
-                                            </span>
-                                          </React.Fragment>
-                                        ))}
-                                      </div>
-                                    );
-                                  })()}
                                 </div>
                               </div>
 
-                              <div className={`flex flex-col justify-between shrink-0 ml-2 ${simboloImg ? 'items-end pb-1 pt-0 mt-[-4px]' : 'items-end pb-1 pt-0 mt-[-4px]'}`}>
-                                {/* Badge do elemento */}
-                                <span
-                                  className={`inline-flex items-center gap-1.5 rounded px-2 py-0.5 uppercase tracking-wider leading-tight ${
-                                    (() => {
-                                      const elStr = elementoEscolhido.toLowerCase();
-                                      if (elStr.includes('medo')) return 'bg-zinc-200/80 text-zinc-950 px-1';
-                                      if (elStr.includes('sangue')) return 'text-red-500';
-                                      if (elStr.includes('morte')) return 'bg-black/50 text-white px-1';
-                                      if (elStr.includes('conhecimento')) return 'text-yellow-500';
-                                      if (elStr.includes('energia')) return 'text-purple-500';
-                                      return 'text-zinc-400';
-                                    })()
-                                  }`}
-                                >
-                                  <span className="text-[9px] font-bold">{elementoEscolhido}</span>
-                                  <span className="text-[11px] font-black">{ritual.Circulo_Ritual}</span>
-                                </span>
-
-                                <div className={`flex items-center gap-2 ${simboloImg ? 'mt-auto' : 'mt-2'}`}>
-                                  {(isOrigemConjuracao || temConjuracaoNoItem) && (
-                                    <span className="text-[9px] font-bold uppercase tracking-wider text-yellow-500/90 bg-yellow-950/30 border border-yellow-800/40 px-1.5 py-0.5 rounded">
-                                      Conjuração
-                                    </span>
-                                  )}
-                                  {isOrigemKamikaze && (
-                                    <span className="text-[9px] font-bold uppercase tracking-wider text-purple-400/90 bg-purple-950/30 border border-purple-800/40 px-1.5 py-0.5 rounded">
-                                      Kamikaze
-                                    </span>
-                                  )}
-                                  {/* Seta */}
-                                  <span className={`text-[10px] ml-1 transition-transform ${expandido ? 'rotate-180 text-green-400' : 'text-zinc-500'}`}>▼</span>
-                                </div>
-                              </div>
-                            </div>
-                            
-                            {/* ══════ CONTEÚDO EXPANDIDO ══════ */}
-                            <Collapse isOpen={expandido}>
-                              <div className="border-t border-green-900/50 px-4 py-4 text-left text-sm leading-relaxed text-zinc-400">
-                                
-                                <div className="flex flex-row items-center justify-between gap-4">
-                                  <div className="flex flex-col flex-1 min-w-0">
-                                    
-                                    {/* Dropdowns de configurações (Elemento e Versão) */}
-                                    {(isLista || versoesDisponiveis.length > 1) && (
-                                      <div className="mb-4 flex flex-wrap items-center justify-between border-b border-zinc-800/50 pb-3">
-                                        <div className="flex items-center gap-5">
-                                          {/* Dropdown de Versão */}
-                                          {versoesDisponiveis.length > 1 && (
-                                            <div className="flex items-center gap-2">
-                                              <span className="text-[0.65rem] font-bold uppercase tracking-wider text-zinc-600">Versão:</span>
-                                              <CustomSelect
-                                                value={versao}
-                                                onChange={(val) => {
+                              {/* ══════ CONTEÚDO EXPANDIDO ══════ */}
+                              <Collapse isOpen={expandido}>
+                                <div className="border-t border-white/10 px-4 py-3.5 text-left">
+                                  {/* Seletor segmentado de Versão (Normal | Discente | Verdadeiro) */}
+                                  {versoesDisponiveis.length > 1 && (
+                                    <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/10" onClick={e => e.stopPropagation()}>
+                                      <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-zinc-400">
+                                        Versão
+                                      </span>
+                                      <div className="inline-flex border border-white/15 bg-[#050806]">
+                                        {versoesDisponiveis.map((v, idx) => {
+                                          const isAtiva = versao === v.value;
+                                          return (
+                                            <button
+                                              key={v.value}
+                                              type="button"
+                                              disabled={v.disabled}
+                                              onClick={() => {
+                                                if (!v.disabled) {
                                                   setVersaoRitual(prev => ({
                                                     ...prev,
-                                                    [chaveUnica]: val as VersaoRitual,
+                                                    [chaveUnica]: v.value,
                                                   }));
-                                                }}
-                                                wrapperClassName="w-[120px]"
-                                                className="cursor-pointer rounded border border-zinc-700 bg-zinc-900 px-2 py-1 text-xs font-bold text-zinc-200 outline-none transition hover:bg-zinc-800 focus:border-green-700"
-                                                options={versoesDisponiveis.map(v => ({ value: v.value, label: v.label, disabled: v.disabled }))}
-                                              />
-                                            </div>
-                                          )}
+                                                }
+                                              }}
+                                              className={`px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider transition-colors ${
+                                                idx > 0 ? 'border-l border-white/10' : ''
+                                              } ${
+                                                v.disabled
+                                                  ? 'text-zinc-600 line-through opacity-40 cursor-not-allowed'
+                                                  : isAtiva
+                                                    ? temaRitual.pillActive
+                                                    : 'text-zinc-300 font-bold hover:bg-white/5 hover:text-white cursor-pointer'
+                                              }`}
+                                            >
+                                              {v.label}
+                                            </button>
+                                          );
+                                        })}
+                                      </div>
+                                    </div>
+                                  )}
+
+                                  {/* Grade de Metadados + Símbolo */}
+                                  <div className="mb-3.5 flex flex-row items-center justify-between gap-4">
+                                    <div className="grid grid-cols-2 gap-x-4 gap-y-2 flex-1 min-w-0">
+                                      {metadadosRitual.map(meta => (
+                                        <div key={meta.label} className="flex flex-col min-w-0">
+                                          <span className={`font-mono text-[9px] font-bold uppercase tracking-[0.14em] ${temaRitual.accentText}`}>
+                                            {meta.label}
+                                          </span>
+                                          <span className="text-xs font-semibold text-zinc-100 leading-snug break-words">
+                                            {meta.valor}
+                                          </span>
                                         </div>
+                                      ))}
+                                    </div>
+
+                                    {simboloImg && (
+                                      <div className="relative shrink-0 flex items-center justify-center p-1">
+                                        <img
+                                          src={simboloImg}
+                                          alt=""
+                                          className="w-28 h-28 sm:w-36 sm:h-36 object-contain drop-shadow-[0_4px_14px_rgba(0,0,0,0.9)]"
+                                        />
                                       </div>
                                     )}
+                                  </div>
 
-                                    {/* Campos de metadados — só mostram se têm valor */}
-                                    <div className="mb-4 flex flex-col gap-1">
-                                      {execucao && (
-                                        <div className="text-xs">
-                                          <span className="font-bold text-zinc-300">Execução: </span>
-                                          <span className="text-zinc-400">{execucao}</span>
-                                        </div>
-                                      )}
-                                      {alcance && (
-                                        <div className="text-xs">
-                                          <span className="font-bold text-zinc-300">Alcance: </span>
-                                          <span className="text-zinc-400">{alcance}</span>
-                                        </div>
-                                      )}
-                                      {area && (
-                                        <div className="text-xs">
-                                          <span className="font-bold text-zinc-300">Área: </span>
-                                          <span className="text-zinc-400">{area}</span>
-                                        </div>
-                                      )}
-                                      {alvo && (
-                                        <div className="text-xs">
-                                          <span className="font-bold text-zinc-300">Alvo: </span>
-                                          <span className="text-zinc-400">{alvo}</span>
-                                        </div>
-                                      )}
-                                      {duracao && (
-                                        <div className="text-xs">
-                                          <span className="font-bold text-zinc-300">Duração: </span>
-                                          <span className="text-zinc-400">{duracao}</span>
-                                        </div>
-                                      )}
-                                      {efeito && (
-                                        <div className="text-xs">
-                                          <span className="font-bold text-zinc-300">Efeito: </span>
-                                          <span className="text-zinc-400">{efeito}</span>
-                                        </div>
-                                      )}
-                                      {resistencia && (
-                                        <div className="text-xs">
-                                          <span className="font-bold text-zinc-300">Resistência: </span>
-                                          <span className="text-zinc-400">{resistencia}</span>
-                                        </div>
-                                      )}
-                                      {dados && (
-                                        <div className="text-xs">
-                                          <span className="font-bold text-zinc-300">Dados: </span>
-                                          <span className="text-zinc-400">{dados}</span>
-                                        </div>
+                                  {/* Descrição formatada com versões dimmed */}
+                                  <div className="border-t border-white/10 pt-3 text-xs leading-relaxed text-zinc-200">
+                                    {(() => {
+                                      let currentScope = 'normal';
+                                      return (ritual.customDesc || ritual.Descricao_Ritual).split('\n').map((linha, i) => {
+                                        const linhaLower = linha.trim().toLowerCase();
+                                        const isHeaderDiscente = linhaLower.startsWith('*discente') || linhaLower.startsWith('discente');
+                                        const isHeaderVerdadeiro = linhaLower.startsWith('*verdadeiro') || linhaLower.startsWith('verdadeiro');
+
+                                        if (isHeaderDiscente) currentScope = 'discente';
+                                        if (isHeaderVerdadeiro) currentScope = 'verdadeiro';
+
+                                        let dimmed = false;
+                                        if (currentScope === 'discente' && versao !== 'discente') dimmed = true;
+                                        if (currentScope === 'verdadeiro' && versao !== 'verdadeiro') dimmed = true;
+
+                                        return (
+                                          <span
+                                            key={i}
+                                            className={`block ${i > 0 ? 'mt-1.5' : ''} ${dimmed ? 'opacity-45' : ''} ${currentScope !== 'normal' && !dimmed ? 'text-white' : ''}`}
+                                            style={{ transition: 'opacity 0.2s ease' }}
+                                            dangerouslySetInnerHTML={{ __html: formatarDescricao(linha) }}
+                                          />
+                                        );
+                                      });
+                                    })()}
+                                  </div>
+
+                                  <div className="mt-3 text-[0.6rem] font-semibold uppercase tracking-wider text-green-400/90">
+                                    Fonte: {ritual.Fonte || 'NÃO DEFINIDA'}
+                                  </div>
+
+                                  {Number(ritual.Codigo_Ritual) === 70 && temIlusionista10 && (
+                                    <div className="mt-3 border border-green-900/50 bg-green-950/25 p-2.5 text-xs leading-relaxed text-zinc-200">
+                                      <strong className="text-green-400">❖ Fumaça e Espelhos (Ilusionista):</strong> você pode conjurar a forma Discente mesmo sem cumprir pré-requisitos (-1 PE ao cumprir 2º círculo). A forma Verdadeira pode ser conjurada ao cumprir os pré-requisitos da forma discente (-2 PE ao cumprir 3º círculo).
+                                      {temIlusionista65 && (
+                                        <>
+                                          <br />
+                                          <strong className="text-green-400">❖ Ilusão Duradoura (65%):</strong> a duração do ritual muda para Cena.
+                                        </>
                                       )}
                                     </div>
-                                  </div>
-
-                                  {/* Símbolo do Ritual Centralizado Verticalmente */}
-                                  {simboloImg && (
-                                    <img
-                                      src={simboloImg}
-                                      alt=""
-                                      className="w-32 h-32 sm:w-40 sm:h-40 mr-2 sm:mr-6 object-contain shrink-0 drop-shadow-lg"
-                                    />
                                   )}
-                                </div>
 
-                              </div>
-                            </Collapse>
-                            <Collapse isOpen={expandido}>
-                              <div className="px-4 pb-4 text-left text-sm leading-relaxed text-zinc-400">
-                                {/* Descrição formatada com versões dimmed */}
-                                <div className="text-sm leading-relaxed text-zinc-400">
-                                  {(() => {
-                                    let currentScope = 'normal';
-                                    return (ritual.customDesc || ritual.Descricao_Ritual).split('\n').map((linha, i) => {
-                                      const linhaLower = linha.trim().toLowerCase();
-                                      const isHeaderDiscente = linhaLower.startsWith('*discente') || linhaLower.startsWith('discente');
-                                      const isHeaderVerdadeiro = linhaLower.startsWith('*verdadeiro') || linhaLower.startsWith('verdadeiro');
-
-                                      if (isHeaderDiscente) currentScope = 'discente';
-                                      if (isHeaderVerdadeiro) currentScope = 'verdadeiro';
-
-                                      let dimmed = false;
-                                      if (currentScope === 'discente' && versao !== 'discente') dimmed = true;
-                                      if (currentScope === 'verdadeiro' && versao !== 'verdadeiro') dimmed = true;
-
-                                      return (
-                                        <span
-                                          key={i}
-                                          className={`block ${dimmed ? 'opacity-50' : ''} ${currentScope !== 'normal' && !dimmed ? 'text-zinc-300' : ''}`}
-                                          style={{ transition: 'opacity 0.2s ease' }}
-                                          dangerouslySetInnerHTML={{ __html: formatarDescricao(linha) }}
-                                        />
-                                      );
-                                    });
-                                  })()}
-                                </div>
-
-                                <div className="mt-3 text-[0.6rem] font-semibold uppercase tracking-wider text-green-400/90">Fonte: {ritual.Fonte || 'NÃO DEFINIDA'}</div>
-
-                                {Number(ritual.Codigo_Ritual) === 70 && temIlusionista10 && (
-                                  <div className="mt-3 rounded border border-green-900/40 bg-green-950/20 p-2.5 text-xs leading-relaxed text-zinc-300">
-                                    <strong className="text-green-400">❖ Fumaça e Espelhos (Ilusionista):</strong> você pode conjurar a forma Discente mesmo sem cumprir pré-requisitos (-1 PE ao cumprir 2º círculo). A forma Verdadeira pode ser conjurada ao cumprir os pré-requisitos da forma discente (-2 PE ao cumprir 3º círculo).
-                                    {temIlusionista65 && (
-                                      <>
-                                        <br />
-                                        <strong className="text-green-400">❖ Ilusão Duradoura (65%):</strong> a duração do ritual muda para Cena.
-                                      </>
-                                    )}
-                                  </div>
-                                )}
-
-                                <div className="mt-4 flex justify-end gap-2 border-t border-zinc-800/50 pt-3">
-                                  <button
-                                    onClick={(e) => {
-                                      e.stopPropagation();
-                                      setRitualEditandoOrigem(ritual.Origem);
-                                      setRitualNomeEditando(ritual.customNome || ritual.Nome_Ritual);
-                                      setRitualDescricaoEditando(ritual.customDesc || ritual.Descricao_Ritual);
-                                      setRitualPropsEditando(ritual.customProps || {});
-                                      setRitualVersaoEditando('normal');
-                                    }}
-                                    className="rounded bg-zinc-800 border border-zinc-700 px-3 py-1 text-[0.65rem] font-bold uppercase tracking-wider text-zinc-300 transition hover:bg-zinc-700 hover:text-zinc-100"
-                                  >Editar</button>
+                                  <div className="mt-3.5 flex justify-end gap-2 border-t border-white/10 pt-3">
+                                    <button
+                                      onClick={(e) => {
+                                        e.stopPropagation();
+                                        setRitualEditandoOrigem(ritual.Origem);
+                                        setRitualNomeEditando(ritual.customNome || ritual.Nome_Ritual);
+                                        setRitualDescricaoEditando(ritual.customDesc || ritual.Descricao_Ritual);
+                                        setRitualPropsEditando(ritual.customProps || {});
+                                        setRitualVersaoEditando('normal');
+                                      }}
+                                      className="text-xs px-3 py-1.5 bg-[#090a0b] border border-zinc-700 hover:border-green-600 hover:bg-green-950/40 text-zinc-300 hover:text-green-300 transition-colors cursor-pointer"
+                                    >
+                                      Editar
+                                    </button>
                                   {!ritual.Origem.startsWith('trilha_') && !ritual.Origem.startsWith('maldicao_conjuracao_') && ritual.Origem !== 'item_kamikaze' && (
                                     <button
                                       onClick={(e) => {
@@ -4939,13 +5004,15 @@ return (
 
                                         rituaisHook.esquecerRitual(ritual.Origem);
                                       }}
-                                      className="rounded bg-green-900/30 border border-green-800 px-3 py-1 text-[0.65rem] font-bold uppercase tracking-wider text-green-500 transition hover:bg-green-900/50 hover:text-green-400"
-                                    >Remover</button>
+                                      className="text-xs text-green-500 hover:text-green-400 bg-green-950/30 hover:bg-green-900/50 px-3 py-1.5 border border-green-900/50 transition-colors cursor-pointer"
+                                    >
+                                      Remover
+                                    </button>
                                   )}
+                                  </div>
                                 </div>
-
-                              </div>
-                            </Collapse>
+                              </Collapse>
+                            </div>
                           </div>
                         );
                       })}

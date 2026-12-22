@@ -360,51 +360,50 @@ export const ModalRituais: React.FC<ModalRituaisProps> = ({
               ✕
             </button>
           </div>
-          <div className="flex flex-wrap items-stretch gap-2">
-            <input
-              type="text"
-              value={busca}
-              onChange={(e) => setBusca(e.target.value)}
-              placeholder="Buscar ritual..."
-              className="flex-1 min-w-[160px] rounded-none border border-green-900/80 bg-[#090a0b] px-3 py-1.5 text-sm text-zinc-100 outline-none placeholder:text-zinc-600 focus:border-green-500 transition-colors"
-            />
-            <div className="flex items-stretch border border-green-900/70 bg-[#090a0b] shrink-0">
-              {circuloFixo !== undefined ? (
-                <span className="inline-flex items-center px-2.5 text-[10px] font-black uppercase tracking-wider bg-green-500 text-zinc-950">
-                  {circuloFixo}º Círculo
-                </span>
-              ) : (
-                <>
-                  <button
-                    onClick={() => setAbaCirculo(null)}
-                    className={`px-2.5 text-[10px] uppercase tracking-wider transition cursor-pointer ${
-                      abaCirculo === null
-                        ? 'bg-green-500 text-zinc-950 font-black'
-                        : 'text-zinc-400 font-bold hover:text-zinc-100 hover:bg-[#0e1510]'
-                    }`}
-                  >
-                    Todos
-                  </button>
-                  {[1, 2, 3, 4].map(c => {
-                    if (c > limiteCirculo) return null;
-                    const ativo = abaCirculo === c;
-                    return (
-                      <button
-                        key={c}
-                        onClick={() => setAbaCirculo(c)}
-                        className={`px-2.5 text-[10px] uppercase tracking-wider border-l border-green-900/50 transition cursor-pointer ${
-                          ativo
-                            ? 'bg-green-500 text-zinc-950 font-black'
-                            : 'text-zinc-400 font-bold hover:text-zinc-100 hover:bg-[#0e1510]'
-                        }`}
-                      >
-                        {c}º
-                      </button>
-                    );
-                  })}
-                </>
-              )}
-            </div>
+          <input
+            type="text"
+            value={busca}
+            onChange={(e) => setBusca(e.target.value)}
+            placeholder="Buscar ritual..."
+            className="w-full rounded-none border border-green-900/80 bg-[#090a0b] px-3 py-1.5 text-sm text-zinc-100 outline-none placeholder:text-zinc-600 focus:border-green-500 transition-colors"
+          />
+          <div className="flex flex-wrap items-center gap-1.5 mt-2.5">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-500 mr-0.5">Círculo:</span>
+            {circuloFixo !== undefined ? (
+              <span className="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider border border-green-500 bg-green-950/60 text-green-300">
+                {circuloFixo}º Círculo
+              </span>
+            ) : (
+              <>
+                <button
+                  onClick={() => setAbaCirculo(null)}
+                  className={`px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider border transition-colors cursor-pointer ${
+                    abaCirculo === null
+                      ? 'border-green-500 bg-green-950/60 text-green-300'
+                      : 'border-zinc-800 bg-[#090a0b] text-zinc-400 hover:border-green-800 hover:text-zinc-200'
+                  }`}
+                >
+                  Todos
+                </button>
+                {[1, 2, 3, 4].map(c => {
+                  if (c > limiteCirculo) return null;
+                  const ativo = abaCirculo === c;
+                  return (
+                    <button
+                      key={c}
+                      onClick={() => setAbaCirculo(c)}
+                      className={`px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider border transition-colors cursor-pointer ${
+                        ativo
+                          ? 'border-green-500 bg-green-950/60 text-green-300'
+                          : 'border-zinc-800 bg-[#090a0b] text-zinc-400 hover:border-green-800 hover:text-zinc-200'
+                      }`}
+                    >
+                      {c}º
+                    </button>
+                  );
+                })}
+              </>
+            )}
           </div>
         </div>
 

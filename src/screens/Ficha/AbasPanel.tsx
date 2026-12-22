@@ -3900,10 +3900,10 @@ return (
                       item.key === 'conhecimento' ? 'hover:border-amber-400/80' :
                       'hover:border-purple-400/80';
                     const boostScale =
-                      item.key === 'sangue' ? 1.28 :
-                      item.key === 'morte' ? 1.12 :
-                      item.key === 'conhecimento' ? 1.12 :
-                      1.2;
+                      item.key === 'sangue' ? 1.12 :
+                      item.key === 'morte' ? 0.96 :
+                      item.key === 'conhecimento' ? 0.96 :
+                      1.04;
 
                     return (
                       <button
@@ -3940,7 +3940,7 @@ return (
                           <img
                             src={item.src}
                             alt={item.label}
-                            className="h-6 w-6 object-contain select-none pointer-events-none brightness-[1.85] contrast-[1.45] drop-shadow-[0_0_1px_rgba(255,255,255,0.75)]"
+                            className="h-5 w-5 object-contain select-none pointer-events-none brightness-[1.85] contrast-[1.45] drop-shadow-[0_0_1px_rgba(255,255,255,0.75)]"
                             style={{ transform: `scale(${boostScale})` }}
                           />
                         </span>

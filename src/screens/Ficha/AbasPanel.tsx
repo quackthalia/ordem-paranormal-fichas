@@ -102,6 +102,15 @@ const FILTROS_ELEMENTOS_RITUAIS = [
     activeClass: 'bg-purple-950/80 border-purple-500 ring-2 ring-inset ring-black/40',
     dimmedHoverClass: 'hover:border-purple-700 hover:bg-purple-950/40',
   },
+  {
+    key: 'medo',
+    label: 'Medo',
+    src: '/images/elemento-medo.png',
+    imgScale: 1.0,
+    idleClass: 'bg-zinc-900/80 border-zinc-600/60 hover:border-white hover:bg-zinc-800/60',
+    activeClass: 'bg-zinc-200 border-white ring-2 ring-inset ring-black/40',
+    dimmedHoverClass: 'hover:border-zinc-300 hover:bg-zinc-800/60',
+  },
 ] as const;
 
 const CORES_ELEMENTOS_BOTOES: Record<string, { ativo: string; inativo: string }> = {
@@ -3886,24 +3895,28 @@ return (
                     const temAlgumFiltro = filtrosElementosRituais.length > 0;
                     const plateColor =
                       item.key === 'sangue' ? 'bg-red-600' :
-                      item.key === 'morte' ? 'bg-zinc-200' :
+                      item.key === 'morte' ? 'bg-zinc-400' :
                       item.key === 'conhecimento' ? 'bg-amber-400' :
-                      'bg-purple-500';
+                      item.key === 'energia' ? 'bg-purple-500' :
+                      'bg-white';
                     const tintBg =
                       item.key === 'sangue' ? 'bg-red-950/85' :
                       item.key === 'morte' ? 'bg-black' :
                       item.key === 'conhecimento' ? 'bg-amber-950/85' :
-                      'bg-purple-950/85';
+                      item.key === 'energia' ? 'bg-purple-950/85' :
+                      'bg-zinc-200';
                     const hoverBorder =
                       item.key === 'sangue' ? 'hover:border-red-600/80' :
                       item.key === 'morte' ? 'hover:border-zinc-400' :
                       item.key === 'conhecimento' ? 'hover:border-amber-400/80' :
-                      'hover:border-purple-400/80';
+                      item.key === 'energia' ? 'hover:border-purple-400/80' :
+                      'hover:border-white';
                     const boostScale =
                       item.key === 'sangue' ? 1.12 :
                       item.key === 'morte' ? 0.96 :
                       item.key === 'conhecimento' ? 0.96 :
-                      1.04;
+                      item.key === 'energia' ? 1.04 :
+                      0.96;
 
                     return (
                       <button
@@ -3940,7 +3953,11 @@ return (
                           <img
                             src={item.src}
                             alt={item.label}
-                            className="h-5 w-5 object-contain select-none pointer-events-none brightness-[1.85] contrast-[1.45] drop-shadow-[0_0_1px_rgba(255,255,255,0.75)]"
+                            className={`h-5 w-5 object-contain select-none pointer-events-none ${
+                              item.key === 'medo' && ativo
+                                ? 'invert contrast-200'
+                                : 'brightness-[1.85] contrast-[1.45] drop-shadow-[0_0_1px_rgba(255,255,255,0.75)]'
+                            }`}
                             style={{ transform: `scale(${boostScale})` }}
                           />
                         </span>

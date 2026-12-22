@@ -3873,22 +3873,14 @@ return (
                 </div>
               )}
 
-              <div className="mb-3 flex flex-wrap items-center gap-3">
+              <div className="mb-4 flex flex-wrap items-center gap-2.5">
                 <InputOtimizado value={filtroRituais} onChange={setFiltroRituais}
                   placeholder="Filtrar rituais..."
-                  className="flex-1 min-w-[140px] border-b border-zinc-700 bg-transparent py-1.5 text-sm text-zinc-100 outline-none placeholder:text-zinc-600 focus:border-green-500 transition-colors"
+                  className="flex-1 min-w-[110px] border-b border-zinc-700 bg-transparent py-1.5 text-sm text-zinc-100 outline-none placeholder:text-zinc-600 focus:border-green-500 transition-colors"
                 />
-                <button
-                  onClick={() => setModalRituaisExtraAberto(true)}
-                  className="h-7 inline-flex items-center whitespace-nowrap border border-green-500 bg-green-500 px-2.5 text-[11px] font-extrabold uppercase tracking-wider leading-none text-zinc-950 transition hover:border-green-400 hover:bg-green-400 cursor-pointer"
-                >
-                  + Adicionar
-                </button>
-              </div>
 
-              {/* Filtro de Elementos com símbolos oficiais — estética Persona × CRT */}
-              <div className="mb-4 flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2.5">
+                {/* Filtro de Elementos com símbolos oficiais na mesma linha */}
+                <div className="flex items-center gap-1.5 shrink-0">
                   {FILTROS_ELEMENTOS_RITUAIS.map(item => {
                     const ativo = filtrosElementosRituais.includes(item.key);
                     const temAlgumFiltro = filtrosElementosRituais.length > 0;
@@ -3898,15 +3890,20 @@ return (
                       item.key === 'conhecimento' ? 'bg-amber-400' :
                       'bg-purple-500';
                     const tintBg =
-                      item.key === 'sangue' ? 'bg-red-950/75' :
+                      item.key === 'sangue' ? 'bg-red-950/85' :
                       item.key === 'morte' ? 'bg-black' :
-                      item.key === 'conhecimento' ? 'bg-amber-950/70' :
-                      'bg-purple-950/75';
+                      item.key === 'conhecimento' ? 'bg-amber-950/85' :
+                      'bg-purple-950/85';
                     const hoverBorder =
                       item.key === 'sangue' ? 'hover:border-red-600/80' :
                       item.key === 'morte' ? 'hover:border-zinc-400' :
                       item.key === 'conhecimento' ? 'hover:border-amber-400/80' :
                       'hover:border-purple-400/80';
+                    const boostScale =
+                      item.key === 'sangue' ? 1.28 :
+                      item.key === 'morte' ? 1.12 :
+                      item.key === 'conhecimento' ? 1.12 :
+                      1.2;
 
                     return (
                       <button
@@ -3919,18 +3916,18 @@ return (
                             prev.includes(item.key) ? prev.filter(x => x !== item.key) : [...prev, item.key]
                           )
                         }
-                        className={`group relative h-8 w-8 shrink-0 cursor-pointer transition-all duration-150 ${
+                        className={`group relative h-7 w-7 shrink-0 cursor-pointer transition-all duration-150 ${
                           ativo
                             ? '-translate-x-[1px] -translate-y-[1px]'
                             : temAlgumFiltro
-                              ? 'opacity-35 hover:opacity-90'
-                              : 'opacity-80 hover:opacity-100 hover:-translate-x-[0.5px] hover:-translate-y-[0.5px]'
+                              ? 'opacity-40 hover:opacity-95'
+                              : 'opacity-90 hover:opacity-100 hover:-translate-x-[0.5px] hover:-translate-y-[0.5px]'
                         }`}
                       >
                         {ativo && (
                           <span
                             aria-hidden="true"
-                            className={`pointer-events-none absolute inset-0 translate-x-[2.5px] translate-y-[2.5px] ${plateColor}`}
+                            className={`pointer-events-none absolute inset-0 translate-x-[2px] translate-y-[2px] ${plateColor}`}
                           />
                         )}
                         <span
@@ -3943,23 +3940,21 @@ return (
                           <img
                             src={item.src}
                             alt={item.label}
-                            className="h-5 w-5 object-contain select-none pointer-events-none"
-                            style={{ transform: `scale(${item.imgScale})` }}
+                            className="h-6 w-6 object-contain select-none pointer-events-none brightness-[1.85] contrast-[1.45] drop-shadow-[0_0_1px_rgba(255,255,255,0.75)]"
+                            style={{ transform: `scale(${boostScale})` }}
                           />
                         </span>
                       </button>
                     );
                   })}
                 </div>
-                {filtrosElementosRituais.length > 0 && (
-                  <button
-                    type="button"
-                    onClick={() => setFiltrosElementosRituais([])}
-                    className="font-mono text-[10px] font-bold uppercase tracking-wider text-zinc-400 hover:text-green-400 transition-colors cursor-pointer"
-                  >
-                    Limpar ✕
-                  </button>
-                )}
+
+                <button
+                  onClick={() => setModalRituaisExtraAberto(true)}
+                  className="h-7 inline-flex items-center whitespace-nowrap border border-green-500 bg-green-500 px-2.5 text-[11px] font-extrabold uppercase tracking-wider leading-none text-zinc-950 transition hover:border-green-400 hover:bg-green-400 cursor-pointer shrink-0"
+                >
+                  + Adicionar
+                </button>
               </div>
 
               <div className="flex flex-1 flex-col gap-1 overflow-y-auto pr-1 min-h-0 custom-scrollbar">

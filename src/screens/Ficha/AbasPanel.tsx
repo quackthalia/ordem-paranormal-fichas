@@ -4725,27 +4725,27 @@ return (
                               >
                                 <div className="flex items-stretch min-w-0 max-w-[75%]">
                                   <div
-                                    className={`flex items-center pl-3.5 pr-6 py-1.5 min-w-0 ${temaRitual.headerBg}`}
-                                    style={{ clipPath: 'polygon(0 0, 100% 0, calc(100% - 12px) 100%, 0 100%)' }}
+                                    className={`flex items-center pl-3 pr-5 py-[3.5px] min-w-0 ${temaRitual.headerBg}`}
+                                    style={{ clipPath: 'polygon(0 0, 100% 0, calc(100% - 9px) 100%, 0 100%)' }}
                                   >
-                                    <span className="text-[12.5px] font-black tracking-wide truncate leading-tight">
+                                    <span className="text-[11.5px] font-black tracking-wide truncate leading-none">
                                       {nomeRitualExibido}
                                     </span>
                                   </div>
-                                  <div className="-ml-1.5 flex items-stretch gap-1 shrink-0 pointer-events-none" aria-hidden="true">
+                                  <div className="-ml-1 flex items-stretch gap-1 shrink-0 pointer-events-none" aria-hidden="true">
                                     <span
-                                      className={`block w-[10px] ${temaRitual.slashPrimary}`}
+                                      className={`block w-[8px] ${temaRitual.slashPrimary}`}
                                       style={{ clipPath: 'polygon(48% 0, 100% 0, 52% 100%, 0 100%)' }}
                                     />
                                     <span
-                                      className={`block w-[7px] ${temaRitual.slashSecondary}`}
+                                      className={`block w-[5px] ${temaRitual.slashSecondary}`}
                                       style={{ clipPath: 'polygon(48% 0, 100% 0, 52% 100%, 0 100%)' }}
                                     />
                                   </div>
                                 </div>
 
-                                <div className="flex items-center gap-2 py-1.5 shrink-0">
-                                  <span className={`font-display text-[10px] font-bold uppercase tracking-[0.12em] translate-y-[1px] leading-none ${temaRitual.accentText}`}>
+                                <div className="flex items-center gap-2 py-[3px] shrink-0">
+                                  <span className={`font-display text-[9.5px] font-bold uppercase tracking-[0.12em] translate-y-[1px] leading-none ${temaRitual.accentText}`}>
                                     {elementoEscolhido} {ritual.Circulo_Ritual}º
                                   </span>
                                   <span className={`text-[9px] transition-transform duration-200 ${expandido ? 'rotate-180 text-green-400' : 'text-zinc-500 group-hover/ritual:text-zinc-300'}`}>

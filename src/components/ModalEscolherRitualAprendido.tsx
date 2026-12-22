@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { InputOtimizado } from './InputOtimizado';
 import { MODAL_BACKDROP_MOTION, MODAL_PANEL_MOTION } from '../utils/modalAnimations';
 import { Collapse } from './Collapse';
+import { useRPG } from '../context/RPGContext';
 import type { Ritual } from '../types';
 
 interface Props {
@@ -56,6 +57,7 @@ export const ModalEscolherRitualAprendido: React.FC<Props> = ({
   rituaisAprendidos = [], 
   rituaisDb = [] 
 }) => {
+  const { rituaisHook } = useRPG();
   const [busca, setBusca] = useState('');
   const [expandidos, setExpandidos] = useState<string[]>([]);
 
@@ -191,6 +193,9 @@ export const ModalEscolherRitualAprendido: React.FC<Props> = ({
   function renderRitualCard(ritual: Ritual & { idAprendido: string }) {
     const expandido = expandidos.includes(ritual.idAprendido);
     const corElemento = obterCorBadge(ritual.Elemento_Ritual);
+    const simboloUrl = ritual.Codigo_Ritual > 0 && rituaisHook?.getSimboloUrl
+      ? rituaisHook.getSimboloUrl(ritual.Codigo_Ritual, ritual.Elemento_Ritual)
+      : '';
 
     return (
       <div 
@@ -213,9 +218,18 @@ export const ModalEscolherRitualAprendido: React.FC<Props> = ({
           />
         </div>
         <div className="relative z-10 flex flex-1 flex-col overflow-hidden">
-        <div className="flex items-start justify-between gap-3 p-3">
-          <div className="flex flex-col gap-1">
-            <div className="flex items-center gap-2.5">
+        <div className="flex items-center justify-between gap-3 p-3">
+          <div className="flex items-center gap-3 min-w-0 flex-1">
+            {simboloUrl && !expandido && (
+              <img
+                src={simboloUrl}
+                alt=""
+                loading="lazy"
+                className="w-11 h-11 object-contain shrink-0 drop-shadow-[0_2px_6px_rgba(0,0,0,0.85)]"
+              />
+            )}
+            <div className="flex flex-col gap-1 min-w-0">
+              <div className="flex items-center gap-2.5 flex-wrap">
               <span className="inline-flex items-center gap-1.5 rounded uppercase tracking-wider leading-tight">
                 {(() => {
                   const elStr = ritual.Elemento_Ritual;
@@ -271,20 +285,31 @@ export const ModalEscolherRitualAprendido: React.FC<Props> = ({
               </span>
               <span className="font-bold text-zinc-200 group-hover:text-green-400 transition text-sm">{ritual.Nome_Ritual}</span>
             </div>
+            </div>
           </div>
-          <span className="text-zinc-500 text-xs mt-1">{expandido ? '▲' : '▼'}</span>
+          <span className={`w-5 text-center text-[10px] flex-shrink-0 transition-transform duration-300 ${expandido ? 'rotate-180 text-green-400' : 'text-zinc-500 group-hover:text-green-400'}`}>▼</span>
         </div>
 
         <div className="px-3 pb-3">
           <Collapse isOpen={expandido}>
-            <div className="mb-3 flex flex-col gap-1 border-b border-zinc-800 pb-3">
-              {ritual.Execucao_Ritual && <div className="text-xs"><span className="font-bold text-zinc-500">Execução: </span><span className="text-zinc-300">{ritual.Execucao_Ritual?.split('/')[0].trim()}</span></div>}
-              {ritual.Alcance_Ritual && <div className="text-xs"><span className="font-bold text-zinc-500">Alcance: </span><span className="text-zinc-300">{ritual.Alcance_Ritual?.split('/')[0].trim()}</span></div>}
-              {ritual.Area_Ritual && <div className="text-xs"><span className="font-bold text-zinc-500">Área: </span><span className="text-zinc-300">{ritual.Area_Ritual?.split('/')[0].trim()}</span></div>}
-              {ritual.Alvo_Ritual && <div className="text-xs"><span className="font-bold text-zinc-500">Alvo: </span><span className="text-zinc-300">{ritual.Alvo_Ritual?.split('/')[0].trim()}</span></div>}
-              {ritual.Duracao_Ritual && <div className="text-xs"><span className="font-bold text-zinc-500">Duração: </span><span className="text-zinc-300">{ritual.Duracao_Ritual?.split('/')[0].trim()}</span></div>}
-              {ritual.Efeito_Ritual && <div className="text-xs"><span className="font-bold text-zinc-500">Efeito: </span><span className="text-zinc-300">{ritual.Efeito_Ritual.split('/')[0].trim()}</span></div>}
-              {ritual.Resistencia_Ritual && <div className="text-xs"><span className="font-bold text-zinc-500">Resistência: </span><span className="text-zinc-300">{ritual.Resistencia_Ritual?.split('/')[0].trim()}</span></div>}
+            <div className="mb-3 flex items-center justify-between gap-3 border-b border-zinc-800 pb-3">
+              <div className="flex flex-col gap-1 min-w-0 flex-1">
+                {ritual.Execucao_Ritual && <div className="text-xs"><span className="font-bold text-zinc-500">Execução: </span><span className="text-zinc-300">{ritual.Execucao_Ritual?.split('/')[0].trim()}</span></div>}
+                {ritual.Alcance_Ritual && <div className="text-xs"><span className="font-bold text-zinc-500">Alcance: </span><span className="text-zinc-300">{ritual.Alcance_Ritual?.split('/')[0].trim()}</span></div>}
+                {ritual.Area_Ritual && <div className="text-xs"><span className="font-bold text-zinc-500">Área: </span><span className="text-zinc-300">{ritual.Area_Ritual?.split('/')[0].trim()}</span></div>}
+                {ritual.Alvo_Ritual && <div className="text-xs"><span className="font-bold text-zinc-500">Alvo: </span><span className="text-zinc-300">{ritual.Alvo_Ritual?.split('/')[0].trim()}</span></div>}
+                {ritual.Duracao_Ritual && <div className="text-xs"><span className="font-bold text-zinc-500">Duração: </span><span className="text-zinc-300">{ritual.Duracao_Ritual?.split('/')[0].trim()}</span></div>}
+                {ritual.Efeito_Ritual && <div className="text-xs"><span className="font-bold text-zinc-500">Efeito: </span><span className="text-zinc-300">{ritual.Efeito_Ritual.split('/')[0].trim()}</span></div>}
+                {ritual.Resistencia_Ritual && <div className="text-xs"><span className="font-bold text-zinc-500">Resistência: </span><span className="text-zinc-300">{ritual.Resistencia_Ritual?.split('/')[0].trim()}</span></div>}
+              </div>
+              {simboloUrl && (
+                <img
+                  src={simboloUrl}
+                  alt=""
+                  loading="lazy"
+                  className="w-24 h-24 object-contain shrink-0 drop-shadow-[0_4px_12px_rgba(0,0,0,0.9)]"
+                />
+              )}
             </div>
           </Collapse>
           <Collapse isOpen={expandido} previewHeight="90px">

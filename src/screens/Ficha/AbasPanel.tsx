@@ -5316,6 +5316,7 @@ return (
             {/* Modal de seleção de rituais para os slots */}
             {escolhendoRitualPlaceholder && (
               <ModalRituais
+                getSimboloUrl={rituaisHook.getSimboloUrl || (() => '')}
                 rituais={rituaisHook.rituais || []}
                 circuloFixo={escolhendoRitualPlaceholder.circuloFixo}
                 elementoFiltro={escolhendoRitualPlaceholder.elementoFiltro}

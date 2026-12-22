@@ -53,6 +53,7 @@ function formatarDescricao(texto: string): string {
 }
 
 export const ModalRituaisExtra: React.FC<ModalRituaisExtraProps> = ({
+  getSimboloUrl,
   rituais,
   onClose,
   onSelect,
@@ -116,6 +117,9 @@ export const ModalRituaisExtra: React.FC<ModalRituaisExtraProps> = ({
     const isVaria = ritual.Elemento_Ritual.toLowerCase() === 'lista' || ritual.Elemento_Ritual.toLowerCase() === 'varia';
     const isEscolhendo = escolhendoElementoId === codigo;
     const elementoSendoEscolhido = isVaria ? 'Varia' : ritual.Elemento_Ritual;
+    const simboloUrl = getSimboloUrl
+      ? getSimboloUrl(codigo, isVaria ? (abaElemento && abaElemento !== 'Varia' ? abaElemento : undefined) : ritual.Elemento_Ritual)
+      : '';
 
     return (
       <div
@@ -141,53 +145,73 @@ export const ModalRituaisExtra: React.FC<ModalRituaisExtraProps> = ({
         </div>
 
         <div className="relative z-10 flex flex-1 flex-col overflow-hidden">
-          <div className="flex items-start justify-between gap-3 p-3.5 pb-2">
-            <div className="flex flex-col gap-1 min-w-0">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 uppercase tracking-wider leading-tight shrink-0">
-                  {(() => {
-                    const elStr = elementoSendoEscolhido;
-                    if (elStr.includes(' e ')) {
-                      const [p1, p2] = elStr.split(' e ').map(p => p.trim());
-                      const c1 = getElementoLabelClass(p1);
-                      const c2 = getElementoLabelClass(p2);
+          <div className="flex items-center justify-between gap-3 p-3.5 pb-2">
+            <div className="flex items-center gap-3 min-w-0 flex-1">
+              {simboloUrl && !expandido && (
+                <img
+                  src={simboloUrl}
+                  alt=""
+                  loading="lazy"
+                  className="w-11 h-11 object-contain shrink-0 drop-shadow-[0_2px_6px_rgba(0,0,0,0.85)]"
+                />
+              )}
+              <div className="flex flex-col gap-1 min-w-0">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="inline-flex items-center gap-1.5 uppercase tracking-wider leading-tight shrink-0">
+                    {(() => {
+                      const elStr = elementoSendoEscolhido;
+                      if (elStr.includes(' e ')) {
+                        const [p1, p2] = elStr.split(' e ').map(p => p.trim());
+                        const c1 = getElementoLabelClass(p1);
+                        const c2 = getElementoLabelClass(p2);
+                        return (
+                          <>
+                            <span className={`text-[9px] font-bold ${c1}`}>{p1} <span className="text-zinc-400 font-normal lowercase">e</span></span>
+                            <span className={`text-[9px] font-bold ${c2}`}>{p2}</span>
+                            <span className={`text-[11px] font-black ${c2}`}>{ritual.Circulo_Ritual}</span>
+                          </>
+                        );
+                      }
+                      const c1 = getElementoLabelClass(elStr);
                       return (
                         <>
-                          <span className={`text-[9px] font-bold ${c1}`}>{p1} <span className="text-zinc-400 font-normal lowercase">e</span></span>
-                          <span className={`text-[9px] font-bold ${c2}`}>{p2}</span>
-                          <span className={`text-[11px] font-black ${c2}`}>{ritual.Circulo_Ritual}</span>
+                          <span className={`text-[9px] font-bold ${c1}`}>{elStr}</span>
+                          <span className={`text-[11px] font-black ${c1}`}>{ritual.Circulo_Ritual}</span>
                         </>
                       );
-                    }
-                    const c1 = getElementoLabelClass(elStr);
-                    return (
-                      <>
-                        <span className={`text-[9px] font-bold ${c1}`}>{elStr}</span>
-                        <span className={`text-[11px] font-black ${c1}`}>{ritual.Circulo_Ritual}</span>
-                      </>
-                    );
-                  })()}
-                </span>
-                <span className="font-bold text-zinc-100 group-hover:text-green-400 transition text-sm select-none truncate">
-                  {ritual.Nome_Ritual}
-                </span>
+                    })()}
+                  </span>
+                  <span className="font-bold text-zinc-100 group-hover:text-green-400 transition text-sm select-none truncate">
+                    {ritual.Nome_Ritual}
+                  </span>
+                </div>
               </div>
             </div>
-            <span className={`w-5 text-center text-[10px] flex-shrink-0 mt-0.5 transition-transform duration-300 ${expandido ? 'rotate-180 text-green-400' : 'text-zinc-500 group-hover:text-green-400'}`}>
+            <span className={`w-5 text-center text-[10px] flex-shrink-0 transition-transform duration-300 ${expandido ? 'rotate-180 text-green-400' : 'text-zinc-500 group-hover:text-green-400'}`}>
               ▼
             </span>
           </div>
 
           <div className="px-3.5 pb-3">
             <Collapse isOpen={expandido}>
-              <div className="mb-3 flex flex-col gap-1 border-b border-green-900/40 pb-3">
-                {ritual.Execucao_Ritual && <div className="text-xs"><span className="font-bold text-zinc-400">Execução: </span><span className="text-zinc-200">{ritual.Execucao_Ritual?.split('/')[0].trim()}</span></div>}
-                {ritual.Alcance_Ritual && <div className="text-xs"><span className="font-bold text-zinc-400">Alcance: </span><span className="text-zinc-200">{ritual.Alcance_Ritual?.split('/')[0].trim()}</span></div>}
-                {ritual.Area_Ritual && <div className="text-xs"><span className="font-bold text-zinc-400">Área: </span><span className="text-zinc-200">{ritual.Area_Ritual?.split('/')[0].trim()}</span></div>}
-                {ritual.Alvo_Ritual && <div className="text-xs"><span className="font-bold text-zinc-400">Alvo: </span><span className="text-zinc-200">{ritual.Alvo_Ritual?.split('/')[0].trim()}</span></div>}
-                {ritual.Duracao_Ritual && <div className="text-xs"><span className="font-bold text-zinc-400">Duração: </span><span className="text-zinc-200">{ritual.Duracao_Ritual?.split('/')[0].trim()}</span></div>}
-                {ritual.Efeito_Ritual && <div className="text-xs"><span className="font-bold text-zinc-400">Efeito: </span><span className="text-zinc-200">{ritual.Efeito_Ritual.split('/')[0].trim()}</span></div>}
-                {ritual.Resistencia_Ritual && <div className="text-xs"><span className="font-bold text-zinc-400">Resistência: </span><span className="text-zinc-200">{ritual.Resistencia_Ritual?.split('/')[0].trim()}</span></div>}
+              <div className="mb-3 flex items-center justify-between gap-3 border-b border-green-900/40 pb-3">
+                <div className="flex flex-col gap-1 min-w-0 flex-1">
+                  {ritual.Execucao_Ritual && <div className="text-xs"><span className="font-bold text-zinc-400">Execução: </span><span className="text-zinc-200">{ritual.Execucao_Ritual?.split('/')[0].trim()}</span></div>}
+                  {ritual.Alcance_Ritual && <div className="text-xs"><span className="font-bold text-zinc-400">Alcance: </span><span className="text-zinc-200">{ritual.Alcance_Ritual?.split('/')[0].trim()}</span></div>}
+                  {ritual.Area_Ritual && <div className="text-xs"><span className="font-bold text-zinc-400">Área: </span><span className="text-zinc-200">{ritual.Area_Ritual?.split('/')[0].trim()}</span></div>}
+                  {ritual.Alvo_Ritual && <div className="text-xs"><span className="font-bold text-zinc-400">Alvo: </span><span className="text-zinc-200">{ritual.Alvo_Ritual?.split('/')[0].trim()}</span></div>}
+                  {ritual.Duracao_Ritual && <div className="text-xs"><span className="font-bold text-zinc-400">Duração: </span><span className="text-zinc-200">{ritual.Duracao_Ritual?.split('/')[0].trim()}</span></div>}
+                  {ritual.Efeito_Ritual && <div className="text-xs"><span className="font-bold text-zinc-400">Efeito: </span><span className="text-zinc-200">{ritual.Efeito_Ritual.split('/')[0].trim()}</span></div>}
+                  {ritual.Resistencia_Ritual && <div className="text-xs"><span className="font-bold text-zinc-400">Resistência: </span><span className="text-zinc-200">{ritual.Resistencia_Ritual?.split('/')[0].trim()}</span></div>}
+                </div>
+                {simboloUrl && (
+                  <img
+                    src={simboloUrl}
+                    alt=""
+                    loading="lazy"
+                    className="w-24 h-24 object-contain shrink-0 drop-shadow-[0_4px_12px_rgba(0,0,0,0.9)]"
+                  />
+                )}
               </div>
             </Collapse>
             <Collapse isOpen={expandido} previewHeight="4.5em">

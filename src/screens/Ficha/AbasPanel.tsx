@@ -4611,35 +4611,41 @@ return (
                           ? {
                               plate: 'bg-red-600',
                               borderLeft: 'border-l-red-600',
+                              glowBg: 'linear-gradient(105deg, rgba(185,28,28,0.22) 0%, rgba(185,28,28,0.06) 48%, transparent 80%)',
                               symbolGlow: 'drop-shadow(0 0 8px rgba(220,38,38,0.45)) drop-shadow(0 2px 6px rgba(0,0,0,0.9))',
                             }
                           : elNorm.includes('morte')
                             ? {
                                 plate: 'bg-zinc-500',
                                 borderLeft: 'border-l-zinc-500',
+                                glowBg: 'linear-gradient(105deg, rgba(161,161,170,0.14) 0%, rgba(161,161,170,0.04) 48%, transparent 80%)',
                                 symbolGlow: 'drop-shadow(0 0 8px rgba(161,161,170,0.35)) drop-shadow(0 2px 6px rgba(0,0,0,0.95))',
                               }
                             : elNorm.includes('conhecimento')
                               ? {
                                   plate: 'bg-amber-400',
                                   borderLeft: 'border-l-amber-400',
+                                  glowBg: 'linear-gradient(105deg, rgba(217,119,6,0.22) 0%, rgba(217,119,6,0.06) 48%, transparent 80%)',
                                   symbolGlow: 'drop-shadow(0 0 8px rgba(245,158,11,0.42)) drop-shadow(0 2px 6px rgba(0,0,0,0.9))',
                                 }
                               : elNorm.includes('energia')
                                 ? {
                                     plate: 'bg-purple-500',
                                     borderLeft: 'border-l-purple-500',
+                                    glowBg: 'linear-gradient(105deg, rgba(147,51,234,0.24) 0%, rgba(147,51,234,0.06) 48%, transparent 80%)',
                                     symbolGlow: 'drop-shadow(0 0 8px rgba(168,85,247,0.48)) drop-shadow(0 2px 6px rgba(0,0,0,0.9))',
                                   }
                                 : elNorm.includes('medo')
                                   ? {
                                       plate: 'bg-zinc-200',
                                       borderLeft: 'border-l-zinc-200',
+                                      glowBg: 'linear-gradient(105deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.04) 48%, transparent 80%)',
                                       symbolGlow: 'drop-shadow(0 0 8px rgba(255,255,255,0.42)) drop-shadow(0 2px 6px rgba(0,0,0,0.9))',
                                     }
                                   : {
                                       plate: 'bg-green-600',
                                       borderLeft: 'border-l-green-500/85',
+                                      glowBg: 'linear-gradient(105deg, rgba(17,212,88,0.18) 0%, rgba(17,212,88,0.04) 48%, transparent 80%)',
                                       symbolGlow: 'drop-shadow(0 0 8px rgba(34,197,94,0.4)) drop-shadow(0 2px 6px rgba(0,0,0,0.9))',
                                     };
 
@@ -4672,14 +4678,15 @@ return (
                         return (
                           <div
                             key={chaveUnica}
-                            className={`group/ritual semi-card overflow-hidden border border-l-[3px] bg-[#090a0b]/90 transition-colors ${
+                            className={`group/ritual semi-card overflow-hidden border border-l-[3px] bg-[#090a0b]/95 transition-colors ${
                               expandido ? 'border-green-600/80' : 'border-green-900/60 hover:border-green-700/75'
                             } ${temaRitual.borderLeft}`}
+                            style={{ backgroundImage: temaRitual.glowBg }}
                           >
-                            {/* ══════ TOPO DO CARD (LIMPO IGUAL HABILIDADES/COMBATE) ══════ */}
+                            {/* ══════ TOPO DO CARD (LIMPO COM DEGRADÊ ELEMENTAL) ══════ */}
                             <div
                               onClick={toggleExpandirRitual}
-                              className="flex cursor-pointer items-center justify-between gap-3 bg-zinc-900/65 px-3.5 py-2.5 transition-colors hover:bg-zinc-800/65"
+                              className="flex cursor-pointer items-center justify-between gap-3 bg-transparent px-3.5 py-2.5 transition-colors hover:bg-white/[0.04]"
                             >
                               <div className="flex items-center min-w-0 flex-1">
                                 {simboloImg && (

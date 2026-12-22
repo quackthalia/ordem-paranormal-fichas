@@ -88,18 +88,37 @@ export function ModalEditarTrilha({
       >
         <div className="flex flex-shrink-0 items-center justify-between border-b border-green-900/70 bg-[#0a0f0c] px-6 py-4 relative z-10">
           <div>
-            <div className="status-tab-rough-1 relative z-10 bg-white pl-3 pr-6 pt-1 pb-[3px] select-none inline-flex items-center shrink-0">
-              <h2 className="block translate-y-[1.5px] font-display text-sm font-bold uppercase tracking-[0.14em] text-zinc-950 leading-tight m-0">
-                {isVersatilidade ? 'Editar Versatilidade' : 'Editar Trilha'}
-              </h2>
+            <div className="flex items-end min-w-0">
+              <div className="relative shrink-0 max-w-full">
+                <div
+                  aria-hidden="true"
+                  className="status-tab-rough-1 iris-retro-plate pointer-events-none absolute inset-0 translate-x-[3px] translate-y-[3px]"
+                />
+                <div className="status-tab-rough-1 relative z-10 bg-white pl-3.5 pr-6 py-1.5 select-none inline-flex items-center">
+                  <h2 className="block translate-y-[2px] font-display text-sm font-bold uppercase tracking-[0.14em] text-zinc-950 leading-none m-0">
+                    {isVersatilidade ? 'Editar Versatilidade' : 'Editar Trilha'}
+                  </h2>
+                </div>
+              </div>
+              <div className="ml-1 flex items-end gap-1 pb-[1px] select-none pointer-events-none shrink-0" aria-hidden="true">
+                <span
+                  className="block h-[18px] w-[13px] iris-retro-plate"
+                  style={{ clipPath: 'polygon(0 0, 58% 0, 100% 100%, 42% 100%)' }}
+                />
+                <span
+                  className="block h-[13px] w-[9px] iris-retro-plate-soft"
+                  style={{ clipPath: 'polygon(0 0, 58% 0, 100% 100%, 42% 100%)' }}
+                />
+              </div>
             </div>
-            <p className="text-[10px] text-zinc-400 mt-1 uppercase tracking-widest font-semibold">
+            <p className="text-[10px] text-zinc-400 mt-2 uppercase tracking-widest font-semibold">
               Personalizar habilidades
             </p>
           </div>
           <button
             onClick={onClose}
-            className="flex h-8 w-8 items-center justify-center text-zinc-500 hover:text-green-400 transition-colors text-xl"
+            className="flex h-7 w-7 shrink-0 items-center justify-center border border-white/60 bg-[#060b07] text-zinc-200 hover:border-green-400 hover:bg-green-500 hover:text-zinc-950 transition-colors cursor-pointer"
+            title="Fechar"
           >
             ✕
           </button>

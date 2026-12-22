@@ -346,14 +346,38 @@ export function ModalTrilhas({
         >
           <div className="flex items-start justify-between border-b border-green-900/70 p-5 bg-[#0a0f0c]">
             <div>
-              <div className="status-tab-rough-1 relative z-10 bg-white pl-3 pr-6 pt-1 pb-[3px] select-none inline-flex items-center shrink-0">
-                <h2 className="block translate-y-[1.5px] font-display text-sm font-bold uppercase tracking-[0.14em] text-zinc-950 leading-tight m-0">
-                  Arma Favorita
-                </h2>
+              <div className="flex items-end min-w-0">
+                <div className="relative shrink-0 max-w-full">
+                  <div
+                    aria-hidden="true"
+                    className="status-tab-rough-1 iris-retro-plate pointer-events-none absolute inset-0 translate-x-[3px] translate-y-[3px]"
+                  />
+                  <div className="status-tab-rough-1 relative z-10 bg-white pl-3.5 pr-6 py-1.5 select-none inline-flex items-center">
+                    <h2 className="block translate-y-[2px] font-display text-sm font-bold uppercase tracking-[0.14em] text-zinc-950 leading-none m-0">
+                      Arma Favorita
+                    </h2>
+                  </div>
+                </div>
+                <div className="ml-1 flex items-end gap-1 pb-[1px] select-none pointer-events-none shrink-0" aria-hidden="true">
+                  <span
+                    className="block h-[18px] w-[13px] iris-retro-plate"
+                    style={{ clipPath: 'polygon(0 0, 58% 0, 100% 100%, 42% 100%)' }}
+                  />
+                  <span
+                    className="block h-[13px] w-[9px] iris-retro-plate-soft"
+                    style={{ clipPath: 'polygon(0 0, 58% 0, 100% 100%, 42% 100%)' }}
+                  />
+                </div>
               </div>
-              <p className="mt-1 text-xs text-zinc-400">Selecione uma arma do seu inventário.</p>
+              <p className="mt-2 text-xs text-zinc-400">Selecione uma arma do seu inventário.</p>
             </div>
-            <button onClick={() => setEscolhendoArmaTrilha1(null)} className="text-zinc-500 hover:text-green-400 transition text-lg">✕</button>
+            <button
+              onClick={() => setEscolhendoArmaTrilha1(null)}
+              className="flex h-7 w-7 shrink-0 items-center justify-center border border-white/60 bg-[#060b07] text-zinc-200 hover:border-green-400 hover:bg-green-500 hover:text-zinc-950 transition-colors cursor-pointer"
+              title="Fechar"
+            >
+              ✕
+            </button>
           </div>
 
           <div className="flex-1 overflow-y-auto p-5 custom-scrollbar flex flex-col gap-3">
@@ -361,13 +385,20 @@ export function ModalTrilhas({
               <div 
                 key={a.id} 
                 onClick={() => prosseguirEscolha(escolhendoArmaTrilha1, a.id)}
-                className="iris-hud-card cursor-pointer p-3.5 flex items-center justify-between group"
+                className="group relative cursor-pointer"
               >
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 combat-card-outer p-[1px] bg-green-900/75 group-hover:bg-green-500/75 transition-colors duration-200"
+                >
+                  <div className="h-full w-full combat-card-inner bg-[#090c0a] group-hover:bg-[#0c120e] transition-colors duration-200" />
+                </div>
+                <div className="relative z-10 p-3.5 flex items-center justify-between">
                 <div className="flex flex-col gap-1 min-w-0 justify-center">
                   <span className="font-bold text-sm text-zinc-100 truncate leading-none mt-0.5 flex items-center gap-2">
                     {a.arma.Nome_Item}
                     {a.arma.isAmaldicoada && a.arma.Elemento_Arma && (
-                      <span className={`text-[10px] font-bold rounded-sm truncate uppercase tracking-wider w-fit ${
+                      <span className={`text-[10px] font-bold truncate uppercase tracking-wider w-fit ${
                         a.arma.Elemento_Arma.toLowerCase().includes('medo') ? 'bg-zinc-200/80 text-zinc-950 px-1' :
                         a.arma.Elemento_Arma.toLowerCase().includes('sangue') ? 'text-red-500' :
                         a.arma.Elemento_Arma.toLowerCase().includes('morte') ? 'bg-black/50 text-white px-1' :
@@ -395,6 +426,7 @@ export function ModalTrilhas({
                 <div className="text-[10px] uppercase tracking-wider font-bold text-green-500/0 group-hover:text-green-500/100 transition-colors ml-4 whitespace-nowrap">
                   Escolher ➔
                 </div>
+                </div>
               </div>
             ))}
           </div>
@@ -416,20 +448,36 @@ export function ModalTrilhas({
       >
         <div className="flex flex-col border-b border-green-900/70 p-5 pb-4 bg-[#0a0f0c]">
           <div className="flex items-center justify-between mb-4">
-            <div>
-              <div className="status-tab-rough-1 relative z-10 bg-white pl-3 pr-6 pt-1 pb-[3px] select-none inline-flex items-center shrink-0">
-                <h2 className="block translate-y-[1.5px] font-display text-sm font-bold uppercase tracking-[0.14em] text-zinc-950 leading-tight m-0">
-                  {tituloCustom || (modoVersatilidade ? 'Selecionar Versatilidade' : 'Selecionar Trilha')}{' '}
-                  {subtituloCustom || (modoVersatilidade ? (regras['nex_experiencia'] ? '(Nível 10)' : '(NEX 50%)') : (regras['nex_experiencia'] ? '(Nível 2)' : '(NEX 10%)'))}
-                </h2>
+            <div className="flex items-end min-w-0">
+              <div className="relative shrink-0 max-w-full">
+                <div
+                  aria-hidden="true"
+                  className="status-tab-rough-1 iris-retro-plate pointer-events-none absolute inset-0 translate-x-[3px] translate-y-[3px]"
+                />
+                <div className="status-tab-rough-1 relative z-10 bg-white pl-3.5 pr-6 py-1.5 select-none inline-flex items-center">
+                  <h2 className="block translate-y-[2px] font-display text-sm font-bold uppercase tracking-[0.14em] text-zinc-950 leading-none m-0">
+                    {tituloCustom || (modoVersatilidade ? 'Selecionar Versatilidade' : 'Selecionar Trilha')}{' '}
+                    {subtituloCustom || (modoVersatilidade ? (regras['nex_experiencia'] ? '(Nível 10)' : '(NEX 50%)') : (regras['nex_experiencia'] ? '(Nível 2)' : '(NEX 10%)'))}
+                  </h2>
+                </div>
               </div>
-              <p className="mt-1 text-xs text-zinc-400">Selecione uma opção da lista abaixo.</p>
+              <div className="ml-1 flex items-end gap-1 pb-[1px] select-none pointer-events-none shrink-0" aria-hidden="true">
+                <span
+                  className="block h-[18px] w-[13px] iris-retro-plate"
+                  style={{ clipPath: 'polygon(0 0, 58% 0, 100% 100%, 42% 100%)' }}
+                />
+                <span
+                  className="block h-[13px] w-[9px] iris-retro-plate-soft"
+                  style={{ clipPath: 'polygon(0 0, 58% 0, 100% 100%, 42% 100%)' }}
+                />
+              </div>
             </div>
             <button
               onClick={onClose}
-              className="border-none bg-transparent text-2xl text-zinc-500 transition hover:text-green-400"
+              className="flex h-7 w-7 shrink-0 items-center justify-center border border-white/60 bg-[#060b07] text-zinc-200 hover:border-green-400 hover:bg-green-500 hover:text-zinc-950 transition-colors cursor-pointer"
+              title="Fechar"
             >
-              &times;
+              ✕
             </button>
           </div>
           <div className="flex items-stretch gap-2">
@@ -438,23 +486,23 @@ export function ModalTrilhas({
               value={busca}
               onChange={(e) => setBusca(e.target.value)}
               placeholder="Buscar trilha..."
-              className="flex-1 border border-green-900/80 bg-[#090a0b] px-3 py-1.5 text-sm text-zinc-100 outline-none placeholder:text-zinc-500 transition-colors focus:border-green-500"
+              className="flex-1 rounded-none border border-green-900/80 bg-[#090a0b] px-3 py-1.5 text-sm text-zinc-100 outline-none placeholder:text-zinc-600 transition-colors focus:border-green-500"
             />
             <button
               onClick={() => setMostrarFiltrosAvancados(!mostrarFiltrosAvancados)}
-              className={`border px-3 py-1 text-[11px] font-bold uppercase tracking-wider transition ${
+              className={`rounded-none border px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider transition cursor-pointer ${
                 mostrarFiltrosAvancados || filtroFonte !== 'Todas'
-                  ? 'border-green-500 bg-green-950/50 text-green-300'
-                  : 'border-green-900/80 bg-[#090a0b] text-zinc-300 hover:border-green-500/80 hover:text-green-300'
+                  ? 'border-green-500 bg-green-950/60 text-green-300'
+                  : 'border-green-900/70 bg-[#090a0b] text-zinc-400 hover:border-green-600 hover:text-green-300'
               }`}
             >
               Filtros
             </button>
           </div>
           <Collapse isOpen={mostrarFiltrosAvancados} className="z-50">
-            <div className="flex flex-wrap items-center gap-3 pt-3 border-t border-green-950/80 mt-3">
+            <div className="flex flex-wrap items-center gap-3 pt-3 border-t border-green-900/50 mt-3">
               <div className="flex flex-col gap-1 w-full sm:w-auto flex-1 min-w-[120px]">
-                <label className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">Fonte</label>
+                <label className="text-[10px] font-bold uppercase tracking-wider text-green-400/90">Fonte</label>
                 <CustomSelect
                   value={filtroFonte}
                   onChange={setFiltroFonte}
@@ -474,13 +522,13 @@ export function ModalTrilhas({
         </div>
 
         {/* Abas */}
-        <div className="flex flex-wrap border-b border-green-900/60 bg-[#070a08]">
+        <div className="flex flex-wrap border-b border-green-900/70 bg-[#070a08]">
           <button
             onClick={() => setAbaAtual('classe')}
-            className={`relative min-w-[70px] flex-1 px-1 py-2.5 text-xs font-bold uppercase tracking-[0.14em] transition-colors cursor-pointer ${
+            className={`relative min-w-[70px] flex-1 px-1 py-2.5 text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer ${
               abaAtual === 'classe'
                 ? 'bg-green-950/25 text-white'
-                : 'text-zinc-500 hover:bg-zinc-900/60 hover:text-zinc-300'
+                : 'text-zinc-500 hover:bg-[#0c120e] hover:text-zinc-300'
             }`}
           >
             Trilhas da Classe ({classe})
@@ -494,10 +542,10 @@ export function ModalTrilhas({
           </button>
           <button
             onClick={() => setAbaAtual('gerais')}
-            className={`relative min-w-[70px] flex-1 px-1 py-2.5 text-xs font-bold uppercase tracking-[0.14em] transition-colors cursor-pointer ${
+            className={`relative min-w-[70px] flex-1 px-1 py-2.5 text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer ${
               abaAtual === 'gerais'
                 ? 'bg-green-950/25 text-white'
-                : 'text-zinc-500 hover:bg-zinc-900/60 hover:text-zinc-300'
+                : 'text-zinc-500 hover:bg-[#0c120e] hover:text-zinc-300'
             }`}
           >
             Trilhas Gerais
@@ -520,172 +568,205 @@ export function ModalTrilhas({
             <div className="text-center italic text-zinc-500 mt-5">Nenhuma trilha encontrada.</div>
           )}
 
-          <div className="flex flex-col md:flex-row gap-3 items-start">
-            <div className="flex flex-col gap-3 w-full flex-1 min-w-[200px]">
-              {trilhasFiltradas.filter((_, i) => i % 2 === 0).map((trilha) => {
-                const estaExpandida = trilhasModalExpandidas.includes(trilha.Codigo_Trilha);
-                const nexLevels = [10, 40, 65, 99];
+          {(() => {
+            const renderTrilhaCard = (trilha: Trilha) => {
+              const estaExpandida = trilhasModalExpandidas.includes(trilha.Codigo_Trilha);
+              const nexLevels = [10, 40, 65, 99];
+              const toggleCard = () =>
+                setTrilhasModalExpandidas(prev =>
+                  prev.includes(trilha.Codigo_Trilha)
+                    ? prev.filter(i => i !== trilha.Codigo_Trilha)
+                    : [...prev, trilha.Codigo_Trilha]
+                );
 
-                return (
-                  <div key={trilha.Codigo_Trilha} className={`iris-hud-card p-3.5 group flex flex-col overflow-hidden cursor-pointer min-h-[170px] ${estaExpandida ? 'is-expanded' : ''}`}>
-                    <div className="flex justify-between items-start mb-2 cursor-pointer" onClick={() => setTrilhasModalExpandidas(prev => prev.includes(trilha.Codigo_Trilha) ? prev.filter(i => i !== trilha.Codigo_Trilha) : [...prev, trilha.Codigo_Trilha])}>
-                      <div className="flex flex-col gap-1">
-                        <span className="font-bold text-zinc-200 group-hover:text-green-400 transition uppercase tracking-wider text-sm">{trilha.Nome_Trilha}</span>
-                        <span className="text-[10px] uppercase text-zinc-500 tracking-wider">
-                          ({nomePericia(trilha.Perícia_Trilha)})
+              return (
+                <div
+                  key={trilha.Codigo_Trilha}
+                  onClick={toggleCard}
+                  className="group relative flex flex-col cursor-pointer min-h-[168px]"
+                >
+                  <div
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute inset-0 combat-card-outer p-[1px] transition-colors duration-200 ${
+                      estaExpandida
+                        ? 'bg-green-500/90'
+                        : 'bg-green-900/75 group-hover:bg-green-500/75'
+                    }`}
+                  >
+                    <div
+                      className={`h-full w-full combat-card-inner transition-colors duration-200 ${
+                        estaExpandida
+                          ? 'bg-[#0c120e]'
+                          : 'bg-[#090c0a] group-hover:bg-[#0c120e]'
+                      }`}
+                    />
+                  </div>
+
+                  <div className="relative z-10 flex flex-1 flex-col p-3.5 overflow-hidden">
+                    <div className="flex justify-between items-start gap-3 mb-2">
+                      <div className="flex flex-col gap-0.5 min-w-0">
+                        <span className="font-bold text-zinc-100 group-hover:text-green-400 transition select-none truncate">
+                          {trilha.Nome_Trilha}
+                        </span>
+                        <span className="font-mono text-[10px] uppercase text-green-400/75 tracking-wider">
+                          {nomePericia(trilha.Perícia_Trilha)}
                         </span>
                       </div>
-                      <span className="text-zinc-500 text-xs mt-1">
-                        {estaExpandida ? '▲' : '▼'}
+                      <span className={`w-5 text-center text-[10px] flex-shrink-0 mt-0.5 transition-transform duration-300 ${estaExpandida ? 'rotate-180 text-green-400' : 'text-zinc-500 group-hover:text-green-400'}`}>
+                        ▼
                       </span>
                     </div>
 
                     <div className="flex-1 flex flex-col">
                       <Collapse isOpen={estaExpandida} previewHeight="4.5em">
-                        <div className="cursor-pointer" onClick={() => !estaExpandida && setTrilhasModalExpandidas(prev => [...prev, trilha.Codigo_Trilha])}>
-                        <div className="text-xs text-zinc-200 mb-2 leading-relaxed whitespace-pre-wrap select-none" dangerouslySetInnerHTML={{ __html: formatarDescricao(trilha.Descricao_Trilha) }} />
-                      </div></Collapse>
+                        <div
+                          className="text-xs text-zinc-200 mb-2 leading-relaxed whitespace-pre-wrap select-none"
+                          dangerouslySetInnerHTML={{ __html: formatarDescricao(trilha.Descricao_Trilha) }}
+                        />
+                      </Collapse>
+
+                      <Collapse isOpen={estaExpandida}>
+                        <div className="flex flex-col gap-2 mb-3 mt-1 border-t border-green-900/40 pt-2">
+                          <h4 className="mb-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-green-400">
+                            Habilidades da Trilha
+                          </h4>
+
+                          {(modoVersatilidade ? [10] : nexLevels).map((nexLvl) => {
+                            const habNameKey = `Nome_Habilidade_${nexLvl}` as keyof Trilha;
+                            const habDescKey = `Descricao_Habilidade_${nexLvl}` as keyof Trilha;
+                            const nomeHab = trilha[habNameKey] as string;
+                            const descHab = trilha[habDescKey] as string;
+
+                            if (!nomeHab) return null;
+
+                            const uniqueHabId = trilha.Codigo_Trilha * 1000 + nexLvl;
+                            const isHabExpanded = habilidadesExpandidas.includes(uniqueHabId);
+
+                            return (
+                              <div key={nexLvl} className="semi-card border border-green-900/60 bg-[#060a07] overflow-hidden transition-colors hover:border-green-600/60">
+                                <div
+                                  onClick={(e) => { e.stopPropagation(); toggleHabilidade(uniqueHabId); }}
+                                  className="flex cursor-pointer justify-between items-center p-2 hover:bg-green-950/25 transition"
+                                >
+                                  <div className="flex items-center gap-2 min-w-0">
+                                    <span className="inline-block shrink-0 border border-green-500/40 bg-green-950/50 px-1.5 py-px font-mono text-[9px] font-bold uppercase tracking-wider leading-tight text-green-300">
+                                      {regras['nex_experiencia'] ? `NV ${calcularNivel(nexLvl)}` : `${nexLvl}%`}
+                                    </span>
+                                    <span className="font-bold text-zinc-100 text-xs truncate">{nomeHab}</span>
+                                    <AutoBadge value={(trilha as any)[`Auto_${nexLvl}`]} compact />
+                                  </div>
+                                  <span className={`text-[10px] shrink-0 ml-2 transition-transform duration-200 ${isHabExpanded ? 'rotate-180 text-green-400' : 'text-zinc-500'}`}>
+                                    ▼
+                                  </span>
+                                </div>
+                                <Collapse isOpen={isHabExpanded}>
+                                  <div className="px-3 py-2 border-t border-green-900/40 bg-[#040705]">
+                                    <div
+                                      className="text-[11px] leading-relaxed text-zinc-200"
+                                      dangerouslySetInnerHTML={{ __html: formatarDescricao(descHab) }}
+                                    />
+                                  </div>
+                                </Collapse>
+                              </div>
+                            );
+                          })}
+                          {trilha.Fonte_Trilha && (
+                            <div className="mt-1 flex justify-start">
+                              <span className="text-[0.6rem] font-semibold uppercase tracking-wider text-green-400/90">
+                                Fonte: {trilha.Fonte_Trilha}
+                              </span>
+                            </div>
+                          )}
+                        </div>
+                      </Collapse>
                     </div>
 
-                    <Collapse isOpen={estaExpandida}>
-                      <div className="flex flex-col gap-2 mb-4">
-                        <h4 className="mb-1 mt-2 text-[10px] font-bold uppercase tracking-wider text-green-500 border-b border-zinc-800/50 pb-1">
-                          Habilidades da Trilha
-                        </h4>
-
-                        {(modoVersatilidade ? [10] : nexLevels).map((nexLvl) => {
-                          const habNameKey = `Nome_Habilidade_${nexLvl}` as keyof Trilha;
-                          const habDescKey = `Descricao_Habilidade_${nexLvl}` as keyof Trilha;
-                          const nomeHab = trilha[habNameKey] as string;
-                          const descHab = trilha[habDescKey] as string;
-
-                          if (!nomeHab) return null;
-
-                          const uniqueHabId = trilha.Codigo_Trilha * 1000 + nexLvl;
-                          const isHabExpanded = habilidadesExpandidas.includes(uniqueHabId);
-
-                          return (
-                            <div key={nexLvl} className="semi-card border border-zinc-800 bg-[#060a07]/80 overflow-hidden transition">
-                              <div
-                                onClick={(e) => { e.stopPropagation(); toggleHabilidade(uniqueHabId); }}
-                                className="flex cursor-pointer justify-between items-center p-2 hover:bg-zinc-800/50 transition"
-                              >
-                                <div className="flex items-center gap-2">
-                                  <span className="inline-block rounded bg-zinc-800 px-1.5 py-px text-[9px] font-bold uppercase tracking-wider leading-tight text-green-400">
-                                    {regras['nex_experiencia'] ? `NV ${calcularNivel(nexLvl)}` : `${nexLvl}%`}
-                                  </span>
-                                  <span className="font-bold text-zinc-200 text-xs">{nomeHab}</span>
-                                  <AutoBadge value={(trilha as any)[`Auto_${nexLvl}`]} compact />
-                                </div>
-                                <span className="text-[10px] text-zinc-500">
-                                  {isHabExpanded ? '▲' : '▼'}
-                                </span>
-                              </div>
-                              <Collapse isOpen={isHabExpanded}>
-                                <div className="px-3 py-2 border-t border-zinc-800/50 bg-zinc-950/80">
-                                  <div
-                                    className="text-[11px] leading-relaxed text-zinc-200"
-                                    dangerouslySetInnerHTML={{ __html: formatarDescricao(descHab) }}
-                                  />
-                                </div>
-                              </Collapse>
-                            </div>
-                          );
-                        })}
-                        {trilha.Fonte_Trilha && (
-                           <div className="mt-2 flex justify-start">
-                             <span className="text-[0.6rem] font-semibold uppercase tracking-wider text-green-400/90">Fonte: {trilha.Fonte_Trilha}</span>
-                           </div>
-                        )}
-                      </div>
-                    </Collapse>
-
-                    <div className="flex flex-nowrap items-center gap-2 mt-auto text-[11px] border-t border-zinc-800/50 pt-2 shrink-0">
+                    <div className="flex flex-nowrap items-center gap-2 mt-auto text-[11px] border-t border-green-900/40 pt-2 shrink-0">
                       {(() => {
                         const erroReq = checarRequisito(trilha);
-                          
-                          const isEscolhendoLamina = escolhendoElementoLamina === trilha.Codigo_Trilha;
-                          const isEscolhendoAgente = escolhendoPericiaAgenteSecreto === trilha.Codigo_Trilha;
-                          const isEscolhendoMuambeiro = escolhendoProfissaoMuambeiro === trilha.Codigo_Trilha;
-                          
-                          if (isEscolhendoMuambeiro) {
-                            const profissoesTreinadas = (periciasHook.profissoes || [])
-                              .filter(p => p.treino >= 5)
-                              .map(p => (p.nome || '').trim().toLowerCase());
+                        const isEscolhendoLamina = escolhendoElementoLamina === trilha.Codigo_Trilha;
+                        const isEscolhendoAgente = escolhendoPericiaAgenteSecreto === trilha.Codigo_Trilha;
+                        const isEscolhendoMuambeiro = escolhendoProfissaoMuambeiro === trilha.Codigo_Trilha;
 
-                            return (
-                              <div className="flex flex-wrap gap-1 items-center bg-zinc-950 p-1.5 rounded border border-zinc-800 ml-auto" onClick={e => e.stopPropagation()}>
-                                <span className="text-[10px] text-zinc-500 font-bold uppercase">Profissão:</span>
-                                {['Armeiro', 'Engenheiro', 'Químico'].map(prof => {
-                                  const jaTem = profissoesTreinadas.includes(prof.toLowerCase());
-                                  return (
-                                    <button
-                                      key={prof}
-                                      disabled={jaTem}
-                                      onClick={() => prosseguirEscolhaMuambeiro(trilha, prof)}
-                                      className={`px-2 py-0.5 rounded text-[10px] uppercase font-bold border transition ${
-                                        jaTem
-                                          ? 'border-zinc-800 bg-zinc-900/50 text-zinc-600 cursor-not-allowed opacity-50'
-                                          : 'border-zinc-700 hover:bg-zinc-800 text-zinc-300'
-                                      }`}
-                                      title={jaTem ? `Você já é treinado em ${prof}` : undefined}
-                                    >
-                                      {prof}
-                                    </button>
-                                  );
-                                })}
-                              </div>
-                            );
-                          }
+                        if (isEscolhendoMuambeiro) {
+                          const profissoesTreinadas = (periciasHook.profissoes || [])
+                            .filter(p => p.treino >= 5)
+                            .map(p => (p.nome || '').trim().toLowerCase());
 
-                          if (isEscolhendoAgente) {
-                            return (
-                              <div className="flex flex-wrap gap-1 items-center bg-zinc-950 p-1.5 rounded border border-zinc-800 ml-auto" onClick={e => e.stopPropagation()}>
-                                <span className="text-[10px] text-zinc-500 font-bold uppercase">Perícia:</span>
-                                {['Diplomacia', 'Enganação'].map(el => (
-                                  <button
-                                    key={el}
-                                    onClick={() => prosseguirEscolhaAgenteSecreto(trilha, el)}
-                                    className="px-2 py-0.5 rounded text-[10px] uppercase font-bold border border-zinc-700 hover:bg-zinc-800 text-zinc-300"
-                                  >
-                                    {el}
-                                  </button>
-                                ))}
-                              </div>
-                            );
-                          }
-                          
-                          if (isEscolhendoLamina) {
-                            const jaTemAmaldicoar = (rituaisHook.rituaisAprendidos || []).find((r: any) => Number(r.codigo_ritual) === 3);
-                            const elJaExistente = jaTemAmaldicoar?.elemento_escolhido || jaTemAmaldicoar?.customProps?.normal?.Elemento_Ritual;
-                            const elementosExibir = elJaExistente ? [elJaExistente] : ['Sangue', 'Morte', 'Conhecimento', 'Energia'];
-
-                            return (
-                              <div className="flex flex-wrap gap-1 items-center bg-zinc-950 p-1.5 border border-zinc-800 ml-auto" onClick={e => e.stopPropagation()}>
-                                <span className="text-[0.55rem] text-zinc-500 uppercase font-bold px-1">Elemento:</span>
-                                {elementosExibir.map(elem => (
-                                  <button
-                                    key={elem}
-                                    onClick={(e) => {
-                                      e.stopPropagation();
-                                      setEscolhendoElementoLamina(null);
-                                      prosseguirEscolhaLamina(trilha, elem);
-                                    }}
-                                    className={`text-[9px] font-bold px-1.5 py-0.5 border border-zinc-600 text-zinc-200 transition-colors ${getElementoButtonHoverClass(elem)}`}
-                                  >
-                                    {elem}
-                                  </button>
-                                ))}
-                              </div>
-                            );
-                          }
                           return (
-                            <button
-                              title={erroReq || undefined}
+                            <div className="flex flex-wrap gap-1 items-center bg-[#060907] p-1.5 border border-green-900/70 ml-auto" onClick={e => e.stopPropagation()}>
+                              <span className="text-[0.55rem] text-green-400/80 font-bold uppercase px-1">Profissão:</span>
+                              {['Armeiro', 'Engenheiro', 'Químico'].map(prof => {
+                                const jaTem = profissoesTreinadas.includes(prof.toLowerCase());
+                                return (
+                                  <button
+                                    key={prof}
+                                    disabled={jaTem}
+                                    onClick={() => prosseguirEscolhaMuambeiro(trilha, prof)}
+                                    className={`px-2 py-0.5 text-[10px] uppercase font-bold border transition ${
+                                      jaTem
+                                        ? 'border-zinc-800 bg-zinc-900/50 text-zinc-600 cursor-not-allowed opacity-50'
+                                        : 'border-zinc-700 hover:border-green-500 hover:bg-green-950/40 hover:text-green-300 text-zinc-200 cursor-pointer'
+                                    }`}
+                                    title={jaTem ? `Você já é treinado em ${prof}` : undefined}
+                                  >
+                                    {prof}
+                                  </button>
+                                );
+                              })}
+                            </div>
+                          );
+                        }
+
+                        if (isEscolhendoAgente) {
+                          return (
+                            <div className="flex flex-wrap gap-1 items-center bg-[#060907] p-1.5 border border-green-900/70 ml-auto" onClick={e => e.stopPropagation()}>
+                              <span className="text-[0.55rem] text-green-400/80 font-bold uppercase px-1">Perícia:</span>
+                              {['Diplomacia', 'Enganação'].map(el => (
+                                <button
+                                  key={el}
+                                  onClick={() => prosseguirEscolhaAgenteSecreto(trilha, el)}
+                                  className="px-2 py-0.5 text-[10px] uppercase font-bold border border-zinc-700 hover:border-green-500 hover:bg-green-950/40 hover:text-green-300 text-zinc-200 transition cursor-pointer"
+                                >
+                                  {el}
+                                </button>
+                              ))}
+                            </div>
+                          );
+                        }
+
+                        if (isEscolhendoLamina) {
+                          const jaTemAmaldicoar = (rituaisHook.rituaisAprendidos || []).find((r: any) => Number(r.codigo_ritual) === 3);
+                          const elJaExistente = jaTemAmaldicoar?.elemento_escolhido || jaTemAmaldicoar?.customProps?.normal?.Elemento_Ritual;
+                          const elementosExibir = elJaExistente ? [elJaExistente] : ['Sangue', 'Morte', 'Conhecimento', 'Energia'];
+
+                          return (
+                            <div className="flex flex-wrap gap-1 items-center bg-[#060907] p-1.5 border border-green-900/70 ml-auto" onClick={e => e.stopPropagation()}>
+                              <span className="text-[0.55rem] text-green-400/80 uppercase font-bold px-1">Elemento:</span>
+                              {elementosExibir.map(elem => (
+                                <button
+                                  key={elem}
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    setEscolhendoElementoLamina(null);
+                                    prosseguirEscolhaLamina(trilha, elem);
+                                  }}
+                                  className={`text-[9px] font-bold px-1.5 py-0.5 border border-zinc-600 text-zinc-200 transition-colors cursor-pointer ${getElementoButtonHoverClass(elem)}`}
+                                >
+                                  {elem}
+                                </button>
+                              ))}
+                            </div>
+                          );
+                        }
+
+                        return (
+                          <button
+                            title={erroReq || undefined}
                             onClick={(e) => { e.stopPropagation(); if (!erroReq) handleEscolher(trilha); }}
-                            className={erroReq 
+                            className={erroReq
                               ? "ml-auto shrink-0 px-3 py-1 bg-zinc-900 text-zinc-600 font-bold text-[10px] uppercase tracking-wider cursor-not-allowed border border-zinc-800"
-                              : "ml-auto shrink-0 px-3 py-1 border border-green-500 bg-green-950/60 text-green-300 hover:bg-green-500 hover:text-zinc-950 font-bold text-[10px] uppercase tracking-wider transition-colors active:scale-95"
+                              : "ml-auto shrink-0 px-3 py-1 border border-green-500 bg-green-950/60 text-green-300 hover:bg-green-500 hover:text-zinc-950 font-bold text-[10px] uppercase tracking-wider transition-colors active:scale-95 cursor-pointer"
                             }
                           >
                             Escolher
@@ -694,187 +775,21 @@ export function ModalTrilhas({
                       })()}
                     </div>
                   </div>
-                );
-              })}
-            </div>
+                </div>
+              );
+            };
 
-            <div className="flex flex-col gap-3 w-full flex-1 min-w-[200px]">
-              {trilhasFiltradas.filter((_, i) => i % 2 !== 0).map((trilha) => {
-                const estaExpandida = trilhasModalExpandidas.includes(trilha.Codigo_Trilha);
-                const nexLevels = [10, 40, 65, 99];
-
-                return (
-                  <div key={trilha.Codigo_Trilha} className={`iris-hud-card p-3.5 group flex flex-col overflow-hidden cursor-pointer min-h-[170px] ${estaExpandida ? 'is-expanded' : ''}`}>
-                    <div className="flex justify-between items-start mb-2 cursor-pointer" onClick={() => setTrilhasModalExpandidas(prev => prev.includes(trilha.Codigo_Trilha) ? prev.filter(i => i !== trilha.Codigo_Trilha) : [...prev, trilha.Codigo_Trilha])}>
-                      <div className="flex flex-col gap-1">
-                        <span className="font-bold text-zinc-200 group-hover:text-green-400 transition uppercase tracking-wider text-sm">{trilha.Nome_Trilha}</span>
-                        <span className="text-[10px] uppercase text-zinc-500 tracking-wider">
-                          ({nomePericia(trilha.Perícia_Trilha)})
-                        </span>
-                      </div>
-                      <span className="text-zinc-500 text-xs mt-1">
-                        {estaExpandida ? '▲' : '▼'}
-                      </span>
-                    </div>
-
-                    <div className="flex-1 flex flex-col">
-                      <Collapse isOpen={estaExpandida} previewHeight="4.5em">
-                        <div className="cursor-pointer" onClick={() => !estaExpandida && setTrilhasModalExpandidas(prev => [...prev, trilha.Codigo_Trilha])}>
-                        <div className="text-xs text-zinc-200 mb-2 leading-relaxed whitespace-pre-wrap select-none" dangerouslySetInnerHTML={{ __html: formatarDescricao(trilha.Descricao_Trilha) }} />
-                      </div></Collapse>
-                    </div>
-
-                    <Collapse isOpen={estaExpandida}>
-                      <div className="flex flex-col gap-2 mb-4">
-                        <h4 className="mb-1 mt-2 text-[10px] font-bold uppercase tracking-wider text-green-500 border-b border-zinc-800/50 pb-1">
-                          Habilidades da Trilha
-                        </h4>
-
-                        {(modoVersatilidade ? [10] : nexLevels).map((nexLvl) => {
-                          const habNameKey = `Nome_Habilidade_${nexLvl}` as keyof Trilha;
-                          const habDescKey = `Descricao_Habilidade_${nexLvl}` as keyof Trilha;
-                          const nomeHab = trilha[habNameKey] as string;
-                          const descHab = trilha[habDescKey] as string;
-
-                          if (!nomeHab) return null;
-
-                          const uniqueHabId = trilha.Codigo_Trilha * 1000 + nexLvl;
-                          const isHabExpanded = habilidadesExpandidas.includes(uniqueHabId);
-
-                          return (
-                            <div key={nexLvl} className="semi-card border border-zinc-800 bg-[#060a07]/80 overflow-hidden transition">
-                              <div
-                                onClick={() => toggleHabilidade(uniqueHabId)}
-                                className="flex cursor-pointer justify-between items-center p-2 hover:bg-zinc-800/50 transition"
-                              >
-                                <div className="flex items-center gap-2">
-                                  <span className="inline-block rounded bg-zinc-800 px-1.5 py-px text-[9px] font-bold uppercase tracking-wider leading-tight text-green-400">
-                                    {regras['nex_experiencia'] ? `NV ${calcularNivel(nexLvl)}` : `${nexLvl}%`}
-                                  </span>
-                                  <span className="font-bold text-zinc-200 text-xs">{nomeHab}</span>
-                                  <AutoBadge value={(trilha as any)[`Auto_${nexLvl}`]} compact />
-                                </div>
-                                <span className="text-[10px] text-zinc-500">
-                                  {isHabExpanded ? '▲' : '▼'}
-                                </span>
-                              </div>
-                              <Collapse isOpen={isHabExpanded}>
-                                <div className="px-3 py-2 border-t border-zinc-800/50 bg-zinc-950/80">
-                                  <div
-                                    className="text-[11px] leading-relaxed text-zinc-200"
-                                    dangerouslySetInnerHTML={{ __html: formatarDescricao(descHab) }}
-                                  />
-                                </div>
-                              </Collapse>
-                            </div>
-                          );
-                        })}
-                        {trilha.Fonte_Trilha && (
-                           <div className="mt-2 flex justify-start">
-                             <span className="text-[0.6rem] font-semibold uppercase tracking-wider text-green-400/90">Fonte: {trilha.Fonte_Trilha}</span>
-                           </div>
-                        )}
-                      </div>
-                    </Collapse>
-
-                    <div className="flex flex-nowrap items-center gap-2 mt-auto text-[11px] border-t border-zinc-800/50 pt-2 shrink-0">
-                      {(() => {
-                        const erroReq = checarRequisito(trilha);
-                          
-                          const isEscolhendoLamina = escolhendoElementoLamina === trilha.Codigo_Trilha;
-                          const isEscolhendoAgente = escolhendoPericiaAgenteSecreto === trilha.Codigo_Trilha;
-                          const isEscolhendoMuambeiro = escolhendoProfissaoMuambeiro === trilha.Codigo_Trilha;
-                          
-                          if (isEscolhendoMuambeiro) {
-                            const profissoesTreinadas = (periciasHook.profissoes || [])
-                              .filter(p => p.treino >= 5)
-                              .map(p => (p.nome || '').trim().toLowerCase());
-
-                            return (
-                              <div className="flex flex-wrap gap-1 items-center bg-zinc-950 p-1.5 rounded border border-zinc-800 ml-auto" onClick={e => e.stopPropagation()}>
-                                <span className="text-[10px] text-zinc-500 font-bold uppercase">Profissão:</span>
-                                {['Armeiro', 'Engenheiro', 'Químico'].map(prof => {
-                                  const jaTem = profissoesTreinadas.includes(prof.toLowerCase());
-                                  return (
-                                    <button
-                                      key={prof}
-                                      disabled={jaTem}
-                                      onClick={() => prosseguirEscolhaMuambeiro(trilha, prof)}
-                                      className={`px-2 py-0.5 rounded text-[10px] uppercase font-bold border transition ${
-                                        jaTem
-                                          ? 'border-zinc-800 bg-zinc-900/50 text-zinc-600 cursor-not-allowed opacity-50'
-                                          : 'border-zinc-700 hover:bg-zinc-800 text-zinc-300'
-                                      }`}
-                                      title={jaTem ? `Você já é treinado em ${prof}` : undefined}
-                                    >
-                                      {prof}
-                                    </button>
-                                  );
-                                })}
-                              </div>
-                            );
-                          }
-
-                          if (isEscolhendoAgente) {
-                            return (
-                              <div className="flex flex-wrap gap-1 items-center bg-zinc-950 p-1.5 rounded border border-zinc-800 ml-auto" onClick={e => e.stopPropagation()}>
-                                <span className="text-[10px] text-zinc-500 font-bold uppercase">Perícia:</span>
-                                {['Diplomacia', 'Enganação'].map(el => (
-                                  <button
-                                    key={el}
-                                    onClick={() => prosseguirEscolhaAgenteSecreto(trilha, el)}
-                                    className="px-2 py-0.5 rounded text-[10px] uppercase font-bold border border-zinc-700 hover:bg-zinc-800 text-zinc-300"
-                                  >
-                                    {el}
-                                  </button>
-                                ))}
-                              </div>
-                            );
-                          }
-                          
-                          if (isEscolhendoLamina) {
-                            const jaTemAmaldicoar = (rituaisHook.rituaisAprendidos || []).find((r: any) => Number(r.codigo_ritual) === 3);
-                            const elJaExistente = jaTemAmaldicoar?.elemento_escolhido || jaTemAmaldicoar?.customProps?.normal?.Elemento_Ritual;
-                            const elementosExibir = elJaExistente ? [elJaExistente] : ['Sangue', 'Morte', 'Conhecimento', 'Energia'];
-
-                            return (
-                              <div className="flex flex-wrap gap-1 items-center bg-zinc-950 p-1.5 border border-zinc-800 ml-auto" onClick={e => e.stopPropagation()}>
-                                <span className="text-[0.55rem] text-zinc-500 uppercase font-bold px-1">Elemento:</span>
-                                {elementosExibir.map(elem => (
-                                  <button
-                                    key={elem}
-                                    onClick={(e) => {
-                                      e.stopPropagation();
-                                      setEscolhendoElementoLamina(null);
-                                      prosseguirEscolhaLamina(trilha, elem);
-                                    }}
-                                    className={`text-[9px] font-bold px-1.5 py-0.5 border border-zinc-600 text-zinc-200 transition-colors ${getElementoButtonHoverClass(elem)}`}
-                                  >
-                                    {elem}
-                                  </button>
-                                ))}
-                              </div>
-                            );
-                          }
-                          return (
-                            <button
-                              title={erroReq || undefined}
-                            onClick={(e) => { e.stopPropagation(); if (!erroReq) handleEscolher(trilha); }}
-                            className={erroReq 
-                              ? "ml-auto shrink-0 px-3 py-1 bg-zinc-900 text-zinc-600 font-bold text-[10px] uppercase tracking-wider cursor-not-allowed border border-zinc-800"
-                              : "ml-auto shrink-0 px-3 py-1 border border-green-500 bg-green-950/60 text-green-300 hover:bg-green-500 hover:text-zinc-950 font-bold text-[10px] uppercase tracking-wider transition-colors active:scale-95"
-                            }
-                          >
-                            Escolher
-                          </button>
-                        );
-                      })()}
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
+            return (
+              <div className="flex flex-col md:flex-row gap-3 items-start">
+                <div className="flex flex-col gap-3 w-full flex-1 min-w-[200px]">
+                  {trilhasFiltradas.filter((_, i) => i % 2 === 0).map(renderTrilhaCard)}
+                </div>
+                <div className="flex flex-col gap-3 w-full flex-1 min-w-[200px]">
+                  {trilhasFiltradas.filter((_, i) => i % 2 !== 0).map(renderTrilhaCard)}
+                </div>
+              </div>
+            );
+          })()}
         </div>
       </motion.div>
     </motion.div>

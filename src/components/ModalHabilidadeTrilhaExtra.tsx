@@ -209,30 +209,42 @@ export const ModalHabilidadeTrilhaExtra: React.FC<ModalHabilidadeTrilhaExtraProp
     const isExpanded = expandidos.includes(id);
 
     return (
-      <div 
-        key={id} 
-        className={`iris-hud-card semi-card p-3.5 flex flex-col justify-between ${
-          isExpanded ? 'is-expanded' : ''
-        } ${
+      <div
+        key={id}
+        onClick={() => setExpandidos(prev => prev.includes(id) ? prev.filter(x => x !== id) : [...prev, id])}
+        className={`group semi-card relative flex flex-col cursor-pointer ${
           status.pode ? '' : 'opacity-60'
         }`}
-        style={!status.pode ? ({ '--hud-corner': '#52525b', '--hud-corner-active': '#71717a' } as React.CSSProperties) : undefined}
       >
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none absolute inset-0 combat-card-outer p-[1px] transition-colors duration-200 ${
+            !status.pode
+              ? 'bg-zinc-700/70'
+              : isExpanded
+                ? 'bg-green-500/90'
+                : 'bg-green-900/75 group-hover:bg-green-500/75'
+          }`}
+        >
+          <div
+            className={`h-full w-full combat-card-inner transition-colors duration-200 ${
+              isExpanded ? 'bg-[#0c120e]' : 'bg-[#090c0a] group-hover:bg-[#0c120e]'
+            }`}
+          />
+        </div>
+        <div className="relative z-10 flex flex-1 flex-col justify-between p-3.5 overflow-hidden">
         <div>
-          <div 
-            className="flex justify-between items-start cursor-pointer mb-2 gap-2"
-            onClick={() => setExpandidos(prev => prev.includes(id) ? prev.filter(x => x !== id) : [...prev, id])}
-          >
+          <div className="flex justify-between items-start mb-2 gap-2">
             <div className="flex flex-col gap-1 min-w-0">
               <div className="flex items-center gap-1.5 flex-wrap">
-                <span className="inline-block bg-green-950/70 border border-green-700/70 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider leading-tight text-green-300">
+                <span className="inline-block bg-green-950/70 border border-green-500/40 px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase tracking-wider leading-tight text-green-300">
                   {regras['nex_experiencia'] ? `NV ${calcularNivel(nivel)}` : `${nivel}%`}
                 </span>
                 <AutoBadge value={(trilha as any)[`Auto_${nivel}`]} compact />
               </div>
-              <h4 className="font-bold text-zinc-100 text-sm tracking-wide leading-snug">{nome}</h4>
+              <h4 className="font-bold text-zinc-100 group-hover:text-green-400 transition text-sm tracking-wide leading-snug">{nome}</h4>
             </div>
-            <span className={`text-[10px] px-1 transition-transform shrink-0 mt-0.5 ${isExpanded ? 'rotate-180 text-green-400' : 'text-zinc-500'}`}>
+            <span className={`text-[10px] px-1 transition-transform duration-300 shrink-0 mt-0.5 ${isExpanded ? 'rotate-180 text-green-400' : 'text-zinc-500 group-hover:text-green-400'}`}>
               ▼
             </span>
           </div>
@@ -247,8 +259,8 @@ export const ModalHabilidadeTrilhaExtra: React.FC<ModalHabilidadeTrilhaExtraProp
           </div>
         </div>
 
-        <div className="flex items-center justify-between gap-2 pt-2.5 border-t border-zinc-800/70 mt-auto shrink-0">
-          <span className="text-[10px] text-zinc-400 tracking-wider">
+        <div className="flex items-center justify-between gap-2 pt-2.5 border-t border-green-900/40 mt-auto shrink-0">
+          <span className="font-mono text-[10px] text-zinc-400 tracking-wider">
             {trilha.Nome_Trilha}
           </span>
           {status.pode ? (
@@ -266,7 +278,7 @@ export const ModalHabilidadeTrilhaExtra: React.FC<ModalHabilidadeTrilhaExtraProp
                   nivelHab: nivel,
                 });
               }}
-              className="px-3.5 py-1.5 border border-green-500 bg-green-950/60 text-green-300 hover:bg-green-500 hover:text-zinc-950 font-bold text-[10px] uppercase tracking-wider transition active:scale-95"
+              className="px-3.5 py-1.5 border border-green-500 bg-green-950/60 text-green-300 hover:bg-green-500 hover:text-zinc-950 font-bold text-[10px] uppercase tracking-wider transition active:scale-95 cursor-pointer"
             >
               Escolher
             </button>
@@ -275,6 +287,7 @@ export const ModalHabilidadeTrilhaExtra: React.FC<ModalHabilidadeTrilhaExtraProp
               {status.motivo}
             </span>
           )}
+        </div>
         </div>
       </div>
     );
@@ -295,18 +308,37 @@ export const ModalHabilidadeTrilhaExtra: React.FC<ModalHabilidadeTrilhaExtraProp
       >
         {/* Cabeçalho */}
         <div className="flex flex-col border-b border-green-900/70 p-5 pb-4 bg-[#0a0f0c]">
-          <div className="flex items-center justify-between mb-1">
-            <div className="status-tab-rough-1 relative z-10 bg-white pl-3 pr-6 pt-1 pb-[3px] select-none inline-flex items-center shrink-0">
-              <h2 className="block translate-y-[1.5px] font-display text-sm font-bold uppercase tracking-[0.14em] text-zinc-950 leading-tight m-0">
-                {tituloCustom || 'Dominar Habilidade Ritualística'}{' '}
-                {subtituloCustom || (apenas10 ? '(10%)' : '(Trilhas de Ocultista)')}
-              </h2>
+          <div className="flex items-center justify-between mb-2">
+            <div className="flex items-end min-w-0">
+              <div className="relative shrink-0 max-w-full">
+                <div
+                  aria-hidden="true"
+                  className="status-tab-rough-1 iris-retro-plate pointer-events-none absolute inset-0 translate-x-[3px] translate-y-[3px]"
+                />
+                <div className="status-tab-rough-1 relative z-10 bg-white pl-3.5 pr-6 py-1.5 select-none inline-flex items-center">
+                  <h2 className="block translate-y-[2px] font-display text-sm font-bold uppercase tracking-[0.14em] text-zinc-950 leading-none m-0">
+                    {tituloCustom || 'Dominar Habilidade Ritualística'}{' '}
+                    {subtituloCustom || (apenas10 ? '(10%)' : '(Trilhas de Ocultista)')}
+                  </h2>
+                </div>
+              </div>
+              <div className="ml-1 flex items-end gap-1 pb-[1px] select-none pointer-events-none shrink-0" aria-hidden="true">
+                <span
+                  className="block h-[18px] w-[13px] iris-retro-plate"
+                  style={{ clipPath: 'polygon(0 0, 58% 0, 100% 100%, 42% 100%)' }}
+                />
+                <span
+                  className="block h-[13px] w-[9px] iris-retro-plate-soft"
+                  style={{ clipPath: 'polygon(0 0, 58% 0, 100% 100%, 42% 100%)' }}
+                />
+              </div>
             </div>
-            <button 
-              onClick={onClose} 
-              className="text-zinc-500 hover:text-green-400 transition text-2xl leading-none px-1"
+            <button
+              onClick={onClose}
+              className="flex h-7 w-7 shrink-0 items-center justify-center border border-white/60 bg-[#060b07] text-zinc-200 hover:border-green-400 hover:bg-green-500 hover:text-zinc-950 transition-colors cursor-pointer"
+              title="Fechar"
             >
-              &times;
+              ✕
             </button>
           </div>
           <p className="text-xs text-zinc-400">

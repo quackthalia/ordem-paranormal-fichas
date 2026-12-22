@@ -4614,6 +4614,7 @@ return (
                         const temaRitual = elNorm.includes('sangue')
                           ? {
                               headerBg: 'bg-red-600 text-zinc-950',
+                              plate: 'bg-red-600',
                               slashPrimary: 'bg-red-600',
                               slashSecondary: 'bg-red-600/45',
                               border: 'rgba(220,38,38,0.6)',
@@ -4624,9 +4625,10 @@ return (
                             }
                           : elNorm.includes('morte')
                             ? {
-                                headerBg: 'bg-zinc-100 text-zinc-950',
-                                slashPrimary: 'bg-zinc-300',
-                                slashSecondary: 'bg-zinc-500/50',
+                                headerBg: 'bg-black text-white',
+                                plate: 'bg-zinc-500',
+                                slashPrimary: 'bg-zinc-400',
+                                slashSecondary: 'bg-zinc-600/60',
                                 border: 'rgba(161,161,170,0.48)',
                                 borderActive: 'rgba(228,228,231,0.92)',
                                 glowBg: 'linear-gradient(105deg, rgba(161,161,170,0.12) 0%, rgba(161,161,170,0.03) 44%, transparent 74%)',
@@ -4636,6 +4638,7 @@ return (
                             : elNorm.includes('conhecimento')
                               ? {
                                   headerBg: 'bg-amber-400 text-zinc-950',
+                                  plate: 'bg-amber-400',
                                   slashPrimary: 'bg-amber-400',
                                   slashSecondary: 'bg-amber-400/45',
                                   border: 'rgba(245,158,11,0.58)',
@@ -4647,6 +4650,7 @@ return (
                               : elNorm.includes('energia')
                                 ? {
                                     headerBg: 'bg-purple-500 text-zinc-950',
+                                    plate: 'bg-purple-500',
                                     slashPrimary: 'bg-purple-500',
                                     slashSecondary: 'bg-purple-500/45',
                                     border: 'rgba(168,85,247,0.58)',
@@ -4658,6 +4662,7 @@ return (
                                 : elNorm.includes('medo')
                                   ? {
                                       headerBg: 'bg-white text-zinc-950',
+                                      plate: 'bg-zinc-300',
                                       slashPrimary: 'bg-white',
                                       slashSecondary: 'bg-white/45',
                                       border: 'rgba(255,255,255,0.58)',
@@ -4668,6 +4673,7 @@ return (
                                     }
                                   : {
                                       headerBg: 'bg-green-500 text-zinc-950',
+                                      plate: 'bg-green-600',
                                       slashPrimary: 'bg-green-500',
                                       slashSecondary: 'bg-green-500/45',
                                       border: 'rgba(17,212,88,0.48)',
@@ -4769,8 +4775,16 @@ return (
                                     </div>
 
                                     <div className="flex items-center gap-2 py-[3px] shrink-0">
-                                      <span className={`font-display text-[9.5px] font-bold uppercase tracking-[0.12em] translate-y-[1px] leading-none ${temaRitual.accentText}`}>
-                                        {elementoEscolhido} {ritual.Circulo_Ritual}º
+                                      <span className="relative inline-flex shrink-0">
+                                        <span
+                                          aria-hidden="true"
+                                          className={`status-tag-rough pointer-events-none absolute inset-0 translate-x-[2px] translate-y-[2px] ${temaRitual.plate}`}
+                                        />
+                                        <span className="status-tag-rough relative z-10 inline-flex items-center bg-white pl-2 pr-2.5 pt-[4px] pb-[1.5px] select-none">
+                                          <span className="block font-display text-[8.5px] font-bold uppercase tracking-wider text-zinc-950 leading-none">
+                                            {elementoEscolhido} {ritual.Circulo_Ritual}º
+                                          </span>
+                                        </span>
                                       </span>
                                       <span className={`text-[9px] transition-transform duration-200 ${expandido ? 'rotate-180 text-green-400' : 'text-zinc-500 group-hover/ritual:text-zinc-300'}`}>
                                         ▼

@@ -1986,6 +1986,7 @@ const AbasPanelInner: React.FC = () => {
                                     <button 
                                       onClick={(e) => { 
                                         e.stopPropagation(); 
+                                        setHabilidadesExpandidas(prev => prev.filter(id => id !== `dominar_card_${slotKey}` && id !== uniqueHabSubId && id !== hab.id));
                                         removerPoder(slotKey); 
                                       }}
                                       className="text-xs text-green-500 hover:text-green-400 bg-green-950/30 hover:bg-green-900/50 px-3 py-1.5 border border-green-900/50 transition-colors cursor-pointer"
@@ -3030,6 +3031,7 @@ return (
                                          }
                                          trilhasHook.setTrilhaSelecionada(null);
                                        }
+                                       setHabilidadesExpandidas(prev => prev.filter(id => id !== hab.id));
                                      }}
                                        className="text-xs text-green-500 hover:text-green-400 bg-green-950/30 hover:bg-green-900/50 px-3 py-1.5 border border-green-900/50 transition-colors cursor-pointer"
                                      >Remover</button>
@@ -3359,6 +3361,7 @@ return (
                                             }
                                           }
                                         }
+                                        setHabilidadesExpandidas(prev => prev.filter(id => id !== hab.id));
                                         removerPoder(nivel); 
                                       }
                                     }}
@@ -3375,17 +3378,29 @@ return (
                         const renderAnimatedHab = (hab: any) => (
                           <motion.div
                             key={`${hab.id}_${hab.isSlotVazio ? 'slot' : hab.nome}`}
-                            initial={{ opacity: 0, y: -6, scale: 0.985 }}
-                            animate={{ opacity: 1, y: 0, scale: 1 }}
-                            exit={{
-                              opacity: 0,
-                              x: -16,
-                              height: 0,
-                              marginTop: 0,
-                              marginBottom: 0,
-                              overflow: 'hidden',
-                            }}
-                            transition={{ duration: 0.2, ease: 'easeOut' }}
+                            initial={{ opacity: 0, y: -4 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={
+                              hab.isSlotVazio
+                                ? {
+                                    opacity: 0,
+                                    height: 0,
+                                    marginTop: 0,
+                                    marginBottom: 0,
+                                    overflow: 'hidden',
+                                    transition: { duration: 0.01 },
+                                  }
+                                : {
+                                    opacity: 0,
+                                    x: -16,
+                                    height: 0,
+                                    marginTop: 0,
+                                    marginBottom: 0,
+                                    overflow: 'hidden',
+                                    transition: { duration: 0.2, ease: 'easeOut' },
+                                  }
+                            }
+                            transition={{ duration: 0.18, ease: 'easeOut' }}
                           >
                             {renderHab(hab)}
                           </motion.div>

@@ -4747,8 +4747,8 @@ return (
                                       className="relative z-20 overflow-hidden shrink-0 flex items-center justify-center"
                                       style={{
                                         transition: 'all 0.35s cubic-bezier(0.4, 0, 0.2, 1)',
-                                        width: expandido ? '0px' : '68px',
-                                        paddingLeft: expandido ? '0px' : '6px',
+                                        width: expandido ? '0px' : '70px',
+                                        paddingLeft: expandido ? '0px' : '10px',
                                         paddingTop: '4px',
                                         paddingBottom: '4px',
                                         opacity: expandido ? 0 : 1,
@@ -4758,7 +4758,7 @@ return (
                                         src={simboloImg}
                                         loading="lazy"
                                         alt=""
-                                        className="h-[60px] w-[60px] object-contain max-w-none drop-shadow-[0_2px_6px_rgba(0,0,0,0.95)]"
+                                        className="h-[60px] w-[60px] object-contain max-w-none drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]"
                                       />
                                     </div>
                                   )}
@@ -4767,17 +4767,19 @@ return (
                                     className="flex flex-col justify-between min-w-0 flex-1"
                                     style={{
                                       transition: 'margin-left 0.35s cubic-bezier(0.4, 0, 0.2, 1)',
-                                      marginLeft: simboloImg && !expandido ? '-16px' : '0px',
+                                      marginLeft: simboloImg && !expandido ? '4px' : '0px',
                                     }}
                                   >
-                                    {/* HEADER DIAGONAL PERSONA COLADO NA BORDA SUPERIOR (SAINDO DE TRÁS DO OCTÓGONO) */}
+                                    {/* HEADER EM PARALELOGRAMO COLADO NO TOPO, CONDUZINDO O OLHAR PARA O SÍMBOLO */}
                                     <div className="flex items-stretch min-w-0 select-none">
                                       <div
                                         className={`inline-flex items-center gap-2 pr-5 py-1 min-w-0 max-w-full ${temaRitual.headerBg}`}
                                         style={{
                                           transition: 'padding-left 0.35s cubic-bezier(0.4, 0, 0.2, 1)',
-                                          paddingLeft: simboloImg && !expandido ? '24px' : '12px',
-                                          clipPath: 'polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%)',
+                                          paddingLeft: simboloImg && !expandido ? '18px' : '12px',
+                                          clipPath: simboloImg && !expandido
+                                            ? 'polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%)'
+                                            : 'polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%)',
                                         }}
                                       >
                                         <span className="text-[13px] font-black tracking-wide truncate leading-tight">
@@ -4804,7 +4806,7 @@ return (
                                       className="flex flex-1 flex-col justify-center gap-0.5 py-2 min-w-0"
                                       style={{
                                         transition: 'padding-left 0.35s cubic-bezier(0.4, 0, 0.2, 1)',
-                                        paddingLeft: simboloImg && !expandido ? '24px' : '12px',
+                                        paddingLeft: simboloImg && !expandido ? '12px' : '12px',
                                       }}
                                     >
                                       {ritual.Dados_Ritual ? (() => {

@@ -287,14 +287,6 @@ const AbasPanelInner: React.FC = () => {
   } = useRPG();
 
   const [escolhendoRitualPlaceholder, setEscolhendoRitualPlaceholder] = React.useState<{ origem: string, nex?: number, maxCirculo?: number, circuloFixo?: number, elementoFiltro?: string } | null>(null);
-  const [removendoHabId, setRemovendoHabId] = React.useState<string | null>(null);
-  const animarRemocaoHab = React.useCallback((habId: string, onDone: () => void) => {
-    setRemovendoHabId(habId);
-    window.setTimeout(() => {
-      onDone();
-      setRemovendoHabId(prev => (prev === habId ? null : prev));
-    }, 190);
-  }, []);
 
   const [layoutAbas, setLayoutAbas] = React.useState<{ topTabs: AbaId[]; bottomTabs: AbaId[]; bottomActiveTab: AbaId; splitRatio: number }>(() => {
     try {
@@ -1986,10 +1978,8 @@ const AbasPanelInner: React.FC = () => {
                                     <button 
                                       onClick={(e) => { 
                                         e.stopPropagation(); 
-                                        animarRemocaoHab(hab.id, () => {
-                                          setHabilidadesExpandidas(prev => prev.filter(id => id !== `dominar_card_${slotKey}` && id !== uniqueHabSubId && id !== hab.id));
-                                          removerPoder(slotKey);
-                                        });
+                                        setHabilidadesExpandidas(prev => prev.filter(id => id !== `dominar_card_${slotKey}` && id !== uniqueHabSubId && id !== hab.id));
+                                        removerPoder(slotKey);
                                       }}
                                       className="text-xs text-green-500 hover:text-green-400 bg-green-950/30 hover:bg-green-900/50 px-3 py-1.5 border border-green-900/50 transition-colors cursor-pointer"
                                     >
@@ -2878,7 +2868,6 @@ return (
                                     )}
                                     <button onClick={(e) => {
                                        e.stopPropagation();
-                                       animarRemocaoHab(hab.id, () => {
                                        if (isVersatilidade) {
                                          if (trilhasHook.versatilidadeSelecionada?.Codigo_Trilha === 17) {
                                            setPoderesExtras(prev => {
@@ -3035,7 +3024,6 @@ return (
                                          trilhasHook.setTrilhaSelecionada(null);
                                        }
                                        setHabilidadesExpandidas(prev => prev.filter(id => id !== hab.id));
-                                       });
                                      }}
                                        className="text-xs text-green-500 hover:text-green-400 bg-green-950/30 hover:bg-green-900/50 px-3 py-1.5 border border-green-900/50 transition-colors cursor-pointer"
                                      >Remover</button>
@@ -3339,36 +3327,34 @@ return (
                                       e.stopPropagation(); 
                                       const nivel = extrairKeyDoId(hab.id); 
                                       if (nivel !== null) {
-                                        animarRemocaoHab(hab.id, () => {
-                                          const escolhido = poderesEscolhidos[nivel as any];
-                                          if (escolhido) {
-                                            const nomePoder = escolhido.nome.toLowerCase();
-                                            const isResistir = nomePoder.startsWith('resistir a ');
-                                            const baseName = nomePoder.startsWith('aprender ritual (') ? 'aprender ritual' : (isResistir ? 'resistir a <elemento>' : nomePoder);
-                                            
-                                            if (baseName === 'aprender ritual') {
-                                              const ra = rituaisHook.rituaisAprendidos.find(r => r.origem === `poder_57_${nivel}` || r.origem === `poder_57_combate_${nivel}`);
-                                              if (ra) rituaisHook.esquecerRitual(ra.origem);
+                                        const escolhido = poderesEscolhidos[nivel as any];
+                                        if (escolhido) {
+                                          const nomePoder = escolhido.nome.toLowerCase();
+                                          const isResistir = nomePoder.startsWith('resistir a ');
+                                          const baseName = nomePoder.startsWith('aprender ritual (') ? 'aprender ritual' : (isResistir ? 'resistir a <elemento>' : nomePoder);
+                                          
+                                          if (baseName === 'aprender ritual') {
+                                            const ra = rituaisHook.rituaisAprendidos.find(r => r.origem === `poder_57_${nivel}` || r.origem === `poder_57_combate_${nivel}`);
+                                            if (ra) rituaisHook.esquecerRitual(ra.origem);
+                                          }
+                                          const isRemovingFlashback = escolhido.codigoRegra === 32 || nomePoder.trim() === 'flashback';
+                                          if (isRemovingFlashback || nivel === 'extra_regra32') {
+                                            if (isRemovingFlashback) {
+                                              removerPoder('extra_regra32');
                                             }
-                                            const isRemovingFlashback = escolhido.codigoRegra === 32 || nomePoder.trim() === 'flashback';
-                                            if (isRemovingFlashback || nivel === 'extra_regra32') {
-                                              if (isRemovingFlashback) {
-                                                removerPoder('extra_regra32');
-                                              }
-                                              if (origemSelecionada?.Codigo_Regra !== 1) {
-                                                removerPoder('extra_regra1');
-                                              }
-                                              if (origemSelecionada?.Codigo_Regra !== 16) {
-                                                rituaisHook.esquecerRitual('origem_16');
-                                              }
-                                              if (origemSelecionada?.Codigo_Regra !== 134) {
-                                                rituaisHook.esquecerRitual('origem_134');
-                                              }
+                                            if (origemSelecionada?.Codigo_Regra !== 1) {
+                                              removerPoder('extra_regra1');
+                                            }
+                                            if (origemSelecionada?.Codigo_Regra !== 16) {
+                                              rituaisHook.esquecerRitual('origem_16');
+                                            }
+                                            if (origemSelecionada?.Codigo_Regra !== 134) {
+                                              rituaisHook.esquecerRitual('origem_134');
                                             }
                                           }
-                                          setHabilidadesExpandidas(prev => prev.filter(id => id !== hab.id));
-                                          removerPoder(nivel);
-                                        });
+                                        }
+                                        setHabilidadesExpandidas(prev => prev.filter(id => id !== hab.id));
+                                        removerPoder(nivel);
                                       }
                                     }}
                                       className="text-xs text-green-500 hover:text-green-400 bg-green-950/30 hover:bg-green-900/50 px-3 py-1.5 border border-green-900/50 transition-colors cursor-pointer"
@@ -3380,24 +3366,6 @@ return (
                           </div>
                         );
                         }; // Fim renderHab
-
-                        const renderAnimatedHab = (hab: any) => {
-                          const estaRemovendo = removendoHabId === hab.id;
-                          return (
-                            <motion.div
-                              key={hab.id}
-                              initial={false}
-                              animate={
-                                estaRemovendo
-                                  ? { opacity: 0, x: -16, height: 0, overflow: 'hidden' }
-                                  : { opacity: 1, x: 0, height: 'auto' }
-                              }
-                              transition={{ duration: 0.18, ease: 'easeOut' }}
-                            >
-                              {renderHab(hab)}
-                            </motion.div>
-                          );
-                        };
 
                         if (categoria === 'paranormais') {
                           const grouped = itensDaCategoria.reduce((acc, hab) => {
@@ -3423,12 +3391,12 @@ return (
                                 <span className="text-[10px] font-bold uppercase tracking-[0.15em] text-zinc-400">{el}</span>
                                 <div className="flex-1 border-t border-zinc-800/70" />
                               </div>
-                              {grouped[el].map(renderAnimatedHab)}
+                              {grouped[el].map(hab => renderHab(hab))}
                             </div>
                           ));
                         }
 
-                        return itensDaCategoria.map(renderAnimatedHab);
+                        return itensDaCategoria.map(hab => renderHab(hab));
                       })()}
                     </div>
                   </div>

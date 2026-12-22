@@ -3049,13 +3049,13 @@ return (
                           const elStr = hab.elemento.toLowerCase();
                           corBordaLeft = elStr.includes('medo') ? 'border-l-zinc-200' :
                                          elStr.includes('sangue') ? 'border-l-red-600' :
-                                         elStr.includes('morte') ? 'border-l-zinc-500' :
+                                         elStr.includes('morte') ? 'border-l-black' :
                                          elStr.includes('conhecimento') ? 'border-l-yellow-500' :
                                          elStr.includes('energia') ? 'border-l-purple-500' : 
                                          (elStr.includes('varia') || elStr.includes('vária')) ? 'border-l-green-500' : 'border-l-zinc-600';
                           corPlacaTag = elStr.includes('medo') ? 'bg-zinc-200' :
                                         elStr.includes('sangue') ? 'bg-red-600' :
-                                        elStr.includes('morte') ? 'bg-zinc-500' :
+                                        elStr.includes('morte') ? 'bg-black ring-1 ring-zinc-600/75' :
                                         elStr.includes('conhecimento') ? 'bg-amber-400' :
                                         elStr.includes('energia') ? 'bg-purple-500' :
                                         (elStr.includes('varia') || elStr.includes('vária')) ? 'bg-green-600' : 'bg-zinc-600';
@@ -4623,10 +4623,10 @@ return (
                             }
                           : elNorm.includes('morte')
                             ? {
-                                plate: 'bg-zinc-500',
-                                borderLeft: 'border-l-zinc-500',
-                                glowBg: 'linear-gradient(105deg, rgba(161,161,170,0.14) 0%, rgba(161,161,170,0.04) 48%, transparent 80%)',
-                                symbolGlow: 'drop-shadow(0 0 8px rgba(161,161,170,0.35)) drop-shadow(0 2px 6px rgba(0,0,0,0.95))',
+                                plate: 'bg-black ring-1 ring-zinc-600/75',
+                                borderLeft: 'border-l-black',
+                                glowBg: 'linear-gradient(105deg, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.52) 52%, transparent 84%)',
+                                symbolGlow: 'drop-shadow(0 0 10px rgba(0,0,0,1)) drop-shadow(0 2px 6px rgba(0,0,0,0.95))',
                               }
                             : elNorm.includes('conhecimento')
                               ? {

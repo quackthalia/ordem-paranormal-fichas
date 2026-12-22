@@ -649,7 +649,7 @@ export function ModalTrilhas({
                                   className="flex cursor-pointer justify-between items-center p-2 hover:bg-green-950/25 transition"
                                 >
                                   <div className="flex items-center gap-2 min-w-0">
-                                    <span className="inline-block shrink-0 bg-green-500 px-1.5 py-px font-mono text-[9px] font-black uppercase tracking-wider leading-tight text-zinc-950">
+                                    <span className="inline-block shrink-0 bg-green-500 px-1.5 py-px text-[10px] font-black uppercase tracking-wide leading-tight text-zinc-950">
                                       {regras['nex_experiencia'] ? `NV ${calcularNivel(nexLvl)}` : `${nexLvl}%`}
                                     </span>
                                     <span className="font-bold text-zinc-100 text-xs truncate">{nomeHab}</span>

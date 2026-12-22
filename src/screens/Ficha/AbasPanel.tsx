@@ -3848,17 +3848,13 @@ return (
 
           return (
             <div className="flex flex-1 min-h-0 flex-col">
-              <div className="mb-4 flex items-center justify-between gap-4">
-                <span className="text-sm font-bold text-zinc-400">Rituais Aprendidos ({rituaisHook.rituaisAprendidos?.length || 0})</span>
-              </div>
-
               {(isGraduado40 || (rituaisHook.rituaisAprendidos || []).some(r => r.origem?.startsWith('graduado_40'))) && (
-                <div className="mb-4 flex flex-nowrap overflow-x-auto gap-x-1 border-b border-zinc-800 custom-scrollbar pb-1">
+                <div className="mb-3 flex flex-nowrap overflow-x-auto gap-x-1 border-b border-green-900/60 custom-scrollbar">
                   <button
                     onClick={() => setSubAbaRituais('rituais')}
-                    className={`shrink-0 px-3 py-2 text-[10px] md:text-[11px] 2xl:text-xs font-bold uppercase tracking-wide transition whitespace-nowrap text-center ${
+                    className={`shrink-0 px-3 py-2 text-[10px] md:text-[11px] 2xl:text-xs font-bold uppercase tracking-wider transition whitespace-nowrap text-center cursor-pointer ${
                       subAbaRituais === 'rituais'
-                        ? 'border-b-2 border-green-800 text-zinc-100'
+                        ? 'border-b-2 border-green-500 text-zinc-100 bg-green-950/20'
                         : 'border-b-2 border-transparent text-zinc-500 hover:text-zinc-300'
                     }`}
                   >
@@ -3866,9 +3862,9 @@ return (
                   </button>
                   <button
                     onClick={() => setSubAbaRituais('grimorio')}
-                    className={`shrink-0 px-3 py-2 text-[10px] md:text-[11px] 2xl:text-xs font-bold uppercase tracking-wide transition whitespace-nowrap text-center ${
+                    className={`shrink-0 px-3 py-2 text-[10px] md:text-[11px] 2xl:text-xs font-bold uppercase tracking-wider transition whitespace-nowrap text-center cursor-pointer ${
                       subAbaRituais === 'grimorio'
-                        ? 'border-b-2 border-green-800 text-zinc-100'
+                        ? 'border-b-2 border-green-500 text-zinc-100 bg-green-950/20'
                         : 'border-b-2 border-transparent text-zinc-500 hover:text-zinc-300'
                     }`}
                   >
@@ -3877,12 +3873,66 @@ return (
                 </div>
               )}
 
-              <div className="mb-3.5 flex items-center gap-4">
+              <div className="mb-3 flex flex-wrap items-center gap-3">
                 <InputOtimizado value={filtroRituais} onChange={setFiltroRituais}
                   placeholder="Filtrar rituais..."
-                  className="flex-1 border-b border-zinc-700 bg-transparent py-2 text-zinc-100 outline-none placeholder:text-zinc-600 focus:border-green-700"
+                  className="flex-1 min-w-[140px] border-b border-zinc-700 bg-transparent py-1.5 text-sm text-zinc-100 outline-none placeholder:text-zinc-600 focus:border-green-500 transition-colors"
                 />
-                <button onClick={() => setModalRituaisExtraAberto(true)} className="whitespace-nowrap rounded border border-zinc-700 bg-zinc-800 px-3 py-2 text-xs font-bold text-zinc-200 transition hover:border-green-800 hover:bg-green-950/40">+ Adicionar</button>
+                <button
+                  onClick={() => setModalRituaisExtraAberto(true)}
+                  className="h-7 inline-flex items-center whitespace-nowrap border border-green-500 bg-green-500 px-2.5 text-[11px] font-extrabold uppercase tracking-wider leading-none text-zinc-950 transition hover:border-green-400 hover:bg-green-400 cursor-pointer"
+                >
+                  + Adicionar
+                </button>
+              </div>
+
+              {/* Filtro de Elementos — estilo Persona × CRT */}
+              <div className="mb-4 flex flex-wrap items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => setFiltrosElementosRituais([])}
+                  className={`rounded-none px-2.5 py-1 text-[10px] uppercase tracking-wider transition border cursor-pointer ${
+                    filtrosElementosRituais.length === 0
+                      ? 'border-green-400 bg-green-500 text-zinc-950 font-black'
+                      : 'border-green-900/60 bg-[#090a0b] text-zinc-400 font-bold hover:border-green-700 hover:text-zinc-200'
+                  }`}
+                >
+                  Todos
+                </button>
+                {(['sangue', 'morte', 'conhecimento', 'energia', 'medo'] as const).map(elKey => {
+                  const ativo = filtrosElementosRituais.includes(elKey);
+                  const label = elKey.charAt(0).toUpperCase() + elKey.slice(1);
+                  const activeCls =
+                    elKey === 'sangue' ? 'border-red-500 bg-red-600 text-zinc-950 font-black' :
+                    elKey === 'morte' ? 'border-zinc-400 bg-black text-white font-black' :
+                    elKey === 'conhecimento' ? 'border-amber-300 bg-amber-400 text-zinc-950 font-black' :
+                    elKey === 'energia' ? 'border-purple-400 bg-purple-500 text-zinc-950 font-black' :
+                    'border-white bg-zinc-100 text-zinc-950 font-black';
+                  const idleHoverCls =
+                    elKey === 'sangue' ? 'hover:border-red-600/80 hover:text-red-500' :
+                    elKey === 'morte' ? 'hover:border-zinc-400 hover:text-white' :
+                    elKey === 'conhecimento' ? 'hover:border-amber-400/80 hover:text-amber-400' :
+                    elKey === 'energia' ? 'hover:border-purple-400/80 hover:text-purple-400' :
+                    'hover:border-white/80 hover:text-white';
+                  return (
+                    <button
+                      key={elKey}
+                      type="button"
+                      onClick={() =>
+                        setFiltrosElementosRituais(prev =>
+                          prev.includes(elKey) ? prev.filter(x => x !== elKey) : [...prev, elKey]
+                        )
+                      }
+                      className={`rounded-none px-2.5 py-1 text-[10px] uppercase tracking-wider transition border cursor-pointer ${
+                        ativo
+                          ? activeCls
+                          : `border-green-900/60 bg-[#090a0b] text-zinc-400 font-bold ${idleHoverCls}`
+                      }`}
+                    >
+                      {label}
+                    </button>
+                  );
+                })}
               </div>
 
               <div className="flex flex-1 flex-col gap-1 overflow-y-auto pr-1 min-h-0 custom-scrollbar">
@@ -3968,11 +4018,26 @@ return (
                 }
 
                 return gruposPorCirculo.map(({ circulo, rituaisAprendidosNesteCirculoFiltrados, slotsVaziosNesteCirculo }) => (
-                  <div key={circulo} className="mb-4">
-                    {/* Header do grupo — mesma estética dos poderes */}
-                    <div className="mb-2 flex items-center gap-3">
-                      <span className="text-[0.65rem] font-bold uppercase tracking-[0.15em] text-zinc-400">{circulo}° Círculo</span>
-                      <div className="flex-1 border-t border-zinc-800" />
+                  <div key={circulo} className="mb-5">
+                    {/* Header do círculo — mesma assinatura Persona × Fósforo Verde da aba Habilidades */}
+                    <div className="mb-2.5 flex items-center gap-2">
+                      <div className="flex items-end gap-[3px] shrink-0 select-none pointer-events-none" aria-hidden="true">
+                        <span
+                          className="block h-[14px] w-[8px] iris-retro-plate"
+                          style={{ clipPath: 'polygon(30% 0, 100% 0, 70% 100%, 0 100%)' }}
+                        />
+                        <span
+                          className="block h-[10px] w-[5px] iris-retro-plate-soft"
+                          style={{ clipPath: 'polygon(30% 0, 100% 0, 70% 100%, 0 100%)' }}
+                        />
+                      </div>
+                      <span className="font-display text-[12px] uppercase tracking-[0.18em] text-white translate-y-[1px] shrink-0">
+                        {circulo}º Círculo
+                      </span>
+                      <span className="font-mono text-[10px] font-bold text-green-400/80 tabular-nums shrink-0">
+                        [{rituaisAprendidosNesteCirculoFiltrados.length + slotsVaziosNesteCirculo.length}]
+                      </span>
+                      <div className="h-[2px] flex-1 bg-gradient-to-r from-green-500/75 via-green-800/35 to-transparent" />
                     </div>
 
                     <div className="flex flex-col gap-2.5">
@@ -4373,11 +4438,11 @@ return (
                             
                             return (
                               <div key={elemento} className="mt-2 mb-2 flex flex-col gap-2.5">
-                                <div className="flex items-center gap-3 mb-1 mt-1">
-                                  <span className="h-2 w-2 rounded-full shrink-0" style={{ background: obterCorBadge(elemento) || '#52525b' }}></span>
-                                  <span className="text-[0.6rem] font-bold uppercase tracking-[0.15em] text-zinc-500">{elemento}</span>
-                                  <div className="flex-1 border-t border-zinc-800/50"></div>
-                                  <span className="text-[10px] font-bold uppercase tracking-widest text-zinc-500" title={`10 + ${atrParaDT} + Nível${bonusDtGraduado65 ? ' + 5 (Rituais Eficientes)' : ''}${bonusDtMonstruoso ? ' + 2 (Tatuagem Ritualística)' : ''}${bonusDtEspecialista ? ' + 2 (Especialista em Elemento)' : ''}`}>DT {baseDT}</span>
+                                <div className="flex items-center gap-2 mb-0.5 mt-1">
+                                  <span className="font-mono text-[11px] font-bold leading-none select-none shrink-0" style={{ color: obterCorElementoPrimario(elemento) === '#000000' ? '#e4e4e7' : (obterCorElementoPrimario(elemento) || '#71717a') }}>&gt;</span>
+                                  <span className="text-[10px] font-bold uppercase tracking-[0.15em] text-zinc-400">{elemento}</span>
+                                  <div className="flex-1 border-t border-zinc-800/70"></div>
+                                  <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-green-400/90 tabular-nums" title={`10 + ${atrParaDT} + Nível${bonusDtGraduado65 ? ' + 5 (Rituais Eficientes)' : ''}${bonusDtMonstruoso ? ' + 2 (Tatuagem Ritualística)' : ''}${bonusDtEspecialista ? ' + 2 (Especialista em Elemento)' : ''}`}>DT {baseDT}</span>
                                 </div>
                                 <div className="flex flex-col gap-2.5">
                                 {ritualsOfElement.map(ritual => {
@@ -4507,7 +4572,7 @@ return (
                         }
 
                         return (
-                          <div key={chaveUnica} className="overflow-hidden rounded-r border-l-4 bg-zinc-900/70" style={{ borderLeftColor: corPrimaria }}>
+                          <div key={chaveUnica} className={`overflow-hidden border border-l-[3px] bg-[#090a0b]/90 transition-colors ${expandido ? 'border-green-600/75' : 'border-green-900/60 hover:border-green-700/70'}`} style={{ borderLeftColor: corPrimaria }}>
 
                             {/* ══════ CABEÇALHO (sempre visível) ══════ */}
                             <div
@@ -4518,7 +4583,7 @@ return (
                                     : [...prev, chaveUnica as any]
                                 )
                               }
-                              className="flex cursor-pointer items-center justify-between gap-2 bg-zinc-800/60 px-4 py-3 transition hover:bg-zinc-700/50"
+                              className="flex cursor-pointer items-center justify-between gap-2 bg-zinc-900/65 px-4 py-3 transition hover:bg-zinc-800/65"
                             >
                               <div className="flex items-center">
                                 {simboloImg && (
@@ -4631,14 +4696,14 @@ return (
                                     </span>
                                   )}
                                   {/* Seta */}
-                                  <span className="text-xs text-zinc-600 ml-1">{expandido ? '▲' : '▼'}</span>
+                                  <span className={`text-[10px] ml-1 transition-transform ${expandido ? 'rotate-180 text-green-400' : 'text-zinc-500'}`}>▼</span>
                                 </div>
                               </div>
                             </div>
                             
                             {/* ══════ CONTEÚDO EXPANDIDO ══════ */}
                             <Collapse isOpen={expandido}>
-                              <div className="border-t border-zinc-800 px-4 py-4 text-left text-sm leading-relaxed text-zinc-400">
+                              <div className="border-t border-green-900/50 px-4 py-4 text-left text-sm leading-relaxed text-zinc-400">
                                 
                                 <div className="flex flex-row items-center justify-between gap-4">
                                   <div className="flex flex-col flex-1 min-w-0">

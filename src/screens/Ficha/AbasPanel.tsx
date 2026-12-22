@@ -3422,7 +3422,7 @@ return (
               {habilidadesFiltradas.length === 0 && (
                 <div className="mt-5 text-center italic text-zinc-600">Nenhuma habilidade encontrada.</div>
               )}
-              {regras['nex_experiencia'] && <ProgressaoNEXPanel />}
+              {regras['nex_experiencia'] && (filtroTipoHabilidade === 'todas' || filtroTipoHabilidade === 'paranormais') && <ProgressaoNEXPanel />}
             </div>
           </div>
         )}

@@ -4736,7 +4736,14 @@ return (
                             </div>
 
                             <div className="relative z-10 overflow-hidden combat-card-inner m-[1px]">
-                              {/* ══════ TOPO DO CARD: OCTÓGONO DO SÍMBOLO ANCORANDO O HEADER NA BORDA SUPERIOR ══════ */}
+                              {/* Faixa fina superior conectando o canto esquerdo do bloco ao header */}
+                              {simboloImg && !expandido && (
+                                <span
+                                  aria-hidden="true"
+                                  className={`pointer-events-none absolute top-0 left-0 h-[5px] w-[86px] ${temaRitual.headerBg}`}
+                                />
+                              )}
+                              {/* ══════ TOPO DO CARD: SÍMBOLO LIVRE + HEADER CONECTADO À BORDA ESQUERDA ══════ */}
                               <div
                                 onClick={toggleExpandirRitual}
                                 className="flex cursor-pointer items-stretch justify-between gap-2"
@@ -4749,7 +4756,7 @@ return (
                                         transition: 'all 0.35s cubic-bezier(0.4, 0, 0.2, 1)',
                                         width: expandido ? '0px' : '70px',
                                         paddingLeft: expandido ? '0px' : '10px',
-                                        paddingTop: '4px',
+                                        paddingTop: '8px',
                                         paddingBottom: '4px',
                                         opacity: expandido ? 0 : 1,
                                       }}
@@ -4758,7 +4765,7 @@ return (
                                         src={simboloImg}
                                         loading="lazy"
                                         alt=""
-                                        className="h-[60px] w-[60px] object-contain max-w-none drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]"
+                                        className="h-[58px] w-[58px] object-contain max-w-none drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]"
                                       />
                                     </div>
                                   )}
@@ -4767,10 +4774,10 @@ return (
                                     className="flex flex-col justify-between min-w-0 flex-1"
                                     style={{
                                       transition: 'margin-left 0.35s cubic-bezier(0.4, 0, 0.2, 1)',
-                                      marginLeft: simboloImg && !expandido ? '4px' : '0px',
+                                      marginLeft: simboloImg && !expandido ? '2px' : '0px',
                                     }}
                                   >
-                                    {/* HEADER EM PARALELOGRAMO COLADO NO TOPO, CONDUZINDO O OLHAR PARA O SÍMBOLO */}
+                                    {/* HEADER COLADO NO TOPO, CONECTADO À FAIXA FINA DA ESQUERDA COM CORTE DIAGONAL ABRAÇANDO O SÍMBOLO */}
                                     <div className="flex items-stretch min-w-0 select-none">
                                       <div
                                         className={`inline-flex items-center gap-2 pr-5 py-1 min-w-0 max-w-full ${temaRitual.headerBg}`}
@@ -4778,7 +4785,7 @@ return (
                                           transition: 'padding-left 0.35s cubic-bezier(0.4, 0, 0.2, 1)',
                                           paddingLeft: simboloImg && !expandido ? '18px' : '12px',
                                           clipPath: simboloImg && !expandido
-                                            ? 'polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%)'
+                                            ? 'polygon(0 0, 100% 0, calc(100% - 10px) 100%, 10px 100%)'
                                             : 'polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%)',
                                         }}
                                       >
@@ -4806,7 +4813,7 @@ return (
                                       className="flex flex-1 flex-col justify-center gap-0.5 py-2 min-w-0"
                                       style={{
                                         transition: 'padding-left 0.35s cubic-bezier(0.4, 0, 0.2, 1)',
-                                        paddingLeft: simboloImg && !expandido ? '12px' : '12px',
+                                        paddingLeft: simboloImg && !expandido ? '16px' : '12px',
                                       }}
                                     >
                                       {ritual.Dados_Ritual ? (() => {

@@ -126,14 +126,38 @@ export const ModalEscolherRitualAprendido: React.FC<Props> = ({
         <div className="flex flex-col border-b border-green-900/70 p-5 pb-4 bg-[#0a0f0c]">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <div className="status-tab-rough-1 relative z-10 bg-white pl-3 pr-6 pt-1 pb-[3px] select-none inline-flex items-center shrink-0">
-                <h2 className="block translate-y-[1.5px] font-display text-sm font-bold uppercase tracking-[0.14em] text-zinc-950 leading-tight m-0">
-                  Escolher Ritual
-                </h2>
+              <div className="flex items-end min-w-0">
+                <div className="relative shrink-0 max-w-full">
+                  <div
+                    aria-hidden="true"
+                    className="status-tab-rough-1 iris-retro-plate pointer-events-none absolute inset-0 translate-x-[3px] translate-y-[3px]"
+                  />
+                  <div className="status-tab-rough-1 relative z-10 bg-white pl-3.5 pr-6 py-1.5 select-none inline-flex items-center">
+                    <h2 className="block translate-y-[2px] font-display text-sm font-bold uppercase tracking-[0.14em] text-zinc-950 leading-none m-0">
+                      Escolher Ritual
+                    </h2>
+                  </div>
+                </div>
+                <div className="ml-1 flex items-end gap-1 pb-[1px] select-none pointer-events-none shrink-0" aria-hidden="true">
+                  <span
+                    className="block h-[18px] w-[13px] iris-retro-plate"
+                    style={{ clipPath: 'polygon(0 0, 58% 0, 100% 100%, 42% 100%)' }}
+                  />
+                  <span
+                    className="block h-[13px] w-[9px] iris-retro-plate-soft"
+                    style={{ clipPath: 'polygon(0 0, 58% 0, 100% 100%, 42% 100%)' }}
+                  />
+                </div>
               </div>
-              <p className="mt-1 text-xs text-zinc-400">Selecione um ritual para este poder.</p>
+              <p className="mt-2 text-xs text-zinc-400">Selecione um ritual para este poder.</p>
             </div>
-            <button onClick={onClose} className="border-none bg-transparent text-2xl text-zinc-500 transition hover:text-green-400">&times;</button>
+            <button
+              onClick={onClose}
+              className="flex h-7 w-7 shrink-0 items-center justify-center border border-white/60 bg-[#060b07] text-zinc-200 hover:border-green-400 hover:bg-green-500 hover:text-zinc-950 transition-colors cursor-pointer"
+              title="Fechar"
+            >
+              ✕
+            </button>
           </div>
 
           <InputOtimizado
@@ -172,9 +196,23 @@ export const ModalEscolherRitualAprendido: React.FC<Props> = ({
       <div 
         key={ritual.idAprendido} 
         onClick={() => setExpandidos(prev => prev.includes(ritual.idAprendido) ? prev.filter(id => id !== ritual.idAprendido) : [...prev, ritual.idAprendido])} 
-        className={`iris-hud-card group flex flex-col overflow-hidden cursor-pointer ${expandido ? 'is-expanded' : ''}`} 
-        style={{ '--hud-corner': corElemento, '--hud-corner-active': corElemento } as React.CSSProperties}
+        className="group relative flex flex-col cursor-pointer"
       >
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none absolute inset-0 combat-card-outer p-[1px] transition-colors duration-200 ${
+            expandido
+              ? 'bg-green-500/90'
+              : 'bg-green-900/75 group-hover:bg-green-500/75'
+          }`}
+        >
+          <div
+            className={`h-full w-full combat-card-inner transition-colors duration-200 ${
+              expandido ? 'bg-[#0c120e]' : 'bg-[#090c0a] group-hover:bg-[#0c120e]'
+            }`}
+          />
+        </div>
+        <div className="relative z-10 flex flex-1 flex-col overflow-hidden">
         <div className="flex items-start justify-between gap-3 p-3">
           <div className="flex flex-col gap-1">
             <div className="flex items-center gap-2.5">
@@ -269,10 +307,11 @@ export const ModalEscolherRitualAprendido: React.FC<Props> = ({
               e.stopPropagation();
               onSelect(ritual.Nome_Ritual);
             }}
-            className="px-3 py-1 border border-green-500 bg-green-950/60 text-green-300 hover:bg-green-500 hover:text-zinc-950 font-bold text-[10px] uppercase tracking-wider ml-auto transition-colors"
+            className="px-3 py-1 border border-green-500 bg-green-950/60 text-green-300 hover:bg-green-500 hover:text-zinc-950 font-bold text-[10px] uppercase tracking-wider ml-auto transition-colors cursor-pointer"
           >
             Selecionar
           </button>
+        </div>
         </div>
       </div>
     );

@@ -857,7 +857,7 @@ export const ModalPoderes: React.FC = () => {
                 onClick={() => setSubAbaElemento(null)}
                 className={`rounded-none px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider transition cursor-pointer border ${
                   subAbaElemento === null
-                    ? 'bg-green-950/60 text-green-300 border-green-500'
+                    ? 'border-green-400 bg-green-500 text-zinc-950 font-black'
                     : 'bg-[#090a0b] text-zinc-500 border-green-900/60 hover:border-green-700 hover:text-zinc-300'
                 }`}
               >
@@ -873,12 +873,12 @@ export const ModalPoderes: React.FC = () => {
                       ativo
                         ? (() => {
                             const elStr = elem.toLowerCase();
-                            if (elStr.includes('medo')) return 'border-zinc-500 bg-zinc-200/80 text-zinc-950';
-                            if (elStr.includes('sangue')) return 'border-red-900 bg-red-950/20 text-red-500';
-                            if (elStr.includes('morte')) return 'border-zinc-700 bg-black/50 text-white';
-                            if (elStr.includes('conhecimento')) return 'border-yellow-900 bg-yellow-950/20 text-yellow-500';
-                            if (elStr.includes('energia')) return 'border-purple-900 bg-purple-950/20 text-purple-500';
-                            return 'border-zinc-600 text-zinc-100';
+                            if (elStr.includes('medo')) return 'border-white bg-zinc-100 text-zinc-950 font-black';
+                            if (elStr.includes('sangue')) return 'border-red-500 bg-red-600 text-zinc-950 font-black';
+                            if (elStr.includes('morte')) return 'border-zinc-400 bg-black text-white font-black';
+                            if (elStr.includes('conhecimento')) return 'border-amber-300 bg-amber-400 text-zinc-950 font-black';
+                            if (elStr.includes('energia')) return 'border-purple-400 bg-purple-500 text-zinc-950 font-black';
+                            return 'border-zinc-300 bg-zinc-300 text-zinc-950 font-black';
                           })()
                         : 'border-green-900/60 bg-[#090a0b] text-zinc-500 hover:border-green-700 hover:text-zinc-300'
                     }`}

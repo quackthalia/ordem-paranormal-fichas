@@ -1514,6 +1514,7 @@ const AbasPanelInner: React.FC = () => {
             </div>
 
             <div className="flex flex-1 flex-col gap-0 overflow-y-auto pr-1 min-h-0 custom-scrollbar">
+              <AnimatePresence initial={false}>
               {ordemCategorias
                 .filter(cat => filtroTipoHabilidade === 'todas' || cat === filtroTipoHabilidade)
                 .map(categoria => {
@@ -1542,7 +1543,14 @@ const AbasPanelInner: React.FC = () => {
                 }
 
                 return (
-                  <div key={categoria} className="mb-5">
+                  <motion.div
+                    key={categoria}
+                    initial={{ opacity: 0, y: -4 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, height: 0, marginBottom: 0, overflow: 'hidden' }}
+                    transition={{ duration: 0.2, ease: 'easeOut' }}
+                    className="mb-5"
+                  >
                     <div className="mb-2.5 flex items-center gap-2">
                       {/* Barra dupla diagonal verde CRT (assinatura visual Persona × Fósforo Verde sem poluir com tag branca) */}
                       <div className="flex items-end gap-[3px] shrink-0 select-none pointer-events-none" aria-hidden="true">
@@ -3364,6 +3372,25 @@ return (
                         );
                         }; // Fim renderHab
 
+                        const renderAnimatedHab = (hab: any) => (
+                          <motion.div
+                            key={`${hab.id}_${hab.isSlotVazio ? 'slot' : hab.nome}`}
+                            initial={{ opacity: 0, y: -6, scale: 0.985 }}
+                            animate={{ opacity: 1, y: 0, scale: 1 }}
+                            exit={{
+                              opacity: 0,
+                              x: -16,
+                              height: 0,
+                              marginTop: 0,
+                              marginBottom: 0,
+                              overflow: 'hidden',
+                            }}
+                            transition={{ duration: 0.2, ease: 'easeOut' }}
+                          >
+                            {renderHab(hab)}
+                          </motion.div>
+                        );
+
                         if (categoria === 'paranormais') {
                           const grouped = itensDaCategoria.reduce((acc, hab) => {
                              const el = hab.isSlotVazio ? 'Disponível' : (hab.elemento || 'Sem Elemento');
@@ -3381,24 +3408,42 @@ return (
                           };
                           const sortedKeys = Object.keys(grouped).sort((a,b) => getOrder(a) - getOrder(b));
 
-                          return sortedKeys.map(el => (
-                            <div key={el} className="flex flex-col gap-2.5">
-                              <div className={`flex items-center gap-2 ${el !== sortedKeys[0] ? 'mt-3 mb-1' : 'mb-1'}`}>
-                                <span className="font-mono text-[11px] font-bold leading-none select-none shrink-0" style={{ color: el === 'Sem Elemento' || el === 'Disponível' ? '#71717a' : obterCorBadge(el) }}>&gt;</span>
-                                <span className="text-[10px] font-bold uppercase tracking-[0.15em] text-zinc-400">{el}</span>
-                                <div className="flex-1 border-t border-zinc-800/70" />
-                              </div>
-                              {grouped[el].map(hab => renderHab(hab))}
-                            </div>
-                          ));
+                          return (
+                            <AnimatePresence initial={false}>
+                              {sortedKeys.map(el => (
+                                <motion.div
+                                  key={el}
+                                  initial={{ opacity: 0, y: -4 }}
+                                  animate={{ opacity: 1, y: 0 }}
+                                  exit={{ opacity: 0, height: 0, overflow: 'hidden' }}
+                                  transition={{ duration: 0.2, ease: 'easeOut' }}
+                                  className="flex flex-col gap-2.5"
+                                >
+                                  <div className={`flex items-center gap-2 ${el !== sortedKeys[0] ? 'mt-3 mb-1' : 'mb-1'}`}>
+                                    <span className="font-mono text-[11px] font-bold leading-none select-none shrink-0" style={{ color: el === 'Sem Elemento' || el === 'Disponível' ? '#71717a' : obterCorBadge(el) }}>&gt;</span>
+                                    <span className="text-[10px] font-bold uppercase tracking-[0.15em] text-zinc-400">{el}</span>
+                                    <div className="flex-1 border-t border-zinc-800/70" />
+                                  </div>
+                                  <AnimatePresence initial={false}>
+                                    {grouped[el].map(renderAnimatedHab)}
+                                  </AnimatePresence>
+                                </motion.div>
+                              ))}
+                            </AnimatePresence>
+                          );
                         }
 
-                        return itensDaCategoria.map(hab => renderHab(hab));
+                        return (
+                          <AnimatePresence initial={false}>
+                            {itensDaCategoria.map(renderAnimatedHab)}
+                          </AnimatePresence>
+                        );
                       })()}
                     </div>
-                  </div>
+                  </motion.div>
                 );
               })}
+              </AnimatePresence>
 
               {habilidadesFiltradas.length === 0 && (
                 <div className="mt-5 text-center italic text-zinc-600">Nenhuma habilidade encontrada.</div>

@@ -1,10 +1,26 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 
 interface ToolbarFormatoProps {
   editorRef: React.RefObject<HTMLElement | null>;
 }
 
 export const ToolbarFormato: React.FC<ToolbarFormatoProps> = ({ editorRef }) => {
+  useEffect(() => {
+    const el = editorRef.current;
+    if (!el) return;
+
+    const handlePaste = (e: ClipboardEvent) => {
+      e.preventDefault();
+      const plainText = e.clipboardData?.getData('text/plain') || '';
+      document.execCommand('insertText', false, plainText);
+    };
+
+    el.addEventListener('paste', handlePaste);
+    return () => {
+      el.removeEventListener('paste', handlePaste);
+    };
+  }, [editorRef]);
+
   const format = (cmd: string) => {
     document.execCommand(cmd, false);
     editorRef.current?.focus();

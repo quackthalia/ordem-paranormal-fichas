@@ -4617,7 +4617,8 @@ return (
                               plate: 'bg-red-600',
                               slashPrimary: 'bg-red-600',
                               slashSecondary: 'bg-red-600/45',
-                              symbolRing: 'border-red-500/80 bg-[#120607]',
+                              symbolBorder: 'bg-red-500/85',
+                              symbolFill: 'bg-[#120607]',
                               border: 'rgba(220,38,38,0.6)',
                               borderActive: 'rgba(239,68,68,0.95)',
                               glowBg: 'linear-gradient(105deg, rgba(185,28,28,0.18) 0%, rgba(185,28,28,0.04) 44%, transparent 74%)',
@@ -4630,7 +4631,8 @@ return (
                                 plate: 'bg-zinc-500',
                                 slashPrimary: 'bg-zinc-400',
                                 slashSecondary: 'bg-zinc-600/60',
-                                symbolRing: 'border-zinc-400/70 bg-[#050506]',
+                                symbolBorder: 'bg-zinc-400/75',
+                                symbolFill: 'bg-[#050506]',
                                 border: 'rgba(161,161,170,0.48)',
                                 borderActive: 'rgba(228,228,231,0.92)',
                                 glowBg: 'linear-gradient(105deg, rgba(161,161,170,0.12) 0%, rgba(161,161,170,0.03) 44%, transparent 74%)',
@@ -4643,7 +4645,8 @@ return (
                                   plate: 'bg-amber-400',
                                   slashPrimary: 'bg-amber-400',
                                   slashSecondary: 'bg-amber-400/45',
-                                  symbolRing: 'border-amber-400/80 bg-[#120d04]',
+                                  symbolBorder: 'bg-amber-400/85',
+                                  symbolFill: 'bg-[#120d04]',
                                   border: 'rgba(245,158,11,0.58)',
                                   borderActive: 'rgba(251,191,36,0.95)',
                                   glowBg: 'linear-gradient(105deg, rgba(217,119,6,0.17) 0%, rgba(217,119,6,0.04) 44%, transparent 74%)',
@@ -4656,7 +4659,8 @@ return (
                                     plate: 'bg-purple-500',
                                     slashPrimary: 'bg-purple-500',
                                     slashSecondary: 'bg-purple-500/45',
-                                    symbolRing: 'border-purple-400/80 bg-[#0e0716]',
+                                    symbolBorder: 'bg-purple-400/85',
+                                    symbolFill: 'bg-[#0e0716]',
                                     border: 'rgba(168,85,247,0.58)',
                                     borderActive: 'rgba(192,132,252,0.95)',
                                     glowBg: 'linear-gradient(105deg, rgba(147,51,234,0.18) 0%, rgba(147,51,234,0.04) 44%, transparent 74%)',
@@ -4669,7 +4673,8 @@ return (
                                       plate: 'bg-zinc-300',
                                       slashPrimary: 'bg-white',
                                       slashSecondary: 'bg-white/45',
-                                      symbolRing: 'border-white/80 bg-[#0b0b0d]',
+                                      symbolBorder: 'bg-white/85',
+                                      symbolFill: 'bg-[#0b0b0d]',
                                       border: 'rgba(255,255,255,0.58)',
                                       borderActive: 'rgba(255,255,255,0.95)',
                                       glowBg: 'linear-gradient(105deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0.03) 44%, transparent 74%)',
@@ -4681,7 +4686,8 @@ return (
                                       plate: 'bg-green-600',
                                       slashPrimary: 'bg-green-500',
                                       slashSecondary: 'bg-green-500/45',
-                                      symbolRing: 'border-green-500/80 bg-[#06100a]',
+                                      symbolBorder: 'bg-green-500/85',
+                                      symbolFill: 'bg-[#06100a]',
                                       border: 'rgba(17,212,88,0.48)',
                                       borderActive: 'rgba(50,235,116,0.92)',
                                       glowBg: 'linear-gradient(105deg, rgba(17,212,88,0.14) 0%, rgba(17,212,88,0.03) 44%, transparent 74%)',
@@ -4748,13 +4754,21 @@ return (
                                         opacity: expandido ? 0 : 1,
                                       }}
                                     >
-                                      <div className={`flex h-[58px] w-[58px] items-center justify-center rounded-full border-[1.5px] shadow-[0_3px_12px_rgba(0,0,0,0.85)] ${temaRitual.symbolRing}`}>
-                                        <img
-                                          src={simboloImg}
-                                          loading="lazy"
-                                          alt=""
-                                          className="h-12 w-12 object-contain max-w-none drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)]"
-                                        />
+                                      <div
+                                        className={`h-[58px] w-[58px] p-[1.5px] drop-shadow-[0_3px_10px_rgba(0,0,0,0.85)] ${temaRitual.symbolBorder}`}
+                                        style={{ clipPath: 'polygon(22% 0, 78% 0, 100% 22%, 100% 78%, 78% 100%, 22% 100%, 0 78%, 0 22%)' }}
+                                      >
+                                        <div
+                                          className={`flex h-full w-full items-center justify-center ${temaRitual.symbolFill}`}
+                                          style={{ clipPath: 'polygon(22% 0, 78% 0, 100% 22%, 100% 78%, 78% 100%, 22% 100%, 0 78%, 0 22%)' }}
+                                        >
+                                          <img
+                                            src={simboloImg}
+                                            loading="lazy"
+                                            alt=""
+                                            className="h-12 w-12 object-contain max-w-none drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)]"
+                                          />
+                                        </div>
                                       </div>
                                     </div>
                                   )}

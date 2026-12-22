@@ -3415,11 +3415,7 @@ return (
               {habilidadesFiltradas.length === 0 && (
                 <div className="mt-5 text-center italic text-zinc-600">Nenhuma habilidade encontrada.</div>
               )}
-              {regras['nex_experiencia'] && (
-                <div className="mt-4 border-t border-zinc-800 pt-4">
-                  <ProgressaoNEXPanel />
-                </div>
-              )}
+              {regras['nex_experiencia'] && <ProgressaoNEXPanel />}
             </div>
           </div>
         )}

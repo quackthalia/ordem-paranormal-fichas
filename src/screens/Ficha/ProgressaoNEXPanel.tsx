@@ -2,58 +2,98 @@ import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useRPG } from '../../context/RPGContext';
 import { ToolbarFormato } from '../../components/ToolbarFormato';
-import { obterCorBadge } from '../../utils/rpgRules';
 import { useProgressaoNex, type ProgressaoNexItem } from '../../hooks/useProgressaoNex';
 import { Collapse } from '../../components/Collapse';
 import { MODAL_BACKDROP_MOTION, MODAL_PANEL_MOTION } from '../../utils/modalAnimations';
 
-function obterCorTexto(elemento: string): string {
-  if (!elemento) return '#ffffff';
-  const e = elemento.toLowerCase();
-  if (e === 'medo') return '#000000';
-  if (e === 'conhecimento') return '#000000';
-  return '#ffffff';
+function getBordaEsquerdaElemento(elemento?: string | null): string {
+  if (!elemento) return 'border-l-green-500/85';
+  const elStr = elemento.toLowerCase();
+  if (elStr.includes('medo')) return 'border-l-zinc-200';
+  if (elStr.includes('sangue')) return 'border-l-red-600';
+  if (elStr.includes('morte')) return 'border-l-zinc-500';
+  if (elStr.includes('conhecimento')) return 'border-l-yellow-500';
+  if (elStr.includes('energia')) return 'border-l-purple-500';
+  return 'border-l-green-500/85';
+}
+
+function getBadgeElementoProg(elemento: string): string {
+  const el = elemento.toLowerCase();
+  if (el.includes('medo')) return 'bg-zinc-200/80 text-zinc-950';
+  if (el.includes('sangue')) return 'bg-red-950/30 text-red-500';
+  if (el.includes('morte')) return 'bg-black/60 text-white border border-zinc-700/60';
+  if (el.includes('conhecimento')) return 'bg-yellow-950/30 text-yellow-400';
+  if (el.includes('energia')) return 'bg-purple-950/30 text-purple-400';
+  return 'bg-zinc-900 text-zinc-400';
 }
 
 export const ProgressaoNEXPanel: React.FC = () => {
-  const { nex, regras } = useRPG();
+  const { nex, regras, afinidadeEscolhida } = useRPG();
   const { itensProgressao, loading } = useProgressaoNex();
 
-  if (!regras['nex_experiencia']) {
-    return <div className="text-zinc-500 italic p-4">A regra de Progressão de NEX não está ativa.</div>;
+  if (!regras['nex_experiencia'] || loading) {
+    return null;
   }
 
-  if (loading) {
-    return <div className="text-zinc-500 p-4">Carregando progressão...</div>;
+  const itensVisiveis = itensProgressao
+    .map(item => ({
+      item,
+      nexPatamar: parseInt(item.Nex_Progrecao.replace('%', ''), 10),
+    }))
+    .filter(({ item, nexPatamar }) => {
+      if (Number.isNaN(nexPatamar) || nex < nexPatamar) return false;
+      const elementoDaLinha = item.Elemento_Progrecao?.trim();
+      if (elementoDaLinha && afinidadeEscolhida && elementoDaLinha.toLowerCase() !== afinidadeEscolhida.toLowerCase()) {
+        return false;
+      }
+      return true;
+    });
+
+  if (itensVisiveis.length === 0) {
+    return null;
   }
 
   return (
-    <div className="flex h-full flex-col gap-2.5 overflow-y-auto pr-2 custom-scrollbar">
-      <h2 className="text-xl font-display uppercase text-green-500 mb-2 border-b border-green-900 pb-2">
-        Progressão de NEX
-      </h2>
-      
-      {itensProgressao.map(item => {
-        const nexPatamar = parseInt(item.Nex_Progrecao.replace('%', ''), 10);
-        if (nex < nexPatamar) return null;
-        return <ProgressaoBlock key={item.Codigo_Progrecao} item={item} nexPatamar={nexPatamar} />;
-      })}
+    <div className="mb-5">
+      <div className="mb-2.5 flex items-center gap-2">
+        <div className="flex items-end gap-[3px] shrink-0 select-none pointer-events-none" aria-hidden="true">
+          <span
+            className="block h-[14px] w-[8px] iris-retro-plate"
+            style={{ clipPath: 'polygon(30% 0, 100% 0, 70% 100%, 0 100%)' }}
+          />
+          <span
+            className="block h-[10px] w-[5px] iris-retro-plate-soft"
+            style={{ clipPath: 'polygon(30% 0, 100% 0, 70% 100%, 0 100%)' }}
+          />
+        </div>
+        <span className="font-display text-[12px] uppercase tracking-[0.18em] text-white translate-y-[1px] shrink-0">
+          Progressão de NEX
+        </span>
+        <span className="font-mono text-[10px] font-bold text-green-400/80 tabular-nums shrink-0">
+          [{itensVisiveis.length}]
+        </span>
+        <div className="h-[2px] flex-1 bg-gradient-to-r from-green-500/75 via-green-800/35 to-transparent" />
+      </div>
+
+      <div className="flex flex-col gap-2.5">
+        {itensVisiveis.map(({ item, nexPatamar }) => (
+          <ProgressaoBlock key={item.Codigo_Progrecao} item={item} nexPatamar={nexPatamar} />
+        ))}
+      </div>
     </div>
   );
 };
 
-const ProgressaoBlock = ({ item, nexPatamar }: { item: ProgressaoNexItem, nexPatamar: number }) => {
-  const { 
-    progressaoNexRecusados, 
-    setProgressaoNexRecusados, 
-    afinidadeEscolhida, 
-    setAfinidadeEscolhida, 
+const ProgressaoBlock = ({ item, nexPatamar }: { item: ProgressaoNexItem; nexPatamar: number }) => {
+  const {
+    progressaoNexRecusados,
+    setProgressaoNexRecusados,
     setNexModalAberto,
     poderesHook,
     progressaoNexEditados,
-    setProgressaoNexEditados
+    setProgressaoNexEditados,
   } = useRPG();
-  
+
   const [expandido, setExpandido] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
   const [editText, setEditText] = useState('');
@@ -65,22 +105,16 @@ const ProgressaoBlock = ({ item, nexPatamar }: { item: ProgressaoNexItem, nexPat
     } else {
       document.body.style.overflow = 'unset';
     }
-    return () => { document.body.style.overflow = 'unset'; };
+    return () => {
+      document.body.style.overflow = 'unset';
+    };
   }, [isEditing]);
 
   const elementoDaLinha = item.Elemento_Progrecao?.trim();
-
-  // Ocultar se for progressão de elemento diferente do escolhido (60, 75, 90)
-  if (elementoDaLinha && afinidadeEscolhida && elementoDaLinha.toLowerCase() !== afinidadeEscolhida.toLowerCase()) {
-    return null; 
-  }
-
   const chaveTranscender = nexPatamar + 1000;
-  const is50 = nexPatamar === 50;
   const recusou = progressaoNexRecusados.includes(nexPatamar);
   const podeTranscender = [25, 35, 50, 60, 75, 90].includes(nexPatamar);
   const temPoderEscolhido = !!poderesHook.poderesEscolhidos[chaveTranscender];
-  const poder = poderesHook.poderesEscolhidos[chaveTranscender];
 
   const handleEditClick = () => {
     setEditText(progressaoNexEditados[item.Codigo_Progrecao] || item.Desc_Progrecao);
@@ -101,51 +135,70 @@ const ProgressaoBlock = ({ item, nexPatamar }: { item: ProgressaoNexItem, nexPat
     setIsEditing(false);
   };
 
-  // Texto que será exibido (editado ou original)
   const textoParaExibir = progressaoNexEditados[item.Codigo_Progrecao] || item.Desc_Progrecao;
+  const corBordaLeft = getBordaEsquerdaElemento(elementoDaLinha);
 
   return (
-    <div className="overflow-hidden rounded-r border-l-4 border-green-800 bg-zinc-900/50">
-      <div 
-        className="flex cursor-pointer items-center justify-between gap-3 bg-zinc-800/40 px-4 py-3 transition hover:bg-zinc-700/50"
+    <div
+      className={`semi-card overflow-hidden border border-l-[3px] bg-[#090a0b]/90 transition-colors ${
+        expandido ? 'border-green-600/75' : 'border-green-900/60 hover:border-green-700/70'
+      } ${corBordaLeft}`}
+    >
+      <div
+        className="flex cursor-pointer items-center justify-between gap-3 relative bg-zinc-900/65 px-4 py-3 transition hover:bg-zinc-800/65"
         onClick={() => setExpandido(!expandido)}
       >
-        <h3 className="text-sm font-bold text-zinc-100 flex items-center gap-2">
-          NEX {item.Nex_Progrecao}
+        <div className="flex items-center gap-2.5 min-w-0 flex-1">
+          <span className="text-sm font-bold truncate text-zinc-100">
+            Alteração de NEX
+          </span>
+          {podeTranscender && !temPoderEscolhido && !recusou && (
+            <span className="shrink-0 inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold tracking-wide text-amber-200">
+              <span className="text-zinc-600">·</span>
+              Transcender
+            </span>
+          )}
+          {temPoderEscolhido && (
+            <span className="shrink-0 inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold tracking-wide text-green-400">
+              <span className="text-zinc-600">·</span>
+              Transcendido
+            </span>
+          )}
+        </div>
+
+        <div className="flex items-center gap-2 shrink-0">
           {elementoDaLinha && (
-            <span 
-              className={`text-[10px] uppercase px-2 py-0.5 rounded font-bold ${
-                (() => {
-                  const elStr = elementoDaLinha.toLowerCase();
-                  if (elStr.includes('medo')) return 'bg-zinc-200/80 text-zinc-950 px-1';
-                  if (elStr.includes('sangue')) return 'text-red-500';
-                  if (elStr.includes('morte')) return 'bg-black/50 text-white px-1';
-                  if (elStr.includes('conhecimento')) return 'text-yellow-500';
-                  if (elStr.includes('energia')) return 'text-purple-500';
-                  return 'text-zinc-400';
-                })()
-              }`}
+            <span
+              className={`px-1.5 py-0.5 text-[0.65rem] font-bold uppercase tracking-wider ${getBadgeElementoProg(
+                elementoDaLinha
+              )}`}
             >
               {elementoDaLinha}
             </span>
           )}
-        </h3>
-        <span className="text-xs text-zinc-600">{expandido ? '▲' : '▼'}</span>
+          <span className="relative inline-flex shrink-0">
+            <span
+              aria-hidden="true"
+              className="status-tag-rough bg-green-600 pointer-events-none absolute inset-0 translate-x-[3px] translate-y-[3px]"
+            />
+            <span className="status-tag-rough relative z-10 inline-flex items-center bg-white pl-2 pr-3 pt-[5px] pb-[2px] select-none">
+              <span className="block font-display text-[9.5px] font-bold uppercase tracking-wider text-zinc-950 leading-none">
+                NEX {item.Nex_Progrecao}
+              </span>
+            </span>
+          </span>
+          <span
+            className={`text-[10px] transition-transform ${
+              expandido ? 'rotate-180 text-green-400' : 'text-zinc-500'
+            }`}
+          >
+            ▼
+          </span>
+        </div>
       </div>
-      
-      <Collapse isOpen={expandido}>
-        <div className="p-4 text-sm text-zinc-400">
-          <div className="flex justify-end items-center mb-3">
-            {!isEditing && (
-              <button 
-                onClick={(e) => { e.stopPropagation(); handleEditClick(); }}
-                className="rounded bg-zinc-800 border border-zinc-700 px-3 py-1 text-[0.65rem] font-bold uppercase tracking-wider text-zinc-300 transition hover:bg-zinc-700 hover:text-zinc-100"
-              >
-                Editar
-              </button>
-            )}
-          </div>
 
+      <Collapse isOpen={expandido}>
+        <div className="px-4 py-4 text-left text-sm leading-relaxed text-zinc-400">
           {/* MODAL DE EDIÇÃO DE TEXTO */}
           <AnimatePresence>
             {isEditing && (
@@ -159,12 +212,37 @@ const ProgressaoBlock = ({ item, nexPatamar }: { item: ProgressaoNexItem, nexPat
                   className="iris-frame flex w-full max-w-2xl flex-col gap-4 bg-[#080b09] p-6 shadow-2xl"
                   onClick={e => e.stopPropagation()}
                 >
-                  <div className="flex items-center gap-2.5 flex-wrap border-b border-green-900/70 pb-3">
-                    <div className="status-tab-rough-1 relative z-10 bg-white pl-3 pr-6 pt-1 pb-[3px] select-none inline-flex items-center shrink-0">
-                      <h3 className="block translate-y-[1.5px] font-display text-sm font-bold uppercase tracking-[0.14em] text-zinc-950 leading-tight m-0">
-                        Editar Texto (NEX {item.Nex_Progrecao})
-                      </h3>
+                  <div className="flex items-center justify-between gap-3 border-b border-green-900/70 pb-3">
+                    <div className="flex items-center gap-2.5 flex-wrap">
+                      <div className="relative inline-flex shrink-0">
+                        <span
+                          aria-hidden="true"
+                          className="status-tag-rough iris-retro-plate pointer-events-none absolute inset-0 translate-x-[4px] translate-y-[4px]"
+                        />
+                        <div className="status-tag-rough relative z-10 bg-white pl-3 pr-5 pt-[6px] pb-[3px] select-none inline-flex items-center">
+                          <h3 className="block font-display text-sm font-bold uppercase tracking-[0.14em] text-zinc-950 leading-none m-0">
+                            Editar Texto — NEX {item.Nex_Progrecao}
+                          </h3>
+                        </div>
+                      </div>
+                      <div className="flex items-end gap-[3px] shrink-0 select-none pointer-events-none" aria-hidden="true">
+                        <span
+                          className="block h-[16px] w-[7px] iris-retro-plate"
+                          style={{ clipPath: 'polygon(30% 0, 100% 0, 70% 100%, 0 100%)' }}
+                        />
+                        <span
+                          className="block h-[11px] w-[5px] iris-retro-plate-soft"
+                          style={{ clipPath: 'polygon(30% 0, 100% 0, 70% 100%, 0 100%)' }}
+                        />
+                      </div>
                     </div>
+                    <button
+                      onClick={() => setIsEditing(false)}
+                      className="flex h-8 w-8 shrink-0 items-center justify-center border border-zinc-700 bg-zinc-900/80 text-zinc-400 transition hover:border-green-500 hover:bg-green-950/50 hover:text-green-300 cursor-pointer"
+                      title="Fechar"
+                    >
+                      ✕
+                    </button>
                   </div>
 
                   <div className="flex flex-col gap-1.5 text-left">
@@ -187,22 +265,22 @@ const ProgressaoBlock = ({ item, nexPatamar }: { item: ProgressaoNexItem, nexPat
 
                   <div className="mt-2 flex justify-end gap-2.5">
                     {progressaoNexEditados[item.Codigo_Progrecao] && (
-                      <button 
+                      <button
                         onClick={handleResetEdit}
-                        className="border border-green-800/80 bg-green-950/30 px-4 py-2 text-xs font-bold uppercase tracking-wider text-green-400 transition hover:border-green-500 hover:text-green-300 mr-auto"
+                        className="border border-green-800/80 bg-green-950/30 px-4 py-2 text-xs font-bold uppercase tracking-wider text-green-400 transition hover:border-green-500 hover:text-green-300 mr-auto cursor-pointer"
                       >
                         Restaurar Original
                       </button>
                     )}
                     <button
                       onClick={() => setIsEditing(false)}
-                      className="border border-zinc-700 bg-[#090a0b] px-4 py-2 text-xs font-bold uppercase tracking-wider text-zinc-300 transition hover:border-zinc-500 hover:text-white"
+                      className="border border-zinc-700 bg-[#090a0b] px-4 py-2 text-xs font-bold uppercase tracking-wider text-zinc-300 transition hover:border-zinc-500 hover:text-white cursor-pointer"
                     >
                       Cancelar
                     </button>
                     <button
                       onClick={handleSaveEdit}
-                      className="border border-green-500 bg-green-950/60 px-4 py-2 text-xs font-bold uppercase tracking-wider text-green-300 transition hover:bg-green-500 hover:text-zinc-950"
+                      className="border border-green-500 bg-green-950/60 px-4 py-2 text-xs font-bold uppercase tracking-wider text-green-300 transition hover:bg-green-500 hover:text-zinc-950 cursor-pointer"
                     >
                       Aplicar
                     </button>
@@ -212,50 +290,73 @@ const ProgressaoBlock = ({ item, nexPatamar }: { item: ProgressaoNexItem, nexPat
             )}
           </AnimatePresence>
 
-          <div className="text-zinc-300 leading-relaxed space-y-2 mb-4">
+          <div className="text-zinc-300 leading-relaxed space-y-2">
             {textoParaExibir.split('\n').map((linha: string, idx: number) => (
               <p key={idx} dangerouslySetInnerHTML={{ __html: formatarDescricaoProg(linha) }} />
             ))}
           </div>
 
-          {/* ESCOLHIDO / EDITAR PODER */}
           {temPoderEscolhido && (
-            <div className="mb-4 bg-zinc-900 p-3 rounded border border-zinc-800 flex items-center justify-between">
-              <span className="text-xs text-zinc-400 italic">Você transcendeu. O poder escolhido está listado na aba <strong>Habilidades</strong>.</span>
+            <div className="mt-4 border border-green-900/50 bg-green-950/20 px-3 py-2 flex items-center justify-between">
+              <span className="text-xs text-zinc-300 italic">
+                Você transcendeu. O poder escolhido está listado em <strong className="text-green-400 not-italic">Poderes Paranormais</strong>.
+              </span>
             </div>
           )}
 
-          {/* BOTÕES DE TRANSCENDER / RECUSAR */}
-          {podeTranscender && !temPoderEscolhido && (
-            <div className="flex gap-3 border-t border-zinc-800 pt-3 mt-2">
-              {!recusou ? (
-                <>
-                  <button 
-                    onClick={() => setNexModalAberto(chaveTranscender)}
-                    className="bg-green-700 hover:bg-green-600 text-white text-xs font-bold uppercase px-4 py-2 rounded transition"
-                  >
-                    Transcender
-                  </button>
-                  <button 
-                    onClick={() => setProgressaoNexRecusados(prev => [...prev, nexPatamar])}
-                    className="bg-zinc-800 hover:bg-zinc-700 text-zinc-400 text-xs font-bold uppercase px-4 py-2 rounded transition"
-                  >
-                    Recusar
-                  </button>
-                </>
-              ) : (
-                <div className="flex items-center gap-3 w-full">
-                  <span className="text-xs italic text-zinc-500 flex-1">Você recusou transcender neste nível.</span>
-                  <button 
-                    onClick={() => setProgressaoNexRecusados(prev => prev.filter(n => n !== nexPatamar))}
-                    className="text-xs text-zinc-400 hover:text-zinc-100 transition border border-zinc-700 px-3 py-1 rounded"
-                  >
-                    Desfazer
-                  </button>
-                </div>
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-zinc-800/70 pt-3 mt-4">
+            <div className="flex flex-wrap items-center gap-2">
+              {podeTranscender && !temPoderEscolhido && (
+                !recusou ? (
+                  <>
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setNexModalAberto(chaveTranscender);
+                      }}
+                      className="border border-green-500 bg-green-950/60 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-green-300 transition hover:bg-green-500 hover:text-zinc-950 cursor-pointer"
+                    >
+                      Transcender
+                    </button>
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setProgressaoNexRecusados(prev => [...prev, nexPatamar]);
+                      }}
+                      className="border border-zinc-700 bg-zinc-900/80 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-zinc-400 transition hover:border-zinc-500 hover:text-zinc-200 cursor-pointer"
+                    >
+                      Recusar
+                    </button>
+                  </>
+                ) : (
+                  <div className="flex items-center gap-2.5">
+                    <span className="text-xs italic text-zinc-500">Você recusou transcender neste nível.</span>
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setProgressaoNexRecusados(prev => prev.filter(n => n !== nexPatamar));
+                      }}
+                      className="border border-zinc-700 bg-zinc-900/80 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-zinc-300 transition hover:border-green-500 hover:text-green-300 cursor-pointer"
+                    >
+                      Desfazer
+                    </button>
+                  </div>
+                )
               )}
             </div>
-          )}
+
+            {!isEditing && (
+              <button
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleEditClick();
+                }}
+                className="border border-zinc-700 bg-zinc-900/80 px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-zinc-300 transition hover:border-green-500/80 hover:text-green-300 cursor-pointer ml-auto"
+              >
+                Editar
+              </button>
+            )}
+          </div>
         </div>
       </Collapse>
     </div>

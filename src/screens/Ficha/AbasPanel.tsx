@@ -1545,8 +1545,7 @@ const AbasPanelInner: React.FC = () => {
                 return (
                   <motion.div
                     key={categoria}
-                    initial={{ opacity: 0, y: -4 }}
-                    animate={{ opacity: 1, y: 0 }}
+                    initial={false}
                     exit={{ opacity: 0, height: 0, marginBottom: 0, overflow: 'hidden' }}
                     transition={{ duration: 0.2, ease: 'easeOut' }}
                     className="mb-5"
@@ -3378,8 +3377,7 @@ return (
                         const renderAnimatedHab = (hab: any) => (
                           <motion.div
                             key={`${hab.id}_${hab.isSlotVazio ? 'slot' : hab.nome}`}
-                            initial={{ opacity: 0, y: -4 }}
-                            animate={{ opacity: 1, y: 0 }}
+                            initial={false}
                             exit={
                               hab.isSlotVazio
                                 ? {
@@ -3400,7 +3398,6 @@ return (
                                     transition: { duration: 0.2, ease: 'easeOut' },
                                   }
                             }
-                            transition={{ duration: 0.18, ease: 'easeOut' }}
                           >
                             {renderHab(hab)}
                           </motion.div>
@@ -3428,8 +3425,7 @@ return (
                               {sortedKeys.map(el => (
                                 <motion.div
                                   key={el}
-                                  initial={{ opacity: 0, y: -4 }}
-                                  animate={{ opacity: 1, y: 0 }}
+                                  initial={false}
                                   exit={{ opacity: 0, height: 0, overflow: 'hidden' }}
                                   transition={{ duration: 0.2, ease: 'easeOut' }}
                                   className="flex flex-col gap-2.5"

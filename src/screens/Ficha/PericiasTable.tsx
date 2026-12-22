@@ -358,14 +358,26 @@ const ProfissaoRow = React.memo(({ prof, idx, editingProfIndex, setEditingProfIn
       {/* Coluna 6 (Outros) */}
       <td className="pl-1 pr-2.5 @[430px]:pl-2 @[430px]:pr-3.5 @[500px]:pl-2.5 @[500px]:pr-4 py-1.5 2xl:py-2 text-center">
         <input
-          type="number"
+          type="text"
+          inputMode="numeric"
           value={localOutros}
           placeholder="0"
-          onChange={e => setLocalOutros(e.target.value)}
-          onBlur={e => commitOutros(e.target.value)}
+          onChange={e => {
+            const val = e.target.value;
+            if (/^-?\d*$/.test(val)) {
+              setLocalOutros(val);
+            }
+          }}
+          onBlur={e => {
+            commitOutros(e.target.value);
+            if (e.target.value === '-' || e.target.value === '0') {
+              setLocalOutros('');
+            }
+          }}
           onKeyDown={e => {
             if (e.key === 'Enter') {
               commitOutros((e.target as HTMLInputElement).value);
+              (e.target as HTMLInputElement).blur();
             }
           }}
           className={`phosphor-focus w-7 2xl:w-9 border-b bg-transparent text-center font-mono tabular-nums font-bold outline-none text-[12px] 2xl:text-[13.5px] ${COR_TREINO[prof.treino] ?? 'text-zinc-400'} ${BORDA_TREINO[prof.treino] ?? 'border-zinc-600'}`}
@@ -392,6 +404,7 @@ export const PericiasTable: React.FC = React.memo(() => {
   const [profissaoExpandida, setProfissaoExpandida] = React.useState(false);
 
   const [editingProfIndex, setEditingProfIndex] = React.useState<number | null>(null);
+  const [outrosEditando, setOutrosEditando] = React.useState<{ nome: string; valor: string } | null>(null);
   
   const effectiveNex = regras["nex_experiencia"] ? nivel * 5 : nex;
   const temOperacoesEspeciais = (trilhasHook.trilhaSelecionada?.Codigo_Trilha === 4 && effectiveNex >= 10) || (trilhasHook.versatilidadeSelecionada?.Codigo_Trilha === 4 && effectiveNex >= 50);
@@ -401,7 +414,7 @@ export const PericiasTable: React.FC = React.memo(() => {
   
 
   const bloquearLetras = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (['e', 'E', '+', '-', '.', ','].includes(e.key)) {
+    if (['e', 'E', '+', '.', ','].includes(e.key)) {
       e.preventDefault();
     }
   };
@@ -827,17 +840,39 @@ export const PericiasTable: React.FC = React.memo(() => {
                   </td>
 
                   <td className="pl-1 pr-2.5 @[430px]:pl-2 @[430px]:pr-3.5 @[500px]:pl-2.5 @[500px]:pr-4 py-2 2xl:py-2.5 text-center">
-                    <input
-                      type="number"
-                      onKeyDown={bloquearLetras}
-                      value={(dadosPericia.outros + bonusRegra8 + bonusRegra13 + bonusRegra14 + bonusRegra25 + bonusTrilha4 + bonusTrilha7 + bonusMonstruoso10) === 0 ? '' : (dadosPericia.outros + bonusRegra8 + bonusRegra13 + bonusRegra14 + bonusRegra25 + bonusTrilha4 + bonusTrilha7 + bonusMonstruoso10)}
-                      placeholder="0"
-                      onChange={(e) => {
-                        const bonusInternosHook = (periciasHook.bonusRegra40?.[nome] || 0) + (periciasHook.bonusVestimentas?.[nome] || 0) + (periciasHook.bonusAtributoDinamico?.[nome] || 0);
-                        handleMudarPericia(nome, 'outros', Math.max(0, Number(e.target.value) - bonusRegra8 - bonusRegra13 - bonusRegra14 - bonusRegra25 - bonusTrilha4 - bonusTrilha7 - bonusMonstruoso10 - bonusInternosHook));
-                      }}
-                      className={`phosphor-focus w-7 2xl:w-9 border-b bg-transparent text-center font-mono tabular-nums font-bold outline-none text-[12px] 2xl:text-[13.5px] ${corTexto} ${corBorda}`}
-                    />
+                    {(() => {
+                      const outrosExibido = dadosPericia.outros + bonusRegra8 + bonusRegra13 + bonusRegra14 + bonusRegra25 + bonusTrilha4 + bonusTrilha7 + bonusMonstruoso10;
+                      const valorInput = outrosEditando?.nome === nome
+                        ? outrosEditando.valor
+                        : (outrosExibido === 0 ? '' : String(outrosExibido));
+
+                      return (
+                        <input
+                          type="text"
+                          inputMode="numeric"
+                          onKeyDown={(e) => {
+                            bloquearLetras(e);
+                            if (e.key === 'Enter') {
+                              (e.target as HTMLInputElement).blur();
+                            }
+                          }}
+                          value={valorInput}
+                          placeholder="0"
+                          onFocus={() => setOutrosEditando({ nome, valor: outrosExibido === 0 ? '' : String(outrosExibido) })}
+                          onBlur={() => setOutrosEditando(null)}
+                          onChange={(e) => {
+                            const val = e.target.value;
+                            if (!/^-?\d*$/.test(val)) return;
+                            setOutrosEditando({ nome, valor: val });
+                            if (val === '-') return;
+                            const num = val === '' ? 0 : Number(val);
+                            const bonusInternosHook = (periciasHook.bonusRegra40?.[nome] || 0) + (periciasHook.bonusVestimentas?.[nome] || 0) + (periciasHook.bonusAtributoDinamico?.[nome] || 0);
+                            handleMudarPericia(nome, 'outros', num - bonusRegra8 - bonusRegra13 - bonusRegra14 - bonusRegra25 - bonusTrilha4 - bonusTrilha7 - bonusMonstruoso10 - bonusInternosHook);
+                          }}
+                          className={`phosphor-focus w-7 2xl:w-9 border-b bg-transparent text-center font-mono tabular-nums font-bold outline-none text-[12px] 2xl:text-[13.5px] ${corTexto} ${corBorda}`}
+                        />
+                      );
+                    })()}
                   </td>
                 </tr>
                   {nome === 'Profissão' && dadosPericia.treino >= 5 && profissaoExpandida && (

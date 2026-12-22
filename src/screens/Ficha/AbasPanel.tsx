@@ -4614,8 +4614,9 @@ return (
                         const temaRitual = elNorm.includes('sangue')
                           ? {
                               headerBg: 'bg-red-600 text-zinc-950',
-                              headerMuted: 'text-zinc-950/75',
-                              border: 'rgba(220,38,38,0.65)',
+                              slashPrimary: 'bg-red-600',
+                              slashSecondary: 'bg-red-600/45',
+                              border: 'rgba(220,38,38,0.6)',
                               borderActive: 'rgba(239,68,68,0.95)',
                               glowBg: 'linear-gradient(105deg, rgba(185,28,28,0.18) 0%, rgba(185,28,28,0.04) 44%, transparent 74%)',
                               accentText: 'text-red-500',
@@ -4623,9 +4624,10 @@ return (
                             }
                           : elNorm.includes('morte')
                             ? {
-                                headerBg: 'bg-black text-white border-b border-zinc-700',
-                                headerMuted: 'text-zinc-400',
-                                border: 'rgba(161,161,170,0.5)',
+                                headerBg: 'bg-zinc-100 text-zinc-950',
+                                slashPrimary: 'bg-zinc-300',
+                                slashSecondary: 'bg-zinc-500/50',
+                                border: 'rgba(161,161,170,0.48)',
                                 borderActive: 'rgba(228,228,231,0.92)',
                                 glowBg: 'linear-gradient(105deg, rgba(161,161,170,0.12) 0%, rgba(161,161,170,0.03) 44%, transparent 74%)',
                                 accentText: 'text-zinc-300',
@@ -4634,8 +4636,9 @@ return (
                             : elNorm.includes('conhecimento')
                               ? {
                                   headerBg: 'bg-amber-400 text-zinc-950',
-                                  headerMuted: 'text-zinc-950/75',
-                                  border: 'rgba(245,158,11,0.6)',
+                                  slashPrimary: 'bg-amber-400',
+                                  slashSecondary: 'bg-amber-400/45',
+                                  border: 'rgba(245,158,11,0.58)',
                                   borderActive: 'rgba(251,191,36,0.95)',
                                   glowBg: 'linear-gradient(105deg, rgba(217,119,6,0.17) 0%, rgba(217,119,6,0.04) 44%, transparent 74%)',
                                   accentText: 'text-amber-400',
@@ -4644,8 +4647,9 @@ return (
                               : elNorm.includes('energia')
                                 ? {
                                     headerBg: 'bg-purple-500 text-zinc-950',
-                                    headerMuted: 'text-zinc-950/75',
-                                    border: 'rgba(168,85,247,0.6)',
+                                    slashPrimary: 'bg-purple-500',
+                                    slashSecondary: 'bg-purple-500/45',
+                                    border: 'rgba(168,85,247,0.58)',
                                     borderActive: 'rgba(192,132,252,0.95)',
                                     glowBg: 'linear-gradient(105deg, rgba(147,51,234,0.18) 0%, rgba(147,51,234,0.04) 44%, transparent 74%)',
                                     accentText: 'text-purple-400',
@@ -4653,9 +4657,10 @@ return (
                                   }
                                 : elNorm.includes('medo')
                                   ? {
-                                      headerBg: 'bg-zinc-100 text-zinc-950',
-                                      headerMuted: 'text-zinc-950/70',
-                                      border: 'rgba(255,255,255,0.6)',
+                                      headerBg: 'bg-white text-zinc-950',
+                                      slashPrimary: 'bg-white',
+                                      slashSecondary: 'bg-white/45',
+                                      border: 'rgba(255,255,255,0.58)',
                                       borderActive: 'rgba(255,255,255,0.95)',
                                       glowBg: 'linear-gradient(105deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0.03) 44%, transparent 74%)',
                                       accentText: 'text-zinc-100',
@@ -4663,8 +4668,9 @@ return (
                                     }
                                   : {
                                       headerBg: 'bg-green-500 text-zinc-950',
-                                      headerMuted: 'text-zinc-950/75',
-                                      border: 'rgba(17,212,88,0.5)',
+                                      slashPrimary: 'bg-green-500',
+                                      slashSecondary: 'bg-green-500/45',
+                                      border: 'rgba(17,212,88,0.48)',
                                       borderActive: 'rgba(50,235,116,0.92)',
                                       glowBg: 'linear-gradient(105deg, rgba(17,212,88,0.14) 0%, rgba(17,212,88,0.03) 44%, transparent 74%)',
                                       accentText: 'text-green-400',
@@ -4712,19 +4718,37 @@ return (
                             </div>
 
                             <div className="relative z-10 overflow-hidden combat-card-inner m-[1px]">
-                              {/* ══════ HEADER FLAT NA COR DO ELEMENTO ══════ */}
+                              {/* ══════ HEADER GEOMÉTRICO PERSONA (PLACA DIAGONAL + BARRAS INCLINADAS) ══════ */}
                               <div
                                 onClick={toggleExpandirRitual}
-                                className={`flex cursor-pointer items-center justify-between gap-3 px-3.5 py-1.5 select-none transition-opacity ${temaRitual.headerBg}`}
+                                className="flex cursor-pointer items-stretch justify-between gap-2 border-b border-white/10 pr-3 select-none"
                               >
-                                <span className="text-[13px] font-black tracking-wide truncate leading-tight">
-                                  {nomeRitualExibido}
-                                </span>
-                                <div className="flex items-center gap-2 shrink-0">
-                                  <span className={`font-display text-[10px] font-bold uppercase tracking-[0.14em] translate-y-[1px] leading-none ${temaRitual.headerMuted}`}>
+                                <div className="flex items-stretch min-w-0 max-w-[75%]">
+                                  <div
+                                    className={`flex items-center pl-3.5 pr-6 py-1.5 min-w-0 ${temaRitual.headerBg}`}
+                                    style={{ clipPath: 'polygon(0 0, 100% 0, calc(100% - 12px) 100%, 0 100%)' }}
+                                  >
+                                    <span className="text-[12.5px] font-black tracking-wide truncate leading-tight">
+                                      {nomeRitualExibido}
+                                    </span>
+                                  </div>
+                                  <div className="-ml-1.5 flex items-stretch gap-1 shrink-0 pointer-events-none" aria-hidden="true">
+                                    <span
+                                      className={`block w-[10px] ${temaRitual.slashPrimary}`}
+                                      style={{ clipPath: 'polygon(48% 0, 100% 0, 52% 100%, 0 100%)' }}
+                                    />
+                                    <span
+                                      className={`block w-[7px] ${temaRitual.slashSecondary}`}
+                                      style={{ clipPath: 'polygon(48% 0, 100% 0, 52% 100%, 0 100%)' }}
+                                    />
+                                  </div>
+                                </div>
+
+                                <div className="flex items-center gap-2 py-1.5 shrink-0">
+                                  <span className={`font-display text-[10px] font-bold uppercase tracking-[0.12em] translate-y-[1px] leading-none ${temaRitual.accentText}`}>
                                     {elementoEscolhido} {ritual.Circulo_Ritual}º
                                   </span>
-                                  <span className={`text-[9px] transition-transform duration-200 ${expandido ? 'rotate-180' : ''}`}>
+                                  <span className={`text-[9px] transition-transform duration-200 ${expandido ? 'rotate-180 text-green-400' : 'text-zinc-500 group-hover/ritual:text-zinc-300'}`}>
                                     ▼
                                   </span>
                                 </div>

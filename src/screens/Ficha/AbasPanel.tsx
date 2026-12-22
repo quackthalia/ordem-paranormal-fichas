@@ -4748,28 +4748,18 @@ return (
                                       style={{
                                         transition: 'all 0.35s cubic-bezier(0.4, 0, 0.2, 1)',
                                         width: expandido ? '0px' : '68px',
-                                        paddingLeft: expandido ? '0px' : '8px',
-                                        paddingTop: '6px',
-                                        paddingBottom: '6px',
+                                        paddingLeft: expandido ? '0px' : '6px',
+                                        paddingTop: '4px',
+                                        paddingBottom: '4px',
                                         opacity: expandido ? 0 : 1,
                                       }}
                                     >
-                                      <div
-                                        className={`h-[58px] w-[58px] shrink-0 p-[1.5px] drop-shadow-[0_3px_10px_rgba(0,0,0,0.85)] ${temaRitual.symbolBorder}`}
-                                        style={{ clipPath: 'polygon(22% 0, 78% 0, 100% 22%, 100% 78%, 78% 100%, 22% 100%, 0 78%, 0 22%)' }}
-                                      >
-                                        <div
-                                          className={`flex h-full w-full items-center justify-center ${temaRitual.symbolFill}`}
-                                          style={{ clipPath: 'polygon(22% 0, 78% 0, 100% 22%, 100% 78%, 78% 100%, 22% 100%, 0 78%, 0 22%)' }}
-                                        >
-                                          <img
-                                            src={simboloImg}
-                                            loading="lazy"
-                                            alt=""
-                                            className="h-12 w-12 object-contain max-w-none drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)]"
-                                          />
-                                        </div>
-                                      </div>
+                                      <img
+                                        src={simboloImg}
+                                        loading="lazy"
+                                        alt=""
+                                        className="h-[60px] w-[60px] object-contain max-w-none drop-shadow-[0_2px_6px_rgba(0,0,0,0.95)]"
+                                      />
                                     </div>
                                   )}
 

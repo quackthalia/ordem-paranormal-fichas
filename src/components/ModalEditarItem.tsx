@@ -104,7 +104,7 @@ export function ModalEditarItem({
     const catNum = categoriaRomanParaNum(categoria);
     let modificador = modificacoes.length;
     let custoMaldicoes = maldicoes.length > 0 ? 2 + (maldicoes.length - 1) : 0;
-    const catFinal = catNum + modificador + custoMaldicoes;
+    const catFinal = Math.max(0, catNum + modificador + custoMaldicoes);
     const custoAtual = modificador + custoMaldicoes;
     const podeAdicionarMod = catFinal + 1 <= 4;
     const custoProximaMaldicao = maldicoes.length === 0 ? 2 : 1;
@@ -398,7 +398,8 @@ export function ModalEditarItem({
                     value={categoriaNumParaRoman(catFinal)}
                     onChange={(val) => {
                       const finalDesejado = categoriaRomanParaNum(val);
-                      setCategoria(categoriaNumParaRoman(Math.max(0, finalDesejado - custoAtual)));
+                      const baseDesejada = finalDesejado - custoAtual;
+                      setCategoria(baseDesejada < 0 ? String(baseDesejada) : categoriaNumParaRoman(baseDesejada));
                     }}
                     options={[
                       { value: '0', label: '0' },

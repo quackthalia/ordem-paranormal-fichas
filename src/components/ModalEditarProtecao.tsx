@@ -229,7 +229,8 @@ export function ModalEditarProtecao({ protecao, onClose, onSave }: ModalEditarPr
                     value={categoriaNumParaRoman(catFinal)}
                     onChange={(val) => {
                       const finalDesejado = categoriaRomanParaNum(val);
-                      setCategoria(categoriaNumParaRoman(Math.max(0, finalDesejado - custoAtual)));
+                      const baseDesejada = finalDesejado - custoAtual;
+                      setCategoria(baseDesejada < 0 ? String(baseDesejada) : categoriaNumParaRoman(baseDesejada));
                     }}
                     options={[
                       { value: '0', label: '0' },

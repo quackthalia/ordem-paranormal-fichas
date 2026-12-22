@@ -184,7 +184,7 @@ export function ModalEditarArma({
     let modificador = modificacoes.length;
     if (temApocaliptica) modificador -= 2;
     let custoMaldicoes = maldicoes.length > 0 ? 2 + (maldicoes.length - 1) : 0;
-    const catFinal = catNum + modificador + custoMaldicoes;
+    const catFinal = Math.max(0, catNum + modificador + custoMaldicoes);
     const custoAtual = modificador + custoMaldicoes;
     const podeAdicionarMod = catFinal + 1 <= 4;
     const custoProximaMaldicao = maldicoes.length === 0 ? 2 : 1;
@@ -434,6 +434,27 @@ export function ModalEditarArma({
                       { value: "Médio", label: "Médio" },
                       { value: "Longo", label: "Longo" },
                       { value: "Extremo", label: "Extremo" }
+                    ]}
+                    wrapperClassName="w-full"
+                    className={selectClass}
+                  />
+                </div>
+
+                <div>
+                  <InputLabel label="Categoria" />
+                  <CustomSelect
+                    value={categoriaNumParaRoman(catFinal)}
+                    onChange={(val) => {
+                      const finalDesejado = categoriaRomanParaNum(val);
+                      const baseDesejada = finalDesejado - custoAtual;
+                      setCategoria(baseDesejada < 0 ? String(baseDesejada) : categoriaNumParaRoman(baseDesejada));
+                    }}
+                    options={[
+                      { value: '0', label: '0' },
+                      { value: 'I', label: 'I' },
+                      { value: 'II', label: 'II' },
+                      { value: 'III', label: 'III' },
+                      { value: 'IV', label: 'IV' }
                     ]}
                     wrapperClassName="w-full"
                     className={selectClass}

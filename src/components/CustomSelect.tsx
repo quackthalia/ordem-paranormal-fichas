@@ -105,14 +105,15 @@ export function CustomSelect({ value, onChange, options, className = '', wrapper
           <li
             key={opt.value}
             onClick={(e) => {
+              e.stopPropagation();
               if (opt.disabled) {
-                e.stopPropagation();
                 return;
               }
               onChange(opt.value);
               setIsOpen(false);
             }}
             onPointerDown={(e) => {
+              e.stopPropagation();
               if (opt.disabled) return;
               e.preventDefault();
               onChange(opt.value);

@@ -965,7 +965,7 @@ const AtributosFicha = React.memo(function AtributosFicha() {
 // COMPONENTE INTERNO: DEFESA
 // ============================================================
 const DefesaPanel = React.memo(function DefesaPanel() {
-  const { defesaTotal, defEquip, setDefEquip, defOutros, setDefOutros, defOutrosBonusVampiro, bloquearLetras, periciasHook, origensHook, poderesHook, atributosFinais, regrasAutomaticasAtivas, protecoesHook, totalDefesaProtecoes, bonusVestimentas, bonusMaldicoes, trilhasHook, status, regras, nivel, nex, bonusDefesaTrilha34, defOutrosBonusRegra72, defOutrosBonusRegra107 } = useRPG();
+  const { defesaTotal, defEquip, setDefEquip, defOutros, setDefOutros, defOutrosBonusVampiro, bloquearLetras, periciasHook, origensHook, poderesHook, atributosFinais, regrasAutomaticasAtivas, protecoesHook, itensHook, totalDefesaProtecoes, bonusVestimentas, bonusMaldicoes, trilhasHook, status, regras, nivel, nex, bonusDefesaTrilha34, defOutrosBonusRegra72, defOutrosBonusRegra107 } = useRPG();
 
   const [bloqueio, setBloqueio] = React.useState(0);
   const [esquiva, setEsquiva] = React.useState(0);
@@ -980,7 +980,13 @@ const DefesaPanel = React.memo(function DefesaPanel() {
     const nomeFortitude = nomesPericias[10];
     if (nomeFortitude && pericias[nomeFortitude] && !bloqueioOverride.current) {
       const bonusBloqueioRegra73 = regrasAutomaticasAtivas.has(73) ? atributosFinais.AGI : 0;
-      const total = pericias[nomeFortitude].treino + pericias[nomeFortitude].outros + bonusBloqueioRegra73;
+      const temBracadeiraReforcada = (itensHook?.itensInventario || []).some(i => {
+        if (Number(i.item.Codigo_Item) === 47) return true;
+        const nomeNorm = (i.item.Nome_Item || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        return nomeNorm.includes('bracadeira reforcada');
+      });
+      const bonusBracadeira = temBracadeiraReforcada ? 2 : 0;
+      const total = pericias[nomeFortitude].treino + pericias[nomeFortitude].outros + bonusBloqueioRegra73 + bonusBracadeira;
       setBloqueio(total);
     }
 
@@ -991,7 +997,7 @@ const DefesaPanel = React.memo(function DefesaPanel() {
       const total = defesaTotal + pericias[nomePericiaEsquiva].treino + pericias[nomePericiaEsquiva].outros;
       setEsquiva(total);
     }
-  }, [periciasHook.pericias, periciasHook.nomesPericias, atributosFinais, defesaTotal, regrasAutomaticasAtivas]);
+  }, [periciasHook.pericias, periciasHook.nomesPericias, atributosFinais, defesaTotal, regrasAutomaticasAtivas, itensHook?.itensInventario]);
 
   const qtdRegra4 = (origensHook.origemSelecionada?.Codigo_Regra === 4 ? 1 : 0) +
     Object.values(poderesHook.poderesEscolhidos).filter(p => p.codigoRegra === 4 || p.nome?.trim().toLowerCase() === 'patrulha').length;

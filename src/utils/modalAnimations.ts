@@ -22,8 +22,8 @@ export const TAB_INDICATOR_TRANSITION: Transition = {
 
 export const MODAL_BACKDROP_MOTION = {
   initial: { opacity: 0 },
-  animate: { opacity: 1 },
-  exit: { opacity: 0 },
+  animate: { opacity: 1, pointerEvents: 'auto' as const },
+  exit: { opacity: 0, pointerEvents: 'none' as const },
   transition: MODAL_BACKDROP_TRANSITION,
 };
 

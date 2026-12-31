@@ -491,8 +491,11 @@ export const FichaScreen: React.FC = () => {
       </div>
 
       <AnimatePresence>
-        {(nexModalAberto !== null || nexPoderEditando !== null) && (
-          <ModalPoderes key={nexPoderEditando !== null ? 'edit-poder' : 'escolher-poder'} />
+        {nexPoderEditando !== null && (
+          <ModalPoderes key="edit-poder" modo="editar" />
+        )}
+        {nexPoderEditando === null && nexModalAberto !== null && (
+          <ModalPoderes key="escolher-poder" modo="escolher" />
         )}
       </AnimatePresence>
       </div>

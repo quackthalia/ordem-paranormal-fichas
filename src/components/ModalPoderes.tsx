@@ -352,7 +352,7 @@ const PoderCard = React.memo(function PoderCard({
   );
 });
 
-export const ModalPoderes: React.FC = () => {
+export const ModalPoderes: React.FC<{ modo?: 'editar' | 'escolher' }> = ({ modo }) => {
   useEffect(() => {
     document.body.style.overflow = 'hidden';
     return () => { document.body.style.overflow = 'unset'; };
@@ -608,8 +608,16 @@ export const ModalPoderes: React.FC = () => {
     setAbaModalPoderes(aba);
   }, [setAbaModalPoderes, setPoderesModalExpandidos]);
 
+  const ultimoNexEditandoRef = useRef(nexPoderEditando);
   if (nexPoderEditando !== null) {
-      const poderSendoEditadoNome = poderesHook.poderesEscolhidos[nexPoderEditando]?.nome || poderesHook.poderesExtras?.find(p => p.id === nexPoderEditando)?.nome || nomeEditando;
+    ultimoNexEditandoRef.current = nexPoderEditando;
+  }
+
+  const isModoEditar = modo ? modo === 'editar' : nexPoderEditando !== null;
+
+  if (isModoEditar) {
+      const nexEditAtual = nexPoderEditando ?? ultimoNexEditandoRef.current;
+      const poderSendoEditadoNome = (nexEditAtual !== null ? poderesHook.poderesEscolhidos[nexEditAtual]?.nome : undefined) || poderesHook.poderesExtras?.find(p => p.id === nexEditAtual)?.nome || nomeEditando;
       const ehParanormalEditando = (poderesParanormais || []).some(p => p.Nome.toLowerCase() === poderSendoEditadoNome.toLowerCase());
     return (
       <motion.div
@@ -631,7 +639,7 @@ export const ModalPoderes: React.FC = () => {
                 />
                 <div className="status-tab-rough-1 relative z-10 bg-white pl-3.5 pr-6 py-1.5 select-none inline-flex items-center">
                   <h2 className="block translate-y-[2px] font-display text-sm font-bold uppercase tracking-[0.14em] text-zinc-950 leading-none m-0">
-                    EDITAR PODER — {typeof nexPoderEditando === 'number' ? (regras['nex_experiencia'] ? `NÍVEL ${calcularNivel(nexPoderEditando)}` : `NEX ${nexPoderEditando}%`) : 'PODER EXTRA'}
+                    EDITAR PODER — {typeof nexEditAtual === 'number' ? (regras['nex_experiencia'] ? `NÍVEL ${calcularNivel(nexEditAtual)}` : `NEX ${nexEditAtual}%`) : 'PODER EXTRA'}
                   </h2>
                 </div>
               </div>
@@ -715,6 +723,7 @@ export const ModalPoderes: React.FC = () => {
             </button>
             <button
               onClick={() => {
+                if (nexPoderEditando === null) return;
                 const texto = editorRef.current?.innerHTML || '';
                 const textoAfinidade = afinidadeRef.current?.innerHTML || '';
                 editarPoder(nexPoderEditando, nomeEditando, texto, textoAfinidade);

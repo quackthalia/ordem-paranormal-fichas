@@ -1641,11 +1641,16 @@ const temPossuido = (trilhasHook.trilhaSelecionada?.Codigo_Trilha === 23 && (reg
     if (trilhasHook.trilhaSelecionada.Codigo_Trilha === 16 && poderesExtras['agente_secreto_pericia']) {
       return periciasGratisSemTrilha.includes(poderesExtras['agente_secreto_pericia']);
     }
-    // Caçador, Muambeiro, Exorcista, Monstruoso e Vampiro resolvem suas perícias diretamente em regras específicas
-    if (trilhasHook.trilhaSelecionada.Codigo_Trilha === 17 || trilhasHook.trilhaSelecionada.Codigo_Trilha === 18 || trilhasHook.trilhaSelecionada.Codigo_Trilha === 45 || trilhasHook.trilhaSelecionada.Codigo_Trilha === 47 || trilhasHook.trilhaSelecionada.Codigo_Trilha === 48 || trilhasHook.trilhaSelecionada.Codigo_Trilha === 49 || trilhasHook.trilhaSelecionada.Codigo_Trilha === 50 || trilhasHook.trilhaSelecionada.Codigo_Trilha === 21 || trilhasHook.trilhaSelecionada.Codigo_Trilha === 22) {
+    // Caçador, Muambeiro, Exorcista e Vampiro resolvem suas perícias diretamente em regras específicas
+    // (Monstruoso resolve Ocultismo separadamente, mas sua perícia base da trilha é Fortitude e segue a regra padrão)
+    const codT = Number(trilhasHook.trilhaSelecionada.Codigo_Trilha);
+    if (codT === 17 || codT === 48 || codT === 49 || codT === 50 || codT === 21 || codT === 22) {
       return false;
     }
-    const nomeP = trilhasHook.trilhaSelecionada.nome_pericia || trilhasHook.nomePericia(trilhasHook.trilhaSelecionada.Perícia_Trilha);
+    const rawNomeP = trilhasHook.trilhaSelecionada.nome_pericia || trilhasHook.nomePericia(trilhasHook.trilhaSelecionada.Perícia_Trilha);
+    const nomeP = (codT === 18 || codT === 45 || codT === 47) && rawNomeP === 'Ocultismo'
+      ? 'Fortitude'
+      : rawNomeP;
     if (!nomeP) return false;
     if (poderesExtras['trilha_ja_tinha_pericia'] !== undefined) {
       return poderesExtras['trilha_ja_tinha_pericia'] === 'true';
@@ -1663,7 +1668,7 @@ const temPossuido = (trilhasHook.trilhaSelecionada?.Codigo_Trilha === 23 && (reg
     if (trilhasHook.trilhaSelecionada && nomePTrilha && Number(trilhasHook.trilhaSelecionada.Codigo_Trilha) !== 22) {
       const codT = Number(trilhasHook.trilhaSelecionada.Codigo_Trilha);
       // Fichas salvas antes da correção podem ter 'Ocultismo' como perícia do Monstruoso; a perícia da trilha é Fortitude
-      const nomeT = (codT === 18 || codT === 45) && nomePTrilha === 'Ocultismo'
+      const nomeT = (codT === 18 || codT === 45 || codT === 47) && nomePTrilha === 'Ocultismo'
         ? 'Fortitude'
         : nomePTrilha;
       if (!jaTinhaPericiaTrilha) {
@@ -1738,7 +1743,7 @@ const temPossuido = (trilhasHook.trilhaSelecionada?.Codigo_Trilha === 23 && (reg
     const nomePTrilha = trilhasHook.trilhaSelecionada.nome_pericia || trilhasHook.nomePericia(trilhasHook.trilhaSelecionada.Perícia_Trilha);
     if (!nomePTrilha) return null;
     // Compatibilidade com fichas antigas de Monstruoso
-    return (codT === 18 || codT === 45) && nomePTrilha === 'Ocultismo'
+    return (codT === 18 || codT === 45 || codT === 47) && nomePTrilha === 'Ocultismo'
       ? 'Fortitude'
       : nomePTrilha;
   }, [trilhasHook.trilhaSelecionada, trilhasHook.nomePericia, poderesExtras]);
@@ -2064,7 +2069,10 @@ const temPossuido = (trilhasHook.trilhaSelecionada?.Codigo_Trilha === 23 && (reg
       }));
     }
     // Sincroniza flag para trilha padrão se ainda não salva
-    const nomePTrilha = trilhasHook.trilhaSelecionada?.nome_pericia || (trilhasHook.trilhaSelecionada ? trilhasHook.nomePericia(trilhasHook.trilhaSelecionada.Perícia_Trilha) : null);
+    const rawNomePTrilha = trilhasHook.trilhaSelecionada?.nome_pericia || (trilhasHook.trilhaSelecionada ? trilhasHook.nomePericia(trilhasHook.trilhaSelecionada.Perícia_Trilha) : null);
+    const nomePTrilha = (codT === 18 || codT === 45 || codT === 47) && rawNomePTrilha === 'Ocultismo'
+      ? 'Fortitude'
+      : rawNomePTrilha;
     if (nomePTrilha && poderesExtras['trilha_ja_tinha_pericia'] === undefined && Object.keys(periciasHook.pericias).length > 0) {
       const jaTinha = (periciasHook.pericias[nomePTrilha]?.treino || 0) >= 5 || periciasGratisSemTrilha.includes(nomePTrilha);
       if (jaTinha) {

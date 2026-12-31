@@ -435,7 +435,11 @@ export const PericiasTable: React.FC = React.memo(() => {
       ? (
           trilhasHook.trilhaSelecionada.Codigo_Trilha === 16 && poderesExtras['agente_secreto_pericia']
             ? poderesExtras['agente_secreto_pericia']
-            : (trilhasHook.trilhaSelecionada.nome_pericia || trilhasHook.nomePericia(trilhasHook.trilhaSelecionada.Perícia_Trilha))
+            : (() => {
+                const codT = Number(trilhasHook.trilhaSelecionada.Codigo_Trilha);
+                const nomeP = trilhasHook.trilhaSelecionada.nome_pericia || trilhasHook.nomePericia(trilhasHook.trilhaSelecionada.Perícia_Trilha);
+                return (codT === 18 || codT === 45 || codT === 47) && nomeP === 'Ocultismo' ? 'Fortitude' : nomeP;
+              })()
         )
       : null;
 

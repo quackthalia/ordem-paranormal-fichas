@@ -251,6 +251,8 @@ function SortableItemGeral({ item, isExpanded, toggleExpandir, removerItem, stri
             item.item.Nome_Item.toLowerCase().includes('utensilio') ||
             Number(item.item.Codigo_Item) === 53 ||
             item.item.Nome_Item.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').includes('oculos escuros') ||
+            Number(item.item.Codigo_Item) === 47 ||
+            item.item.Nome_Item.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').includes('bracadeira reforcada') ||
             item.item.Grupo_Item?.toLowerCase() === 'proteções' ||
             item.item.Grupo_Item?.toLowerCase() === 'protecoes') && (
             (() => {

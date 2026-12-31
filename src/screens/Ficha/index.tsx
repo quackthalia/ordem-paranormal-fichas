@@ -981,6 +981,7 @@ const DefesaPanel = React.memo(function DefesaPanel() {
     if (nomeFortitude && pericias[nomeFortitude] && !bloqueioOverride.current) {
       const bonusBloqueioRegra73 = regrasAutomaticasAtivas.has(73) ? atributosFinais.AGI : 0;
       const temBracadeiraReforcada = (itensHook?.itensInventario || []).some(i => {
+        if (!i.equipado) return false;
         if (Number(i.item.Codigo_Item) === 47) return true;
         const nomeNorm = (i.item.Nome_Item || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
         return nomeNorm.includes('bracadeira reforcada');

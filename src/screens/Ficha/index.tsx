@@ -1225,7 +1225,7 @@ const ProtecoesPanel = React.memo(function ProtecoesPanel() {
     imunidades, setImunidades,
     vulnerabilidades, setVulnerabilidades,
     regrasAutomaticasAtivas, atributosFinais, poderesHook, rituaisHook, periciasHook, status, poderesExtras,
-    protecoesHook, modificacoesHook, bonusVestimentas, bonusMaldicoes, origensHook,
+    protecoesHook, itensHook, modificacoesHook, bonusVestimentas, bonusMaldicoes, origensHook,
     trilhasHook, regras, nivel, nex,
     temMonstruoso10, temMonstruoso40, temMonstruoso65, temMonstruoso99, monstruosoElemento,
     isMonstruosoAtivo10, isMonstruosoAtivo40, isMonstruosoAtivo65,
@@ -1468,6 +1468,7 @@ const ProtecoesPanel = React.memo(function ProtecoesPanel() {
   // Monstruoso Imunidades
   if (temMonstruoso10 && isMonstruosoAtivo10 && monstruosoElemento === 'Morte') {
     if (!imunidadesExtras.includes('Fatigado')) imunidadesExtras.push('Fatigado');
+    if (!imunidadesExtras.includes('Exausto')) imunidadesExtras.push('Exausto');
   }
   if (temMonstruoso40 && isMonstruosoAtivo40 && monstruosoElemento === 'Morte') {
     if (!imunidadesExtras.includes('Fome')) imunidadesExtras.push('Fome');
@@ -1478,6 +1479,16 @@ const ProtecoesPanel = React.memo(function ProtecoesPanel() {
   }
   if (temMonstruoso99 && monstruosoElemento === 'Energia') {
     if (!imunidadesExtras.includes('Paralisia física')) imunidadesExtras.push('Paralisia física');
+  }
+  // Óculos Escuros vestido: imunidade a Ofuscado
+  const temOculosEscurosVestido = (itensHook?.itensInventario || []).some(i => {
+    if (!i.equipado) return false;
+    if (Number(i.item.Codigo_Item) === 53) return true;
+    const nomeNorm = (i.item.Nome_Item || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    return nomeNorm.includes('oculos escuros');
+  });
+  if (temOculosEscurosVestido && !imunidadesExtras.includes('Ofuscado')) {
+    imunidadesExtras.push('Ofuscado');
   }
 
   const sentidosExtras = [];
